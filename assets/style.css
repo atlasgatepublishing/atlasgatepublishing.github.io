@@ -164,7 +164,7 @@ article p { margin: 0 0 16px 0; }
   font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #777777;
+  color: #666666;
   margin: 0 0 4px 0;
 }
 
@@ -241,7 +241,7 @@ blockquote {
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #777777;
+  color: #666666;
   display: block;
 }
 
@@ -365,3 +365,115 @@ blockquote {
 .shortbox h2, .askedbox h2 { margin: 0 0 8px 0; font-size: 20px; color: #16324f; }
 .shortbox p, .askedbox p { margin: 0 0 8px 0; }
 .askedbox { margin: 22px 0; }
+
+/* Timeline (Monroe case story) */
+
+.timeline {
+  background: #f7f9fb;
+  border: 1px solid #d8e0e8;
+  border-left: 4px solid #16324f;
+  padding: 14px 18px;
+  margin: 26px 0;
+}
+
+.timeline h2 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #16324f;
+}
+
+.timeline ul { list-style: none; margin: 0; padding: 0; }
+
+.timeline li {
+  padding: 9px 0;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.timeline li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.timeline li strong { color: #16324f; }
+
+/* Entry heads inside articles (The Wall page) */
+
+article h3:not(.storytitle) {
+  font-size: 19px;
+  line-height: 1.35;
+  color: #16324f;
+  border-bottom: 1px solid #e2e2e2;
+  padding-bottom: 4px;
+  margin: 26px 0 8px 0;
+}
+
+/* Statute text (The Law page) */
+
+.statute {
+  border: 1px solid #c9d4e0;
+  border-left: 4px solid #16324f;
+  background: #f7f9fb;
+  padding: 14px 18px;
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+  font-style: normal;
+  font-size: 17px;
+}
+
+.statute p { margin: 0 0 10px 0; }
+.statute p:last-child { margin-bottom: 0; }
+
+/* Reading measure for story pages. Story articles are the ones carrying the
+   listen bar, so the cap lands on story text only and leaves the home grid,
+   the tracker, the records pages and the other article pages at the full
+   880px wrap. A page can also opt in directly with class="measure" on its
+   article element. Browsers without :has support simply keep the old width. */
+
+article.measure > *,
+article:has(.listenbar) > * {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Keyboard focus and visited records links */
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #16324f;
+  outline-offset: 2px;
+}
+
+.records-list a:visited { color: #5f5599; }
+
+/* Print: story text only, black on white, no page furniture */
+
+@media print {
+  body { background: #ffffff; color: #000000; font-size: 12pt; }
+
+  .masthead, .nav, .listenbar, .rail, .footer, .weatherwidget-io {
+    display: none !important;
+  }
+
+  .wrap { max-width: none; padding: 0; }
+
+  article.measure > *,
+  article:has(.listenbar) > * { max-width: none; }
+
+  a { color: #000000; text-decoration: underline; }
+
+  article a[href^="assets/"]::after,
+  article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .shortbox, .askedbox, .records-note, .edition-note,
+  .timeline, .statute, .featured {
+    background: #ffffff;
+    break-inside: avoid;
+  }
+
+  blockquote { color: #000000; }
+
+  img { max-width: 100%; }
+}
