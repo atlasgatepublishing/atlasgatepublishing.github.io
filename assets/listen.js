@@ -5,9 +5,18 @@
   if (!('speechSynthesis' in window)) { return; }
   var btn = document.getElementById('listen-btn');
   var stopBtn = document.getElementById('listen-stop');
+  var speedSel = document.getElementById('listen-speed');
+  var speedWrap = document.getElementById('listen-speed-wrap');
   if (!btn) { return; }
   btn.hidden = false;
   if (stopBtn) { stopBtn.hidden = false; }
+  if (speedWrap) { speedWrap.hidden = false; }
+
+  function currentRate() {
+    if (!speedSel) { return 1; }
+    var r = parseFloat(speedSel.value);
+    return isNaN(r) ? 1 : r;
+  }
 
   var chunks = [];
   var idx = 0;
@@ -83,7 +92,7 @@
     var u = new SpeechSynthesisUtterance(chunks[idx]);
     var v = pickVoice();
     if (v) { u.voice = v; }
-    u.rate = 1;
+    u.rate = currentRate();
     u.onend = function () { if (playing && !paused) { idx++; speakNext(); } };
     u.onerror = function () { if (playing && !paused) { idx++; speakNext(); } };
     speechSynthesis.speak(u);

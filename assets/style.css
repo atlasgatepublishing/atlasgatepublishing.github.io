@@ -351,3 +351,13 @@ blockquote {
   cursor: pointer;
 }
 .listenbar button#listen-stop { background: #ffffff; color: #16324f; }
+.listenbar .listen-speed { font-size: 16px; color: #16324f; }
+.listenbar select {
+  font: inherit;
+  font-size: 16px;
+  padding: 7px 6px;
+  border: 1px solid #16324f;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #16324f;
+}
