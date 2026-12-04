@@ -336,3 +336,18 @@ blockquote {
 .exhibit { margin: 20px 0; }
 .exhibit img { max-width: 100%; height: auto; border: 1px solid #ccc; }
 .exhibit figcaption { font-size: 0.92em; color: #444; margin-top: 8px; }
+
+/* Listen to this story */
+.listenbar { margin: 0 0 18px 0; }
+.listenbar button {
+  font: inherit;
+  font-size: 16px;
+  padding: 9px 18px;
+  margin-right: 8px;
+  border: 1px solid #16324f;
+  border-radius: 4px;
+  background: #16324f;
+  color: #ffffff;
+  cursor: pointer;
+}
+.listenbar button#listen-stop { background: #ffffff; color: #16324f; }
