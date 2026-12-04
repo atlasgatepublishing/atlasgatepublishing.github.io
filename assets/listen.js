@@ -100,6 +100,22 @@
 
   collect();
 
+  // Running time estimate, computed once from the exact chunks that will
+  // be spoken: total words across all chunks, at 150 words per minute,
+  // rounded to the nearest whole minute, minimum 1.
+  if (chunks.length && btn.parentNode) {
+    var wordCount = 0;
+    for (var w = 0; w < chunks.length; w++) {
+      var words = chunks[w].split(/\s+/);
+      for (var x = 0; x < words.length; x++) { if (words[x]) { wordCount++; } }
+    }
+    var minutes = Math.max(1, Math.round(wordCount / 150));
+    var timeSpan = document.createElement('span');
+    timeSpan.className = 'listen-time';
+    timeSpan.textContent = 'About ' + minutes + ' min at normal speed';
+    btn.parentNode.appendChild(timeSpan);
+  }
+
   btn.addEventListener('click', function () {
     if (!playing) {
       if (!chunks.length) { return; }

@@ -204,6 +204,17 @@ blockquote {
   margin: 26px 0;
 }
 
+/* Commentary tint: a warm gray wash behind the whole article so a
+   commentary page reads as visibly separate from the news pages.
+   Text colors stay the site defaults, which keep full contrast on
+   the tint. Put class="tint-commentary" on the article element. */
+
+article.tint-commentary {
+  background: #f7f7f5;
+  padding: 18px 22px 22px 22px;
+  margin: 18px 0 0 0;
+}
+
 .records-note p { margin: 0; font-size: 16px; }
 
 /* Home page layout with Latest rail */
@@ -361,6 +372,13 @@ blockquote {
   background: #ffffff;
   color: #16324f;
 }
+.listen-time {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: #666666;
+  margin-left: 8px;
+  white-space: nowrap;
+}
 .shortbox, .askedbox { background: #f7f9fb; border: 1px solid #d8e0e8; border-left: 4px solid #16324f; padding: 14px 18px; margin: 0 0 22px 0; }
 .shortbox h2, .askedbox h2 { margin: 0 0 8px 0; font-size: 20px; color: #16324f; }
 .shortbox p, .askedbox p { margin: 0 0 8px 0; }
@@ -429,7 +447,7 @@ article h3:not(.storytitle) {
 
 article.measure > *,
 article:has(.listenbar) > * {
-  max-width: 700px;
+  max-width: 640px;
   margin-left: auto;
   margin-right: auto;
 }
