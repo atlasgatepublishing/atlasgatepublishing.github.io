@@ -361,7 +361,7 @@ article.tint-commentary {
   color: #ffffff;
   cursor: pointer;
 }
-.listenbar button#listen-stop { background: #ffffff; color: #16324f; }
+.listenbar button.listen-stop { background: #ffffff; color: #16324f; }
 .listenbar .listen-speed { font-size: 16px; color: #16324f; }
 .listenbar select {
   font: inherit;
