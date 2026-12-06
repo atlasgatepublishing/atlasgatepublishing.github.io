@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Ask the Records: Atlas Gate Publishing</title>
+<meta name="description" content="Ask a question and get an answer built only from what Atlas Gate Publishing has published: the stories and the public records posted with them, with the source named in the answer.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Atlas Gate Publishing stories" href="feed.xml">
+<meta property="og:title" content="Ask the Records: Atlas Gate Publishing">
+<meta property="og:description" content="Ask a question and get an answer built only from what Atlas Gate Publishing has published, with the source named in the answer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atlasgatepublishing.com/ask.html">
+<meta property="og:image" content="https://atlasgatepublishing.com/assets/logo.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<meta name="theme-color" content="#16324f">
+<link rel="canonical" href="https://atlasgatepublishing.com/ask.html">
+<style>
+  .askbox {
+    border: 1px solid #c9d4e0;
+    background: var(--navy100);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 26px 0;
+  }
+  .askbox label {
+    font-family: Archivo, Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--navy);
+    display: block;
+    margin: 0 0 8px;
+  }
+  .askbox textarea {
+    width: 100%;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+    padding: 12px 14px;
+    border: 1px solid #9db4c8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--ink);
+    resize: vertical;
+  }
+  .askbox .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .askbox button {
+    font-family: Archivo, Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #ffffff;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .askbox button:disabled { opacity: .55; cursor: default; }
+  .ask-status {
+    font-family: Archivo, Arial, Helvetica, sans-serif;
+    font-size: .9rem;
+    color: #44586c;
+    margin: 0;
+  }
+  #answer-area { display: none; }
+  #answer-text { white-space: pre-wrap; }
+  #answer-sources { margin: 0 0 16px; padding-left: 22px; }
+  #answer-sources li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="utility"><div class="in">
+  <span>Springfield, Illinois</span>
+  <span><a href="sports.html">Scores</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/people/Atlas-Gate-Publishing/61586066668348/">Facebook</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+</div></div>
+
+<header class="masthead">
+  <img class="logo" src="assets/logo.jpg" alt="Atlas Gate Publishing logo: a navy globe over an open book, flanked by columns under a gold sunburst, with the words Atlas Gate and Publishing and the tagline Seeking Truth, Exposing Secrets">
+  <div>
+    <p class="name"><a href="index.html">Atlas Gate Publishing</a></p>
+    <p class="tag">Independent news reporting built on public records</p>
+  </div>
+  <div class="mission">The records are the story</div>
+</header>
+
+<nav class="main"><div class="in">
+  <a href="index.html">Home</a>
+  <a href="stories.html">Stories</a>
+  <a href="records.html">Records</a>
+  <a href="records-tracker.html">Records Tracker</a>
+  <a href="not-counted.html">The Wall</a>
+  <a href="sports.html">Sports</a>
+  <a href="directory.html">Directory</a>
+</div></nav>
+
+<div class="wrap">
+
+<main>
+<article>
+  <span class="kicker">Reader Service</span>
+  <h1 class="headline">Ask the Records</h1>
+  <p class="byline">Atlas Gate Publishing</p>
+
+  <p>Ask a question about the reporting on this site, and the answer is built only from what Atlas Gate Publishing has published: the stories, and the public records posted with them. Every answer names the story it came from, so you can open that story and read the record yourself.</p>
+
+  <p>If the published records do not cover your question, the answer says so plainly. Nothing is filled in from anywhere else, and nothing is made up. Questions are limited to 500 characters.</p>
+
+  <div class="askbox">
+    <form id="ask-form">
+      <label for="ask-q">Your question</label>
+      <textarea id="ask-q" rows="4" maxlength="500" placeholder="Example: What did the Sangamon County jail records show about medical care?"></textarea>
+      <div class="row">
+        <button type="submit" id="ask-btn">Ask</button>
+        <p class="ask-status" id="ask-status"></p>
+      </div>
+    </form>
+  </div>
+
+  <section id="answer-area">
+    <h2 class="section">Answer</h2>
+    <div id="answer-text"></div>
+    <h2 class="section">Stories behind this answer</h2>
+    <ul id="answer-sources"></ul>
+  </section>
+
+  <p>Prefer to read for yourself? The full list of stories is on the <a href="stories.html">Stories page</a>, and the records themselves are on the <a href="records.html">Records page</a>.</p>
+</article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="in">
+    <div><h4>Sections</h4><a href="stories.html">Stories</a><a href="records.html">Records</a><a href="sports.html">Sports</a><a href="directory.html">Directory</a></div>
+    <div><h4>The Outlet</h4><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="records-tracker.html">Records Tracker</a><a href="not-counted.html">The Wall</a></div>
+    <div><h4>Policies</h4><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></div>
+    <div><h4>Contact</h4><a href="mailto:contact@atlasgatepublishing.com">contact@atlasgatepublishing.com</a><a href="https://www.facebook.com/people/Atlas-Gate-Publishing/61586066668348/">Facebook Page</a></div>
+  </div>
+  <p class="base">Atlas Gate Publishing · Springfield, Illinois · Publishing since July 30, 2026 · This outlet takes no advertising and sells nothing.</p>
+  <p class="base">Revenue to date: $0.00</p>
+</footer>
+
+<!-- GoatCounter visitor counting, site code atlasgatepublishing, public counter enabled 2026-12-02. -->
+<script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function () {
+  var form = document.getElementById("ask-form");
+  var box = document.getElementById("ask-q");
+  var btn = document.getElementById("ask-btn");
+  var status = document.getElementById("ask-status");
+  var area = document.getElementById("answer-area");
+  var text = document.getElementById("answer-text");
+  var sources = document.getElementById("answer-sources");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var question = box.value.trim();
+    if (!question) {
+      status.textContent = "Type a question first.";
+      box.focus();
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = "Searching the published records...";
+    area.style.display = "none";
+
+    fetch("/.netlify/functions/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (r) {
+        btn.disabled = false;
+        if (!r.ok || !r.data || typeof r.data.answer !== "string") {
+          var msg = (r.data && r.data.error) ? r.data.error : "Something went wrong. Please try again.";
+          status.textContent = msg;
+          return;
+        }
+        status.textContent = "";
+        text.textContent = r.data.answer;
+        sources.innerHTML = "";
+        var list = Array.isArray(r.data.sources) ? r.data.sources : [];
+        if (list.length === 0) {
+          var li = document.createElement("li");
+          li.textContent = "No published story covers this question.";
+          sources.appendChild(li);
+        } else {
+          list.forEach(function (s) {
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+            a.href = s.url;
+            a.textContent = s.title;
+            li.appendChild(a);
+            sources.appendChild(li);
+          });
+        }
+        area.style.display = "block";
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.textContent = "The service could not be reached. Please try again in a moment.";
+      });
+  });
+})();
+</script>
+</body>
+</html>

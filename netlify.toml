@@ -1,0 +1,9 @@
+# Netlify configuration for atlasgatepublishing.com.
+# Publish behavior is unchanged: the site is static files served from
+# the repository root, exactly as before this file existed. The only
+# addition is the functions directory, which hosts the Ask the Records
+# function at /.netlify/functions/ask.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
