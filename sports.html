@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports: Atlas Gate Publishing</title>
+<meta name="description" content="Live local high school scores for the Springfield and Taylorville area, carried by Atlas Gate Publishing as a reader service. Scores are reported by fans and schools through ScoreStream and update in real time.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Atlas Gate Publishing stories" href="feed.xml">
+<meta property="og:title" content="Sports: Atlas Gate Publishing">
+<meta property="og:description" content="Live local high school scores for the Springfield and Taylorville area. Scores reported by fans and schools through ScoreStream.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atlasgatepublishing.com/sports.html">
+<meta property="og:image" content="https://atlasgatepublishing.com/assets/sports-hero.webp">
+<link rel="icon" href="assets/logo.jpg">
+<meta name="theme-color" content="#0a1420">
+<link rel="canonical" href="https://atlasgatepublishing.com/sports.html">
+<style>
+.sports-hero{position:relative;border-radius:14px;overflow:hidden;margin:18px 0 8px;background:#0a1420 url('assets/sports-hero.webp') center 62%/cover no-repeat;box-shadow:0 18px 50px rgba(4,20,40,.45);border:1px solid rgba(27,149,229,.35)}
+.sports-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,22,.38) 0%,rgba(5,12,22,.12) 40%,rgba(5,12,22,.78) 100%)}
+.sports-hero .inner{position:relative;padding:64px 28px 30px;text-align:left}
+.sports-kicker{display:inline-block;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:#fbd341;border:1px solid rgba(251,211,65,.55);border-radius:999px;padding:6px 14px;background:rgba(5,12,22,.45);backdrop-filter:blur(3px)}
+.sports-title{font-size:clamp(3rem,10vw,5.6rem);line-height:.95;margin:18px 0 8px;color:#fff;font-weight:800;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.65)}
+.sports-title .glow{color:#57c1ff;text-shadow:0 0 22px rgba(27,149,229,.85),0 4px 30px rgba(0,0,0,.65)}
+.sports-sub{color:#e8f3fb;font-size:1.08rem;max-width:34rem;text-shadow:0 2px 12px rgba(0,0,0,.8);margin:0}
+.sports-live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#fff;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase}
+.sports-live .dot{width:10px;height:10px;border-radius:50%;background:#ff4545;box-shadow:0 0 12px #ff4545;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+.board{margin:14px 0 6px;background:linear-gradient(180deg,#0d1b2c,#0a1420);border:1px solid rgba(27,149,229,.4);border-radius:14px;padding:18px 14px 8px;box-shadow:inset 0 0 60px rgba(27,149,229,.08),0 14px 40px rgba(4,20,40,.35)}
+.board h2{color:#fff;margin:2px 6px 12px;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase}
+.board h2 span{color:#fbd341}
+.board .scorestream-widget-container{margin:0 auto}
+.sports-note{font-size:.92rem;color:#44586c;margin:10px 4px 0}
+.sports-note a{color:#1b6fb5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="logowrap"><img class="logo" src="assets/logo.jpg" alt="Atlas Gate Publishing logo: a navy globe over an open book, flanked by columns under a gold sunburst, with the words Atlas Gate and Publishing and the tagline Seeking Truth, Exposing Secrets"></p>
+  <p class="nameplate"><a href="index.html">Atlas Gate Publishing</a></p>
+  <p class="tagline">Independent news reporting built on public records.</p>
+  <p class="dateline">Springfield, Illinois. Publishing since July 30, 2026.</p>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="stories.html">Stories</a>
+  <a href="records.html">Records</a>
+  <a href="records-tracker.html">Records Tracker</a>
+  <a href="not-counted.html">The Wall</a>
+  <a href="sports.html">Sports</a>
+  <a href="about.html">About</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<section class="sports-hero">
+  <div class="veil"></div>
+  <div class="inner">
+    <span class="sports-kicker">Atlas Gate Sports Desk</span>
+    <h1 class="sports-title">Local <span class="glow">Scores</span></h1>
+    <p class="sports-sub">High school scores from Springfield, Taylorville, and the schools around them, updated live on game night.</p>
+    <p class="sports-live"><span class="dot"></span> Live scoreboard</p>
+  </div>
+</section>
+
+<section class="board">
+  <h2>Springfield and Taylorville Area <span>Scoreboard</span></h2>
+  <div class="scorestream-widget-container" data-ss_widget_type="vertScoreboard" style="height:600px;" data-user-widget-id="71470"></div><script async="async" type="text/javascript" src="https://scorestream.com/apiJsCdn/widgets/embed.js"></script>
+  <p class="sports-note">Scores are reported by fans, parents, and schools through <a href="https://scorestream.com">ScoreStream</a> and carried here as a reader service, the way newspapers have always carried the score wire. Atlas Gate Publishing does not report these scores itself. At a game? You can put your school's score on this board from the free ScoreStream app.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p class="fname">Atlas Gate Publishing</p>
+  <p>Independent news reporting built on public records.</p>
+  <p>Contact by email: <a href="mailto:contact@atlasgatepublishing.com">contact@atlasgatepublishing.com</a></p>
+  <p><a href="corrections.html">Corrections Policy</a></p>
+  <p>Feel free to follow us on Facebook: <a href="https://www.facebook.com/people/Atlas-Gate-Publishing/61586066668348/">Atlas Gate Publishing</a></p>
+</footer>
+
+</div>
+</body>
+</html>
