@@ -390,7 +390,7 @@ article.tint-commentary {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: var(--navy900) url('sports-hero.webp') center 30%/cover no-repeat;
+  background: var(--navy900) url('records/sangamon-doj-moa-signature-block.png') center/cover no-repeat;
   box-shadow: 0 20px 50px rgba(10, 20, 32, .4);
   margin-top: 20px;
 }
@@ -551,6 +551,33 @@ article.tint-commentary {
 .panel.sports h2 span { color: var(--gold); }
 .panel p { margin: 0 0 14px; line-height: 1.5; font-size: .98rem; }
 
+/* Homepage reader services strip: scores and directory, deliberately
+   quiet below the news content, in the same register as the weather
+   line. Used on the homepage only. */
+
+.services {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--navy100);
+  padding: 14px 18px;
+  margin: 0 0 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 28px;
+}
+
+.services h2 {
+  font-family: Archivo, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+
+.services p { margin: 0; font-size: .92rem; line-height: 1.5; color: #44586c; }
+
 .wall {
   border-top: 3px solid var(--gold);
   border-bottom: 1px solid var(--line);
@@ -642,6 +669,7 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr 1fr; }
   .duo { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; }
   footer.site-footer .in { grid-template-columns: 1fr 1fr; }
 }
 
