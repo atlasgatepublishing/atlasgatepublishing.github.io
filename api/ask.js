@@ -14,15 +14,21 @@
  * The Gemini key comes from the GEMINI_API_KEY environment variable,
  * set in the Vercel project settings. Without it the function answers
  * 503. Dependency free: Node runtime with global fetch.
+ *
+ * This file is deliberately CommonJS, like the Netlify version. The
+ * project has no package.json setting "type": "module", so Vercel
+ * treats .js files as CommonJS and compiles any ES module syntax down
+ * to CommonJS. The previous version of this file used import
+ * declarations, export default, and import.meta.url to locate
+ * corpus.json; import.meta has no CommonJS equivalent, so the compiled
+ * function died at load time with FUNCTION_INVOCATION_FAILED before the
+ * handler ever ran. Plain require and module.exports load cleanly on
+ * every Vercel Node version.
  */
-
-import { readFileSync } from "fs";
-import { fileURLToPath } from "url";
 
 let corpus = null;
 try {
-  const corpusPath = fileURLToPath(new URL("./corpus.json", import.meta.url));
-  corpus = JSON.parse(readFileSync(corpusPath, "utf8"));
+  corpus = require("./corpus.json");
 } catch (e) {
   corpus = null;
 }
@@ -109,7 +115,7 @@ function readRawBody(req) {
   });
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "This service takes POST requests only." });
   }
@@ -219,3 +225,6 @@ export default async function handler(req, res) {
 
   return res.status(200).json({ answer, sources });
 }
+
+module.exports = handler;
+module.exports.default = handler;
