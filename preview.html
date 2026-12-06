@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Preview: Atlas Gate Publishing</title>
+<meta name="description" content="Design preview for the Atlas Gate Publishing homepage redesign. Not linked from the live site navigation.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy900:#0a1420;--navy:#16324f;--blue:#1b95e5;--gold:#fbd341;--gold-dark:#8a6d1a;--ink:#10151b;--paper:#ffffff;--mist:#eef3f8;--line:#d7e0e9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Serif 4",Georgia,serif;color:var(--ink);background:var(--paper)}
+a{color:#14507e}
+.utility{background:var(--navy900);color:#cfe2f2;font-family:Archivo,sans-serif;font-size:.8rem;letter-spacing:.04em}
+.utility .in{max-width:1120px;margin:0 auto;padding:7px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.utility a{color:#cfe2f2;text-decoration:none}
+.utility a:hover{color:var(--gold)}
+.masthead{max-width:1120px;margin:0 auto;padding:18px 16px 12px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.masthead img{width:64px;height:64px;border-radius:8px}
+.masthead .name{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.6rem,4.5vw,2.4rem);letter-spacing:.01em;color:var(--navy);margin:0}
+.masthead .name a{color:inherit;text-decoration:none}
+.masthead .tag{font-family:Archivo,sans-serif;font-size:.85rem;color:#44586c;margin:2px 0 0;letter-spacing:.06em;text-transform:uppercase}
+.mission{margin-left:auto;border:2px solid var(--gold);background:#fffbe8;padding:10px 16px;font-family:Archivo,sans-serif;font-weight:700;color:var(--navy);letter-spacing:.05em;text-transform:uppercase;font-size:.85rem}
+nav.main{position:sticky;top:0;z-index:20;background:var(--navy);box-shadow:0 2px 14px rgba(10,20,32,.25)}
+nav.main .in{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+nav.main a{font-family:Archivo,sans-serif;font-weight:700;font-size:.92rem;color:#eaf3fb;text-decoration:none;padding:13px 13px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.main a:hover{color:var(--gold)}
+nav.main a.here{border-bottom-color:var(--gold);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 8px}
+.hero{position:relative;border-radius:16px;overflow:hidden;background:var(--navy900) url('assets/sports-hero.webp') center 30%/cover no-repeat;box-shadow:0 20px 50px rgba(10,20,32,.4)}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(95deg,rgba(10,20,32,.93) 30%,rgba(10,20,32,.55) 65%,rgba(10,20,32,.25))}
+.hero .in{position:relative;padding:clamp(26px,5vw,54px);max-width:44rem}
+.kicker{display:inline-block;font-family:Archivo,sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--navy900);background:var(--gold);border-radius:4px;padding:5px 10px}
+.hero h2{font-family:Archivo,sans-serif;font-weight:800;color:#fff;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.04;margin:16px 0 12px}
+.hero p{color:#dbe9f5;font-size:clamp(1rem,2vw,1.15rem);line-height:1.55;margin:0 0 20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:Archivo,sans-serif;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;font-size:.95rem}
+.btn.gold{background:var(--gold);color:var(--navy900)}
+.btn.ghost{border:2px solid #7fb8e8;color:#eaf3fb}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 6px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;box-shadow:0 4px 18px rgba(22,50,79,.06)}
+.card .k{font-family:Archivo,sans-serif;font-weight:800;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.card h3{font-family:Archivo,sans-serif;font-weight:700;font-size:1.18rem;line-height:1.25;margin:8px 0 8px}
+.card h3 a{color:var(--navy);text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:.95rem;line-height:1.5;color:#33475c}
+.band{background:var(--navy900);border-radius:16px;color:#eaf3fb;padding:28px clamp(18px,4vw,40px);margin:22px 0}
+.band h2{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1.3rem;margin:0 0 6px;color:#fff}
+.band h2 span{color:var(--gold)}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:14px}
+.stat .n{font-family:Archivo,sans-serif;font-weight:800;font-size:2rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat .l{font-family:Archivo,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b9d2e8}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 22px}
+.panel{border-radius:14px;padding:22px}
+.panel.sports{background:linear-gradient(160deg,#0d1b2c,#0a1420);color:#eaf3fb;border:1px solid rgba(27,149,229,.45)}
+.panel.dir{background:#fdf6d8;border:1px solid #e8d98a;color:#26313d}
+.panel h2{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;margin:0 0 8px}
+.panel.sports h2{color:#fff}.panel.sports h2 span{color:var(--gold)}
+.panel p{margin:0 0 14px;line-height:1.5;font-size:.98rem}
+.wall{border-top:3px solid var(--gold);border-bottom:1px solid var(--line);padding:20px 6px;margin:4px 0 24px;text-align:center}
+.wall blockquote{font-size:clamp(1.15rem,2.6vw,1.5rem);font-style:italic;color:var(--navy);margin:0 auto;max-width:46rem;line-height:1.45}
+.wall .src{font-family:Archivo,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#66798c;margin-top:10px}
+footer{background:var(--navy900);color:#cfe2f2;margin-top:8px}
+footer .in{max-width:1120px;margin:0 auto;padding:30px 16px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+footer h4{font-family:Archivo,sans-serif;color:#fff;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+footer a{color:#cfe2f2;text-decoration:none;display:block;padding:3px 0;font-size:.95rem}
+footer a:hover{color:var(--gold)}
+footer .base{max-width:1120px;margin:0 auto;padding:0 16px 24px;font-size:.9rem;color:#9db8cf}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}footer .in{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.mission{margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="utility"><div class="in">
+  <span>Saturday, December 5, 2026 · Springfield, Illinois</span>
+  <span><a href="sports.html">Scores</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/people/Atlas-Gate-Publishing/61586066668348/">Facebook</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
+</div></div>
+
+<header class="masthead">
+  <img src="assets/logo.jpg" alt="Atlas Gate Publishing logo">
+  <div>
+    <p class="name"><a href="index.html">Atlas Gate Publishing</a></p>
+    <p class="tag">Independent news reporting built on public records</p>
+  </div>
+  <div class="mission">The records are the story</div>
+</header>
+
+<nav class="main"><div class="in">
+  <a href="index.html" class="here">Home</a>
+  <a href="stories.html">Stories</a>
+  <a href="records.html">Records</a>
+  <a href="records-tracker.html">Records Tracker</a>
+  <a href="not-counted.html">The Wall</a>
+  <a href="sports.html">Sports</a>
+  <a href="directory.html">Directory</a>
+</div></nav>
+
+<div class="wrap">
+
+<section class="hero">
+  <div class="veil"></div>
+  <div class="in">
+    <span class="kicker">Sangamon County</span>
+    <h2>Signed, Sealed, Never Delivered</h2>
+    <p>The county signed a civil rights agreement with the U.S. Department of Justice and promised reforms by specific dates. Its own records show what became of those deadlines. The records are published with the story.</p>
+    <div class="btns">
+      <a class="btn gold" href="story-2026-12-04-signed-sealed-never-delivered.html">Read the story</a>
+      <a class="btn ghost" href="records.html">Read the records</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="card"><p class="k">Sangamon County Jail</p><h3><a href="story-2026-12-03-care-unaccounted-for.html">Care Unaccounted For</a></h3><p>What the Sheriff's own ledgers, audits, and complaint forms show about medical care and oversight inside the jail.</p></article>
+  <article class="card"><p class="k">Taylorville</p><h3><a href="story-2026-12-02-taylorville-foia.html">The City of Taylorville Says We Are Not News Media. The Law Says Otherwise.</a></h3><p>The city labeled our records requests voluminous. The statute, and the opinions under it, say something different.</p></article>
+  <article class="card"><p class="k">Taylorville</p><h3><a href="story-2026-12-01-chief-emails.html">The Chief's Emails, Published in Full</a></h3><p>Chief Wheeler's own emails about the Monroe case, all eight pages, posted exactly as received.</p></article>
+  <article class="card"><p class="k">Springfield</p><h3><a href="story-2026-11-23-shotspotter.html">Springfield's ShotSpotter Program, in the City's Own Records</a></h3><p>What the city's records show about the gunshot detection program, its cost, and its results.</p></article>
+  <article class="card"><p class="k">National</p><h3><a href="story-2026-12-02-letter-to-the-president.html">An Open Letter to the President of the United States</a></h3><p>Why a small Illinois outlet wrote to the President about the standing of independent news media, and how to sign it.</p></article>
+  <article class="card"><p class="k">The Book</p><h3><a href="story-2026-11-25-book-release.html">The Book Is Finished, and It Is Free</a></h3><p>414 pages of reporting built on public records, given away free, because the records belong to the public.</p></article>
+</section>
+
+<section class="band">
+  <h2>The Records <span>Tracker</span></h2>
+  <p style="margin:0;color:#b9d2e8">Every request we file, every fee demanded, every answer received, kept in public where anyone can check it.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">102</div><div class="l">Requests filed</div></div>
+    <div class="stat"><div class="n">14</div><div class="l">Stories published with records</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">Records posted with the story</div></div>
+  </div>
+</section>
+
+<section class="duo">
+  <div class="panel sports">
+    <h2>Local <span>Scores</span></h2>
+    <p>Live high school scores for Springfield, Taylorville, and the schools around them, updated on game night.</p>
+    <a class="btn gold" href="sports.html">Open the scoreboard</a>
+  </div>
+  <div class="panel dir">
+    <h2>Local Business Directory</h2>
+    <p>Free listings for local businesses, carried as a reader service. No business pays to be listed, and no payment is accepted.</p>
+    <a class="btn" style="background:var(--navy);color:#fff" href="directory.html">Browse the directory</a>
+  </div>
+</section>
+
+<section class="wall">
+  <blockquote>"Every number in this story comes from a record you can open yourself."</blockquote>
+  <p class="src">The Wall · What the official counts leave out</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="in">
+    <div><h4>Sections</h4><a href="stories.html">Stories</a><a href="records.html">Records</a><a href="sports.html">Sports</a><a href="directory.html">Directory</a></div>
+    <div><h4>The Outlet</h4><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="records-tracker.html">Records Tracker</a><a href="not-counted.html">The Wall</a></div>
+    <div><h4>Policies</h4><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></div>
+    <div><h4>Contact</h4><a href="mailto:contact@atlasgatepublishing.com">contact@atlasgatepublishing.com</a><a href="https://www.facebook.com/people/Atlas-Gate-Publishing/61586066668348/">Facebook Page</a></div>
+  </div>
+  <p class="base">Atlas Gate Publishing · Springfield, Illinois · Publishing since July 30, 2026 · This outlet takes no advertising and sells nothing.</p>
+</footer>
+
+</body>
+</html>
