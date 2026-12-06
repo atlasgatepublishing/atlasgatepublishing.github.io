@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://atlasgatepublishing.com/sitemap.xml
-Sitemap: https://atlasgatepublishing.com/news-sitemap.xml
+Sitemap: https://www.atlasgatepublishing.com/sitemap.xml
+Sitemap: https://www.atlasgatepublishing.com/news-sitemap.xml

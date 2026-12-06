@@ -22,7 +22,7 @@ const OUT_DIRS = [
   path.join(ROOT, "netlify", "functions"),
   path.join(ROOT, "api"),
 ];
-const BASE = "https://atlasgatepublishing.com/";
+const BASE = "https://www.atlasgatepublishing.com/";
 const CHUNK = 2500;
 
 function decodeEntities(s) {
