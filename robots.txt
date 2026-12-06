@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://atlasgatepublishing.com/sitemap.xml
+Sitemap: https://atlasgatepublishing.com/news-sitemap.xml
