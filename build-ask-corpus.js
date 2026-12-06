@@ -2,7 +2,9 @@
 /*
  * build-ask-corpus.js
  *
- * Builds netlify/functions/corpus.json for the Ask the Records service.
+ * Builds corpus.json for the Ask the Records service, in two places:
+ * netlify/functions/corpus.json (live host) and api/corpus.json (Vercel
+ * standby port). Both copies are identical.
  * Reads the 14 story pages in this folder, pulls the readable text out of
  * each page's <article> element (headline plus body, with scripts, styles,
  * the listen bar, navigation, and footer left out), and cuts each story
@@ -16,8 +18,10 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = __dirname;
-const OUT_DIR = path.join(ROOT, "netlify", "functions");
-const OUT_FILE = path.join(OUT_DIR, "corpus.json");
+const OUT_DIRS = [
+  path.join(ROOT, "netlify", "functions"),
+  path.join(ROOT, "api"),
+];
 const BASE = "https://atlasgatepublishing.com/";
 const CHUNK = 2500;
 
@@ -114,22 +118,28 @@ function main() {
     console.log(file + ": " + chunks.length + " excerpts");
   }
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
   const corpus = {
     generated: new Date().toISOString(),
     source: "Atlas Gate Publishing published story pages",
     count: excerpts.length,
     excerpts,
   };
-  fs.writeFileSync(OUT_FILE, JSON.stringify(corpus, null, 1) + "\n", "utf8");
+  const jsonText = JSON.stringify(corpus, null, 1) + "\n";
 
-  const bytes = fs.statSync(OUT_FILE).size;
+  const outFiles = OUT_DIRS.map((dir) => {
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, "corpus.json");
+    fs.writeFileSync(file, jsonText, "utf8");
+    return file;
+  });
+
+  const bytes = fs.statSync(outFiles[0]).size;
   console.log("");
   console.log("Stories: " + files.length);
   console.log("Excerpts: " + excerpts.length);
   console.log("Corpus text characters: " + totalChars);
   console.log("corpus.json bytes: " + bytes);
-  console.log("Wrote " + OUT_FILE);
+  for (const file of outFiles) console.log("Wrote " + file);
 }
 
 main();
