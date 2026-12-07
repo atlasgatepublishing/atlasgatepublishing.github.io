@@ -700,6 +700,13 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
 }
 
 .records-list { margin: 0 0 16px; padding-left: 22px; }
+
+.provenance {
+  font-family: Archivo, Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: #50657c;
+  margin: 0 0 10px;
+}
 .records-list li { margin-bottom: 10px; }
 
 .exhibit { margin: 20px 0; }
@@ -732,15 +739,20 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
   font-size: 15px;
   min-height: 44px;
   padding: 8px 18px;
-  border: 1px solid var(--gold);
-  border-radius: 999px;
+  border: none;
+  border-radius: 0;
   background: transparent;
   color: var(--gold);
   cursor: pointer;
 }
 
+/* No ring around the play button (Terry, Dec 7, 2026): the blue focus
+   outline does not draw on listen buttons. */
+.listenbar button:focus-visible {
+  outline: none;
+}
+
 .listenbar button.listen-stop {
-  border-color: #7fb8e8;
   color: #eaf3fb;
 }
 
@@ -765,6 +777,33 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
   font-size: 13px;
   color: #b9d2e8;
   white-space: nowrap;
+}
+
+/* Simple bars on the main screen cards (Terry, Dec 6, 2026): no pill,
+   no circle, no words. A bare play symbol on its own, with the card
+   picture underneath it. Tapping it again stops the short version. */
+
+.listenbar.simple {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 0 8px;
+  color: var(--navy900);
+}
+
+.listenbar.simple button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy900);
+  padding: 6px 10px;
+  min-height: 44px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.hero .listenbar.simple button {
+  color: #fbd341;
 }
 
 .shortbox, .askedbox {
