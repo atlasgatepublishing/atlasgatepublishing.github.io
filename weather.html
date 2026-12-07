@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
 <title>Weather: Atlas Gate Publishing</title>
-<meta name="description" content="A full page of weather from Atlas Gate Publishing, opening on Springfield, Illinois: current conditions, the hour by hour outlook, the week ahead, and live radar, with a ZIP code lookup and a location button so the weather follows the reader.">
+<meta name="description" content="A full page of weather from Atlas Gate Publishing, opening on Springfield, Illinois: current conditions, the hour by hour outlook, the week ahead, active alerts, and National Weather Service radar, with a ZIP code lookup and a location button so the weather follows the reader.">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <meta name="theme-color" content="#0d2438">
 <meta property="og:title" content="Weather: Atlas Gate Publishing">
-<meta property="og:description" content="Springfield, Illinois weather on one full page: conditions, the hour by hour outlook, the week ahead, and live radar, with a ZIP code lookup and a location button so the weather follows the reader.">
+<meta property="og:description" content="Springfield, Illinois weather on one full page: conditions, the hour by hour outlook, the week ahead, active alerts, and National Weather Service radar, with a ZIP code lookup and a location button so the weather follows the reader.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.atlasgatepublishing.com/weather.html">
 <meta property="og:image" content="https://www.atlasgatepublishing.com/assets/logo.jpg">
 <link rel="canonical" href="https://www.atlasgatepublishing.com/weather.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Weather: Atlas Gate Publishing">
-<meta name="twitter:description" content="Springfield, Illinois weather on one full page: conditions, the hour by hour outlook, the week ahead, and live radar, with a ZIP code lookup and a location button so the weather follows the reader.">
+<meta name="twitter:description" content="Springfield, Illinois weather on one full page: conditions, the hour by hour outlook, the week ahead, active alerts, and National Weather Service radar, with a ZIP code lookup and a location button so the weather follows the reader.">
 <meta name="twitter:image" content="https://www.atlasgatepublishing.com/assets/logo.jpg">
 <style>
 .wx-hero{position:relative;border-radius:14px;overflow:hidden;margin:18px 0 8px;background:linear-gradient(160deg,#0d2c47 0%,#1b6fb5 55%,#57c1ff 130%);box-shadow:0 18px 50px rgba(4,20,40,.45);border:1px solid rgba(27,149,229,.35)}
@@ -105,12 +105,12 @@
   <div class="inner">
     <span class="wx-kicker">Atlas Gate Weather Desk</span>
     <h1 class="wx-title">Local <span class="glow">Weather</span></h1>
-    <p class="wx-sub">One whole page for the weather, opening on Springfield, Illinois: conditions right now, the hour by hour outlook, the week ahead, and live radar. Reading from somewhere else? Type your ZIP code or tap the location button below and the forecast and the radar follow you.</p>
+    <p class="wx-sub">One whole page for the weather, and it all loads when the page opens, straight from the National Weather Service: current conditions, any active alerts, the hour by hour outlook, the days ahead, and the radar. It opens on Springfield, Illinois. Reading from somewhere else? Type your ZIP code or tap the location button and the weather follows you.</p>
   </div>
 </section>
 
 <h2 class="section">Weather Where You Are</h2>
-<p class="section-intro">This page opens on Springfield, because that is home. If you are reading from Taylorville or anywhere else in the country, bring the weather to you. Type a ZIP code, Taylorville is 62568, or tap the location button and let your browser say where you are. The forecast below the button and the radar further down the page both move to the place you pick. Your location is used only when you tap the button, and it is never sent anywhere except the National Weather Service to fetch your forecast.</p>
+<p class="section-intro">This page opens on Springfield, because that is home, and the Springfield weather below loads on its own, with no click needed. If you are reading from Taylorville or anywhere else in the country, bring the weather to you. Type a ZIP code, Taylorville is 62568, or tap the location button and let your browser say where you are. Your location is used only when you tap the button, and it is never sent anywhere except the National Weather Service to fetch your forecast.</p>
 
 <section class="wx-lookup">
   <div class="wx-frame">
@@ -120,7 +120,7 @@
       <button class="wx-btn" type="submit">Get my weather</button>
       <button class="wx-btn alt" type="button" id="wx-loc-btn">Use my location</button>
     </form>
-    <p class="wx-lookup-status" id="wx-lookup-status" role="status" aria-live="polite">Right now the page is showing Springfield, Illinois. Look up a ZIP code or use your location and this box fills with that place's weather, straight from the National Weather Service.</p>
+    <p class="wx-lookup-status" id="wx-lookup-status" role="status" aria-live="polite">Loading the Springfield, Illinois weather from the National Weather Service.</p>
     <div class="wx-result" id="wx-lookup-result" hidden>
       <h3 id="wx-result-place"></h3>
       <div class="wx-now">
@@ -129,55 +129,33 @@
         <span class="wx-wind" id="wx-result-wind"></span>
       </div>
       <p class="wx-detail" id="wx-result-detail"></p>
+      <h4>Active alerts</h4>
+      <ul class="wx-periods" id="wx-result-alerts"></ul>
+      <h4>Hour by hour</h4>
+      <ul class="wx-periods" id="wx-result-hourly"></ul>
+      <h4>The days ahead</h4>
       <ul class="wx-periods" id="wx-result-periods"></ul>
-      <p class="wx-lookup-status">Forecast by the <a href="https://www.weather.gov/">National Weather Service</a>. The radar further down this page has moved to this place as well.</p>
+      <p class="wx-lookup-status">Forecast by the <a href="https://www.weather.gov/">National Weather Service</a>. The radar further down this page is the Weather Service's own radar.</p>
     </div>
   </div>
 </section>
 
-<h2 class="section">Springfield, Right Now</h2>
-<p class="section-intro">Current conditions and the seven day forecast for Springfield, carried live from WeatherWidget.io. The same information, in the government's own words, sits one click away at the National Weather Service link under the forecast.</p>
-
-<section class="wx-city">
-  <h3>Springfield, Illinois</h3>
-  <p class="wx-note">Sangamon County. Forecast office: National Weather Service, Lincoln, Illinois.</p>
-  <div class="wx-frame">
-    <a class="weatherwidget-io" href="https://forecast7.com/en/39d78n89d65/springfield/" data-label_1="SPRINGFIELD" data-label_2="ILLINOIS" data-theme="original">SPRINGFIELD, ILLINOIS WEATHER</a>
-  </div>
-  <ul class="wx-links">
-    <li><strong>Official forecast:</strong> <a href="https://forecast.weather.gov/MapClick.php?lat=39.7817&amp;lon=-89.6501">the National Weather Service forecast for Springfield</a>, updated around the clock by the Lincoln office.</li>
-  </ul>
-</section>
-
-<h2 class="section">Hour by Hour, and the Days Ahead</h2>
-<p class="section-intro">The map below is a working forecast map from Windy, centered on Springfield with the forecast detail open for that spot. Drag it to any town in the area and the hour by hour strip follows. For the official hour by hour graph, the National Weather Service page for Springfield is linked under the map.</p>
-
-<section class="board">
-  <h3>Forecast Map <span>Windy</span></h3>
-  <div class="radar-wrap"><iframe title="Windy forecast map for central Illinois with hour by hour detail for Springfield" src="https://embed.windy.com/embed2.html?lat=39.7817&amp;lon=-89.6501&amp;detailLat=39.7817&amp;detailLon=-89.6501&amp;width=650&amp;height=450&amp;zoom=8&amp;level=surface&amp;overlay=temp&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=true&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=true&amp;metricWind=mph&amp;metricTemp=%C2%B0F&amp;radarRange=-1" loading="lazy"></iframe></div>
-  <p class="wx-credit">Forecast map and data by <a href="https://www.windy.com/">Windy</a>. The seven day outlook for each city is in the forecast boxes above.</p>
-</section>
-
-<ul class="wx-links">
-  <li><strong>Springfield hour by hour:</strong> <a href="https://forecast.weather.gov/MapClick.php?lat=39.7817&amp;lon=-89.6501&amp;FcstType=graphical">the National Weather Service hourly weather graph for Springfield</a>, with temperature, wind, and rain chances hour by hour.</li>
-</ul>
-
-<h2 class="section">Live Radar</h2>
-<p class="section-intro">Two radar views, because one source is never the whole story. The first is the interactive Windy radar: open it, drag it, zoom it, and run the loop yourself. It opens on Springfield, and it follows you when you look up a ZIP code or use your location above. The second is the National Weather Service radar loop out of Lincoln, the radar that covers Springfield and the country around it.</p>
-
-<section class="board">
-  <h3>Interactive Radar <span>Windy</span></h3>
-  <div class="radar-wrap"><iframe id="wx-radar-frame" title="Windy live weather radar for central Illinois" src="https://embed.windy.com/embed2.html?lat=39.7817&amp;lon=-89.6501&amp;detailLat=39.7817&amp;detailLon=-89.6501&amp;width=650&amp;height=450&amp;zoom=8&amp;level=surface&amp;overlay=radar&amp;product=radar&amp;menu=&amp;message=&amp;marker=true&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=&amp;metricWind=mph&amp;metricTemp=%C2%B0F&amp;radarRange=-1" loading="lazy"></iframe></div>
-  <p class="wx-credit" id="wx-radar-note">Radar map by <a href="https://www.windy.com/">Windy</a>, centered on Springfield.</p>
-</section>
+<h2 class="section">Radar</h2>
+<p class="section-intro">The full radar, from the National Weather Service itself. The first loop is the Lincoln, Illinois radar, station KILX, the radar that covers Springfield, Taylorville, and the country around them. The second is the national loop, the whole country's radar at once. Both images refresh themselves from the Weather Service.</p>
 
 <section class="board">
   <h3>Weather Service Radar <span>Lincoln, Illinois</span></h3>
   <img class="wx-loop" src="https://radar.weather.gov/ridge/standard/KILX_loop.gif" alt="Animated National Weather Service radar loop from the Lincoln, Illinois radar, station KILX, covering Springfield and Taylorville">
-  <p class="wx-credit">The KILX radar loop from the <a href="https://radar.weather.gov/">National Weather Service radar page</a>. The image refreshes itself from the Weather Service; open the radar page for the full screen, always current version.</p>
+  <p class="wx-credit">The KILX radar loop from the <a href="https://radar.weather.gov/">National Weather Service radar page</a>. Open the radar page for the full screen, always current version.</p>
 </section>
 
-<div class="edition-note"><p><strong>Severe weather.</strong> When storms turn dangerous, the word that counts comes from the National Weather Service office in Lincoln: <a href="https://www.weather.gov/ilx/">weather.gov/ilx</a> carries the watches and warnings for Sangamon and Christian Counties. This page is a reader service built from the services named above. It is not a warning system, and it never replaces an official warning.</p></div>
+<section class="board">
+  <h3>National Radar <span>Whole Country</span></h3>
+  <img class="wx-loop" src="https://radar.weather.gov/ridge/standard/CONUS_loop.gif" alt="Animated National Weather Service national radar loop covering the whole United States">
+  <p class="wx-credit">The national radar loop from the <a href="https://radar.weather.gov/">National Weather Service radar page</a>.</p>
+</section>
+
+<div class="edition-note"><p><strong>Severe weather.</strong> When storms turn dangerous, the word that counts comes from the National Weather Service office in Lincoln: <a href="https://www.weather.gov/ilx/">weather.gov/ilx</a> carries the watches and warnings for Sangamon and Christian Counties. This page is a reader service built from National Weather Service data. It is not a warning system, and it never replaces an official warning.</p></div>
 
 </main>
 
@@ -197,7 +175,6 @@
 <!-- GoatCounter visitor counting, site code atlasgatepublishing, public counter enabled 2026-12-02. -->
 <script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/ask-widget.js"></script>
-<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');</script>
 <script>
 (function(){
   var form = document.getElementById('wx-lookup-form');
@@ -210,74 +187,119 @@
   var condEl = document.getElementById('wx-result-cond');
   var windEl = document.getElementById('wx-result-wind');
   var detailEl = document.getElementById('wx-result-detail');
+  var alertsEl = document.getElementById('wx-result-alerts');
+  var hourlyEl = document.getElementById('wx-result-hourly');
   var periodsEl = document.getElementById('wx-result-periods');
-  var radar = document.getElementById('wx-radar-frame');
-  var radarNote = document.getElementById('wx-radar-note');
+
+  var SPRINGFIELD = { lat: 39.7817, lon: -89.6501, label: 'Springfield, Illinois' };
 
   function say(msg){ status.textContent = msg; }
 
-  function recenterRadar(lat, lon, label){
-    radar.src = 'https://embed.windy.com/embed2.html?lat=' + lat + '&lon=' + lon +
-      '&detailLat=' + lat + '&detailLon=' + lon +
-      '&width=650&height=450&zoom=8&level=surface&overlay=radar&product=radar&menu=&message=&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1';
-    radarNote.textContent = '';
-    radarNote.appendChild(document.createTextNode('Radar map by '));
-    var a = document.createElement('a');
-    a.href = 'https://www.windy.com/';
-    a.textContent = 'Windy';
-    radarNote.appendChild(a);
-    radarNote.appendChild(document.createTextNode(', centered on ' + label + '.'));
+  function fillList(el, items){
+    el.textContent = '';
+    items.forEach(function(txt){
+      var li = document.createElement('li');
+      li.textContent = txt;
+      el.appendChild(li);
+    });
   }
 
-  function render(label, periods){
-    if(!periods || !periods.length){
-      say('The National Weather Service sent back an empty forecast for ' + label + '. Try again in a few minutes. The Springfield forecast below has not changed.');
-      return;
-    }
-    var now = periods[0];
+  function render(label, obs, alerts, hourly, daily){
     placeEl.textContent = label;
-    tempEl.textContent = now.temperature + '°' + now.temperatureUnit;
-    condEl.textContent = now.shortForecast;
-    windEl.textContent = 'Wind ' + now.windSpeed + ' ' + now.windDirection;
-    detailEl.textContent = now.name + ': ' + now.detailedForecast;
-    periodsEl.textContent = '';
-    var count = Math.min(periods.length, 7);
-    for(var i = 1; i < count; i++){
-      var p = periods[i];
-      var li = document.createElement('li');
-      var name = document.createElement('span');
-      name.className = 'wx-pname';
-      name.textContent = p.name + ': ';
-      li.appendChild(name);
-      li.appendChild(document.createTextNode(p.temperature + '°' + p.temperatureUnit + ', ' + p.shortForecast + '. Wind ' + p.windSpeed + ' ' + p.windDirection + '.'));
-      periodsEl.appendChild(li);
+    if(obs){
+      tempEl.textContent = obs.temp;
+      condEl.textContent = obs.cond;
+      windEl.textContent = obs.wind;
+      detailEl.textContent = obs.detail;
+    } else if(hourly && hourly.length){
+      var h0 = hourly[0];
+      tempEl.textContent = h0.temperature + '\u00B0' + h0.temperatureUnit;
+      condEl.textContent = h0.shortForecast;
+      windEl.textContent = 'Wind ' + h0.windSpeed + ' ' + h0.windDirection;
+      detailEl.textContent = 'Current conditions from the hourly forecast, because the nearest station reading was not available.';
     }
+    var alertItems = [];
+    if(alerts && alerts.length){
+      alerts.forEach(function(a){
+        var p = a.properties || {};
+        alertItems.push((p.event || 'Alert') + ': ' + (p.headline || p.description || ''));
+      });
+    } else {
+      alertItems.push('No active alerts for this place right now.');
+    }
+    fillList(alertsEl, alertItems);
+    var hourItems = [];
+    (hourly || []).slice(0, 12).forEach(function(h){
+      var t = new Date(h.startTime);
+      var when = t.toLocaleTimeString([], {hour: 'numeric'});
+      var rain = (h.probabilityOfPrecipitation && h.probabilityOfPrecipitation.value != null)
+        ? ', rain chance ' + h.probabilityOfPrecipitation.value + '%' : '';
+      hourItems.push(when + ': ' + h.temperature + '\u00B0' + h.temperatureUnit + ', ' + h.shortForecast +
+        '. Wind ' + h.windSpeed + ' ' + h.windDirection + rain + '.');
+    });
+    fillList(hourlyEl, hourItems);
+    var dayItems = [];
+    (daily || []).slice(0, 14).forEach(function(p){
+      dayItems.push(p.name + ': ' + p.temperature + '\u00B0' + p.temperatureUnit + ', ' + p.shortForecast +
+        '. Wind ' + p.windSpeed + ' ' + p.windDirection + '.');
+    });
+    fillList(periodsEl, dayItems);
     result.hidden = false;
   }
 
-  function loadForecast(lat, lon, label){
-    say('Fetching the forecast for ' + (label || 'your location') + ' from the National Weather Service.');
-    var pointUrl = 'https://api.weather.gov/points/' + Number(lat).toFixed(4) + ',' + Number(lon).toFixed(4);
-    fetch(pointUrl).then(function(r){
-      if(!r.ok){ throw new Error('points'); }
+  function getJson(url){
+    return fetch(url).then(function(r){
+      if(!r.ok){ throw new Error(url); }
       return r.json();
-    }).then(function(points){
+    });
+  }
+
+  function loadWeather(lat, lon, label){
+    say('Fetching the weather for ' + (label || 'your location') + ' from the National Weather Service.');
+    var pointUrl = 'https://api.weather.gov/points/' + Number(lat).toFixed(4) + ',' + Number(lon).toFixed(4);
+    getJson(pointUrl).then(function(points){
+      var props = points.properties;
       var displayLabel = label;
-      if(!displayLabel && points.properties && points.properties.relativeLocation && points.properties.relativeLocation.properties){
-        var rel = points.properties.relativeLocation.properties;
+      if(!displayLabel && props.relativeLocation && props.relativeLocation.properties){
+        var rel = props.relativeLocation.properties;
         if(rel.city){ displayLabel = rel.city + (rel.state ? ', ' + rel.state : ''); }
       }
       if(!displayLabel){ displayLabel = 'Your location'; }
-      return fetch(points.properties.forecast).then(function(r){
-        if(!r.ok){ throw new Error('forecast'); }
-        return r.json();
-      }).then(function(fc){
-        render(displayLabel, fc.properties.periods);
-        recenterRadar(Number(lat).toFixed(4), Number(lon).toFixed(4), displayLabel);
-        say('Showing the National Weather Service forecast for ' + displayLabel + '. The radar further down the page is centered there now.');
+      var alertsUrl = 'https://api.weather.gov/alerts/active?point=' + Number(lat).toFixed(4) + ',' + Number(lon).toFixed(4);
+      var obsPromise = getJson(props.observationStations).then(function(st){
+        var first = st.features && st.features[0];
+        if(!first){ return null; }
+        return getJson(first.id + '/observations/latest').then(function(o){
+          var p = o.properties;
+          if(!p || p.temperature.value == null){ return null; }
+          var f = Math.round(p.temperature.value * 9 / 5 + 32);
+          var wind = 'Wind not reported';
+          if(p.windSpeed && p.windSpeed.value != null){
+            wind = 'Wind ' + Math.round(p.windSpeed.value * 2.237) + ' mph';
+            if(p.windDirection && p.windDirection.value != null){
+              var dirs = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+              wind += ' ' + dirs[Math.round(p.windDirection.value / 22.5) % 16];
+            }
+          }
+          var detail = 'Latest reading from the ' + (first.properties.name || 'nearest') + ' station.';
+          if(p.relativeHumidity && p.relativeHumidity.value != null){
+            detail += ' Humidity ' + Math.round(p.relativeHumidity.value) + '%.';
+          }
+          return { temp: f + '\u00B0F', cond: p.textDescription || '', wind: wind, detail: detail };
+        }).catch(function(){ return null; });
+      }).catch(function(){ return null; });
+      return Promise.all([
+        getJson(props.forecast),
+        getJson(props.forecastHourly),
+        getJson(alertsUrl).catch(function(){ return { features: [] }; }),
+        obsPromise
+      ]).then(function(res){
+        render(displayLabel, res[3], (res[2] && res[2].features) || [],
+               res[1].properties.periods, res[0].properties.periods);
+        say('Showing the National Weather Service weather for ' + displayLabel + ': current conditions, alerts, the hour by hour outlook, and the days ahead.');
       });
     }).catch(function(){
-      say('The National Weather Service could not be reached for that place, or the place sits outside the part of the country its forecast service covers. The Springfield forecast below has not changed, and you can try another ZIP code.');
+      say('The National Weather Service could not be reached for that place, or the place sits outside the part of the country its forecast service covers. Try again in a few minutes, or try another ZIP code.');
     });
   }
 
@@ -296,28 +318,30 @@
       var place = data.places && data.places[0];
       if(!place){ throw new Error('zip'); }
       var label = place['place name'] + ', ' + place['state abbreviation'] + ' ' + zip;
-      loadForecast(parseFloat(place.latitude), parseFloat(place.longitude), label);
+      loadWeather(parseFloat(place.latitude), parseFloat(place.longitude), label);
     }).catch(function(){
-      say('We could not find ZIP code ' + zip + '. Check the number and try again. The Springfield forecast below has not changed.');
+      say('We could not find ZIP code ' + zip + '. Check the number and try again.');
     });
   });
 
   locBtn.addEventListener('click', function(){
     if(!('geolocation' in navigator)){
-      say('This browser cannot share a location, so the location button cannot work here. Type your ZIP code instead, and the forecast and the radar will follow that.');
+      say('This browser cannot share a location, so the location button cannot work here. Type your ZIP code instead.');
       return;
     }
     say('Asking your browser for your location. Nothing happens until you allow it, and you can say no.');
     navigator.geolocation.getCurrentPosition(function(pos){
-      loadForecast(pos.coords.latitude, pos.coords.longitude, null);
+      loadWeather(pos.coords.latitude, pos.coords.longitude, null);
     }, function(err){
       if(err && err.code === 1){
-        say('You said no to sharing your location, so nothing changed. The Springfield forecast below still stands, and you can type a ZIP code instead any time.');
+        say('You said no to sharing your location, so nothing changed. The Springfield weather above still stands, and you can type a ZIP code instead any time.');
       } else {
-        say('Your browser could not work out where you are just now. The Springfield forecast below still stands, and you can type a ZIP code instead any time.');
+        say('Your browser could not work out where you are just now. The Springfield weather above still stands, and you can type a ZIP code instead any time.');
       }
     }, {timeout: 10000, maximumAge: 600000});
   });
+
+  loadWeather(SPRINGFIELD.lat, SPRINGFIELD.lon, SPRINGFIELD.label);
 })();
 </script>
 </body>
