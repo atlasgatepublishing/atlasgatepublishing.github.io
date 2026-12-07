@@ -112,4 +112,12 @@
       <news:title>Signed, Sealed, Never Delivered</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-07-asked-directly.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-07</news:publication_date>
+      <news:title>Asked Directly, the Sheriff's Office Sent the Same Records Again</news:title>
+    </news:news>
+  </url>
 </urlset>
