@@ -94,6 +94,61 @@ Source: https://commons.wikimedia.org/wiki/File:Finalen01_i_forestillingen_Stjer
 Author: Rune Dahl
 License: CC BY-SA 4.0
 
+### Girls Wrestling: girls-wrestling.jpg
+Source: https://commons.wikimedia.org/wiki/File:2018-10-13_Gold_medal_match_(Wrestling_Women%27s_Freestyle_73kg)_at_2018_Summer_Youth_Olympics_by_Sandro_Halank%E2%80%93008.jpg
+Author: Sandro Halank, Wikimedia Commons
+License: CC BY-SA 4.0
+
+### Boys Volleyball: boys-volleyball.jpg
+Source: https://commons.wikimedia.org/wiki/File:Volleyball_attack_and_triple_block-pjt.jpg
+Author: pjt56
+License: CC BY-SA 3.0
+
+### Girls Flag Football: flag-football.jpg
+Source: https://commons.wikimedia.org/wiki/File:Airmen_clash_for_powder-puff_victory_121201-F-HA794-026.jpg
+Author: Staff Sgt. Craig Cisek
+License: Public domain
+
+### Bass Fishing: bass-fishing.jpg
+Source: https://commons.wikimedia.org/wiki/File:Fishermen_brave_elements_during_9th_Annual_Fishing_for_Freedom_Tournament_141011-A-PU919-082.jpg
+Author: Sgt. Brandon Anderson
+License: Public domain
+
+### Scholastic Bowl: scholastic-bowl.jpg
+Source: https://commons.wikimedia.org/wiki/File:Quiz_bowl.jpg
+Author: Chris Bard
+License: CC BY-SA 2.5
+
+### Lacrosse: lacrosse.jpg
+Source: https://commons.wikimedia.org/wiki/File:High_School_Lacrosse.jpg
+Author: Mccallusa
+License: CC BY-SA 4.0
+
+### Badminton: badminton.jpg
+Source: https://commons.wikimedia.org/wiki/File:India_badminton_player.jpg
+Author: Jackshots256
+License: CC BY-SA 4.0
+
+### Gymnastics: gymnastics.jpg
+Source: https://commons.wikimedia.org/wiki/File:Swiss_gymnast_competing_on_the_Balance_Beam_at_the_2026_Swiss_Artistic_Gymnastics_Championships_in_Winterthur_Switzerland_06.jpg
+Author: Quejaytee
+License: CC BY-SA 4.0
+
+### Water Polo: water-polo.jpg
+Source: https://commons.wikimedia.org/wiki/File:Kazan_2015_-_Water_polo_-_Men_-_Gold_medal_match_-_052.JPG
+Author: Voltmetro
+License: CC0
+
+### Esports: esports.jpg
+Source: https://commons.wikimedia.org/wiki/File:Iskandar_Investment_Esports_Carnival_2019.jpg
+Author: Chongkian
+License: CC BY-SA 4.0
+
+### Chess: chess.jpg
+Source: https://commons.wikimedia.org/wiki/File:Kids_chess_tournament.jpg
+Author: ninahale
+License: CC BY 2.0
+
 ## College Sports
 
 ### University of Illinois Springfield: uis.jpg
