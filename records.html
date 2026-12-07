@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://www.atlasgatepublishing.com/assets/logo.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
-<meta name="theme-color" content="#16324f">
+<meta name="theme-color" content="#0d2438">
 <link rel="canonical" href="https://www.atlasgatepublishing.com/records.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Records Library">
@@ -46,6 +46,7 @@
   <a href="records-tracker.html">Records Tracker</a>
   <a href="ask.html">Ask the Records</a>
   <a href="sports.html">Sports</a>
+  <a href="weather.html">Weather</a>
   <a href="directory.html">Directory</a>
 </div></nav>
 
@@ -58,6 +59,19 @@
 <p>Every story on this site rests on public records, and the records are posted with the reporting. This page gathers them story by story, with the same lists and captions that run under each story.</p>
 
 <p>Some records are posted as redacted copies. Where that is so, the caption says what was blacked out and why. A few items are listed by description without a file, and the list says why in those cases too.</p>
+
+<section class="band">
+  <h2>The Library, <span>Counted</span></h2>
+  <p>Every file in this library, counted file by file on December 6, 2026.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">1,254</div><div class="l">Pages of records published</div></div>
+    <div class="stat"><div class="n">132</div><div class="l">Record files posted</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">Stories with their records</div></div>
+  </div>
+  <p style="margin-top:14px;">The page count covers the library's 62 PDF files, counted page by page, and its 48 page images, counted one page each. The other 22 posted files are email exports, saved web pages, Word documents, and data files, which do not paginate. They are counted in the file total, not the page total.</p>
+</section>
+
+<p>Most records in this library can now be read right on this page. The Read here button beside a record opens it inside the page, without leaving the library; the record's own link still opens or downloads the file itself, the way it always has. Word documents and data files cannot be shown inside a web page, so those open as files.</p>
 
 <h2 class="section"><a href="story-2026-12-04-signed-sealed-never-delivered.html">Signed, Sealed, Never Delivered</a></h2>
 <p>Originally published on this website on December 4, 2026. <a href="story-2026-12-04-signed-sealed-never-delivered.html">Read the story</a>.</p>
@@ -267,5 +281,60 @@
 <!-- GoatCounter visitor counting, site code atlasgatepublishing, public counter enabled 2026-12-02. -->
 <script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/ask-widget.js"></script>
+<script>
+// Records Library in page reader: adds a Read here button beside every
+// record link whose file a browser can show inside the page (PDF files,
+// text and email exports, saved web pages, and images). The button opens
+// the file in a viewer set into the list item; the record link itself is
+// unchanged. Word documents and data files get no button, because a
+// browser cannot render them inside a page.
+(function () {
+  var links = document.querySelectorAll('.records-list a[href^="assets/records/"]');
+  links.forEach(function (link) {
+    var href = link.getAttribute('href');
+    var m = href.match(/\.(pdf|txt|md|html|png|jpg|jpeg)$/i);
+    if (!m) { return; }
+    var isImage = /\.(png|jpg|jpeg)$/i.test(href);
+    var item = link.closest('li');
+    if (!item) { return; }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'readhere';
+    btn.textContent = 'Read here';
+    var viewer = document.createElement('div');
+    viewer.className = 'record-viewer';
+    viewer.hidden = true;
+    item.appendChild(btn);
+    item.appendChild(viewer);
+    var built = false;
+    btn.addEventListener('click', function () {
+      if (viewer.hidden) {
+        if (!built) {
+          if (isImage) {
+            var img = document.createElement('img');
+            img.src = href;
+            img.alt = link.textContent;
+            img.loading = 'lazy';
+            viewer.appendChild(img);
+          } else {
+            var frame = document.createElement('iframe');
+            frame.src = href;
+            frame.title = link.textContent;
+            frame.loading = 'lazy';
+            viewer.appendChild(frame);
+          }
+          built = true;
+        }
+        viewer.hidden = false;
+        btn.textContent = 'Close the reader';
+      } else {
+        viewer.hidden = true;
+        btn.textContent = 'Read here';
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
