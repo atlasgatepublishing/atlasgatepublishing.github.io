@@ -7,14 +7,14 @@
 
 :root {
   --navy900: #0a1420;
-  --navy: #16324f;
+  --navy: #0d2438;
   --navy100: #eef3f8;
   --blue: #1b95e5;
   --blue-soft: #57c1ff;
   --gold: #fbd341;
   --gold-deep: #b8860b;
   --gold-dark: #8a6d1a;
-  --ink: #1a1a1a;
+  --ink: #12161c;
   --paper: #ffffff;
   --mist: #eef3f8;
   --line: #d7e0e9;
@@ -101,7 +101,7 @@ a:hover { color: #0d2136; }
 .masthead .tag {
   font-family: Archivo, Arial, Helvetica, sans-serif;
   font-size: .85rem;
-  color: #44586c;
+  color: #35485c;
   margin: 2px 0 0;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -135,9 +135,8 @@ nav.main .in {
   margin: 0 auto;
   padding: 0 16px;
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 nav.main a {
@@ -191,7 +190,7 @@ h3.storytitle a:hover { text-decoration: underline; }
   font-size: 13px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #66798c;
+  color: #50657c;
   margin: 0 0 18px;
   padding-bottom: 10px;
   border-bottom: 3px solid var(--gold);
@@ -263,7 +262,7 @@ article p { margin: 0 0 16px; }
   font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #66798c;
+  color: #50657c;
   margin: 0 0 4px;
 }
 
@@ -353,7 +352,7 @@ article.tint-commentary {
   font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #66798c;
+  color: #50657c;
   display: block;
 }
 
@@ -576,7 +575,7 @@ article.tint-commentary {
   margin: 0 0 4px;
 }
 
-.services p { margin: 0; font-size: .92rem; line-height: 1.5; color: #44586c; }
+.services p { margin: 0; font-size: .92rem; line-height: 1.5; color: #35485c; }
 
 .wall {
   border-top: 3px solid var(--gold);
@@ -602,7 +601,7 @@ article.tint-commentary {
   font-size: .78rem;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: #66798c;
+  color: #50657c;
   margin-top: 10px;
 }
 
@@ -674,6 +673,7 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
 }
 
 @media (max-width: 620px) {
+  nav.main a { font-size: .84rem; padding: 10px 8px; }
   .grid { grid-template-columns: 1fr; }
   .mission { margin-left: 0; }
   body { font-size: 17px; }
@@ -707,7 +707,7 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
 .exhibit figcaption {
   font-family: Archivo, Arial, Helvetica, sans-serif;
   font-size: 13px;
-  color: #66798c;
+  color: #50657c;
   margin-top: 8px;
 }
 
@@ -923,12 +923,56 @@ select:focus-visible {
   .card { transition: none; }
 }
 
+/* Records Library in page reader: a Read here button beside each
+   readable record opens the file inside the page. Behavior is a small
+   script at the end of records.html. */
+
+.readhere {
+  font-family: Archivo, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .5px;
+  margin-left: 10px;
+  padding: 3px 12px;
+  min-height: 30px;
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--navy);
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.readhere:hover { background: var(--navy100); }
+
+.record-viewer {
+  margin: 12px 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.record-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 72vh;
+  border: 0;
+}
+
+.record-viewer img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 /* Print: story text only, black on white, no page furniture */
 
 @media print {
   body { background: #ffffff; color: #000000; font-size: 12pt; }
 
-  .utility, .masthead, nav.main, .listenbar, .rail, footer.site-footer, .weatherwidget-io {
+  .utility, .masthead, nav.main, .listenbar, .rail, footer.site-footer, .weatherwidget-io, .readhere, .record-viewer {
     display: none !important;
   }
 
