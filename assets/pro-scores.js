@@ -193,4 +193,5 @@
 
   loadAll();
   setInterval(loadAll, REFRESH_MS);
+  window.AtlasGateProScores = true;
 })();
