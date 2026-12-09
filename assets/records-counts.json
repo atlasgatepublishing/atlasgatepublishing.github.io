@@ -1,16 +1,19 @@
 {
- "total": 184,
+ "total": 212,
  "byAgency": {
   "Atlas Gate Publishing": 12,
   "City of Springfield": 11,
   "City of Taylorville": 1,
+  "Illinois Comptroller": 13,
   "Sangamon County": 3,
   "Sangamon County Auditor's Office": 25,
   "Sangamon County Board": 2,
   "Sangamon County Sheriff's Office": 78,
   "Springfield Police Department": 16,
+  "State of Illinois": 5,
   "Taylorville Police Department": 35,
-  "U.S. Department of Justice": 1
+  "U.S. Department of Justice": 1,
+  "Village of New Berlin": 10
  },
  "byStory": {
   "story-2026-07-30-springfield-code-enforcement.html": 5,
@@ -24,7 +27,8 @@
   "story-2026-12-03-care-unaccounted-for.html": 25,
   "story-2026-12-03-why-we-wrote-to-the-president.html": 2,
   "story-2026-12-04-signed-sealed-never-delivered.html": 36,
-  "story-2026-12-07-asked-directly.html": 52
+  "story-2026-12-07-asked-directly.html": 52,
+  "story-2026-12-09-new-berlin-loans.html": 28
  },
  "listedByStory": {
   "story-2026-07-30-springfield-code-enforcement.html": 5,
@@ -40,8 +44,9 @@
   "story-2026-12-03-care-unaccounted-for.html": 25,
   "story-2026-12-03-why-we-wrote-to-the-president.html": 2,
   "story-2026-12-04-signed-sealed-never-delivered.html": 36,
-  "story-2026-12-07-asked-directly.html": 52
+  "story-2026-12-07-asked-directly.html": 52,
+  "story-2026-12-09-new-berlin-loans.html": 28
  },
  "inlineOnly": 9,
- "manifestRecords": 193
+ "manifestRecords": 221
 }
