@@ -3,6 +3,157 @@
  "note": "Seeded December 9, 2026 from records.html and the story page records sections. Captions and list items are the site's own words, carried verbatim. See records-pipeline.md for how a new record is filed.",
  "stories": [
   {
+   "page": "story-2026-12-09-she-asked-to-be-heard.html",
+   "anchor": "she-asked-to-be-heard",
+   "title": "She Asked to Be Heard",
+   "elements": [
+    {
+     "before": "",
+     "html": "<h2 class=\"section\" id=\"she-asked-to-be-heard\"><a href=\"story-2026-12-09-she-asked-to-be-heard.html\">She Asked to Be Heard</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on this website on December 9, 2026. <a href=\"story-2026-12-09-she-asked-to-be-heard.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Sangamon County Contract 399 and the county contract register, Sangamon County Board minutes and meeting recording, the Sangamon County Clerk&#x27;s Statement of Economic Interests portal, the Sangamon County Code of Ordinances, and Springfield Sangamon Growth Alliance Form 990 filings, read in December 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p><strong>The contract and the register</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-contract-399-agreement.pdf\">Sangamon County Contract 399, the signed agreement between Sangamon County and the Springfield Sangamon Growth Alliance for economic development, $500,000 a year</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-contract-register-searches.pdf\">The Sangamon County contract register searches for Swift Current Energy, Double Black Diamond Solar, and Double Black Diamond Solar Power LLC, each returning no results, captured December 9, 2026</a> (PDF).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The board minutes and the meeting recording</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-county-board-minutes-2026-04-07.pdf\">The adopted minutes of the Sangamon County Board meeting of April 7, 2026, including the public comment section and the tie vote on page 14</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-county-board-minutes-2026-03-23.pdf\">The adopted minutes of the Sangamon County Board meeting of March 23, 2026, naming the second speaker &#x27;Carol Bergschneider&#x27; on page 16</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-county-board-meeting-2026-03-23-speaker-2.mp3\">The March 23, 2026 County Board meeting recording, the passage in which Speaker 2 introduces herself</a> (audio).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>His ethics filings</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/van-meter-sei-2025.jpg\">Andy Van Meter&#x27;s Statement of Economic Interests for 2025, filed April 5, 2025, as it appears on the Sangamon County Clerk&#x27;s filing portal, captured December 9, 2026</a> (image).</li>",
+      "<li><a href=\"assets/records/van-meter-sei-2026.jpg\">Andy Van Meter&#x27;s Statement of Economic Interests for 2026, filed April 13, 2026, as it appears on the Sangamon County Clerk&#x27;s filing portal, captured December 9, 2026</a> (image).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The county code</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-county-code-2-04-490.jpg\">Sangamon County Code Section 2.04.490, Conflict Of Interest, captured December 9, 2026</a> (image).</li>",
+      "<li><a href=\"assets/records/sangamon-county-code-2-04-198.pdf\">Sangamon County Code Section 2.04.198, the chairman votes only in case of a tie</a> (PDF), and <a href=\"assets/records/sangamon-county-code-2-04-300.pdf\">Section 2.04.300, the chairman appoints the board&#x27;s committees and names their chairs</a> (PDF).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The Alliance tax filings</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Springfield Sangamon Growth Alliance&#x27;s Form 990 filings, listing Andy Van Meter as a director, unpaid: <a href=\"assets/records/alliance-form-990-ty2018.html\">tax year 2018</a>, <a href=\"assets/records/alliance-form-990-ty2020.html\">tax year 2020</a>, <a href=\"assets/records/alliance-form-990-ty2021.html\">tax year 2021</a>, and <a href=\"assets/records/alliance-form-990-ty2023.html\">tax year 2023</a> (web pages), with the <a href=\"assets/records/alliance-form-990-propublica-data.json\">ProPublica data file for the Alliance&#x27;s Form 990 filings</a> (data file).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The Attorney General letter</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Attorney General Public Access Bureau letter of June 12, 2026, in Request for Review 2026 PAC 94623, is described in this story. A copy of the letter has been requested, and it will be posted here when it is in hand.</li>"
+     ]
+    }
+   ],
+   "storyElements": [
+    {
+     "before": "",
+     "html": "<p><strong>The contract and the register</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-contract-399-agreement.pdf\">Sangamon County Contract 399, the signed agreement between Sangamon County and the Springfield Sangamon Growth Alliance for economic development, $500,000 a year</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-contract-register-searches.pdf\">The Sangamon County contract register searches for Swift Current Energy, Double Black Diamond Solar, and Double Black Diamond Solar Power LLC, each returning no results, captured December 9, 2026</a> (PDF).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The board minutes and the meeting recording</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-county-board-minutes-2026-04-07.pdf\">The adopted minutes of the Sangamon County Board meeting of April 7, 2026, including the public comment section and the tie vote on page 14</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-county-board-minutes-2026-03-23.pdf\">The adopted minutes of the Sangamon County Board meeting of March 23, 2026, naming the second speaker &#x27;Carol Bergschneider&#x27; on page 16</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-county-board-meeting-2026-03-23-speaker-2.mp3\">The March 23, 2026 County Board meeting recording, the passage in which Speaker 2 introduces herself</a> (audio).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>His ethics filings</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/van-meter-sei-2025.jpg\">Andy Van Meter&#x27;s Statement of Economic Interests for 2025, filed April 5, 2025, as it appears on the Sangamon County Clerk&#x27;s filing portal, captured December 9, 2026</a> (image).</li>",
+      "<li><a href=\"assets/records/van-meter-sei-2026.jpg\">Andy Van Meter&#x27;s Statement of Economic Interests for 2026, filed April 13, 2026, as it appears on the Sangamon County Clerk&#x27;s filing portal, captured December 9, 2026</a> (image).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The county code</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-county-code-2-04-490.jpg\">Sangamon County Code Section 2.04.490, Conflict Of Interest, captured December 9, 2026</a> (image).</li>",
+      "<li><a href=\"assets/records/sangamon-county-code-2-04-198.pdf\">Sangamon County Code Section 2.04.198, the chairman votes only in case of a tie</a> (PDF), and <a href=\"assets/records/sangamon-county-code-2-04-300.pdf\">Section 2.04.300, the chairman appoints the board&#x27;s committees and names their chairs</a> (PDF).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The Alliance tax filings</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Springfield Sangamon Growth Alliance&#x27;s Form 990 filings, listing Andy Van Meter as a director, unpaid: <a href=\"assets/records/alliance-form-990-ty2018.html\">tax year 2018</a>, <a href=\"assets/records/alliance-form-990-ty2020.html\">tax year 2020</a>, <a href=\"assets/records/alliance-form-990-ty2021.html\">tax year 2021</a>, and <a href=\"assets/records/alliance-form-990-ty2023.html\">tax year 2023</a> (web pages), with the <a href=\"assets/records/alliance-form-990-propublica-data.json\">ProPublica data file for the Alliance&#x27;s Form 990 filings</a> (data file).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The Attorney General letter</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Attorney General Public Access Bureau letter of June 12, 2026, in Request for Review 2026 PAC 94623, is described in this story. A copy of the letter has been requested, and it will be posted here when it is in hand.</li>"
+     ]
+    }
+   ]
+  },
+  {
    "page": "story-2026-12-09-new-berlin-loans.html",
    "anchor": "new-berlin-loans",
    "title": "The Village Lent Itself $2.15 Million",
@@ -2644,6 +2795,126 @@
    "issuer": "Illinois General Assembly",
    "agency": "State of Illinois",
    "story": "story-2026-12-09-new-berlin-loans.html"
+  },
+  {
+   "file": "assets/records/sangamon-contract-399-agreement.pdf",
+   "caption": "Sangamon County Contract 399, the signed agreement between Sangamon County and the Springfield Sangamon Growth Alliance (PDF).",
+   "issuer": "Sangamon County and the Springfield Sangamon Growth Alliance",
+   "date": "2020-01-01",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-contract-register-searches.pdf",
+   "caption": "The Sangamon County contract register searches for Swift Current Energy, Double Black Diamond Solar, and Double Black Diamond Solar Power LLC, each returning no results, captured December 9, 2026 (PDF).",
+   "issuer": "Sangamon County Contract Management System",
+   "date": "2026-12-09",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-board-minutes-2026-04-07.pdf",
+   "caption": "The adopted minutes of the Sangamon County Board meeting of April 7, 2026 (PDF).",
+   "issuer": "Sangamon County Board",
+   "date": "2026-04-07",
+   "agency": "Sangamon County Board",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-board-minutes-2026-03-23.pdf",
+   "caption": "The adopted minutes of the Sangamon County Board meeting of March 23, 2026 (PDF).",
+   "issuer": "Sangamon County Board",
+   "date": "2026-03-23",
+   "agency": "Sangamon County Board",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-board-meeting-2026-03-23-speaker-2.mp3",
+   "caption": "The March 23, 2026 County Board meeting recording, the passage in which Speaker 2 introduces herself (audio).",
+   "issuer": "Sangamon County Board meeting recording, as published by the Illinois Times",
+   "date": "2026-03-23",
+   "agency": "Sangamon County Board",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/van-meter-sei-2025.jpg",
+   "caption": "Andy Van Meter's Statement of Economic Interests for 2025, filed April 5, 2025, Sangamon County Clerk's filing portal capture (image).",
+   "issuer": "Sangamon County Clerk, Statement of Economic Interests portal",
+   "date": "2025-04-05",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/van-meter-sei-2026.jpg",
+   "caption": "Andy Van Meter's Statement of Economic Interests for 2026, filed April 13, 2026, Sangamon County Clerk's filing portal capture (image).",
+   "issuer": "Sangamon County Clerk, Statement of Economic Interests portal",
+   "date": "2026-04-13",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-code-2-04-490.jpg",
+   "caption": "Sangamon County Code Section 2.04.490, Conflict Of Interest, captured December 9, 2026 (image).",
+   "issuer": "Sangamon County Code of Ordinances",
+   "date": "2026-12-09",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-code-2-04-198.pdf",
+   "caption": "Sangamon County Code Section 2.04.198, captured December 9, 2026 (PDF).",
+   "issuer": "Sangamon County Code of Ordinances",
+   "date": "2026-12-09",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-code-2-04-300.pdf",
+   "caption": "Sangamon County Code Section 2.04.300, captured December 9, 2026 (PDF).",
+   "issuer": "Sangamon County Code of Ordinances",
+   "date": "2026-12-09",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/alliance-form-990-ty2018.html",
+   "caption": "The Springfield Sangamon Growth Alliance's Form 990 for tax year 2018, as rendered by ProPublica (web page).",
+   "issuer": "Springfield Sangamon Growth Alliance, Form 990 as rendered by ProPublica",
+   "date": "2018",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/alliance-form-990-ty2020.html",
+   "caption": "The Springfield Sangamon Growth Alliance's Form 990 for tax year 2020, as rendered by ProPublica (web page).",
+   "issuer": "Springfield Sangamon Growth Alliance, Form 990 as rendered by ProPublica",
+   "date": "2020",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/alliance-form-990-ty2021.html",
+   "caption": "The Springfield Sangamon Growth Alliance's Form 990 for tax year 2021, as rendered by ProPublica (web page).",
+   "issuer": "Springfield Sangamon Growth Alliance, Form 990 as rendered by ProPublica",
+   "date": "2021",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/alliance-form-990-ty2023.html",
+   "caption": "The Springfield Sangamon Growth Alliance's Form 990 for tax year 2023, as rendered by ProPublica (web page).",
+   "issuer": "Springfield Sangamon Growth Alliance, Form 990 as rendered by ProPublica",
+   "date": "2023",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/alliance-form-990-propublica-data.json",
+   "caption": "The ProPublica data file for the Springfield Sangamon Growth Alliance's Form 990 filings (data file).",
+   "issuer": "ProPublica Nonprofit Explorer",
+   "date": "2026-12-09",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
   }
  ]
 }
