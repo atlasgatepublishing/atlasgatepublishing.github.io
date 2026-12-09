@@ -38,6 +38,31 @@ ul.opinion-list li { margin-bottom: 6px; }
 table.clocks { border-collapse: collapse; width: 100%; margin: 0 0 18px; font-size: 16px; }
 table.clocks th, table.clocks td { border: 1px solid #c9d4e0; padding: 8px 10px; text-align: left; vertical-align: top; }
 table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Arial, Helvetica, sans-serif; }
+.reqbox { border: 1px solid #c9d4e0; border-radius: 10px; padding: 16px 18px; margin: 0 0 18px; background: #ffffff; }
+.reqbox label { display: block; font-family: Archivo, Arial, Helvetica, sans-serif; font-weight: 700; color: #0d2438; font-size: 15px; margin: 12px 0 4px; }
+.reqbox input[type="text"], .reqbox input[type="date"], .reqbox input[type="number"], .reqbox select, .reqbox textarea { width: 100%; box-sizing: border-box; font-family: "Source Serif 4", Georgia, serif; font-size: 17px; padding: 8px 10px; border: 1px solid #c9d4e0; border-radius: 8px; background: #ffffff; color: inherit; }
+.reqbox .rbhelp { font-size: 14px; margin: 4px 0 0; }
+.reqbox label.rbkeep { display: block; font-weight: 400; font-family: "Source Serif 4", Georgia, serif; font-size: 16px; color: inherit; margin: 4px 0; }
+.rbitem { border: 1px solid #c9d4e0; border-radius: 10px; padding: 10px 14px 14px; margin: 0 0 12px; background: #f7fafc; }
+.rbitemhead { font-family: Archivo, Arial, Helvetica, sans-serif; font-weight: 700; color: #0d2438; margin: 2px 0 0; }
+.rbdates { display: flex; gap: 14px; flex-wrap: wrap; }
+.rbdates label { flex: 1 1 160px; margin-top: 4px; }
+.reqbox button { font-family: Archivo, Arial, Helvetica, sans-serif; font-weight: 700; background: #0d2438; color: #ffffff; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; font-size: 15px; margin: 10px 8px 0 0; }
+.reqbox button.rbsmall { background: #ffffff; color: #0d2438; border: 1px solid #0d2438; padding: 6px 12px; font-size: 13px; }
+.rbgroups { white-space: pre-line; border: 1px solid #c9d4e0; border-radius: 10px; padding: 10px 14px; background: #f7fafc; font-size: 15px; margin: 0 0 6px; }
+.rbwarn { display: none; border: 2px solid #b91c1c; border-radius: 10px; padding: 12px 16px; background: #fdf3f3; margin: 0 0 14px; }
+.rbwarn p { margin: 0 0 8px; }
+.rbout { width: 100%; box-sizing: border-box; min-height: 320px; font-family: "Source Serif 4", Georgia, serif; font-size: 16px; padding: 10px 12px; border: 1px solid #c9d4e0; border-radius: 8px; }
+.rbmirror { display: none; }
+.rbnote { font-size: 15px; }
+@media print {
+  body * { visibility: hidden; }
+  .rb-print-area, .rb-print-area * { visibility: visible; }
+  .rb-print-area { position: absolute; top: 0; left: 0; width: 100%; }
+  .rb-print-area textarea.rbout { display: none; }
+  .rb-print-area .rbmirror { display: block; white-space: pre-wrap; font-family: "Source Serif 4", Georgia, serif; font-size: 12pt; }
+  .rb-print-area button { display: none; }
+}
 </style>
 </head>
 <body>
@@ -77,7 +102,7 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 
 <div class="lawbox">
 <p><strong>On this page:</strong></p>
-<p><a href="#definitions">The three definitions</a> &middot; <a href="#five-findings">Five findings that control the fights</a> &middot; <a href="#how-to-file">How to file a FOIA request</a> &middot; <a href="#clocks">What the agency owes, and when</a> &middot; <a href="#countermoves">Answering the countermoves</a> &middot; <a href="#pac-review">Filing a PAC Request for Review</a> &middot; <a href="#templates">The templates</a> &middot; <a href="#pac-library">The PAC binding opinion library</a> &middot; <a href="#limits">Sources and limits</a></p>
+<p><a href="#definitions">The three definitions</a> &middot; <a href="#five-findings">Five findings that control the fights</a> &middot; <a href="#how-to-file">How to file a FOIA request</a> &middot; <a href="#clocks">What the agency owes, and when</a> &middot; <a href="#countermoves">Answering the countermoves</a> &middot; <a href="#pac-review">Filing a PAC Request for Review</a> &middot; <a href="#request-builder">Build your own request, and your own appeal</a> &middot; <a href="#templates">The templates</a> &middot; <a href="#pac-library">The PAC binding opinion library</a> &middot; <a href="#limits">Sources and limits</a></p>
 </div>
 
 <h2 class="section" id="definitions">The three definitions the fights turn on</h2>
@@ -188,6 +213,165 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <li><strong>Close the file in writing.</strong> When the matter ends, record the PAC number, the form of the outcome, the date, and what the body did next. That paragraph is the first thing the next filing will need.</li>
 </ol>
 <p>Template 11 is the full model filing.</p>
+
+<h2 class="section" id="request-builder">Build your own request, and your own appeal</h2>
+<p>Everything above this section explains the law. This section puts it to work. The builder below writes two things: a request letter under the Act that you can send to any Illinois public body, and, if the body denies you, overcharges you, labels your request, or never answers, a Request for Review to the Public Access Counselor.</p>
+<p>Read this first. This is general information from a news outlet. It is not legal advice, and Atlas Gate Publishing is not a law firm. The letters are built entirely in your browser, on this page. Nothing you type into this tool is sent to us, sent anywhere else, or stored. When your letter is ready, you copy it or print it, and you send it yourself, under your own name, with your own signature. We never see it, and we never review or edit a reader's letter. The tool works the same way for every reader.</p>
+<p>The letter is made on your own device. Download it or print it. We never see it, and it is never emailed.</p>
+<p>One limit to know about. Parts of this page describe protections that belong to news media, including the definitions in Sections 2(f), 2(c-10), and 2(h) of the Act. The builder does not put those claims in your letter, because a letter may only claim what is true of the person who signs it. Your letter stands on the rights every requester has, which are most of them.</p>
+<p>There is also another route. A requester may sue in circuit court under Section 11 of the Act instead of asking the Counselor to review, or after. Court is the place where having a lawyer of your own may be worth the cost. This builder does not write court filings.</p>
+
+<h3>Stage one: the request letter</h3>
+<p>Tell the builder what you want. Ask for records, not answers: a body has to hand over records, and a question it can answer with words produces no paper. Put one kind of record in each item, give a date range for each item, and name the office or person who keeps the record if you know it. You do not need the body's exact title for a record. If it is kept under a different name, the letter already says to treat your description as a request for the record that holds the information.</p>
+<p>The builder groups your items into categories of records, by kind, and shows you the grouping before it writes anything. Categories are not a technicality. Section 2(h) counts them, and if your items form more than five categories for one body, the builder will stop, explain the counting rule, and make you pick between narrowing the ask and holding the rest for later. It will not quietly print a stack of letters as if that avoided the count, because it does not.</p>
+<div class="reqbox">
+<label for="rb1-name">Your name</label>
+<input type="text" id="rb1-name" autocomplete="name">
+<label for="rb1-contact">Your reply email, or your postal address</label>
+<input type="text" id="rb1-contact">
+<p class="rbhelp">Used only to print the letter. The body will send the records and its answer there.</p>
+<label for="rb1-body">The public body</label>
+<input type="text" id="rb1-body" placeholder="Example: Village of Pawnee, Illinois">
+<label for="rb1-officer">The body's FOIA officer, if you know the name (optional)</label>
+<input type="text" id="rb1-officer">
+<label for="rb1-interest">Why are these records in the public interest? One or two sentences, in your own words</label>
+<textarea id="rb1-interest" rows="2"></textarea>
+<p class="rbhelp">The fee waiver turns on this, so write what is true: what the records concern, and how disclosure serves the public, not just you.</p>
+<label for="rb1-audience">Who will you share what you learn with? (optional)</label>
+<input type="text" id="rb1-audience" placeholder="Example: my neighbors and our neighborhood association">
+<label for="rb1-cap">Fee cap: the body must contact me before charges pass this many dollars</label>
+<input type="number" id="rb1-cap" value="25" min="0">
+<div id="rb1-items"></div>
+<datalist id="rb-catlist">
+<option value="Contracts and agreements"></option>
+<option value="Invoices and payments"></option>
+<option value="Correspondence"></option>
+<option value="Meeting minutes and agendas"></option>
+<option value="Reports"></option>
+<option value="Logs and registers"></option>
+<option value="Policies and procedures"></option>
+<option value="Budget and financial records"></option>
+<option value="Payroll records"></option>
+<option value="Personnel records"></option>
+<option value="Permits and licenses"></option>
+<option value="Video and audio recordings"></option>
+<option value="Inspections"></option>
+<option value="Other records"></option>
+</datalist>
+<button type="button" id="rb1-add">Add another record item</button>
+<div class="rbgroups" id="rb1-groups">Your categories will be listed here as you add items.</div>
+<button type="button" id="rb1-build">Build the letter</button>
+<div class="rbwarn" id="rb1-warn">
+<p><strong>Stop and read: the Section 2(h) counting rule.</strong></p>
+<p id="rb1-warn-text"></p>
+<label><input type="radio" name="rb1choice" id="rb1-choice-narrow"> Choice one: narrow the ask to five categories now</label>
+<label><input type="radio" name="rb1choice" id="rb1-choice-hold"> Choice two: build the first five categories now, and hold the rest until the 20 business days have passed</label>
+<div id="rb1-keep"></div>
+<button type="button" id="rb1-build2">Build with my choice</button>
+</div>
+<div id="rb1-outwrap">
+<p class="rbnote" id="rb1-note"></p>
+<textarea class="rbout" id="rb1-output" readonly placeholder="Your finished letter will appear here."></textarea>
+<pre class="rbmirror" id="rb1-mirror"></pre>
+<button type="button" id="rb1-copy">Copy the letter</button>
+<button type="button" id="rb1-print">Print the letter</button>
+<button type="button" id="rb1-download">Download the letter</button>
+</div>
+</div>
+<p>Send the finished letter to the body's FOIA officer, by email if the body publishes an address for requests, and keep a copy of exactly what you sent, with the date. The body owes you a response within five business days. If it needs more time, it must tell you in writing, inside that period, why and by what date it will answer. Silence past the deadline is a denial, and that is what stage two is for.</p>
+
+<h3>Stage two: the Request for Review</h3>
+<p>If the body denied your request, charged you a fee the Act does not allow, put a label on your request, or never answered at all, you can ask the Public Access Counselor to review it. The Counselor is in the Attorney General's office. Review is free, and you do not need a lawyer.</p>
+<p>One clock controls everything here: a Request for Review must be filed within 60 calendar days of the denial, or of the day the response time ran out if the body never answered. Nothing pauses that clock. The builder counts it from the dates you enter and warns you on this page if the window may have closed. For a label, commercial or voluminous, do not spend the window arguing with the body. The guide posture, and the one this builder follows, is to go straight to the review.</p>
+<p>Where a binding opinion from the Counselor matches your facts, the builder cites it by number. Where no decided opinion matches, the letter cites none and runs on the statute. It will not stretch an opinion to fit.</p>
+<div class="reqbox">
+<label for="rb2-name">Your name</label>
+<input type="text" id="rb2-name" autocomplete="name">
+<label for="rb2-contact">Your reply email, or your postal address</label>
+<input type="text" id="rb2-contact">
+<label for="rb2-body">The public body</label>
+<input type="text" id="rb2-body">
+<label for="rb2-reqdate">The date you sent your request</label>
+<input type="date" id="rb2-reqdate">
+<label for="rb2-records">What records did you ask for? A short description</label>
+<input type="text" id="rb2-records" placeholder="Example: the village's water tower inspection reports for 2024 and 2025">
+<label for="rb2-what">What happened?</label>
+<select id="rb2-what">
+<option value="denied">The body denied my request</option>
+<option value="fee">The body charged a fee I believe the Act does not allow</option>
+<option value="label">The body put a label on my request</option>
+<option value="silence">The body never answered at all</option>
+<option value="partial">The body sent some records and withheld the rest, with no written denial</option>
+</select>
+<div id="rb2-denied-block">
+<label for="rb2-denied-sub">How did the body deny it?</label>
+<select id="rb2-denied-sub">
+<option value="exemption">It cited an exemption under Section 7</option>
+<option value="purpose">It gave no exemption, or it denied me because of my purpose in asking</option>
+</select>
+<label for="rb2-exempt">The exemption the body cited, if it named one (optional)</label>
+<input type="text" id="rb2-exempt" placeholder="Example: Section 7(1)(c)">
+</div>
+<div id="rb2-fee-block">
+<label for="rb2-fee-amt">The amount the body wants to charge, in dollars</label>
+<input type="text" id="rb2-fee-amt" placeholder="Example: 120">
+<label for="rb2-fee-sub">What is the charge for?</label>
+<select id="rb2-fee-sub">
+<option value="hourly">Hourly charges for searching for or reviewing the records</option>
+<option value="flat">A flat fee for records I asked to receive by email or electronically</option>
+<option value="redaction">A charge worked out from the time spent redacting, or from redaction software</option>
+<option value="contractor">A charge passed through from an outside contractor who holds or searches the records</option>
+<option value="other">Something else, or I am not sure</option>
+</select>
+</div>
+<div id="rb2-label-block">
+<label for="rb2-label-kind">Which label?</label>
+<select id="rb2-label-kind">
+<option value="commercial">Commercial purpose</option>
+<option value="voluminous">Voluminous request</option>
+<option value="burdensome">Unduly burdensome</option>
+</select>
+<div id="rb2-use-wrap">
+<label for="rb2-use">What will you use the records for? Say it plainly, in your own words</label>
+<textarea id="rb2-use" rows="2"></textarea>
+</div>
+<div id="rb2-cats-wrap">
+<label for="rb2-cats">How many categories of records did your request cover, if you know? (optional)</label>
+<input type="number" id="rb2-cats" min="1">
+</div>
+<div id="rb2-confer-wrap">
+<label for="rb2-confer">Did the body offer to talk with you about narrowing the request?</label>
+<select id="rb2-confer">
+<option value="no">No, it never offered</option>
+<option value="yes">Yes, it offered</option>
+</select>
+</div>
+</div>
+<div id="rb2-silence-block">
+<label><input type="checkbox" id="rb2-ext"> The body sent a written extension notice</label>
+<label for="rb2-extdate">The date the extension promised a response by</label>
+<input type="date" id="rb2-extdate">
+</div>
+<div id="rb2-eventdate-wrap">
+<label for="rb2-eventdate"><span id="rb2-eventdate-label">Date of the denial</span></label>
+<input type="date" id="rb2-eventdate">
+</div>
+<button type="button" id="rb2-build">Build the Request for Review</button>
+<div class="rbwarn" id="rb2-warn">
+<p><strong>Warning about the deadline.</strong></p>
+<p id="rb2-warn-text"></p>
+</div>
+<div id="rb2-outwrap">
+<p class="rbnote" id="rb2-note"></p>
+<textarea class="rbout" id="rb2-output" readonly placeholder="Your finished Request for Review will appear here."></textarea>
+<pre class="rbmirror" id="rb2-mirror"></pre>
+<button type="button" id="rb2-copy">Copy the letter</button>
+<button type="button" id="rb2-print">Print the letter</button>
+<button type="button" id="rb2-download">Download the letter</button>
+</div>
+</div>
+<p>To file, send the finished letter, signed, with a copy of your request as you sent it and a copy of everything the body sent back, to the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov. If the body never answered, the letter says so in place of the missing response. Send complete copies: if you file by email, send the full emails, headers and all, not pasted text. A typed name at the end of the letter counts as a signature. Keep your own copies of everything. The Counselor's hotline is 1-877-299-FOIA (3642).</p>
+<p>If you use the builder, we would like to know how it went: what the body did, and whether the Counselor acted. Telling us is voluntary, and it is the only way we will ever hear about your letter, because the builder itself sends us nothing. The way to tell us is the <a href="tips.html">tips page</a>.</p>
 
 <h2 class="section" id="templates">The templates</h2>
 <p>Eleven copy ready letters and blocks, written for Illinois law. Each one states at its head when to use it and the authority it rests on. Read them here, or download the file and work from it. Bracketed text is yours to fill in from your own record. Nothing in these templates sends itself: check every fact against your file before anything goes out.</p>
@@ -684,5 +868,6 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/visit-log.js"></script>
 <script src="assets/ask-widget.js"></script>
+<script src="assets/request-builder.js"></script>
 </body>
 </html>
