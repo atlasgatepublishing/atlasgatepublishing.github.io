@@ -9,11 +9,36 @@
  * here with its kind: "record" for a record file, "page" for another
  * page on this site, "outside" for any other site), "scroll" (the
  * reader passed a depth mark, detail is the percent), and "leave"
- * (the reader left, detail is the seconds spent on the page). This
- * function adds the visitor's network address (IP address, taken
- * from the x-forwarded-for header), the user agent, the referring
- * page, and a timestamp, then appends one JSON line to a daily file
- * named YYYY-MM-DD.jsonl (UTC date).
+ * (the reader left, detail is the seconds spent on the page).
+ *
+ * Beacons also carry the reader's persistent anonymous visitor ID
+ * in "v" (a random string the client script keeps in the reader's
+ * own browser; it holds no name). The "view" beacon carries "r" (1
+ * when the ID already existed before the page load, 0 when it was
+ * just created) and "t" (the landing tags on the address the reader
+ * arrived with: the fbclid value and the utm_source, utm_medium,
+ * and utm_campaign values, when present). The "leave" beacon
+ * carries "f" (1 when the reader reached the end of the page during
+ * that read, 0 otherwise).
+ *
+ * This function adds the visitor's network address (IP address,
+ * taken from the x-forwarded-for header), the user agent, the
+ * referring page, and a timestamp, then appends one JSON line to a
+ * daily file named YYYY-MM-DD.jsonl (UTC date). Each line keeps the
+ * original fields (ts, ip, page, ua, ref, ev, d) and gains:
+ * "vid" (the sanitized visitor ID, empty when the beacon carried
+ * none), "ret" and "tag" (the "r" and "t" values, on view lines
+ * only), and "fin" (the "f" value, on leave lines only). A line
+ * gains "bot": 1 when the user agent carries a common crawler
+ * marker. A line gains "int": 1 when the visitor ID appears in the
+ * INTERNAL_VIDS environment variable or the network address
+ * appears in INTERNAL_IPS (both comma separated lists, read per
+ * request; unset means nothing is internal). On view lines only,
+ * the function also tries one lookup of the network address at
+ * ipapi.co and, when the lookup answers in time, adds "org" (the
+ * network owner) and "geo" (the city and region). Lookup results
+ * are cached per address for the life of the function instance,
+ * and any lookup failure simply leaves the fields off the line.
  *
  * Where the data goes: the daily files live in a PRIVATE GitHub
  * repository named "atlasgate-visit-log", owned by "atlasgatepublishing".
@@ -49,7 +74,13 @@ const ALLOWED_HOSTS = new Set([
 ]);
 const MAX_PAGE = 300;
 const MAX_DETAIL = 500;
+const MAX_VID = 64;
+const MAX_TAG = 200;
 const EVENT_TYPES = new Set(["view", "click", "scroll", "leave"]);
+const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
+const ORG_LOOKUP_BASE = "https://ipapi.co/";
+const ORG_LOOKUP_TIMEOUT_MS = 800;
+const orgCache = new Map();
 
 function hostOf(value) {
   if (!value || typeof value !== "string") return "";
@@ -75,7 +106,7 @@ function readRawBody(req) {
 }
 
 async function payloadFromRequest(req) {
-  const out = { p: "", ev: "", d: "" };
+  const out = { p: "", ev: "", d: "", v: "", r: "", t: "", f: "" };
   const take = (src) => {
     if (!src) return;
     if (typeof src.p === "string" && !out.p) out.p = src.p;
@@ -83,6 +114,25 @@ async function payloadFromRequest(req) {
     if ((typeof src.d === "string" || typeof src.d === "number") && out.d === "") {
       out.d = String(src.d);
     }
+    if (typeof src.v === "string" && !out.v) out.v = src.v;
+    if ((typeof src.r === "string" || typeof src.r === "number") && out.r === "") {
+      out.r = String(src.r);
+    }
+    if (typeof src.t === "string" && !out.t) out.t = src.t;
+    if ((typeof src.f === "string" || typeof src.f === "number") && out.f === "") {
+      out.f = String(src.f);
+    }
+  };
+  const takeParams = (params) => {
+    take({
+      p: params.get("p"),
+      ev: params.get("ev"),
+      d: params.get("d"),
+      v: params.get("v"),
+      r: params.get("r"),
+      t: params.get("t"),
+      f: params.get("f"),
+    });
   };
   take(req.query);
   let body = req.body;
@@ -94,8 +144,7 @@ async function payloadFromRequest(req) {
       take(JSON.parse(body));
     } catch (e) {
       try {
-        const params = new URLSearchParams(body);
-        take({ p: params.get("p"), ev: params.get("ev"), d: params.get("d") });
+        takeParams(new URLSearchParams(body));
       } catch (e2) {
         /* fall through */
       }
@@ -106,8 +155,7 @@ async function payloadFromRequest(req) {
   const url = req.url || "";
   const q = url.indexOf("?");
   if (q >= 0) {
-    const params = new URLSearchParams(url.slice(q + 1));
-    take({ p: params.get("p"), ev: params.get("ev"), d: params.get("d") });
+    takeParams(new URLSearchParams(url.slice(q + 1)));
   }
   return out;
 }
@@ -143,6 +191,63 @@ function detailFor(ev, raw) {
     return text ? clickKind(text) + " " + text : "";
   }
   return "";
+}
+
+function sanitizeVid(raw) {
+  return String(raw || "")
+    .replace(/[^A-Za-z0-9-]/g, "")
+    .slice(0, MAX_VID);
+}
+
+function sanitizeTag(raw) {
+  return String(raw || "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .slice(0, MAX_TAG);
+}
+
+function coerce01(raw) {
+  return raw === 1 || raw === "1" || raw === true ? 1 : 0;
+}
+
+function isBot(userAgent) {
+  return BOT_MARKERS.test(String(userAgent || ""));
+}
+
+function envList(name) {
+  const raw = process.env[name] || "";
+  return new Set(
+    raw
+      .split(",")
+      .map((part) => part.trim())
+      .filter((part) => part)
+  );
+}
+
+async function lookupOrg(ip) {
+  if (orgCache.has(ip)) return orgCache.get(ip);
+  let result = null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ORG_LOOKUP_TIMEOUT_MS);
+  try {
+    const res = await fetch(ORG_LOOKUP_BASE + encodeURIComponent(ip) + "/json/", {
+      signal: controller.signal,
+      headers: { "User-Agent": "atlasgate-visit-log" },
+    });
+    if (res.status === 200) {
+      const data = await res.json();
+      const org = data.org || data.asn_org || "";
+      const parts = [];
+      if (data.city) parts.push(String(data.city));
+      if (data.region) parts.push(String(data.region));
+      result = { org: String(org), geo: parts.join(", ") };
+    }
+  } catch (e) {
+    result = null;
+  } finally {
+    clearTimeout(timer);
+  }
+  orgCache.set(ip, result);
+  return result;
 }
 
 async function appendLine(token, repo, fileName, line) {
@@ -202,16 +307,42 @@ async function handler(req, res) {
     const ev = EVENT_TYPES.has(payload.ev) ? payload.ev : "view";
     const forwarded = req.headers["x-forwarded-for"] || "";
     const ip = String(forwarded).split(",")[0].trim();
+    const userAgent = req.headers["user-agent"] || "";
     const now = new Date();
     const entry = {
       ts: now.toISOString(),
       ip: ip,
       page: page,
-      ua: req.headers["user-agent"] || "",
+      ua: userAgent,
       ref: req.headers.referer || req.headers.referrer || "",
       ev: ev,
       d: detailFor(ev, payload.d),
+      vid: sanitizeVid(payload.v),
     };
+    if (ev === "view") {
+      entry.ret = coerce01(payload.r);
+      entry.tag = sanitizeTag(payload.t);
+    }
+    if (ev === "leave") {
+      entry.fin = coerce01(payload.f);
+    }
+    const bot = isBot(userAgent);
+    if (bot) {
+      entry.bot = 1;
+    }
+    if (
+      (entry.vid && envList("INTERNAL_VIDS").has(entry.vid)) ||
+      (ip && envList("INTERNAL_IPS").has(ip))
+    ) {
+      entry.int = 1;
+    }
+    if (ev === "view" && ip && !bot) {
+      const looked = await lookupOrg(ip);
+      if (looked) {
+        if (looked.org) entry.org = looked.org;
+        if (looked.geo) entry.geo = looked.geo;
+      }
+    }
     const fileName = now.toISOString().slice(0, 10) + ".jsonl";
     const repo = process.env.LOG_GH_REPO || DEFAULT_REPO;
     await appendLine(token, repo, fileName, JSON.stringify(entry));

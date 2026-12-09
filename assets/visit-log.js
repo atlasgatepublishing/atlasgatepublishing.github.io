@@ -5,8 +5,21 @@
  * page loads ("view"), one when a link is followed ("click", with
  * the link target), one at each reading depth mark of 25, 50, 75,
  * and 100 percent ("scroll", with the percent), and one when the
- * reader leaves ("leave", with the seconds spent on the page). The
- * server side function adds the time and the network address the
+ * reader leaves ("leave", with the seconds spent on the page).
+ *
+ * Every beacon carries a persistent anonymous visitor ID in "v".
+ * The ID is a random string kept in the reader's own browser, in
+ * local storage and in a cookie, so the outlet can tell a first
+ * visit from a return visit. It holds no name and nothing else
+ * about the reader. The "view" beacon also carries "r" (1 when the
+ * ID already existed before this page load, 0 when it was just
+ * created) and "t" (the landing tags on the address the reader
+ * arrived with: the fbclid value and the utm_source, utm_medium,
+ * and utm_campaign values, when present). The "leave" beacon also
+ * carries "f" (1 when the reader reached the end of the page during
+ * this read, 0 otherwise).
+ *
+ * The server side function adds the time and the network address the
  * visit came from and keeps a private log for the outlet. This
  * script shows nothing on the page and writes nothing to the
  * console. Beacons use navigator.sendBeacon where available, with a
@@ -17,8 +30,106 @@
   var page = window.location.pathname;
   var started = new Date().getTime();
 
+  /* The persistent anonymous visitor ID. Local storage is read
+   * first, then the cookie. When neither holds an ID, a new random
+   * one is made and stored in both. Every storage access is
+   * guarded: when the browser allows neither store, a per page load
+   * ID is used and the script carries on. */
+  var VID_KEY = "ag_vid";
+
+  function randomId() {
+    var hex = "";
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(10);
+        window.crypto.getRandomValues(bytes);
+        for (var i = 0; i < bytes.length; i++) {
+          var h = bytes[i].toString(16);
+          hex += h.length === 1 ? "0" + h : h;
+        }
+        return hex;
+      }
+    } catch (e) {
+      /* Fall through to the Math.random version below. */
+    }
+    while (hex.length < 20) {
+      hex += Math.floor(Math.random() * 4294967295).toString(16);
+    }
+    return hex.slice(0, 20);
+  }
+
+  function readLocal() {
+    try {
+      return window.localStorage.getItem(VID_KEY) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function writeLocal(id) {
+    try {
+      window.localStorage.setItem(VID_KEY, id);
+    } catch (e) {
+      /* Storage may be unavailable; the cookie may still work. */
+    }
+  }
+
+  function readCookie() {
+    try {
+      var parts = document.cookie ? document.cookie.split(";") : [];
+      for (var i = 0; i < parts.length; i++) {
+        var part = parts[i].replace(/^\s+/, "");
+        if (part.indexOf(VID_KEY + "=") === 0) {
+          return decodeURIComponent(part.slice(VID_KEY.length + 1));
+        }
+      }
+    } catch (e) {
+      /* Cookies may be unavailable. */
+    }
+    return "";
+  }
+
+  function writeCookie(id) {
+    try {
+      document.cookie =
+        VID_KEY +
+        "=" +
+        encodeURIComponent(id) +
+        "; Max-Age=31536000; Path=/; SameSite=Lax";
+    } catch (e) {
+      /* Cookies may be unavailable. */
+    }
+  }
+
+  var visitorId = readLocal() || readCookie();
+  var visitorIsNew = !visitorId;
+  if (visitorIsNew) {
+    visitorId = randomId();
+  }
+  writeLocal(visitorId);
+  writeCookie(visitorId);
+
+  /* The landing tags on the address the reader arrived with. Only
+   * the fbclid value and the utm_source, utm_medium, and
+   * utm_campaign values are taken, joined as name=value pairs. */
+  function landingTags() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var names = ["fbclid", "utm_source", "utm_medium", "utm_campaign"];
+      var pairs = [];
+      for (var i = 0; i < names.length; i++) {
+        var value = params.get(names[i]);
+        if (value) pairs.push(names[i] + "=" + value);
+      }
+      return pairs.join(",");
+    } catch (e) {
+      return "";
+    }
+  }
+
   function send(obj) {
     try {
+      obj.v = visitorId;
       var payload = JSON.stringify(obj);
       var sent = false;
       if (navigator.sendBeacon) {
@@ -41,7 +152,12 @@
   }
 
   /* The page load itself. */
-  send({ p: page, ev: "view" });
+  send({
+    p: page,
+    ev: "view",
+    r: visitorIsNew ? 0 : 1,
+    t: landingTags(),
+  });
 
   /* Link clicks. Capture phase, so the beacon is queued before the
    * browser starts leaving the page, and nothing here stops or
@@ -115,14 +231,21 @@
   checkDepth();
 
   /* Time on the page, sent when the page is hidden or unloaded.
-   * Guarded so the two events together still send only one beacon. */
+   * Guarded so the two events together still send only one beacon.
+   * The "f" field says whether the reader reached the end of the
+   * page during this read. */
   var left = false;
   function sendLeave() {
     if (left) return;
     left = true;
     var seconds = Math.round((new Date().getTime() - started) / 1000);
     if (seconds < 0) seconds = 0;
-    send({ p: page, ev: "leave", d: String(seconds) });
+    send({
+      p: page,
+      ev: "leave",
+      d: String(seconds),
+      f: reported[100] ? 1 : 0,
+    });
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") {
