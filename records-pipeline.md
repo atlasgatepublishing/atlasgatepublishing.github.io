@@ -28,6 +28,22 @@ source; the pages are what it prints.
    Records pipeline run the generator and commit the result.
 5. Push the regenerated pages the usual way, with the manifest.
 
+## Standing rule: story records only (Terry, December 9, 2026)
+
+The Records Library carries ONLY records that belong to a story Atlas
+Gate Publishing has published. No other records go on there. A record
+belongs in the library only when it appears in a published story, in
+that story's own records section or referenced in the story itself.
+Records received, produced, or held for a story that has not run, or
+for no story at all, are not listed, however newsworthy they look.
+When in doubt, leave it out until its story publishes, then file it
+under that story the usual way. An audit against this rule ran on
+December 9, 2026 (records-library-audit-2026-12-09.md): 63 of 193
+manifest entries came off, leaving 129 listed records, every one of
+them referenced in a published story. Unlisting never deletes the
+record file; files stay in assets/records/ so a listing can be
+restored when its story runs.
+
 ## The one limit
 
 The caption line comes from us at filing time. No program can read a
