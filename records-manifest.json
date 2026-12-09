@@ -1,0 +1,2275 @@
+{
+ "version": 1,
+ "note": "Seeded December 9, 2026 from records.html and the story page records sections. Captions and list items are the site's own words, carried verbatim. See records-pipeline.md for how a new record is filed.",
+ "stories": [
+  {
+   "page": "story-2026-12-07-asked-directly.html",
+   "anchor": "asked-directly",
+   "title": "Asked Directly, the Sheriff's Office Sent the Same Records Again",
+   "elements": [
+    {
+     "before": "",
+     "html": "<h2 class=\"section\" id=\"asked-directly\"><a href=\"story-2026-12-07-asked-directly.html\">Asked Directly, the Sheriff&#x27;s Office Sent the Same Records Again</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on this website on December 7, 2026. <a href=\"story-2026-12-07-asked-directly.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Sangamon County Sheriff&#x27;s Office, Auditor&#x27;s Office, and Treasurer&#x27;s Office productions, requests R008161, R008167, R008187, and R008293, answered November 24 to December 2, 2026; the R008167 production was retrieved December 4, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p><strong>The staffing request, R008167</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-r008167-extension-letter-2026-11-17.pdf\">The extension letter for request R008167</a>, November 17, 2026, FOIA Officer Abby Hamelin, Sheriff&#x27;s Office (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008167-release-letter-2026-11-24.pdf\">The release letter for request R008167</a>, November 24, 2026, Sheriff&#x27;s Office (PDF).</li>",
+      "<li>The two staffing plans: <a href=\"assets/records/sangamon-followup-staffing-plan-new.xlsx\">the plan named NEW</a> and <a href=\"assets/records/sangamon-followup-staffing-plan-old.xlsx\">the plan named Old</a> (spreadsheets) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-payroll-export.xlsx\">The payroll export</a>, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
+      "<li>The three job descriptions: <a href=\"assets/records/sangamon-followup-job-description-practitioner.docx\">Practitioner</a>, <a href=\"assets/records/sangamon-followup-job-description-health-services-administrator.docx\">Health Services Administrator</a>, and <a href=\"assets/records/sangamon-followup-job-description-medical-records-clerk.docx\">Medical Records Clerk</a> (Word documents) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
+      "<li>The four monthly quality logs: <a href=\"assets/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"assets/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The two funds and the auditors</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The county budget performance reports for the two funds: <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2023.pdf\">fiscal 2023</a>, <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2024.pdf\">fiscal 2024</a>, <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2025.pdf\">fiscal 2025</a>, and <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2026.pdf\">fiscal 2026</a>, Auditor&#x27;s Office production (PDFs).</li>",
+      "<li>The Prisoner Welfare Fund ledgers: fiscal 2023 <a href=\"assets/records/sangamon-followup-fy2023-revenue-ledger.pdf\">revenue</a> and <a href=\"assets/records/sangamon-followup-fy2023-expense-ledger.pdf\">expense</a>, fiscal 2024 <a href=\"assets/records/sangamon-followup-fy2024-revenue-ledger.pdf\">revenue</a> and <a href=\"assets/records/sangamon-followup-fy2024-expense-ledger.pdf\">expense</a>, fiscal 2026 <a href=\"assets/records/sangamon-followup-fy2026-revenue-ledger.pdf\">revenue</a> and <a href=\"assets/records/sangamon-followup-fy2026-expense-ledger.pdf\">expense</a> (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-fy2023-jail-audit.pdf\">The fiscal 2023 jail audit</a>, with Appendices B and C (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-fy2025-audited-statements-note-1.pdf\">Note 1 of the fiscal 2025 audited financial statements</a>, the budgetary information note (PDF).</li>",
+      "<li>The CLA governance communications: <a href=\"assets/records/sangamon-followup-cla-fy2023-governance-communication.pdf\">fiscal 2023</a>, <a href=\"assets/records/sangamon-followup-cla-fy2024-governance-communication.pdf\">fiscal 2024</a>, and <a href=\"assets/records/sangamon-followup-cla-fy2025-governance-communication.pdf\">fiscal 2025</a> (PDFs).</li>",
+      "<li>The CLA communications: <a href=\"assets/records/sangamon-followup-cla-communications-2024-06-25.pdf\">June 25, 2024</a>, <a href=\"assets/records/sangamon-followup-cla-communications-2025-04-24.pdf\">April 23 to 24, 2025</a>, and <a href=\"assets/records/sangamon-followup-cla-communications-2026-03-08.pdf\">March 5 to 8, 2026</a> (PDFs).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The vendor paper</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>County Board <a href=\"assets/records/sangamon-followup-resolution-8-1-ach-fy2025.pdf\">Resolution 8-1</a>, approved November 12, 2024, and <a href=\"assets/records/sangamon-followup-resolution-4-1-ach-fy2026.pdf\">Resolution 4-1</a>, approved November 10, 2025 (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-copay-charge-sheet-scso-354.pdf\">The Inmate Medical Charge Sheet, form SCSO 354</a>, with Policy 701 attached (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-copay-monthly-totals.docx\">The monthly medical co pay totals</a>, twelve months ending October 2026 (Word document).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The reports to the Justice Department</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"assets/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q4-2025.docx\">fourth quarter 2025 report</a> and the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q2-2026.docx\">second quarter 2026 report</a> (Word documents).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The December production, R008293</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-r008293-response-letter-2026-12-02.pdf\">The response letter for request R008293</a>, December 2, 2026, FOIA Officer Abby Hamelin (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008293-fy2024-payees-ledger.pdf\">The fiscal 2024 Prisoner Welfare Fund payees ledger</a>, 37 pages, totaling $777,734.10 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008293-trustee-porter-reimbursements-redacted.pdf\">The trustee and porter reimbursement file</a>, 44 pages (PDF). Posted as a redacted copy prepared by Atlas Gate Publishing: the resident name in the page 1 memo and the resident name and resident number columns on the printout pages are blacked out, as the note above this list states.</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008293-homewav-rate-sheet-2026-04-07.pdf\">The HomeWAV rate sheet</a>, per HomeWAV on April 7, 2026 (PDF).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The mobile crisis request, R008187</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-r008187-extension-letter-2026-11-19.md\">The extension letter for request R008187</a>, November 19, 2026, quoting the request in full (email export).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008187-full-release-enclosure-2026-11-30.pdf\">The full release enclosure letter</a>, November 30, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008187-policy-408-crisis-intervention-incidents.pdf\">Policy 408, Crisis Intervention Incidents</a> and <a href=\"assets/records/sangamon-followup-r008187-policy-409-civil-commitments.pdf\">Policy 409, Civil Commitments</a> (PDFs).</li>",
+      "<li>The two blank forms produced with Policy 409: the <a href=\"assets/records/sangamon-followup-r008187-petition-for-involuntary-admission-blank.pdf\">Illinois petition for involuntary admission form</a> and the <a href=\"assets/records/sangamon-followup-r008187-caution-alert-tracking-form-blank.pdf\">Mental Health Caution Alert Tracking Form</a> (PDFs, blank as produced).</li>",
+      "<li>Screenshots of the Sheriff&#x27;s Office FOIA Center page for this request, taken December 4, 2026: the <a href=\"assets/records/sangamon-followup-r008187-portal-full-release.jpg\">request page</a>, showing Status: Full Release and a zero balance, and the <a href=\"assets/records/sangamon-followup-r008187-portal-files-list.jpg\">file list</a>, showing the six files the release contained (images). The only email address visible in them is this outlet&#x27;s own, which is published on the Contact page of this site.</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The letter to the Sheriff</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-crouch-comment-letter-sent-2026-11-25.txt\">The letter to Sheriff Paula Crouch as sent</a>, November 25, 2026, eleven questions, reply date December 5, 2026 (text file). Rendered page images: <a href=\"assets/records/sangamon-followup-crouch-letter-page-1.png\">page 1</a> and <a href=\"assets/records/sangamon-followup-crouch-letter-page-2.png\">page 2</a> (images).</li>"
+     ]
+    }
+   ],
+   "storyElements": [
+    {
+     "before": "",
+     "html": "<p><strong>The staffing request, R008167</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-r008167-extension-letter-2026-11-17.pdf\">The extension letter for request R008167</a>, November 17, 2026, FOIA Officer Abby Hamelin, Sheriff&#x27;s Office (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008167-release-letter-2026-11-24.pdf\">The release letter for request R008167</a>, November 24, 2026, Sheriff&#x27;s Office (PDF).</li>",
+      "<li>The two staffing plans: <a href=\"assets/records/sangamon-followup-staffing-plan-new.xlsx\">the plan named NEW</a> and <a href=\"assets/records/sangamon-followup-staffing-plan-old.xlsx\">the plan named Old</a> (spreadsheets) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-payroll-export.xlsx\">The payroll export</a>, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
+      "<li>The three job descriptions: <a href=\"assets/records/sangamon-followup-job-description-practitioner.docx\">Practitioner</a>, <a href=\"assets/records/sangamon-followup-job-description-health-services-administrator.docx\">Health Services Administrator</a>, and <a href=\"assets/records/sangamon-followup-job-description-medical-records-clerk.docx\">Medical Records Clerk</a> (Word documents) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
+      "<li>The four monthly quality logs: <a href=\"assets/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"assets/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The two funds and the auditors</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The county budget performance reports for the two funds: <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2023.pdf\">fiscal 2023</a>, <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2024.pdf\">fiscal 2024</a>, <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2025.pdf\">fiscal 2025</a>, and <a href=\"assets/records/sangamon-followup-budget-performance-report-fy2026.pdf\">fiscal 2026</a>, Auditor&#x27;s Office production (PDFs).</li>",
+      "<li>The Prisoner Welfare Fund ledgers: fiscal 2023 <a href=\"assets/records/sangamon-followup-fy2023-revenue-ledger.pdf\">revenue</a> and <a href=\"assets/records/sangamon-followup-fy2023-expense-ledger.pdf\">expense</a>, fiscal 2024 <a href=\"assets/records/sangamon-followup-fy2024-revenue-ledger.pdf\">revenue</a> and <a href=\"assets/records/sangamon-followup-fy2024-expense-ledger.pdf\">expense</a>, fiscal 2026 <a href=\"assets/records/sangamon-followup-fy2026-revenue-ledger.pdf\">revenue</a> and <a href=\"assets/records/sangamon-followup-fy2026-expense-ledger.pdf\">expense</a> (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-fy2023-jail-audit.pdf\">The fiscal 2023 jail audit</a>, with Appendices B and C (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-fy2025-audited-statements-note-1.pdf\">Note 1 of the fiscal 2025 audited financial statements</a>, the budgetary information note (PDF).</li>",
+      "<li>The CLA governance communications: <a href=\"assets/records/sangamon-followup-cla-fy2023-governance-communication.pdf\">fiscal 2023</a>, <a href=\"assets/records/sangamon-followup-cla-fy2024-governance-communication.pdf\">fiscal 2024</a>, and <a href=\"assets/records/sangamon-followup-cla-fy2025-governance-communication.pdf\">fiscal 2025</a> (PDFs).</li>",
+      "<li>The CLA communications: <a href=\"assets/records/sangamon-followup-cla-communications-2024-06-25.pdf\">June 25, 2024</a>, <a href=\"assets/records/sangamon-followup-cla-communications-2025-04-24.pdf\">April 23 to 24, 2025</a>, and <a href=\"assets/records/sangamon-followup-cla-communications-2026-03-08.pdf\">March 5 to 8, 2026</a> (PDFs).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The vendor paper</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>County Board <a href=\"assets/records/sangamon-followup-resolution-8-1-ach-fy2025.pdf\">Resolution 8-1</a>, approved November 12, 2024, and <a href=\"assets/records/sangamon-followup-resolution-4-1-ach-fy2026.pdf\">Resolution 4-1</a>, approved November 10, 2025 (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-copay-charge-sheet-scso-354.pdf\">The Inmate Medical Charge Sheet, form SCSO 354</a>, with Policy 701 attached (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-copay-monthly-totals.docx\">The monthly medical co pay totals</a>, twelve months ending October 2026 (Word document).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The reports to the Justice Department</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"assets/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q4-2025.docx\">fourth quarter 2025 report</a> and the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q2-2026.docx\">second quarter 2026 report</a> (Word documents).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The December production, R008293</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-r008293-response-letter-2026-12-02.pdf\">The response letter for request R008293</a>, December 2, 2026, FOIA Officer Abby Hamelin (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008293-fy2024-payees-ledger.pdf\">The fiscal 2024 Prisoner Welfare Fund payees ledger</a>, 37 pages, totaling $777,734.10 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008293-trustee-porter-reimbursements-redacted.pdf\">The trustee and porter reimbursement file</a>, 44 pages (PDF). Posted as a redacted copy prepared by Atlas Gate Publishing: the resident name in the page 1 memo and the resident name and resident number columns on the printout pages are blacked out, as the note above this list states.</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008293-homewav-rate-sheet-2026-04-07.pdf\">The HomeWAV rate sheet</a>, per HomeWAV on April 7, 2026 (PDF).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The mobile crisis request, R008187</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-r008187-extension-letter-2026-11-19.md\">The extension letter for request R008187</a>, November 19, 2026, quoting the request in full (email export).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008187-full-release-enclosure-2026-11-30.pdf\">The full release enclosure letter</a>, November 30, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-r008187-policy-408-crisis-intervention-incidents.pdf\">Policy 408, Crisis Intervention Incidents</a> and <a href=\"assets/records/sangamon-followup-r008187-policy-409-civil-commitments.pdf\">Policy 409, Civil Commitments</a> (PDFs).</li>",
+      "<li>The two blank forms produced with Policy 409: the <a href=\"assets/records/sangamon-followup-r008187-petition-for-involuntary-admission-blank.pdf\">Illinois petition for involuntary admission form</a> and the <a href=\"assets/records/sangamon-followup-r008187-caution-alert-tracking-form-blank.pdf\">Mental Health Caution Alert Tracking Form</a> (PDFs, blank as produced).</li>",
+      "<li>Screenshots of the Sheriff&#x27;s Office FOIA Center page for this request, taken December 4, 2026: the <a href=\"assets/records/sangamon-followup-r008187-portal-full-release.jpg\">request page</a>, showing Status: Full Release and a zero balance, and the <a href=\"assets/records/sangamon-followup-r008187-portal-files-list.jpg\">file list</a>, showing the six files the release contained (images). The only email address visible in them is this outlet&#x27;s own, which is published on the Contact page of this site.</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The letter to the Sheriff</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-followup-crouch-comment-letter-sent-2026-11-25.txt\">The letter to Sheriff Paula Crouch as sent</a>, November 25, 2026, eleven questions, reply date December 5, 2026 (text file). Rendered page images: <a href=\"assets/records/sangamon-followup-crouch-letter-page-1.png\">page 1</a> and <a href=\"assets/records/sangamon-followup-crouch-letter-page-2.png\">page 2</a> (images).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-12-04-signed-sealed-never-delivered.html",
+   "anchor": "signed-sealed-never-delivered",
+   "title": "Signed, Sealed, Never Delivered",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"signed-sealed-never-delivered\"><a href=\"story-2026-12-04-signed-sealed-never-delivered.html\">Signed, Sealed, Never Delivered</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on this website on December 4, 2026. <a href=\"story-2026-12-04-signed-sealed-never-delivered.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Sangamon County Sheriff&#x27;s Office, requests R008182 through R008187, answered November 30, 2026. The agreement itself was signed January 16, 2025.</p>"
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The agreement and the public record</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-doj-moa-executed-2025-01-16.pdf\">The Memorandum of Agreement as executed</a>, signed January 16, 2025, U.S. Department of Justice Nos. 171-24-16 and 204-24-142, as posted by the DOJ Civil Rights Division (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-county-announcement-2025-01-17.html\">Sangamon County&#x27;s announcement of the agreement</a>, January 17, 2025, saved from the county website (web page).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-mental-health-commission-minutes-2025-05-19.pdf\">Sangamon County Mental Health Commission minutes</a>, May 19, 2025, in which Sheriff Paula Crouch said her office does not currently have a co-responder program (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-etsd-minutes-2025-06-18.pdf\">Emergency Telephone System Department (dispatch board) minutes</a>, June 18, 2025, carrying the Language Line software item (PDF).</li>",
+      "<li>The Sheriff&#x27;s Office public website as saved on December 4, 2026: the <a href=\"assets/records/sangamon-doj-sheriff-website-contact-page.html\">Contact page</a> and the <a href=\"assets/records/sangamon-doj-sheriff-website-faq-page.html\">FAQ page</a>. Neither page mentions the agreement (web pages).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The reports to the Justice Department</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"assets/records/sangamon-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"assets/records/sangamon-doj-quarterly-report-q4-2025.docx\">fourth quarter 2025 report</a> (Word document), and the <a href=\"assets/records/sangamon-doj-quarterly-report-q2-2026.docx\">second quarter 2026 report</a> (Word document). Each one names Lt. Mike Harth as assigned to investigate ADA, Title VI, and Safe Streets Act complaints, reports no complaints, and says the office is still looking for the necessary training for him.</li>",
+      "<li><a href=\"assets/records/sangamon-doj-r008182-reply-2026-11-30.md\">The Sheriff&#x27;s Office reply to request R008182</a>, November 30, 2026: responsive records located (email export). The three reports above were produced in the same batch; the tie between them and this request is by subject and date, as the story states.</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The policies</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-doj-policy-300-use-of-force.pdf\">Policy 300, Use of Force</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-policy-301-use-of-force-review.pdf\">Policy 301, Use of Force Review</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-policy-401-bias-based-policing.pdf\">Policy 401, Bias-Based Policing</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-policy-408-crisis-intervention.pdf\">Policy 408, Crisis Intervention Incidents</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-policy-409-civil-commitments.pdf\">Policy 409, Civil Commitments</a> (PDF), with its two blank form attachments: the <a href=\"assets/records/sangamon-doj-policy-409-idhs-petition-form-blank.pdf\">Illinois Department of Human Services petition form</a> and the <a href=\"assets/records/sangamon-doj-policy-409-caution-alert-form-blank.pdf\">Sheriff&#x27;s Mental Health Caution Alert Tracking Form</a> (PDFs, blank as produced).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-policy-422-medical-aid.pdf\">Policy 422, Medical Aid and Response</a> (PDF).</li>",
+      "<li>The Sheriff&#x27;s Office letters on request R008185, which asked for these policies with their submission and adoption dates: the <a href=\"assets/records/sangamon-doj-r008185-extension-letter-2026-11-19.md\">extension letter</a>, November 19, 2026, and the <a href=\"assets/records/sangamon-doj-r008185-reply-2026-11-30.md\">reply</a>, November 30, 2026 (email exports). Neither letter gives a submission or adoption date.</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The complaint forms and the complaint reviewer request</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The Required Monthly Reporting forms produced on the complaint subject: the <a href=\"assets/records/sangamon-doj-monthly-reporting-form-2025.pdf\">2025 form</a>, every cell zero, stamped printed May 1, 2025, and the <a href=\"assets/records/sangamon-doj-monthly-reporting-form-2026.pdf\">2026 form</a>, zeros through October with November and December blank (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-r008184-reply-2026-11-30.md\">The Sheriff&#x27;s Office reply to request R008184</a>, November 30, 2026, which asked for the complaint log or a written certification that none exists: responsive records located (email export). No log and no certification were produced.</li>",
+      "<li>Request R008183, which asked for the complaint reviewer designation records: the <a href=\"assets/records/sangamon-doj-r008183-extension-letter-2026-11-19.md\">extension letter</a>, November 19, 2026, and the <a href=\"assets/records/sangamon-doj-r008183-reply-no-responsive-records-2026-11-30.md\">reply</a>, November 30, 2026, stating there are no responsive records and that all complaints go through the Professional Standards Internal Affairs Lieutenant (email exports).</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The training production (request R008186)</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The <a href=\"assets/records/sangamon-doj-r008186-extension-letter-2026-11-19.pdf\">extension letter</a>, November 19, 2026, quoting the request in full, and the <a href=\"assets/records/sangamon-doj-r008186-release-letter-2026-11-30.pdf\">release letter</a>, November 30, 2026, with its note that the BEACON training started November 11, 2026 and is currently ongoing (PDFs). The portal reply matching the release letter is <a href=\"assets/records/sangamon-doj-r008186-reply-2026-11-30.md\">here</a> (email export).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-r008186-harth-ada-attendees-email-2026-11-30.pdf\">Internal email from Lt. Mike Harth</a>, November 30, 2026, listing ten names as everyone who attended the ADA course, with no date for the course (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-r008186-llrmi-ada-flyer.pdf\">Registration flyer for the online course ADA and the Use of Force</a>, July 20, 2026, Legal and Liability Risk Management Institute (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-doj-r008186-beacon-file-redacted.pdf\">The BEACON file</a>: Springfield Fire Department program material and the Sheriff&#x27;s Office BEACON Training sign-in sheet (PDF). Posted as a redacted copy: employee ID numbers, PTB ID numbers, and handwritten signatures on the sign-in pages are blacked out. Names are left as produced.</li>",
+      "<li><a href=\"assets/records/sangamon-doj-r008186-autism-program-and-rosters-redacted.pdf\">Recognizing Autism and Best Practices for Law Enforcement</a>: the curriculum and the thirteen Sheriff&#x27;s Office roster sheets, February 2 to 20, 2026 (PDF). Posted as a redacted copy: the handwritten employee Pin (ID) numbers and PTB ID numbers beside the names on the roster sheets are blacked out. Names and signatures are left as produced.</li>"
+     ]
+    },
+    {
+     "before": "\n\n",
+     "html": "<p><strong>The mobile crisis request (request R008187)</strong></p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>The <a href=\"assets/records/sangamon-doj-r008187-extension-letter-2026-11-19.md\">extension letter</a>, November 19, 2026, and the <a href=\"assets/records/sangamon-doj-r008187-reply-2026-11-30.md\">reply</a>, November 30, 2026 (email exports).</li>",
+      "<li>Screenshots of the Sheriff&#x27;s Office FOIA Center page for this request, taken December 4, 2026: the <a href=\"assets/records/sangamon-doj-r008187-portal-full-release-screenshot.jpg\">request page</a>, showing Status: Full Release and a zero balance, and the <a href=\"assets/records/sangamon-doj-r008187-portal-files-list-screenshot.jpg\">file list</a>, showing the release contained only the two policy files, the full release letter, and the extension letter (images). The only email address visible in them is this outlet&#x27;s own, which is published on the Contact page of this site.</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-12-03-care-unaccounted-for.html",
+   "anchor": "care-unaccounted-for",
+   "title": "Care Unaccounted For",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"care-unaccounted-for\"><a href=\"story-2026-12-03-care-unaccounted-for.html\">Care Unaccounted For</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on this website on December 3, 2026. <a href=\"story-2026-12-03-care-unaccounted-for.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Sangamon County Sheriff&#x27;s Office, the County Auditor, and the County Treasurer, requests R008161 through R008293, produced November 20 to December 3, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-fy2023-audit.pdf\">Fiscal 2023 Sangamon County Jail Commissary and Prisoner Welfare Audit</a>, County Auditor (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2024-audit.pdf\">Fiscal 2024 Sangamon County Jail Commissary and Prisoner Welfare Audit</a>, County Auditor (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2025-audit.pdf\">Fiscal 2025 Sangamon County Jail Commissary and Prisoner Welfare Audit</a>, County Auditor (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-cla-fy2025-audited-statements.pdf\">Sangamon County fiscal 2025 audited financial statements</a>, CliftonLarsonAllen LLP (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2025-revenue-ledger.pdf\">Prisoner Welfare Fund revenue ledger, fiscal 2025</a> and <a href=\"assets/records/sangamon-fy2025-expense-ledger.pdf\">expense ledger, fiscal 2025</a>, County Auditor production (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2024-expense-ledger.pdf\">Prisoner Welfare Fund expense ledger, fiscal 2024</a>, County Auditor production (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-af576-fy2024-payee-ledger.pdf\">Fiscal 2024 Prisoner Welfare Fund expense ledger naming the payee on every payment</a>, 37 pages, Sheriff's Office production retrieved December 3, 2026 (PDF).</li>",
+      "<li>The 44 page file of trustee and porter reimbursements totaling $22,515.42, Sheriff's Office production retrieved December 3, 2026, posted in four parts: <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-1.pdf\">pages 1 to 11</a>, <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-2.pdf\">pages 12 to 22</a>, <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-3.pdf\">pages 23 to 33</a>, <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-4.pdf\">pages 34 to 44</a> (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-msa-2023.pdf\">HomeWAV Master License and Services Agreement</a>, July 13, 2023 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-amendment-4-2026-04-06.pdf\">HomeWAV Amendment No. 4</a>, signed April 6, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-revenue-reports.pdf\">HomeWAV monthly revenue share reports</a>, October 2025 through October 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-rate-sheet-2026-04-07.pdf\">HomeWAV rate sheet</a>, as given by the vendor on April 7, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-r008293-response-2026-12-02.pdf\">Sheriff's Office response to request R008293-120226</a>, December 2, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-r008161-item1-answers.png\">The Sheriff's Office item 1 answers</a>: deaths 0, suicides 0, suicide attempts 3, self harm 14, suicide watch and mental health crisis incidents answered DO NOT TRACK (image, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-r008166-not-tracked.png\">The R008166 release letter, page 2</a>: health care grievance categories, outcomes, and the grievance log each answered NOT TRACKED (image).</li>",
+      "<li><a href=\"assets/records/sangamon-r008161-item3-referrals.png\">The Sheriff's Office item 3 answer on psychiatric referrals</a>, in full (image, request R008161).</li>",
+      "<li>The two staffing plans, by position summaries: <a href=\"assets/records/sangamon-staffing-plan-first-summary.png\">the first plan</a> and <a href=\"assets/records/sangamon-staffing-plan-second-summary.png\">the second plan</a>, each showing the qualified mental health professional row at zero (images, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-medical-copay-charge-sheet.png\">The inmate medical co-pay charge sheet</a> and <a href=\"assets/records/sangamon-policy-701-ability-to-pay.png\">Custody Manual Policy 701</a>, the page stating care is provided regardless of ability to pay (images, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-crouch-letter-2026-11-25.txt\">Atlas Gate Publishing's letter to Sheriff Paula Crouch</a>, November 25, 2026: eleven questions on the record, reply requested by December 5, 2026 (text file).</li>"
+     ]
+    }
+   ],
+   "storyElements": [
+    {
+     "before": "",
+     "list": [
+      "<li><a href=\"assets/records/sangamon-fy2024-audit.pdf\">Fiscal 2024 Sangamon County Jail Commissary and Prisoner Welfare Audit</a>, County Auditor (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2025-audit.pdf\">Fiscal 2025 Sangamon County Jail Commissary and Prisoner Welfare Audit</a>, County Auditor (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2023-audit.pdf\">Fiscal 2023 Sangamon County Jail Commissary and Prisoner Welfare Audit</a>, County Auditor (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-cla-fy2025-audited-statements.pdf\">Sangamon County fiscal 2025 audited financial statements</a>, CliftonLarsonAllen LLP (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2025-revenue-ledger.pdf\">Prisoner Welfare Fund revenue ledger, fiscal 2025</a> and <a href=\"assets/records/sangamon-fy2025-expense-ledger.pdf\">expense ledger, fiscal 2025</a>, County Auditor production (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-fy2024-expense-ledger.pdf\">Prisoner Welfare Fund expense ledger, fiscal 2024</a>, County Auditor production (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-af576-fy2024-payee-ledger.pdf\">Fiscal 2024 Prisoner Welfare Fund expense ledger naming the payee on every payment</a>, 37 pages, Sheriff's Office production retrieved December 3, 2026 (PDF).</li>",
+      "<li>The 44 page file of trustee and porter reimbursements totaling $22,515.42, Sheriff's Office production retrieved December 3, 2026, posted in four parts: <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-1.pdf\">pages 1 to 11</a>, <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-2.pdf\">pages 12 to 22</a>, <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-3.pdf\">pages 23 to 33</a>, <a href=\"assets/records/sangamon-trustee-porter-reimbursements-part-4.pdf\">pages 34 to 44</a> (PDFs).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-msa-2023.pdf\">HomeWAV Master License and Services Agreement</a>, July 13, 2023 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-amendment-4-2026-04-06.pdf\">HomeWAV Amendment No. 4</a>, signed April 6, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-revenue-reports.pdf\">HomeWAV monthly revenue share reports</a>, October 2025 through October 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-homewav-rate-sheet-2026-04-07.pdf\">HomeWAV rate sheet</a>, as given by the vendor on April 7, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-r008293-response-2026-12-02.pdf\">Sheriff's Office response to request R008293-120226</a>, December 2, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-r008161-item1-answers.png\">The Sheriff's Office item 1 answers</a>: deaths 0, suicides 0, suicide attempts 3, self harm 14, suicide watch and mental health crisis incidents answered DO NOT TRACK (image, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-r008166-not-tracked.png\">The R008166 release letter, page 2</a>: health care grievance categories, outcomes, and the grievance log each answered NOT TRACKED (image).</li>",
+      "<li><a href=\"assets/records/sangamon-r008161-item3-referrals.png\">The Sheriff's Office item 3 answer on psychiatric referrals</a>, in full (image, request R008161).</li>",
+      "<li>The two staffing plans, by position summaries: <a href=\"assets/records/sangamon-staffing-plan-first-summary.png\">the first plan</a> and <a href=\"assets/records/sangamon-staffing-plan-second-summary.png\">the second plan</a>, each showing the qualified mental health professional row at zero (images, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-medical-copay-charge-sheet.png\">The inmate medical co-pay charge sheet</a> and <a href=\"assets/records/sangamon-policy-701-ability-to-pay.png\">Custody Manual Policy 701</a>, the page stating care is provided regardless of ability to pay (images, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-crouch-letter-2026-11-25.txt\">Atlas Gate Publishing's letter to Sheriff Paula Crouch</a>, November 25, 2026: eleven questions on the record, reply requested by December 5, 2026 (text file).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-12-03-why-we-wrote-to-the-president.html",
+   "anchor": "why-we-wrote-to-the-president",
+   "title": "Why We Wrote to the President of the United States",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"why-we-wrote-to-the-president\"><a href=\"story-2026-12-03-why-we-wrote-to-the-president.html\">Why We Wrote to the President of the United States</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on this website on December 3, 2026. <a href=\"story-2026-12-03-why-we-wrote-to-the-president.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Atlas Gate Publishing&#x27;s own mailing record: the letter as sent to Congress and the distribution archive of the December 3, 2026 mailing.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"story-2026-12-02-letter-to-the-president.html\">The open letter to the President of the United States</a>, published in full on this website, December 2, 2026.</li>",
+      "<li><a href=\"assets/records/letter-as-sent-to-congress-2026-12-03.pdf\">The letter as sent to Congress</a>, the exact PDF attached to every email described in the story (PDF).</li>",
+      "<li><a href=\"assets/records/letter-distribution-archive-2026-12-03.pdf\">The distribution archive</a>: every office and contact the letter was sent to, all 120 emails as sent, the 14 automatic replies, and the 5 delivery failure notices, in one file (PDF). The two personal addresses described in the story are redacted in it, and the archive says so on its cover page.</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-12-02-taylorville-foia.html",
+   "anchor": "taylorville-foia",
+   "title": "The City of Taylorville Says We Are Not News Media. The Law Says Otherwise.",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"taylorville-foia\"><a href=\"story-2026-12-02-taylorville-foia.html\">The City of Taylorville Says We Are Not News Media. The Law Says Otherwise.</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on December 2, 2026. <a href=\"story-2026-12-02-taylorville-foia.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">City of Taylorville and the Taylorville Police Department, designation letters of December 1 and 2, 2026, with Atlas Gate Publishing&#x27;s replies of December 2, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/taylorville-designation-letter-2026-12-01.pdf\">Designation letter, Taylorville Police Department</a>, signed by FOIA Officer Ashley Bauer, December 1, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/taylorville-designation-letter-2026-12-02-nov25-requests.pdf\">Designation letter, Taylorville Police Department</a>, signed by FOIA Officer Ashley Bauer, December 2, 2026, covering the requests filed November 25, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/taylorville-designation-letter-2026-12-02-nov27-requests.pdf\">Designation letter, Taylorville Police Department</a>, signed by FOIA Officer Ashley Bauer, December 2, 2026, covering the requests filed November 27 to December 1, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/taylorville-designation-letter-2026-12-02-city-clerk.pdf\">Designation letter, Office of the City Clerk</a>, signed by City Clerk Jolynne Richardson, December 2, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/atlas-gate-reply-to-taylorville-2026-12-02.pdf\">Atlas Gate Publishing's response to the City</a>, December 2, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/atlas-gate-publication-record-exhibit.pdf\">Exhibit: the Atlas Gate Publishing publication record</a>, December 2, 2026, the dated list of this outlet's published stories filed with the response (PDF).</li>",
+      "<li>Request for Review to the Public Access Counselor, Illinois Attorney General, filed by Atlas Gate Publishing on December 2, 2026. Listed here without a file link.</li>",
+      "<li><a href=\"assets/records/atlas-gate-response-to-december-2-letters-2026-12-02.pdf\">Atlas Gate Publishing's response to the December 2 designation letters</a>, December 2, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/page-monetization-dashboard-2026-12-02.pdf\">Screenshots of the Page's monetization dashboard</a>, December 2, 2026, filed with the Request for Review, showing no program activated and nothing earned (PDF).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-12-01-chief-emails.html",
+   "anchor": "chief-emails",
+   "title": "The Chief's Emails, Published in Full",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"chief-emails\"><a href=\"story-2026-12-01-chief-emails.html\">The Chief's Emails, Published in Full</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on December 1, 2026. <a href=\"story-2026-12-01-chief-emails.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Taylorville Police Department, Chief Dwayne Wheeler&#x27;s email replies of November 22 and 25, 2026, and the dispatch call log he attached.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>Email from Atlas Gate Publishing to Chief Dwayne Wheeler, November 22, 2026: six questions, with the promise that his response would be published in full and unedited. Held as email and listed here without a file link.</li>",
+      "<li>Reply from Chief Wheeler, November 22, 2026, 8:19 PM, as published December 1: <a href=\"assets/records/wheeler-email-1-page-1.png\">page 1</a>, <a href=\"assets/records/wheeler-email-1-page-2.png\">page 2</a> (images).</li>",
+      "<li>Reply from Chief Wheeler, November 22, 2026, 10:02 PM, as published December 1: <a href=\"assets/records/wheeler-email-2-page-1.png\">page 1</a>, <a href=\"assets/records/wheeler-email-2-page-2.png\">page 2</a> (images).</li>",
+      "<li>Reply from Chief Wheeler, November 25, 2026, 7:31 PM, as published December 1: <a href=\"assets/records/wheeler-email-3-page-1.png\">page 1</a>, <a href=\"assets/records/wheeler-email-3-page-2.png\">page 2</a>, <a href=\"assets/records/wheeler-email-3-page-3.png\">page 3</a>, <a href=\"assets/records/wheeler-email-3-page-4.png\">page 4</a> (images).</li>",
+      "<li>Dispatch Call Log for the night of the arrest, attached to the chief's November 25 email: <a href=\"assets/records/dispatch-log-page-1-redacted.png\">page 1</a>, <a href=\"assets/records/dispatch-log-page-2.png\">page 2</a> and <a href=\"assets/records/dispatch-log-page-3-redacted.png\">page 3</a> (images; pages 1 and 3 are redacted copies prepared from the department's release. On page 1, an unrelated person's name and license plate number in the radio log were blacked out before posting. On page 3, home addresses are covered).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-11-25-book-release.html",
+   "anchor": "book-release",
+   "title": "The Book Is Finished, and It Is Free",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"book-release\"><a href=\"story-2026-11-25-book-release.html\">The Book Is Finished, and It Is Free</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on November 25, 2026. <a href=\"story-2026-11-25-book-release.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Atlas Gate Publishing&#x27;s own publication, posted November 25, 2026: the book in full and its title page.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/the-100-question-public-edition.pdf\">The $100 Question, public edition</a> (PDF, 414 pages), the book as released free on November 25, 2026.</li>",
+      "<li>The release itself is the record: <a href=\"https://github.com/atlasgatepublishing/The-100-question-code\">The $100 Question, with its complete source code and app</a>, published free on GitHub on November 25, 2026.</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-11-23-shotspotter.html",
+   "anchor": "shotspotter",
+   "title": "Springfield's ShotSpotter Program, in the City's Own Records",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"shotspotter\"><a href=\"story-2026-11-23-shotspotter.html\">Springfield's ShotSpotter Program, in the City's Own Records</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on November 23, 2026. <a href=\"story-2026-11-23-shotspotter.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Springfield Police Department, FOIA request 49378, produced November 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>FOIA request 49378, sent November 12, 2026. Its text is reproduced in the department's response letter below.</li>",
+      "<li><a href=\"assets/records/shotspotter-49378-spd-response-letter.pdf\">Springfield Police Department response letter to FOIA 49378</a>, November 18, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/shotspotter-spd-response-letter.png\">Springfield Police Department response letter, opening page</a>, as published with the original story (image).</li>",
+      "<li><a href=\"assets/records/shotspotter-tracking-sheet-1.png\">Department tracking sheet, page 1</a> and <a href=\"assets/records/shotspotter-tracking-sheet-2.png\">page 2</a> (images), from the department's own ShotSpotter tracking records produced under FOIA 49378.</li>",
+      "<li><a href=\"assets/records/shotspotter-ground-truth.png\">Ground Truth report page</a> (image), from the outcome reports the department began keeping in the summer of 2026.</li>",
+      "<li><a href=\"assets/records/shotspotter-ward-map.png\">Ward map prepared by Atlas Gate Publishing</a> (image), matching the 1,993 alerts in the police file to the official city ward map.</li>",
+      "<li>The alert file itself, 1,993 alerts from January 2024 to November 2026, produced under FOIA 49378. Held without a file link: the file carries a street address for every alert, and this outlet publishes the counts, not an address list.</li>",
+      "<li>Ground Truth outcome reports produced under FOIA 49378: <a href=\"assets/records/shotspotter-ground-truth-2026-07.pdf\">July 2026</a>, <a href=\"assets/records/shotspotter-ground-truth-2026-08.pdf\">August 2026</a>, <a href=\"assets/records/shotspotter-ground-truth-2026-09.pdf\">September 2026</a>, <a href=\"assets/records/shotspotter-ground-truth-2026-10.pdf\">October 2026</a>, <a href=\"assets/records/shotspotter-ground-truth-2026-11.pdf\">November 1 to 12, 2026</a> (PDFs).</li>",
+      "<li><a href=\"assets/records/shotspotter-gunfire-overview-2024-2025.pdf\">Gunfire Overview report, 2024 to 2025</a> and <a href=\"assets/records/shotspotter-gunfire-overview-2025-2026.pdf\">2025 to 2026</a>, produced under FOIA 49378 (PDFs).</li>",
+      "<li><a href=\"assets/records/shotspotter-ward-summary.csv\">Ward by ward alert counts</a> (CSV) and <a href=\"assets/records/shotspotter-ward-demographics.csv\">ward demographics from the city's published ward data</a> (CSV), the counts behind the ward figures in the post, compiled by Atlas Gate Publishing from the police file.</li>",
+      "<li><a href=\"assets/records/shotspotter-ward-map-streets.png\">Ward map with street detail</a> (image), the companion to the ward map above.</li>",
+      "<li><a href=\"assets/records/shotspotter-invoice-followup-letter-2026-11-23.md\">Letter to FOIA Officer Dustin Ray</a>, November 23, 2026, asking again for the renewal invoices and payment records (email export).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-11-22-case-dismissed.html",
+   "anchor": "case-dismissed",
+   "title": "Charges Dismissed in Christian County Case 2025CF205",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"case-dismissed\"><a href=\"story-2026-11-22-case-dismissed.html\">Charges Dismissed in Christian County Case 2025CF205</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on November 22, 2026. <a href=\"story-2026-11-22-case-dismissed.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">Taylorville Police Department case file for Report 25T-7234, Christian County Case 2025CF205, produced November 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>Dismissal of Christian County Case 2025CF205, October 20, 2026: the State's motion to dismiss both counts, granted by the court, dismissed without prejudice. Court record, listed here without a file link.</li>",
+      "<li>Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: <a href=\"assets/records/case-file-25t-7234-page-01.png\">page 1</a>, <a href=\"assets/records/case-file-25t-7234-page-02.png\">page 2</a>, <a href=\"assets/records/case-file-25t-7234-page-03.png\">page 3</a>, <a href=\"assets/records/case-file-25t-7234-page-04.png\">page 4</a>, <a href=\"assets/records/case-file-25t-7234-page-05.png\">page 5</a>, <a href=\"assets/records/case-file-25t-7234-page-06.png\">page 6</a>, <a href=\"assets/records/case-file-25t-7234-page-07.png\">page 7</a>, <a href=\"assets/records/case-file-25t-7234-page-08.png\">page 8</a>, <a href=\"assets/records/case-file-25t-7234-page-09.png\">page 9</a>, <a href=\"assets/records/case-file-25t-7234-page-10.png\">page 10</a>, <a href=\"assets/records/case-file-25t-7234-page-11.png\">page 11</a>, <a href=\"assets/records/case-file-25t-7234-page-12.png\">page 12</a>, <a href=\"assets/records/case-file-25t-7234-page-13.png\">page 13</a>, <a href=\"assets/records/case-file-25t-7234-page-14.png\">page 14</a>, <a href=\"assets/records/case-file-25t-7234-page-15.png\">page 15</a>, <a href=\"assets/records/case-file-25t-7234-page-16.png\">page 16</a>, <a href=\"assets/records/case-file-25t-7234-page-17.png\">page 17</a>, <a href=\"assets/records/case-file-25t-7234-page-18.png\">page 18</a>, <a href=\"assets/records/case-file-25t-7234-page-19.png\">page 19</a>, <a href=\"assets/records/case-file-25t-7234-page-20.png\">page 20</a>, <a href=\"assets/records/case-file-25t-7234-page-21.png\">page 21</a>. The witness statements quoted in the original post are pages 19 and 20, and the vehicle tow report is page 21.</li>",
+      "<li>Body camera and dash camera footage of the arrest, released by the Taylorville Police Department under FOIA and reviewed for the original post. Listed here without a file link.</li>",
+      "<li>The Taylorville police chief's three emails of November 22 and November 25, 2026, published in full on December 1, 2026. See <a href=\"story-2026-12-01-chief-emails.html\">The Chief's Emails, Published in Full</a>, where the eight published pages are linked as record images.</li>"
+     ]
+    }
+   ],
+   "storyElements": [
+    {
+     "before": "",
+     "list": [
+      "<li>Dismissal of Christian County Case 2025CF205, October 20, 2026: the State's motion to dismiss both counts, granted by the court, dismissed without prejudice. Court record, listed here without a file link.</li>",
+      "<li>Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: <a href=\"assets/records/case-file-25t-7234-page-01.png\">page 1</a>, <a href=\"assets/records/case-file-25t-7234-page-02.png\">page 2</a>, <a href=\"assets/records/case-file-25t-7234-page-03.png\">page 3</a>, <a href=\"assets/records/case-file-25t-7234-page-04.png\">page 4</a>, <a href=\"assets/records/case-file-25t-7234-page-05.png\">page 5</a>, <a href=\"assets/records/case-file-25t-7234-page-06.png\">page 6</a>, <a href=\"assets/records/case-file-25t-7234-page-07.png\">page 7</a>, <a href=\"assets/records/case-file-25t-7234-page-08.png\">page 8</a>, <a href=\"assets/records/case-file-25t-7234-page-09.png\">page 9</a>, <a href=\"assets/records/case-file-25t-7234-page-10.png\">page 10</a>, <a href=\"assets/records/case-file-25t-7234-page-11.png\">page 11</a>, <a href=\"assets/records/case-file-25t-7234-page-12.png\">page 12</a>, <a href=\"assets/records/case-file-25t-7234-page-13.png\">page 13</a>, <a href=\"assets/records/case-file-25t-7234-page-14.png\">page 14</a>, <a href=\"assets/records/case-file-25t-7234-page-15.png\">page 15</a>, <a href=\"assets/records/case-file-25t-7234-page-16.png\">page 16</a>, <a href=\"assets/records/case-file-25t-7234-page-17.png\">page 17</a>, <a href=\"assets/records/case-file-25t-7234-page-18.png\">page 18</a>, <a href=\"assets/records/case-file-25t-7234-page-19.png\">page 19</a>, <a href=\"assets/records/case-file-25t-7234-page-20.png\">page 20</a>, <a href=\"assets/records/case-file-25t-7234-page-21.png\">page 21</a>. The witness statements quoted in the original post are pages 19 and 20, and the vehicle tow report is page 21.</li>",
+      "<li>Body camera and dash camera footage of the arrest, released by the Taylorville Police Department under FOIA and reviewed for the original post. Listed here without a file link.</li>",
+      "<li>The Taylorville police chief's three emails of November 22 and November 25, 2026, published in full on December 1, 2026. See <a href=\"story-2026-12-01-chief-emails.html\">The Chief's Emails, Published in Full</a>, where the eight published pages are linked as record images.</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-08-05-springfield-update.html",
+   "anchor": "springfield-update",
+   "title": "A Final Chance for Springfield to Explain",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"springfield-update\"><a href=\"story-2026-08-05-springfield-update.html\">A Final Chance for Springfield to Explain</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on August 5, 2026. <a href=\"story-2026-08-05-springfield-update.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">City of Springfield, FOIA request 47517: the response letters of July 31 and August 4, 2026, and Atlas Gate Publishing&#x27;s email of August 4, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/springfield-final-chance-email-2026-08-04.md\">Email from Atlas Gate Publishing to FOIA Officer Dustin Ray</a>, August 4, 2026, the final chance message described above, published as screenshots with the original post (email export).</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-07-31.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Joanna Judge, City Clerk's Office, July 31, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-08-04.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Riley Hinds, Information Systems Division, August 4, 2026 (PDF).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-08-05-commentary.html",
+   "anchor": "commentary",
+   "title": "Commentary: Accountability Is Not Optional",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"commentary\"><a href=\"story-2026-08-05-commentary.html\">Commentary: Accountability Is Not Optional</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on August 5, 2026. <a href=\"story-2026-08-05-commentary.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">City of Springfield, FOIA request 47517: the response letters of July 31 and August 4, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li><a href=\"assets/records/springfield-47517-response-2026-07-31.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Joanna Judge, City Clerk's Office, July 31, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-08-04.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Riley Hinds, Information Systems Division, August 4, 2026 (PDF).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-08-04-springfield-media-credentials.html",
+   "anchor": "springfield-media-credentials",
+   "title": "City Hall Caught Red-Handed Inventing Fake Rules to Block Public Records",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"springfield-media-credentials\"><a href=\"story-2026-08-04-springfield-media-credentials.html\">City Hall Caught Red-Handed Inventing Fake Rules to Block Public Records</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on August 4, 2026. <a href=\"story-2026-08-04-springfield-media-credentials.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">City of Springfield, FOIA request 47517, filed July 29, 2026: the request, the Clerk&#x27;s reply, the credential, and the response letters of July 31 and August 4, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>FOIA request 47517, filed July 29, 2026. Its full text is reproduced inside both response letters below.</li>",
+      "<li><a href=\"assets/records/springfield-47517-request-and-acknowledgment-2026-07-29.md\">FOIA request 47517 as sent</a>, July 29, 2026, with the City Clerk's Office acknowledgment signed by FOIA Records Clerk Dustin P. Ray the same day (email export).</li>",
+      "<li><a href=\"assets/records/springfield-clerk-reply-media-credential-2026-07-29.md\">City Clerk's Office reply on the media credential</a>, July 29, 2026: \"Received, thank you.\" (email export). The credential itself was sent as a courtesy with the message this replies to.</li>",
+      "<li><a href=\"assets/records/atlas-gate-media-credential-2026-07-29.png\">The media credential itself</a>, made by Atlas Gate Publishing and sent to the City Clerk's Office on July 29, 2026, as a courtesy (image).</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-07-31.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Joanna Judge, City Clerk's Office, July 31, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-08-04.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Riley Hinds, Information Systems Division, August 4, 2026 (PDF).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-08-04-companion-emails.html",
+   "anchor": "companion-emails",
+   "title": "Companion Post: The FOIA Officers' Own Emails",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"companion-emails\"><a href=\"story-2026-08-04-companion-emails.html\">Companion Post: The FOIA Officers' Own Emails</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on August 4, 2026. <a href=\"story-2026-08-04-companion-emails.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">City of Springfield, FOIA request 47517: the Clerk&#x27;s reply of July 29, 2026, the response letters of July 31 and August 4, 2026, and Atlas Gate Publishing&#x27;s email of August 4, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>Email from Dustin P. Ray, FOIA Records Clerk, Office of the City Clerk, July 2026, the message in which he said he had spoken with someone above him about the requirements. His original message is held as email and listed here without its own file link; it is quoted back to him in the outlet's August 4, 2026 email, linked below.</li>",
+      "<li><a href=\"assets/records/springfield-clerk-reply-media-credential-2026-07-29.md\">City Clerk's Office reply on the media credential</a>, July 29, 2026: \"Received, thank you.\" The credential had been submitted as a courtesy the same day (email export).</li>",
+      "<li><a href=\"assets/records/springfield-final-chance-email-2026-08-04.md\">Email from Atlas Gate Publishing to FOIA Officer Dustin Ray</a>, August 4, 2026, quoting his message back to him and asking which supervisor instructed him (email export).</li>",
+      "<li>FOIA request 47517, filed July 29, 2026. Its full text is reproduced inside both response letters below.</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-07-31.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Joanna Judge, City Clerk's Office, July 31, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47517-response-2026-08-04.pdf\">Response letter to FOIA 47517</a>, signed by FOIA Officer Riley Hinds, Information Systems Division, August 4, 2026 (PDF).</li>"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "story-2026-07-30-springfield-code-enforcement.html",
+   "anchor": "springfield-code-enforcement",
+   "title": "City Says No Training, No SOPs, No Job Description for Code Enforcement",
+   "elements": [
+    {
+     "before": "\n\n",
+     "html": "<h2 class=\"section\" id=\"springfield-code-enforcement\"><a href=\"story-2026-07-30-springfield-code-enforcement.html\">City Says No Training, No SOPs, No Job Description for Code Enforcement</a></h2>"
+    },
+    {
+     "before": "\n",
+     "html": "<p>Originally published on the Atlas Gate Publishing Facebook Page on July 30, 2026. <a href=\"story-2026-07-30-springfield-code-enforcement.html\">Read the story</a>.</p>"
+    },
+    {
+     "before": "\n",
+     "html": "<p class=\"provenance\">City of Springfield, FOIA request 47382: four response letters of July 24 and 27, 2026, and the completion notice of July 30, 2026.</p>"
+    },
+    {
+     "before": "\n",
+     "list": [
+      "<li>FOIA request 47382, sent to the City of Springfield on July 20, 2026. The text of the request is quoted inside each response letter below.</li>",
+      "<li><a href=\"assets/records/springfield-47382-response-2026-07-24-public-works-thomas.pdf\">Response letter, Public Works</a>, signed by FOIA Officer Leslie Thomas, July 24, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47382-response-2026-07-24-hr-edwards.pdf\">Response letter, Human Resources</a>, signed by FOIA Officer Isaac Edwards, July 24, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47382-response-2026-07-24-legal-wilson.pdf\">Response letter, Legal Department</a>, signed by FOIA Officer Bradley Wilson, July 24, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47382-response-2026-07-27-public-works-lyons.pdf\">Second response letter, Public Works</a>, signed by FOIA Officer Susan Lyons, July 27, 2026 (PDF).</li>",
+      "<li><a href=\"assets/records/springfield-47382-completion-notice-2026-07-30.md\">Completion notice for FOIA 47382</a>, City Clerk's Office, July 30, 2026, the email that delivered the four letters above (email export).</li>"
+     ]
+    }
+   ]
+  }
+ ],
+ "records": [
+  {
+   "file": "assets/records/sangamon-followup-r008167-extension-letter-2026-11-17.pdf",
+   "caption": "The extension letter for request R008167, November 17, 2026, FOIA Officer Abby Hamelin, Sheriff's Office (PDF).",
+   "issuer": "FOIA Officer Abby Hamelin, Sangamon County Sheriff's Office",
+   "date": "2026-11-17",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008167-release-letter-2026-11-24.pdf",
+   "caption": "The release letter for request R008167, November 24, 2026, Sheriff's Office (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-24",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-staffing-plan-new.xlsx",
+   "caption": "The two staffing plans: the plan named NEW",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-staffing-plan-old.xlsx",
+   "caption": "The two staffing plans: the plan named NEW and the plan named Old",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-payroll-export.xlsx",
+   "caption": "The payroll export, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; identical to the copy posted with Care Unaccounted For).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-11-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-job-description-practitioner.docx",
+   "caption": "The three job descriptions: Practitioner",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-job-description-health-services-administrator.docx",
+   "caption": "The three job descriptions: Practitioner, Health Services Administrator",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-job-description-medical-records-clerk.docx",
+   "caption": "The three job descriptions: Practitioner, Health Services Administrator, and Medical Records Clerk",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cqi-log-2026-07.doc",
+   "caption": "The four monthly quality logs: July 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-07",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cqi-log-2026-08.pdf",
+   "caption": "The four monthly quality logs: July 2026, August 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-08",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cqi-log-2026-09.pdf",
+   "caption": "The four monthly quality logs: July 2026, August 2026, September 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-09",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cqi-log-2026-10.doc",
+   "caption": "The four monthly quality logs: July 2026, August 2026, September 2026, and October 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-10",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-budget-performance-report-fy2023.pdf",
+   "caption": "The county budget performance reports for the two funds: fiscal 2023",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2023",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-budget-performance-report-fy2024.pdf",
+   "caption": "The county budget performance reports for the two funds: fiscal 2023, fiscal 2024",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-budget-performance-report-fy2025.pdf",
+   "caption": "The county budget performance reports for the two funds: fiscal 2023, fiscal 2024, fiscal 2025",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-budget-performance-report-fy2026.pdf",
+   "caption": "The county budget performance reports for the two funds: fiscal 2023, fiscal 2024, fiscal 2025, and fiscal 2026",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2026",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2023-revenue-ledger.pdf",
+   "caption": "The Prisoner Welfare Fund ledgers: fiscal 2023 revenue",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2023",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2023-expense-ledger.pdf",
+   "caption": "The Prisoner Welfare Fund ledgers: fiscal 2023 revenue and expense",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2023",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2024-revenue-ledger.pdf",
+   "caption": "The Prisoner Welfare Fund ledgers: fiscal 2023 revenue and expense, fiscal 2024 revenue",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2024-expense-ledger.pdf",
+   "caption": "The Prisoner Welfare Fund ledgers: fiscal 2023 revenue and expense, fiscal 2024 revenue and expense",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2026-revenue-ledger.pdf",
+   "caption": "The Prisoner Welfare Fund ledgers: fiscal 2023 revenue and expense, fiscal 2024 revenue and expense, fiscal 2026 revenue",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2026",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2026-expense-ledger.pdf",
+   "caption": "The Prisoner Welfare Fund ledgers: fiscal 2023 revenue and expense, fiscal 2024 revenue and expense, fiscal 2026 revenue and expense",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2026",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2023-jail-audit.pdf",
+   "caption": "The fiscal 2023 jail audit, with Appendices B and C (PDF).",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2023",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-fy2025-audited-statements-note-1.pdf",
+   "caption": "Note 1 of the fiscal 2025 audited financial statements, the budgetary information note (PDF).",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cla-fy2023-governance-communication.pdf",
+   "caption": "The CLA governance communications: fiscal 2023",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "FY2023",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cla-fy2024-governance-communication.pdf",
+   "caption": "The CLA governance communications: fiscal 2023, fiscal 2024",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "FY2024",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cla-fy2025-governance-communication.pdf",
+   "caption": "The CLA governance communications: fiscal 2023, fiscal 2024, and fiscal 2025",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cla-communications-2024-06-25.pdf",
+   "caption": "The CLA communications: June 25, 2024",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "2024-06-25",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cla-communications-2025-04-24.pdf",
+   "caption": "The CLA communications: June 25, 2024, April 23 to 24, 2025",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "2025-04-24",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-cla-communications-2026-03-08.pdf",
+   "caption": "The CLA communications: June 25, 2024, April 23 to 24, 2025, and March 5 to 8, 2026",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "2026-03-08",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-resolution-8-1-ach-fy2025.pdf",
+   "caption": "County Board Resolution 8-1",
+   "issuer": "Sangamon County Board",
+   "date": "FY2025",
+   "agency": "Sangamon County Board",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-resolution-4-1-ach-fy2026.pdf",
+   "caption": "County Board Resolution 8-1, approved November 12, 2024, and Resolution 4-1",
+   "issuer": "Sangamon County Board",
+   "date": "FY2026",
+   "agency": "Sangamon County Board",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-copay-charge-sheet-scso-354.pdf",
+   "caption": "The Inmate Medical Charge Sheet, form SCSO 354, with Policy 701 attached (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-copay-monthly-totals.docx",
+   "caption": "The monthly medical co pay totals, twelve months ending October 2026 (Word document).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-10",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-07-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-doj-quarterly-report-q4-2025.docx",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-07-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-doj-quarterly-report-q2-2026.docx",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report and the second quarter 2026 report",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-07-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008293-response-letter-2026-12-02.pdf",
+   "caption": "The response letter for request R008293, December 2, 2026, FOIA Officer Abby Hamelin (PDF).",
+   "issuer": "FOIA Officer Abby Hamelin, Sangamon County Sheriff's Office",
+   "date": "2026-12-02",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008293-fy2024-payees-ledger.pdf",
+   "caption": "The fiscal 2024 Prisoner Welfare Fund payees ledger, 37 pages, totaling $777,734.10 (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008293-trustee-porter-reimbursements-redacted.pdf",
+   "caption": "The trustee and porter reimbursement file, 44 pages (PDF). Posted as a redacted copy prepared by Atlas Gate Publishing: the resident name in the page 1 memo and the resident name and resident number columns on the printout pages are blacked out, as the note above this list states.",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008293-homewav-rate-sheet-2026-04-07.pdf",
+   "caption": "The HomeWAV rate sheet, per HomeWAV on April 7, 2026 (PDF).",
+   "issuer": "HomeWAV",
+   "date": "2026-04-07",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-extension-letter-2026-11-19.md",
+   "caption": "The extension letter for request R008187, November 19, 2026, quoting the request in full (email export).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-19",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-full-release-enclosure-2026-11-30.pdf",
+   "caption": "The full release enclosure letter, November 30, 2026 (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-policy-408-crisis-intervention-incidents.pdf",
+   "caption": "Policy 408, Crisis Intervention Incidents",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-policy-409-civil-commitments.pdf",
+   "caption": "Policy 408, Crisis Intervention Incidents and Policy 409, Civil Commitments",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-petition-for-involuntary-admission-blank.pdf",
+   "caption": "The two blank forms produced with Policy 409: the Illinois petition for involuntary admission form",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-caution-alert-tracking-form-blank.pdf",
+   "caption": "The two blank forms produced with Policy 409: the Illinois petition for involuntary admission form and the Mental Health Caution Alert Tracking Form",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-portal-full-release.jpg",
+   "caption": "Screenshots of the Sheriff's Office FOIA Center page for this request, taken December 4, 2026: the request page",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-04",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-r008187-portal-files-list.jpg",
+   "caption": "Screenshots of the Sheriff's Office FOIA Center page for this request, taken December 4, 2026: the request page, showing Status: Full Release and a zero balance, and the file list",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-04",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-crouch-comment-letter-sent-2026-11-25.txt",
+   "caption": "The letter to Sheriff Paula Crouch as sent",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-11-25",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-crouch-letter-page-1.png",
+   "caption": "The letter to Sheriff Paula Crouch as sent, November 25, 2026, eleven questions, reply date December 5, 2026 (text file). Rendered page images: page 1",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-11-25",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-followup-crouch-letter-page-2.png",
+   "caption": "The letter to Sheriff Paula Crouch as sent, November 25, 2026, eleven questions, reply date December 5, 2026 (text file). Rendered page images: page 1 and page 2",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-11-25",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-07-asked-directly.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-moa-executed-2025-01-16.pdf",
+   "caption": "The Memorandum of Agreement as executed, signed January 16, 2025, U.S. Department of Justice Nos. 171-24-16 and 204-24-142, as posted by the DOJ Civil Rights Division (PDF).",
+   "issuer": "U.S. Department of Justice",
+   "date": "2025-01-16",
+   "agency": "U.S. Department of Justice",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-county-announcement-2025-01-17.html",
+   "caption": "Sangamon County's announcement of the agreement, January 17, 2025, saved from the county website (web page).",
+   "issuer": "Sangamon County",
+   "date": "2025-01-17",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-mental-health-commission-minutes-2025-05-19.pdf",
+   "caption": "Sangamon County Mental Health Commission minutes, May 19, 2025, in which Sheriff Paula Crouch said her office does not currently have a co-responder program (PDF).",
+   "issuer": "Sangamon County Mental Health Commission",
+   "date": "2025-05-19",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-etsd-minutes-2025-06-18.pdf",
+   "caption": "Emergency Telephone System Department (dispatch board) minutes, June 18, 2025, carrying the Language Line software item (PDF).",
+   "issuer": "Emergency Telephone System Department, Sangamon County",
+   "date": "2025-06-18",
+   "agency": "Sangamon County",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-sheriff-website-contact-page.html",
+   "caption": "The Sheriff's Office public website as saved on December 4, 2026: the Contact page",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-04",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-sheriff-website-faq-page.html",
+   "caption": "The Sheriff's Office public website as saved on December 4, 2026: the Contact page and the FAQ page",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-04",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-quarterly-report-2025-07-01.pdf",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-07-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-quarterly-report-q4-2025.docx",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-07-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-quarterly-report-q2-2026.docx",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report (Word document), and the second quarter 2026 report",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-07-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008182-reply-2026-11-30.md",
+   "caption": "The Sheriff's Office reply to request R008182, November 30, 2026: responsive records located (email export). The three reports above were produced in the same batch; the tie between them and this request is by subject and date, as the story states.",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-300-use-of-force.pdf",
+   "caption": "Policy 300, Use of Force (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-301-use-of-force-review.pdf",
+   "caption": "Policy 301, Use of Force Review (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-401-bias-based-policing.pdf",
+   "caption": "Policy 401, Bias-Based Policing (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-408-crisis-intervention.pdf",
+   "caption": "Policy 408, Crisis Intervention Incidents (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-409-civil-commitments.pdf",
+   "caption": "Policy 409, Civil Commitments",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-409-idhs-petition-form-blank.pdf",
+   "caption": "Policy 409, Civil Commitments (PDF), with its two blank form attachments: the Illinois Department of Human Services petition form",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-409-caution-alert-form-blank.pdf",
+   "caption": "Policy 409, Civil Commitments (PDF), with its two blank form attachments: the Illinois Department of Human Services petition form and the Sheriff's Mental Health Caution Alert Tracking Form",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-policy-422-medical-aid.pdf",
+   "caption": "Policy 422, Medical Aid and Response (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008185-extension-letter-2026-11-19.md",
+   "caption": "The Sheriff's Office letters on request R008185, which asked for these policies with their submission and adoption dates: the extension letter",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-19",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008185-reply-2026-11-30.md",
+   "caption": "The Sheriff's Office letters on request R008185, which asked for these policies with their submission and adoption dates: the extension letter, November 19, 2026, and the reply",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-monthly-reporting-form-2025.pdf",
+   "caption": "The Required Monthly Reporting forms produced on the complaint subject: the 2025 form",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-05-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-monthly-reporting-form-2026.pdf",
+   "caption": "The Required Monthly Reporting forms produced on the complaint subject: the 2025 form, every cell zero, stamped printed May 1, 2025, and the 2026 form",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2025-05-01",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008184-reply-2026-11-30.md",
+   "caption": "The Sheriff's Office reply to request R008184, November 30, 2026, which asked for the complaint log or a written certification that none exists: responsive records located (email export). No log and no certification were produced.",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008183-extension-letter-2026-11-19.md",
+   "caption": "Request R008183, which asked for the complaint reviewer designation records: the extension letter",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-19",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008183-reply-no-responsive-records-2026-11-30.md",
+   "caption": "Request R008183, which asked for the complaint reviewer designation records: the extension letter, November 19, 2026, and the reply",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-extension-letter-2026-11-19.pdf",
+   "caption": "The extension letter",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-19",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-release-letter-2026-11-30.pdf",
+   "caption": "The extension letter, November 19, 2026, quoting the request in full, and the release letter",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-reply-2026-11-30.md",
+   "caption": "The extension letter, November 19, 2026, quoting the request in full, and the release letter, November 30, 2026, with its note that the BEACON training started November 11, 2026 and is currently ongoing (PDFs). The portal reply matching the release letter is here",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-harth-ada-attendees-email-2026-11-30.pdf",
+   "caption": "Internal email from Lt. Mike Harth, November 30, 2026, listing ten names as everyone who attended the ADA course, with no date for the course (PDF).",
+   "issuer": "Lt. Mike Harth, Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-llrmi-ada-flyer.pdf",
+   "caption": "Registration flyer for the online course ADA and the Use of Force, July 20, 2026, Legal and Liability Risk Management Institute (PDF).",
+   "issuer": "Legal and Liability Risk Management Institute",
+   "date": "2026-07-20",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-beacon-file-redacted.pdf",
+   "caption": "The BEACON file: Springfield Fire Department program material and the Sheriff's Office BEACON Training sign-in sheet (PDF). Posted as a redacted copy: employee ID numbers, PTB ID numbers, and handwritten signatures on the sign-in pages are blacked out. Names are left as produced.",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008186-autism-program-and-rosters-redacted.pdf",
+   "caption": "Recognizing Autism and Best Practices for Law Enforcement: the curriculum and the thirteen Sheriff's Office roster sheets, February 2 to 20, 2026 (PDF). Posted as a redacted copy: the handwritten employee Pin (ID) numbers and PTB ID numbers beside the names on the roster sheets are blacked out. Names and signatures are left as produced.",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008187-extension-letter-2026-11-19.md",
+   "caption": "The extension letter",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-19",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008187-reply-2026-11-30.md",
+   "caption": "The extension letter, November 19, 2026, and the reply",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-30",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008187-portal-full-release-screenshot.jpg",
+   "caption": "Screenshots of the Sheriff's Office FOIA Center page for this request, taken December 4, 2026: the request page",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-04",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-doj-r008187-portal-files-list-screenshot.jpg",
+   "caption": "Screenshots of the Sheriff's Office FOIA Center page for this request, taken December 4, 2026: the request page, showing Status: Full Release and a zero balance, and the file list",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-04",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html"
+  },
+  {
+   "file": "assets/records/sangamon-fy2023-audit.pdf",
+   "caption": "Fiscal 2023 Sangamon County Jail Commissary and Prisoner Welfare Audit, County Auditor (PDF).",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2023",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-fy2024-audit.pdf",
+   "caption": "Fiscal 2024 Sangamon County Jail Commissary and Prisoner Welfare Audit, County Auditor (PDF).",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-fy2025-audit.pdf",
+   "caption": "Fiscal 2025 Sangamon County Jail Commissary and Prisoner Welfare Audit, County Auditor (PDF).",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-cla-fy2025-audited-statements.pdf",
+   "caption": "Sangamon County fiscal 2025 audited financial statements, CliftonLarsonAllen LLP (PDF).",
+   "issuer": "CliftonLarsonAllen LLP",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-fy2025-revenue-ledger.pdf",
+   "caption": "Prisoner Welfare Fund revenue ledger, fiscal 2025",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-fy2025-expense-ledger.pdf",
+   "caption": "Prisoner Welfare Fund revenue ledger, fiscal 2025 and expense ledger, fiscal 2025",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2025",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-fy2024-expense-ledger.pdf",
+   "caption": "Prisoner Welfare Fund expense ledger, fiscal 2024, County Auditor production (PDF).",
+   "issuer": "Sangamon County Auditor's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Auditor's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-af576-fy2024-payee-ledger.pdf",
+   "caption": "Fiscal 2024 Prisoner Welfare Fund expense ledger naming the payee on every payment, 37 pages, Sheriff's Office production retrieved December 3, 2026 (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "FY2024",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-trustee-porter-reimbursements-part-1.pdf",
+   "caption": "The 44 page file of trustee and porter reimbursements totaling $22,515.42, Sheriff's Office production retrieved December 3, 2026, posted in four parts: pages 1 to 11",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-03",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-trustee-porter-reimbursements-part-2.pdf",
+   "caption": "The 44 page file of trustee and porter reimbursements totaling $22,515.42, Sheriff's Office production retrieved December 3, 2026, posted in four parts: pages 1 to 11, pages 12 to 22",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-03",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-trustee-porter-reimbursements-part-3.pdf",
+   "caption": "The 44 page file of trustee and porter reimbursements totaling $22,515.42, Sheriff's Office production retrieved December 3, 2026, posted in four parts: pages 1 to 11, pages 12 to 22, pages 23 to 33",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-03",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-trustee-porter-reimbursements-part-4.pdf",
+   "caption": "The 44 page file of trustee and porter reimbursements totaling $22,515.42, Sheriff's Office production retrieved December 3, 2026, posted in four parts: pages 1 to 11, pages 12 to 22, pages 23 to 33, pages 34 to 44",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-03",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-homewav-msa-2023.pdf",
+   "caption": "HomeWAV Master License and Services Agreement, July 13, 2023 (PDF).",
+   "issuer": "HomeWAV",
+   "date": "2023-07-13",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-homewav-amendment-4-2026-04-06.pdf",
+   "caption": "HomeWAV Amendment No. 4, signed April 6, 2026 (PDF).",
+   "issuer": "HomeWAV",
+   "date": "2026-04-06",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-homewav-revenue-reports.pdf",
+   "caption": "HomeWAV monthly revenue share reports, October 2025 through October 2026 (PDF).",
+   "issuer": "HomeWAV",
+   "date": "2025-10",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-homewav-rate-sheet-2026-04-07.pdf",
+   "caption": "HomeWAV rate sheet, as given by the vendor on April 7, 2026 (PDF).",
+   "issuer": "HomeWAV",
+   "date": "2026-04-07",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008293-response-2026-12-02.pdf",
+   "caption": "Sheriff's Office response to request R008293-120226, December 2, 2026 (PDF).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-12-02",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008161-item1-answers.png",
+   "caption": "The Sheriff's Office item 1 answers: deaths 0, suicides 0, suicide attempts 3, self harm 14, suicide watch and mental health crisis incidents answered DO NOT TRACK (image, request R008161).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008166-not-tracked.png",
+   "caption": "The R008166 release letter, page 2: health care grievance categories, outcomes, and the grievance log each answered NOT TRACKED (image).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008161-item3-referrals.png",
+   "caption": "The Sheriff's Office item 3 answer on psychiatric referrals, in full (image, request R008161).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-staffing-plan-first-summary.png",
+   "caption": "The two staffing plans, by position summaries: the first plan",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-staffing-plan-second-summary.png",
+   "caption": "The two staffing plans, by position summaries: the first plan and the second plan",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-medical-copay-charge-sheet.png",
+   "caption": "The inmate medical co-pay charge sheet",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-policy-701-ability-to-pay.png",
+   "caption": "The inmate medical co-pay charge sheet and Custody Manual Policy 701",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-crouch-letter-2026-11-25.txt",
+   "caption": "Atlas Gate Publishing's letter to Sheriff Paula Crouch, November 25, 2026: eleven questions on the record, reply requested by December 5, 2026 (text file).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-11-25",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/letter-as-sent-to-congress-2026-12-03.pdf",
+   "caption": "The letter as sent to Congress, the exact PDF attached to every email described in the story (PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-03",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-03-why-we-wrote-to-the-president.html"
+  },
+  {
+   "file": "assets/records/letter-distribution-archive-2026-12-03.pdf",
+   "caption": "The distribution archive: every office and contact the letter was sent to, all 120 emails as sent, the 14 automatic replies, and the 5 delivery failure notices, in one file (PDF). The two personal addresses described in the story are redacted in it, and the archive says so on its cover page.",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-03",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-03-why-we-wrote-to-the-president.html"
+  },
+  {
+   "file": "assets/records/taylorville-designation-letter-2026-12-01.pdf",
+   "caption": "Designation letter, Taylorville Police Department, signed by FOIA Officer Ashley Bauer, December 1, 2026 (PDF).",
+   "issuer": "FOIA Officer Ashley Bauer, Taylorville Police Department",
+   "date": "2026-12-01",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/taylorville-designation-letter-2026-12-02-nov25-requests.pdf",
+   "caption": "Designation letter, Taylorville Police Department, signed by FOIA Officer Ashley Bauer, December 2, 2026, covering the requests filed November 25, 2026 (PDF).",
+   "issuer": "FOIA Officer Ashley Bauer, Taylorville Police Department",
+   "date": "2026-12-02",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/taylorville-designation-letter-2026-12-02-nov27-requests.pdf",
+   "caption": "Designation letter, Taylorville Police Department, signed by FOIA Officer Ashley Bauer, December 2, 2026, covering the requests filed November 27 to December 1, 2026 (PDF).",
+   "issuer": "FOIA Officer Ashley Bauer, Taylorville Police Department",
+   "date": "2026-12-02",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/taylorville-designation-letter-2026-12-02-city-clerk.pdf",
+   "caption": "Designation letter, Office of the City Clerk, signed by City Clerk Jolynne Richardson, December 2, 2026 (PDF).",
+   "issuer": "City Clerk Jolynne Richardson, Office of the City Clerk, City of Taylorville",
+   "date": "2026-12-02",
+   "agency": "City of Taylorville",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/atlas-gate-reply-to-taylorville-2026-12-02.pdf",
+   "caption": "Atlas Gate Publishing's response to the City, December 2, 2026 (PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-02",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/atlas-gate-publication-record-exhibit.pdf",
+   "caption": "Exhibit: the Atlas Gate Publishing publication record, December 2, 2026, the dated list of this outlet's published stories filed with the response (PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-02",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/atlas-gate-response-to-december-2-letters-2026-12-02.pdf",
+   "caption": "Atlas Gate Publishing's response to the December 2 designation letters, December 2, 2026 (PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-02",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/page-monetization-dashboard-2026-12-02.pdf",
+   "caption": "Screenshots of the Page's monetization dashboard, December 2, 2026, filed with the Request for Review, showing no program activated and nothing earned (PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-02",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-02-taylorville-foia.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-1-page-1.png",
+   "caption": "Reply from Chief Wheeler, November 22, 2026, 8:19 PM, as published December 1: page 1",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-22",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-1-page-2.png",
+   "caption": "Reply from Chief Wheeler, November 22, 2026, 8:19 PM, as published December 1: page 1, page 2",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-22",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-2-page-1.png",
+   "caption": "Reply from Chief Wheeler, November 22, 2026, 10:02 PM, as published December 1: page 1",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-22",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-2-page-2.png",
+   "caption": "Reply from Chief Wheeler, November 22, 2026, 10:02 PM, as published December 1: page 1, page 2",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-22",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-3-page-1.png",
+   "caption": "Reply from Chief Wheeler, November 25, 2026, 7:31 PM, as published December 1: page 1",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-25",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-3-page-2.png",
+   "caption": "Reply from Chief Wheeler, November 25, 2026, 7:31 PM, as published December 1: page 1, page 2",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-25",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-3-page-3.png",
+   "caption": "Reply from Chief Wheeler, November 25, 2026, 7:31 PM, as published December 1: page 1, page 2, page 3",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-25",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/wheeler-email-3-page-4.png",
+   "caption": "Reply from Chief Wheeler, November 25, 2026, 7:31 PM, as published December 1: page 1, page 2, page 3, page 4",
+   "issuer": "Chief Dwayne Wheeler, Taylorville Police Department",
+   "date": "2026-11-25",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/dispatch-log-page-1-redacted.png",
+   "caption": "Dispatch Call Log for the night of the arrest, attached to the chief's November 25 email: page 1",
+   "issuer": "Taylorville Police Department",
+   "date": null,
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/dispatch-log-page-2.png",
+   "caption": "Dispatch Call Log for the night of the arrest, attached to the chief's November 25 email: page 1, page 2",
+   "issuer": "Taylorville Police Department",
+   "date": null,
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/dispatch-log-page-3-redacted.png",
+   "caption": "Dispatch Call Log for the night of the arrest, attached to the chief's November 25 email: page 1, page 2 and page 3",
+   "issuer": "Taylorville Police Department",
+   "date": null,
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/the-100-question-public-edition.pdf",
+   "caption": "The $100 Question, public edition (PDF, 414 pages), the book as released free on November 25, 2026.",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-11-25",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-11-25-book-release.html"
+  },
+  {
+   "file": "assets/records/shotspotter-49378-spd-response-letter.pdf",
+   "caption": "Springfield Police Department response letter to FOIA 49378, November 18, 2026 (PDF).",
+   "issuer": "Springfield Police Department",
+   "date": "2026-11-18",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-spd-response-letter.png",
+   "caption": "Springfield Police Department response letter, opening page, as published with the original story (image).",
+   "issuer": "Springfield Police Department",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-tracking-sheet-1.png",
+   "caption": "Department tracking sheet, page 1",
+   "issuer": "Springfield Police Department",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-tracking-sheet-2.png",
+   "caption": "Department tracking sheet, page 1 and page 2",
+   "issuer": "Springfield Police Department",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ground-truth.png",
+   "caption": "Ground Truth report page (image), from the outcome reports the department began keeping in the summer of 2026.",
+   "issuer": "Springfield Police Department",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ward-map.png",
+   "caption": "Ward map prepared by Atlas Gate Publishing (image), matching the 1,993 alerts in the police file to the official city ward map.",
+   "issuer": "Atlas Gate Publishing",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ground-truth-2026-07.pdf",
+   "caption": "Ground Truth outcome reports produced under FOIA 49378: July 2026",
+   "issuer": "Springfield Police Department",
+   "date": "2026-07",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ground-truth-2026-08.pdf",
+   "caption": "Ground Truth outcome reports produced under FOIA 49378: July 2026, August 2026",
+   "issuer": "Springfield Police Department",
+   "date": "2026-08",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ground-truth-2026-09.pdf",
+   "caption": "Ground Truth outcome reports produced under FOIA 49378: July 2026, August 2026, September 2026",
+   "issuer": "Springfield Police Department",
+   "date": "2026-09",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ground-truth-2026-10.pdf",
+   "caption": "Ground Truth outcome reports produced under FOIA 49378: July 2026, August 2026, September 2026, October 2026",
+   "issuer": "Springfield Police Department",
+   "date": "2026-10",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ground-truth-2026-11.pdf",
+   "caption": "Ground Truth outcome reports produced under FOIA 49378: July 2026, August 2026, September 2026, October 2026, November 1 to 12, 2026",
+   "issuer": "Springfield Police Department",
+   "date": "2026-11",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-gunfire-overview-2024-2025.pdf",
+   "caption": "Gunfire Overview report, 2024 to 2025",
+   "issuer": "Springfield Police Department",
+   "date": "2024",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-gunfire-overview-2025-2026.pdf",
+   "caption": "Gunfire Overview report, 2024 to 2025 and 2025 to 2026",
+   "issuer": "Springfield Police Department",
+   "date": "2025",
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ward-summary.csv",
+   "caption": "Ward by ward alert counts",
+   "issuer": "Atlas Gate Publishing",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ward-demographics.csv",
+   "caption": "Ward by ward alert counts (CSV) and ward demographics from the city's published ward data",
+   "issuer": "Atlas Gate Publishing",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-ward-map-streets.png",
+   "caption": "Ward map with street detail (image), the companion to the ward map above.",
+   "issuer": "Atlas Gate Publishing",
+   "date": null,
+   "agency": "Springfield Police Department",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/shotspotter-invoice-followup-letter-2026-11-23.md",
+   "caption": "Letter to FOIA Officer Dustin Ray, November 23, 2026, asking again for the renewal invoices and payment records (email export).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-11-23",
+   "agency": "City of Springfield",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-01.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-02.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-03.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-04.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-05.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-06.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-07.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-08.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-09.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-10.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-11.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-12.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-13.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-14.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-15.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-16.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15, page 16",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-17.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15, page 16, page 17",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-18.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15, page 16, page 17, page 18",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-19.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15, page 16, page 17, page 18, page 19",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-20.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15, page 16, page 17, page 18, page 19, page 20",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/case-file-25t-7234-page-21.png",
+   "caption": "Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8, page 9, page 10, page 11, page 12, page 13, page 14, page 15, page 16, page 17, page 18, page 19, page 20, page 21",
+   "issuer": "Taylorville Police Department",
+   "date": "2026-11",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-11-22-case-dismissed.html"
+  },
+  {
+   "file": "assets/records/springfield-final-chance-email-2026-08-04.md",
+   "caption": "Email from Atlas Gate Publishing to FOIA Officer Dustin Ray, August 4, 2026, the final chance message described above, published as screenshots with the original post (email export).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-08-04",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-05-springfield-update.html",
+   "alsoListedIn": [
+    "story-2026-08-04-companion-emails.html"
+   ]
+  },
+  {
+   "file": "assets/records/springfield-47517-response-2026-07-31.pdf",
+   "caption": "Response letter to FOIA 47517, signed by FOIA Officer Joanna Judge, City Clerk's Office, July 31, 2026 (PDF).",
+   "issuer": "FOIA Officer Joanna Judge, City Clerk's Office, City of Springfield",
+   "date": "2026-07-31",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-05-springfield-update.html",
+   "alsoListedIn": [
+    "story-2026-08-05-commentary.html",
+    "story-2026-08-04-springfield-media-credentials.html",
+    "story-2026-08-04-companion-emails.html"
+   ]
+  },
+  {
+   "file": "assets/records/springfield-47517-response-2026-08-04.pdf",
+   "caption": "Response letter to FOIA 47517, signed by FOIA Officer Riley Hinds, Information Systems Division, August 4, 2026 (PDF).",
+   "issuer": "FOIA Officer Riley Hinds, Information Systems Division, City of Springfield",
+   "date": "2026-08-04",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-05-springfield-update.html",
+   "alsoListedIn": [
+    "story-2026-08-05-commentary.html",
+    "story-2026-08-04-springfield-media-credentials.html",
+    "story-2026-08-04-companion-emails.html"
+   ]
+  },
+  {
+   "file": "assets/records/springfield-47517-request-and-acknowledgment-2026-07-29.md",
+   "caption": "FOIA request 47517 as sent, July 29, 2026, with the City Clerk's Office acknowledgment signed by FOIA Records Clerk Dustin P. Ray the same day (email export).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-07-29",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-04-springfield-media-credentials.html"
+  },
+  {
+   "file": "assets/records/springfield-clerk-reply-media-credential-2026-07-29.md",
+   "caption": "City Clerk's Office reply on the media credential, July 29, 2026: \"Received, thank you.\" (email export). The credential itself was sent as a courtesy with the message this replies to.",
+   "issuer": "Office of the City Clerk, City of Springfield",
+   "date": "2026-07-29",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-04-springfield-media-credentials.html",
+   "alsoListedIn": [
+    "story-2026-08-04-companion-emails.html"
+   ]
+  },
+  {
+   "file": "assets/records/atlas-gate-media-credential-2026-07-29.png",
+   "caption": "The media credential itself, made by Atlas Gate Publishing and sent to the City Clerk's Office on July 29, 2026, as a courtesy (image).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-07-29",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-08-04-springfield-media-credentials.html"
+  },
+  {
+   "file": "assets/records/springfield-47382-response-2026-07-24-public-works-thomas.pdf",
+   "caption": "Response letter, Public Works, signed by FOIA Officer Leslie Thomas, July 24, 2026 (PDF).",
+   "issuer": "FOIA Officer Leslie Thomas, Public Works, City of Springfield",
+   "date": "2026-07-24",
+   "agency": "City of Springfield",
+   "story": "story-2026-07-30-springfield-code-enforcement.html"
+  },
+  {
+   "file": "assets/records/springfield-47382-response-2026-07-24-hr-edwards.pdf",
+   "caption": "Response letter, Human Resources, signed by FOIA Officer Isaac Edwards, July 24, 2026 (PDF).",
+   "issuer": "FOIA Officer Isaac Edwards, Human Resources, City of Springfield",
+   "date": "2026-07-24",
+   "agency": "City of Springfield",
+   "story": "story-2026-07-30-springfield-code-enforcement.html"
+  },
+  {
+   "file": "assets/records/springfield-47382-response-2026-07-24-legal-wilson.pdf",
+   "caption": "Response letter, Legal Department, signed by FOIA Officer Bradley Wilson, July 24, 2026 (PDF).",
+   "issuer": "FOIA Officer Bradley Wilson, Legal Department, City of Springfield",
+   "date": "2026-07-24",
+   "agency": "City of Springfield",
+   "story": "story-2026-07-30-springfield-code-enforcement.html"
+  },
+  {
+   "file": "assets/records/springfield-47382-response-2026-07-27-public-works-lyons.pdf",
+   "caption": "Second response letter, Public Works, signed by FOIA Officer Susan Lyons, July 27, 2026 (PDF).",
+   "issuer": "FOIA Officer Susan Lyons, Public Works, City of Springfield",
+   "date": "2026-07-27",
+   "agency": "City of Springfield",
+   "story": "story-2026-07-30-springfield-code-enforcement.html"
+  },
+  {
+   "file": "assets/records/springfield-47382-completion-notice-2026-07-30.md",
+   "caption": "Completion notice for FOIA 47382, City Clerk's Office, July 30, 2026, the email that delivered the four letters above (email export).",
+   "issuer": "Office of the City Clerk, City of Springfield",
+   "date": "2026-07-30",
+   "agency": "City of Springfield",
+   "story": "story-2026-07-30-springfield-code-enforcement.html"
+  },
+  {
+   "file": "assets/records/letter-as-sent-to-congress-2026-12-03-page-1.png",
+   "caption": "First page of the open letter to the President, as sent to members of Congress (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2026-12-03",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-12-03-why-we-wrote-to-the-president.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/sangamon-doj-moa-signature-block.png",
+   "caption": "The signature block of the January 2025 agreement between Sangamon County and the U.S. Department of Justice (image, shown as story art; the agreement itself is listed in the library).",
+   "issuer": "Sangamon County and the U.S. Department of Justice",
+   "date": "2025-01-16",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-04-signed-sealed-never-delivered.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/springfield-47382-response-2026-07-27-public-works-lyons-page-1.png",
+   "caption": "First page of the City of Springfield's July 27, 2026 response on the code enforcement records request (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "FOIA Officer Susan Lyons, City of Springfield",
+   "date": "2026-07-27",
+   "agency": "City of Springfield",
+   "story": "story-2026-07-30-springfield-code-enforcement.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/springfield-47517-response-2026-07-31-page-1.png",
+   "caption": "First page of the City of Springfield's July 31, 2026 response letter on FOIA request 47517 (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "FOIA Officer Joanna Judge, City of Springfield",
+   "date": "2026-07-31",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-04-springfield-media-credentials.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/springfield-47517-response-2026-07-31-page-2.png",
+   "caption": "Second page of the City of Springfield's July 31, 2026 response letter on FOIA request 47517 (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "FOIA Officer Joanna Judge, City of Springfield",
+   "date": "2026-07-31",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-04-companion-emails.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/springfield-47517-response-2026-08-04-page-1.png",
+   "caption": "First page of the City of Springfield's August 4, 2026 response letter on FOIA request 47517 (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "FOIA Officer Riley Hinds, City of Springfield",
+   "date": "2026-08-04",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-05-commentary.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/springfield-47517-response-2026-08-04-page-2.png",
+   "caption": "Second page of the City of Springfield's August 4, 2026 response letter on FOIA request 47517 (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "FOIA Officer Riley Hinds, City of Springfield",
+   "date": "2026-08-04",
+   "agency": "City of Springfield",
+   "story": "story-2026-08-05-springfield-update.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/taylorville-designation-letter-2026-12-01-page-1.png",
+   "caption": "First page of the Taylorville Police Department's December 1, 2026 designation letter (image, shown as story art; the letter itself is listed in the library as a PDF).",
+   "issuer": "FOIA Officer Ashley Bauer, Taylorville Police Department",
+   "date": "2026-12-01",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-02-taylorville-foia.html",
+   "inlineOnly": true
+  },
+  {
+   "file": "assets/records/the-100-question-public-edition-page-1.png",
+   "caption": "Title page of the book The $100 Question, published free by Atlas Gate Publishing (image, shown on the home page and the book story page; the book itself is listed in the library as a PDF).",
+   "issuer": "Atlas Gate Publishing",
+   "date": "2025-11-25",
+   "agency": "Atlas Gate Publishing",
+   "story": "story-2026-11-25-book-release.html",
+   "inlineOnly": true
+  }
+ ]
+}
