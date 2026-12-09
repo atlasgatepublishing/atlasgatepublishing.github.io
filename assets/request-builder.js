@@ -1,9 +1,12 @@
 /* Atlas Gate Publishing request builder.
    Builds a citizen FOIA request letter (stage one) and a Public Access
    Counselor Request for Review (stage two) entirely in the reader's browser.
-   Nothing the reader types is sent anywhere or stored. This script makes no
-   network calls, sets no beacons, posts no forms, and writes nothing to any
-   browser storage. */
+   Nothing the reader types is stored, and no letter or input ever leaves
+   the reader's device. The one thing the builder sends is an anonymous
+   use count to this site's own visit log: the kind of event (a letter
+   built, a letter downloaded, a denial read) and the random visitor
+   number the visit logger already keeps. It never carries any text,
+   name, date, or answer from the tool. */
 var AtlasGateRequestBuilder = (function () {
   'use strict';
 
@@ -64,6 +67,75 @@ var AtlasGateRequestBuilder = (function () {
     if (!s) return '';
     if (!/[.!?]$/.test(s)) s += '.';
     return s;
+  }
+
+  /* Sentence splitting for the dedupe pass. A period ends a sentence only
+     when it is followed by a new sentence (whitespace, then a capital or a
+     digit), and never when it sits between two digits, so citations like
+     Section 9.5 and email addresses are not split apart. */
+  function splitSentences(text) {
+    var out = [];
+    var cur = '';
+    var s = String(text || '');
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      cur += ch;
+      if (ch === '.' || ch === '!' || ch === '?') {
+        var prev = i > 0 ? s.charAt(i - 1) : '';
+        var j = i + 1;
+        while (j < s.length && /\s/.test(s.charAt(j))) j += 1;
+        var next = j < s.length ? s.charAt(j) : '';
+        var decimal = ch === '.' && /\d/.test(prev) && /\d/.test(next);
+        if (!decimal && j > i + 1 && /[A-Z0-9]/.test(next)) {
+          out.push(cur);
+          cur = '';
+          i = j - 1;
+        }
+      }
+    }
+    if (clean(cur)) out.push(cur);
+    return out;
+  }
+
+  function normSentence(s) {
+    return clean(s).toLowerCase().replace(/[.!?]+$/, '');
+  }
+
+  /* Drop any sentence that already appeared earlier in the same paragraph,
+     so an assembled letter never says the identical thing twice. */
+  function dedupeSentences(text) {
+    var seen = {};
+    var kept = [];
+    splitSentences(text).forEach(function (part) {
+      var key = normSentence(part);
+      if (!key || seen[key]) return;
+      seen[key] = 1;
+      kept.push(clean(part));
+    });
+    return kept.join(' ');
+  }
+
+  function dedupeLetter(letter) {
+    return String(letter || '').split('\n').map(function (line) {
+      return dedupeSentences(line);
+    }).join('\n');
+  }
+
+  /* True when the reader's public interest text already says, in their own
+     words, that they will share what they learn with the same audience the
+     share field names. The built dissemination sentence is then skipped. */
+  function interestAlreadyShares(interest, audience) {
+    var text = clean(interest).toLowerCase();
+    var aud = clean(audience).toLowerCase().replace(/[.!?]+$/, '');
+    if (!text || !aud) return false;
+    if (!/(share|sharing|disseminat|publish|post|give|send)/.test(text)) return false;
+    if (text.indexOf(aud) >= 0) return true;
+    var first = aud.split(/\s+and\s+|&|,/)[0].trim();
+    return first.length >= 3 && text.indexOf(first) >= 0;
+  }
+
+  function interestHasSharing(interest) {
+    return /(share|sharing|disseminat|publish|post)/i.test(clean(interest));
   }
 
   /* Category suggestion by record family, from keywords in the description.
@@ -185,25 +257,41 @@ var AtlasGateRequestBuilder = (function () {
       });
     });
     lines.push('');
-    var waiver = 'I request a waiver of fees under Sections 6(a) and 6(c) of the Act, ' +
-      '5 ILCS 140/6(a), 140/6(c), because disclosure of these records is in the public interest.';
-    if (clean(data.interest)) waiver += ' ' + sentence(data.interest);
+    /* The fee waiver showings, one clean statement each: the subject
+       concerns the body's operations; the records add something the public
+       does not have; the reader will share what they learn; and no
+       commercial or personal benefit. The reader's own public interest
+       sentences sit between the ask and the showings. The dissemination
+       sentence built from the share field is skipped when the reader's
+       own text already names that audience, and the dedupe pass on the
+       assembled letter catches any identical sentence that remains. */
+    var waiverParts = [];
+    waiverParts.push('I request a waiver of fees under Sections 6(a) and 6(c) of the Act, ' +
+      '5 ILCS 140/6(a), 140/6(c), because disclosure of these records is in the public interest.');
+    if (clean(data.interest)) waiverParts.push(sentence(data.interest));
+    waiverParts.push('These records concern the operations of ' + data.body + '.');
+    waiverParts.push('They will show the public something it does not already have.');
     if (clean(data.audience)) {
-      waiver += ' I intend to share what I learn with ' + clean(data.audience) + '.';
+      if (!interestAlreadyShares(data.interest, data.audience)) {
+        waiverParts.push('I intend to share what I learn with ' + clean(data.audience) + '.');
+      }
+    } else if (!interestHasSharing(data.interest)) {
+      waiverParts.push('I intend to share what I learn with the public.');
     }
-    waiver += ' This request is not made for a commercial purpose, and I will receive no ' +
-      'personal or commercial benefit from the records. If the waiver is denied in whole or in ' +
-      'part, please state the reasons in writing, itemize any fee claimed by category under ' +
-      'Section 6, and do not incur charges above $' + (clean(data.cap) || '25') +
-      ' without contacting me first at ' + data.contact + '.';
-    lines.push(waiver);
+    waiverParts.push('This request is not made for a commercial purpose, and I will receive ' +
+      'no personal or commercial benefit from the records.');
+    waiverParts.push('If the waiver is denied in whole or in part, please state the reasons ' +
+      'in writing, itemize any fee claimed by category under Section 6, and do not incur ' +
+      'charges above $' + (clean(data.cap) || '25') + ' without contacting me first at ' +
+      data.contact + '.');
+    lines.push(waiverParts.join(' '));
     lines.push('');
     var isEmail = /@/.test(data.contact);
-    lines.push('Please produce the records in electronic form, in the format in which they are ' +
-      'kept where they exist electronically, and send them to ' +
+    lines.push('Please send the records electronically, in the format in which they are ' +
+      'kept, to ' +
       (isEmail ? data.contact : 'the address above') +
-      '. If production in that format is not feasible, please produce the records in the format ' +
-      'in which they are maintained and tell me which format applies. Section 6(a) of the Act ' +
+      '. If you cannot produce them in that format, please produce them in the format you ' +
+      'keep them in and say what that format is. Section 6(a) of the Act ' +
       'provides for production in the format specified by the requester if feasible.');
     lines.push('');
     lines.push('If any record or part of a record is withheld, please identify the portion ' +
@@ -217,14 +305,15 @@ var AtlasGateRequestBuilder = (function () {
     lines.push('The Act requires a response within five business days after receipt of this ' +
       'request. 5 ILCS 140/3(d). If more time is needed, Section 3(e) requires written notice ' +
       'within that period stating the reason for the extension and the date by which a response ' +
-      'will be given.');
+      'will be given. If the body does not respond, extend, or deny within that time, the ' +
+      'request is treated as denied, and I may ask the Public Access Counselor to review it.');
     lines.push('');
     lines.push('Thank you for your attention to this request.');
     lines.push('');
     lines.push('Sincerely,');
     lines.push(data.name);
     lines.push(data.contact);
-    return lines.join('\n');
+    return dedupeLetter(lines.join('\n'));
   }
 
   /* Stage one entry point.
@@ -317,8 +406,8 @@ var AtlasGateRequestBuilder = (function () {
         '5 ILCS 140/9.5(b-5).',
       burdensome: 'I request review of a denial of my request as unduly burdensome, under ' +
         'Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).',
-      silence: 'I request review of the body\'s failure to respond to my request, which is a ' +
-        'denial I ask you to review under Section 9.5(a) of the Illinois Freedom of ' +
+      silence: 'The body never responded to my request. That failure is a denial, and I ' +
+        'request review of it under Section 9.5(a) of the Illinois Freedom of ' +
         'Information Act, 5 ILCS 140/9.5(a).',
       partial: 'I request review of a partial denial of a request for records, under ' +
         'Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).'
@@ -375,15 +464,18 @@ var AtlasGateRequestBuilder = (function () {
     }
     L.push('2. ' + step2);
     L.push('');
-    L.push('Issue 1');
-    L.push('');
-    L.push(issueText(data));
-    L.push('');
+    buildIssues(data).forEach(function (text, i) {
+      L.push('Issue ' + (i + 1));
+      L.push('');
+      L.push(text);
+      L.push('');
+    });
     L.push('Relief requested');
     L.push('');
     L.push('I ask the Counselor to find that the body violated the Act, to direct the body to ' +
       'produce the records subject only to lawful exemptions and lawful copying fees, and to ' +
-      'issue a binding opinion under Section 9.5(f).');
+      'issue a binding opinion under Section 9.5(f). I also preserve my right to seek ' +
+      'judicial review under Sections 11 and 11.5 of the Act.');
     L.push('');
     L.push('Respectfully submitted,');
     L.push('');
@@ -400,7 +492,71 @@ var AtlasGateRequestBuilder = (function () {
         formatDateLong(data.reqDate) + '. Exhibit 2, copy of the body\'s response dated ' +
         formatDateLong(data.eventDate) + '.');
     }
-    return L.join('\n');
+    return dedupeLetter(L.join('\n'));
+  }
+
+  /* Defect issues. The reader is asked, in plain words, what the body's
+     letter did and did not do. Every defect they report becomes its own
+     issue. Where the reader answers that they do not know, the letter
+     asserts nothing: it asks the Counselor to test the body's letter
+     against the requirement, in one sentence. Where the form was never
+     shown the question (the field is absent), no defect issue is added. */
+  function buildIssues(data) {
+    var issues = [issueText(data)];
+    if (data.what === 'denied') {
+      if (data.defExplain === 'cite') {
+        issues.push('The denial cited ' + (clean(data.exemption) || 'an exemption') +
+          ' and nothing more. It stated no facts showing why the exemption fits these ' +
+          'records. Section 9(a) requires a detailed factual basis, not a citation alone. ' +
+          'I ask the Counselor to find the denial defective on that ground as well.');
+      } else if (data.defExplain === 'unknown') {
+        issues.push('I do not know whether the denial stated a detailed factual basis ' +
+          'for the exemption it cited. I ask the Counselor to test the denial against ' +
+          'Section 9(a), which requires one.');
+      }
+      if (data.defNames === 'no') {
+        issues.push('The denial did not name the people who made the decision or give ' +
+          'their titles. Section 9(a) requires a denial to give the names and titles of ' +
+          'the persons responsible for the denial. I ask the Counselor to find the denial ' +
+          'defective for that omission.');
+      } else if (data.defNames === 'unknown') {
+        issues.push('I do not know whether the denial named the people responsible for ' +
+          'it and gave their titles. I ask the Counselor to test the denial against ' +
+          'Section 9(a), which requires their names and titles.');
+      }
+      if (data.defReview === 'no') {
+        issues.push('The denial did not tell me that I could ask the Public Access ' +
+          'Counselor to review it, and it did not give the Counselor\'s address. ' +
+          'Section 9(a) requires a denial to give that notice. I ask the Counselor to ' +
+          'find the denial defective for leaving it out.');
+      } else if (data.defReview === 'unknown') {
+        issues.push('I do not know whether the denial told me of my right to ask the ' +
+          'Public Access Counselor for review. I ask the Counselor to test the denial ' +
+          'against Section 9(a), which requires that notice.');
+      }
+    }
+    if (data.what === 'voluminous') {
+      if (data.defReasons36 === 'no') {
+        issues.push('The body\'s notice did not state the reasons for its determination. ' +
+          'Section 3.6(a) requires the notice to state them. I ask the Counselor to find ' +
+          'the notice defective on that ground.');
+      } else if (data.defReasons36 === 'unknown') {
+        issues.push('I do not know whether the body\'s notice stated its reasons for ' +
+          'the determination. I ask the Counselor to test the notice against ' +
+          'Section 3.6(a), which requires them.');
+      }
+      if (data.defReview36 === 'no') {
+        issues.push('The body\'s notice did not tell me that I could seek this review. ' +
+          'Section 3.6(a) requires the notice to state the right to seek review under ' +
+          'Section 9.5(b-5). I ask the Counselor to find the notice defective for ' +
+          'leaving that out.');
+      } else if (data.defReview36 === 'unknown') {
+        issues.push('I do not know whether the body\'s notice told me of my right to ' +
+          'seek this review. I ask the Counselor to test the notice against ' +
+          'Section 3.6(a), which requires it to state that right.');
+      }
+    }
+    return issues;
   }
 
   function issueText(data) {
@@ -420,10 +576,6 @@ var AtlasGateRequestBuilder = (function () {
         'give the specific reasons for the denial, including a detailed factual basis and a ' +
         'citation to the exemption relied on, and Section 7(2) requires the body to produce ' +
         'the nonexempt portions of a record with only the exempt material deleted.';
-      if (clean(data.exemption)) {
-        t += ' The denial cited ' + clean(data.exemption) +
-          ', but a citation alone is not the detailed factual basis Section 9(a) requires.';
-      }
       t += ' I ask the Counselor to review whether the body has carried its burden as to each ' +
         'withheld record, and to direct production of every portion the body cannot prove exempt.';
       return t;
@@ -502,7 +654,7 @@ var AtlasGateRequestBuilder = (function () {
       if (clean(data.cats)) {
         v += 'My request covered ' + clean(data.cats) + ' categories of records. ';
       }
-      v += 'I also note the Counselor\'s decided method in the neighboring unduly burdensome ' +
+      v += 'I also note how the Counselor has handled the neighboring unduly burdensome ' +
         'cases. In Binding Opinion 21-001 (2021), a body that denied a request as unduly ' +
         'burdensome without first conferring with the requester about narrowing acted ' +
         'improperly. Opinion 21-001 is not a voluminous case and I do not present it as one. ' +
@@ -515,8 +667,9 @@ var AtlasGateRequestBuilder = (function () {
     if (data.what === 'burdensome') {
       var b = 'In Binding Opinion 21-001 (2021), the Counselor held that a body may not deny a ' +
         'request as unduly burdensome under Section 3(g) without first conferring with the ' +
-        'requester in an effort to narrow the request. In Binding Opinion 23-007 (2023), an ' +
-        'unduly burdensome denial of a categorical request was held improper. ';
+        'requester in an effort to narrow the request. In Binding Opinion 23-007 (2023), ' +
+        'the Counselor held that an unduly burdensome denial of a categorical request was ' +
+        'improper. ';
       if (data.confer === 'no') {
         b += 'The body never offered to confer with me about narrowing this request. ';
       }
@@ -535,6 +688,49 @@ var AtlasGateRequestBuilder = (function () {
       'on it. Binding Opinion 14-007 (2014); Binding Opinion 15-011 (2015); Binding Opinion ' +
       '17-014 (2017), note 15, applying Section 3(d).';
     return s;
+  }
+
+  /* Denial scanner. Reads the text of a denial letter the reader pastes
+     or loads from a file on their own device, and reports what it finds.
+     It matches patterns only; it cannot judge meaning. The facts reading
+     is a looks like judgment from the text's length and cue words, and
+     the page presents it in those words. Nothing here asserts a defect:
+     the reader confirms or corrects every finding before any of it is
+     used in a letter. */
+  var MONTH_INDEX = { january: 0, february: 1, march: 2, april: 3, may: 4,
+    june: 5, july: 6, august: 7, september: 8, october: 9, november: 10,
+    december: 11 };
+
+  function analyzeDenial(text) {
+    var t = String(text || '');
+    var out = { exemption: null, reviewNotice: false, counselorAddress: false,
+      dateISO: null, dateText: null, facts: 'unknown', words: 0 };
+    var m = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z0-9]+)\s*\)/i.exec(t) ||
+      /140\s*\/\s*7\s*\(\s*1\s*\)\s*\(\s*([a-z0-9]+)\s*\)/i.exec(t);
+    if (m) out.exemption = 'Section 7(1)(' + m[1].toLowerCase() + ')';
+    out.reviewNotice = /public access counselor/i.test(t);
+    out.counselorAddress = /500\s*S\.?\s*(?:2nd|Second)\s*(?:Street|St\.)/i.test(t) ||
+      /62701/.test(t) || /public\.access@ilag\.gov/i.test(t);
+    var dm = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/.exec(t);
+    if (dm && MONTH_INDEX[dm[1].toLowerCase()] !== undefined) {
+      var mon = MONTH_INDEX[dm[1].toLowerCase()];
+      out.dateISO = dm[3] + '-' + pad2(mon + 1) + '-' + pad2(+dm[2]);
+      out.dateText = dm[0];
+    } else {
+      var nm = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(t);
+      if (nm) {
+        out.dateISO = nm[3] + '-' + pad2(+nm[1]) + '-' + pad2(+nm[2]);
+        out.dateText = nm[0];
+      }
+    }
+    var words = t.split(/\s+/).filter(function (w) { return w; }).length;
+    out.words = words;
+    var cues = (t.match(/contain|because|would reveal|specifically|prohibited|disclosure|consist|relates to|pertains/gi) || []).length;
+    if (out.exemption) {
+      if (words < 90 && cues === 0) out.facts = 'cite';
+      else if (cues >= 2) out.facts = 'facts';
+    }
+    return out;
   }
 
   function citationsFor(data) {
@@ -576,6 +772,7 @@ var AtlasGateRequestBuilder = (function () {
   var api = {
     buildStageOne: buildStageOne,
     buildStageTwo: buildStageTwo,
+    analyzeDenial: analyzeDenial,
     groupItems: groupItems,
     planBatches: planBatches,
     suggestCategory: suggestCategory,
@@ -608,6 +805,33 @@ var AtlasGateRequestBuilder = (function () {
   if (!RB) return;
 
   function $(id) { return document.getElementById(id); }
+
+  /* Anonymous use counting, through the site's own visit log. The beacon
+     carries only the event kind and the random visitor number the visit
+     logger already keeps in this browser. It never carries any text,
+     name, date, or answer from the tool. */
+  function rbVid() {
+    try {
+      var v = window.localStorage.getItem('ag_vid');
+      if (v) return v;
+    } catch (e) {}
+    try {
+      var parts = document.cookie ? document.cookie.split(';') : [];
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].split('=');
+        if (kv[0] && kv[0].trim() === 'ag_vid' && kv[1]) return kv.slice(1).join('=').trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+  function rbBeacon(kind) {
+    try {
+      if (typeof navigator === 'undefined' || !navigator.sendBeacon) return;
+      navigator.sendBeacon('/api/log', JSON.stringify({
+        p: '/the-law.html', ev: 'build', d: kind, v: rbVid()
+      }));
+    } catch (e) {}
+  }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -740,6 +964,18 @@ var AtlasGateRequestBuilder = (function () {
       $('rb1-output').value = text;
       $('rb1-mirror').textContent = text;
       $('rb1-note').textContent = note || '';
+      renderMirror1();
+    }
+
+    /* When the reader leaves the public interest box empty, the letter
+       still builds and still asks for the waiver, but the note says
+       plainly what is missing and how to fix it. */
+    function gapNote() {
+      if (($('rb1-interest').value || '').replace(/\s/g, '')) return '';
+      return ' One thing is missing: you left the public interest box empty, so the letter ' +
+        'asks for the fee waiver without a sentence in your own words saying why these ' +
+        'records matter. It is stronger with one. Add a sentence or two and build again ' +
+        'if you can.';
     }
 
     var pendingItems = null;
@@ -757,7 +993,11 @@ var AtlasGateRequestBuilder = (function () {
           !data.body.replace(/\s/g, '') || !items.length) {
         currentLetters1 = [];
         showStageOne('', 'The letter needs your name, a reply email or address, the public body, ' +
-          'and at least one record item.');
+          'and at least one record item. The first empty one is highlighted above.');
+        if (!data.name.replace(/\s/g, '')) $('rb1-name').focus();
+        else if (!data.contact.replace(/\s/g, '')) $('rb1-contact').focus();
+        else if (!data.body.replace(/\s/g, '')) $('rb1-body').focus();
+        else if (rows.length) rows[0].desc.focus();
         return;
       }
       var plan = RB.buildStageOne(data, { release: 'all' });
@@ -766,7 +1006,9 @@ var AtlasGateRequestBuilder = (function () {
         currentLetters1 = plan.letters;
         showStageOne(plan.letters.join('\n'), 'Your letter is ready. Copy it or print it, and ' +
           'send it to the body\'s FOIA officer yourself. Keep a copy of what you send and the ' +
-          'date you sent it.');
+          'date you sent it.' + gapNote());
+        rbBeacon('foia-build');
+        $('rb1-next').style.display = 'block';
         return;
       }
       pendingItems = items;
@@ -820,7 +1062,9 @@ var AtlasGateRequestBuilder = (function () {
         var res = RB.buildStageOne(data, { release: 'first' });
         currentLetters1 = res.letters;
         showStageOne(res.letters[0], res.heldNote + ' The letter above covers the first five ' +
-          'categories only.');
+          'categories only.' + gapNote());
+        rbBeacon('foia-build');
+        $('rb1-next').style.display = 'block';
         return;
       }
       var boxes = ($('rb1-keep')._boxes || []);
@@ -842,7 +1086,9 @@ var AtlasGateRequestBuilder = (function () {
       currentLetters1 = res2.letters;
       showStageOne(res2.letters.join('\n'), 'Not in this letter: ' + dropped.join('; ') +
         '. You can request those later. Remember that the count in Section 2(h) combines ' +
-        'requests to the same body inside 20 business days.');
+        'requests to the same body inside 20 business days.' + gapNote());
+      rbBeacon('foia-build');
+      $('rb1-next').style.display = 'block';
     });
 
     /* ---------- shared output buttons ---------- */
@@ -893,8 +1139,10 @@ var AtlasGateRequestBuilder = (function () {
         $('rb1-note').textContent = 'Build the letter first, then download it.';
         return;
       }
+      rbBeacon('download');
       currentLetters1.forEach(function (text, i) {
-        downloadFile('foia-request-' + (i + 1) + '.txt', text, 'rb1-note');
+        downloadFile('foia-request-' + (i + 1) + '.txt',
+          sigTextFor(text, sigState1, 'Sincerely,'), 'rb1-note');
       });
     });
     $('rb2-download').addEventListener('click', function () {
@@ -902,7 +1150,9 @@ var AtlasGateRequestBuilder = (function () {
         $('rb2-note').textContent = 'Build the letter first, then download it.';
         return;
       }
-      downloadFile('pac-request-for-review.txt', currentLetter2, 'rb2-note');
+      rbBeacon('download');
+      downloadFile('pac-request-for-review.txt',
+        sigTextFor(currentLetter2, sigState2, 'Respectfully submitted,'), 'rb2-note');
     });
 
     /* ---------- Stage two ---------- */
@@ -927,6 +1177,7 @@ var AtlasGateRequestBuilder = (function () {
       var k = labelKind.value;
       $('rb2-use-wrap').style.display = k === 'commercial' ? 'block' : 'none';
       $('rb2-cats-wrap').style.display = k === 'voluminous' ? 'block' : 'none';
+      $('rb2-def36-wrap').style.display = k === 'voluminous' ? 'block' : 'none';
       $('rb2-confer-wrap').style.display = k === 'burdensome' ? 'block' : 'none';
     }
     whatSel.addEventListener('change', syncStageTwoBlocks);
@@ -934,6 +1185,7 @@ var AtlasGateRequestBuilder = (function () {
     syncStageTwoBlocks();
 
     $('rb2-build').addEventListener('click', function () {
+      carryOver();
       var w = whatSel.value;
       var internal = w === 'label' ? labelKind.value : w;
       var data = {
@@ -947,6 +1199,11 @@ var AtlasGateRequestBuilder = (function () {
         eventDate: $('rb2-eventdate').value || '',
         deniedSub: $('rb2-denied-sub').value,
         exemption: $('rb2-exempt').value || '',
+        defExplain: $('rb2-def-explain').value,
+        defNames: $('rb2-def-names').value,
+        defReview: $('rb2-def-review').value,
+        defReasons36: $('rb2-def-reasons').value,
+        defReview36: $('rb2-def-review36').value,
         feeAmt: $('rb2-fee-amt').value || '',
         feeSub: $('rb2-fee-sub').value,
         useFor: $('rb2-use').value || '',
@@ -955,6 +1212,17 @@ var AtlasGateRequestBuilder = (function () {
         extUsed: $('rb2-ext').checked,
         extDate: $('rb2-extdate').value || ''
       };
+      var ov = intakeData();
+      if (internal === 'denied') {
+        if (ov.exemption !== null) data.exemption = ov.exemption;
+        if (ov.defExplain) data.defExplain = ov.defExplain;
+        if (ov.defNames) data.defNames = ov.defNames;
+        if (ov.defReview) data.defReview = ov.defReview;
+      }
+      if (internal === 'voluminous') {
+        if (ov.defReasons36) data.defReasons36 = ov.defReasons36;
+        if (ov.defReview36) data.defReview36 = ov.defReview36;
+      }
       var missing = !data.name.replace(/\s/g, '') || !data.contact.replace(/\s/g, '') ||
         !data.body.replace(/\s/g, '') || !data.reqDate || !data.records.replace(/\s/g, '') ||
         (internal !== 'silence' && !data.eventDate);
@@ -964,8 +1232,14 @@ var AtlasGateRequestBuilder = (function () {
         $('rb2-mirror').textContent = '';
         $('rb2-note').textContent = 'The letter needs your name, a reply contact, the public ' +
           'body, the date you sent your request, a short description of the records, and the ' +
-          'date of what happened.';
+          'date of what happened. The first empty one is highlighted above.';
         $('rb2-warn').style.display = 'none';
+        if (!data.name.replace(/\s/g, '')) $('rb2-name').focus();
+        else if (!data.contact.replace(/\s/g, '')) $('rb2-contact').focus();
+        else if (!data.body.replace(/\s/g, '')) $('rb2-body').focus();
+        else if (!data.reqDate) $('rb2-reqdate').focus();
+        else if (!data.records.replace(/\s/g, '')) $('rb2-records').focus();
+        else $('rb2-eventdate').focus();
         return;
       }
       var res = RB.buildStageTwo(data);
@@ -978,9 +1252,364 @@ var AtlasGateRequestBuilder = (function () {
       }
       $('rb2-output').value = res.letter;
       $('rb2-mirror').textContent = res.letter;
+      renderMirror2();
       $('rb2-note').textContent = 'Your Request for Review is ready. Print it or copy it, sign ' +
         'it (a typed name counts when you file by email), and send it with copies of your ' +
         'request and of everything the body sent back, as listed at the end of the letter.';
+      rbBeacon('pac-build');
+      var clockLi = $('rb2-next-clock');
+      if (res.warning) {
+        clockLi.textContent = 'Your 60 days may already be gone. Send it today, and keep ' +
+          'your proof of sending.';
+      } else if (res.daysSince !== null && res.daysSince > 45) {
+        clockLi.textContent = 'You have used ' + res.daysSince + ' of your 60 days. Do not ' +
+          'sit on this.';
+      } else {
+        clockLi.textContent = 'You are inside your 60 days. Keep a copy of everything ' +
+          'you send.';
+      }
+      $('rb2-next').style.display = 'block';
+      $('rb2-checkwrap').style.display = 'block';
+    });
+
+    /* ---------- Carry over between the stages ---------- */
+    function carryOver() {
+      var pairs = [['rb1-name', 'rb2-name'], ['rb1-contact', 'rb2-contact'],
+        ['rb1-body', 'rb2-body']];
+      pairs.forEach(function (pr) {
+        if (!$(pr[1]).value && $(pr[0]).value) $(pr[1]).value = $(pr[0]).value;
+      });
+    }
+
+    /* ---------- Denial intake: paste, text file, PDF, or photo ---------- */
+    var lastFindings = null;
+    var findingSels = {};
+
+    function findingRow(label, options) {
+      var wrap = el('div', 'rbfind');
+      wrap.appendChild(el('p', null, label));
+      var sel = el('select', 'rb-find-sel');
+      var blank = el('option', null, 'Check one');
+      blank.value = '';
+      sel.appendChild(blank);
+      options.forEach(function (o) {
+        var opt = el('option', null, o[1]);
+        opt.value = o[0];
+        sel.appendChild(opt);
+      });
+      wrap.appendChild(sel);
+      $('rb2-findings').appendChild(wrap);
+      return sel;
+    }
+
+    function renderFindings(f) {
+      lastFindings = f;
+      findingSels = {};
+      var box = $('rb2-findings');
+      box.textContent = '';
+      box.appendChild(el('p', null, 'Here is what the tool found. Check each one. ' +
+        'Nothing it found is used until you say it is right.'));
+      if (f.exemption) {
+        findingSels.exemption = findingRow('Exemption: it found this one: ' +
+          f.exemption + '.', [['use', 'That is right, use it'],
+          ['none', 'No, no exemption was cited'],
+          ['other', 'It cited a different one (I will use the box below)']]);
+      } else {
+        findingSels.exemption = findingRow('Exemption: it did not find one cited.',
+          [['none', 'That is right, none was cited'],
+          ['other', 'It did cite one (I will use the box below)']]);
+      }
+      findingSels.notice = findingRow('Review notice: ' + (f.reviewNotice ?
+        'it found the words Public Access Counselor in the letter.' :
+        'it did not find any word about asking the Public Access Counselor to review it.'),
+        [['right', 'That is right'], ['flip', 'That is wrong, it is the other way']]);
+      findingSels.address = findingRow('The Counselor\'s address: ' + (f.counselorAddress ?
+        'it found the Counselor\'s address in the letter.' :
+        'it did not find the Counselor\'s address in the letter.'),
+        [['right', 'That is right'], ['flip', 'That is wrong, it is the other way']]);
+      if (f.dateISO) {
+        findingSels.date = findingRow('Date: it found ' + f.dateText +
+          '. That looks like the date of the denial.',
+          [['use', 'Use this date'], ['no', 'That is not the denial date']]);
+        $('rb2-eventdate').value = f.dateISO;
+      } else {
+        box.appendChild(el('p', null, 'Date: it did not find a date in the letter. ' +
+          'Put the date of the denial in the date box below.'));
+      }
+      var factsLine = f.facts === 'cite' ?
+        'Facts: it looks like the denial only cites the section, with no facts behind it.' :
+        (f.facts === 'facts' ?
+          'Facts: it looks like the denial states facts behind the exemption.' :
+          'Facts: the tool cannot tell whether the denial states facts behind the exemption.');
+      findingSels.facts = findingRow(factsLine,
+        [['right', 'That is right'], ['cite', 'It only cites the section'],
+        ['facts', 'It states facts']]);
+      Object.keys(findingSels).forEach(function (k) {
+        findingSels[k].addEventListener('change', refreshSettled);
+      });
+      refreshSettled();
+    }
+
+    function confirmedValue(key, foundVal) {
+      var sel = findingSels[key];
+      if (!sel || !sel.value) return null;
+      if (sel.value === 'right') return foundVal;
+      if (sel.value === 'flip') return !foundVal;
+      return null;
+    }
+
+    function intakeData() {
+      var ov = { exemption: null, defExplain: null, defNames: null, defReview: null,
+        defReasons36: null, defReview36: null };
+      if (!lastFindings) return ov;
+      var ex = findingSels.exemption;
+      if (ex && ex.value === 'use') ov.exemption = lastFindings.exemption;
+      if (ex && ex.value === 'none') ov.exemption = '';
+      var factsSel = findingSels.facts;
+      if (factsSel && factsSel.value) {
+        if (factsSel.value === 'right') {
+          ov.defExplain = lastFindings.facts === 'unknown' ? 'unknown' : lastFindings.facts;
+        } else {
+          ov.defExplain = factsSel.value;
+        }
+      }
+      var notice = confirmedValue('notice', lastFindings.reviewNotice);
+      var addr = confirmedValue('address', lastFindings.counselorAddress);
+      if (notice === false || addr === false) ov.defReview = 'no';
+      else if (notice === true && addr === true) ov.defReview = 'yes';
+      return ov;
+    }
+
+    function refreshSettled() {
+      if (!lastFindings) return;
+      var ex = findingSels.exemption;
+      if (ex && ex.value) $('rb2-q-exempt').style.display = 'none';
+      var factsSel = findingSels.facts;
+      if (factsSel && factsSel.value) $('rb2-q-explain').style.display = 'none';
+      var notice = confirmedValue('notice', lastFindings.reviewNotice);
+      var addr = confirmedValue('address', lastFindings.counselorAddress);
+      if (notice !== null && addr !== null) $('rb2-q-review').style.display = 'none';
+      var dateSel = findingSels.date;
+      if (dateSel && dateSel.value === 'use') {
+        $('rb2-eventdate-wrap').style.display = 'none';
+      }
+      var settled = ex && ex.value && factsSel && factsSel.value &&
+        notice !== null && addr !== null && (!dateSel || dateSel.value === 'use');
+      $('rb2-settled-note').textContent = settled ?
+        'The denial gave the tool everything it settles. Fill in anything above that ' +
+        'is still empty, then press Build the Request for Review.' : '';
+    }
+
+    $('rb2-read').addEventListener('click', function () {
+      var text = $('rb2-paste').value || '';
+      if (!text.replace(/\s/g, '')) {
+        $('rb2-read-note').textContent = 'Paste your denial letter in the box first, ' +
+          'or pick the file.';
+        $('rb2-paste').focus();
+        return;
+      }
+      carryOver();
+      whatSel.value = 'denied';
+      syncStageTwoBlocks();
+      renderFindings(RB.analyzeDenial(text));
+      rbBeacon('denial-read');
+      $('rb2-read-note').textContent = 'Check each finding below. Change anything ' +
+        'that is wrong.';
+    });
+
+    var pdfJsLoading = null;
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+    }
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (!pdfJsLoading) {
+        pdfJsLoading = loadScript('assets/vendor/pdf.min.js').then(function () {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdf.worker.min.js';
+          return window.pdfjsLib;
+        });
+      }
+      return pdfJsLoading;
+    }
+    function extractPdf(file) {
+      return loadPdfJs().then(function (lib) {
+        return file.arrayBuffer().then(function (buf) {
+          return lib.getDocument({ data: new Uint8Array(buf) }).promise;
+        }).then(function (doc) {
+          var pages = [];
+          var chain = Promise.resolve('');
+          var addPage = function (p) {
+            return function (acc) {
+              return doc.getPage(p).then(function (page) {
+                return page.getTextContent();
+              }).then(function (tc) {
+                return acc + tc.items.map(function (i) { return i.str; }).join('\n') + '\n';
+              });
+            };
+          };
+          for (var p = 1; p <= doc.numPages; p++) chain = chain.then(addPage(p));
+          return chain;
+        });
+      });
+    }
+    var tessLoading = null;
+    function extractImage(file) {
+      var start = function () {
+        return window.Tesseract.createWorker('eng', 1, {
+          workerPath: 'assets/vendor/worker.min.js',
+          corePath: 'assets/vendor/',
+          langPath: 'assets/vendor/',
+          cacheMethod: 'none',
+          logger: function () {}
+        }).then(function (worker) {
+          return worker.recognize(file).then(function (res) {
+            return worker.terminate().then(function () { return res.data.text; });
+          });
+        });
+      };
+      if (window.Tesseract) return start();
+      if (!tessLoading) tessLoading = loadScript('assets/vendor/tesseract.min.js');
+      return tessLoading.then(start);
+    }
+
+    $('rb2-docfile').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      var note = $('rb2-read-note');
+      var name = (file.name || '').toLowerCase();
+      var done = function (text) {
+        if (!text || !text.replace(/\s/g, '')) {
+          note.textContent = 'The tool could not read any words from that file. ' +
+            'Try pasting the letter instead.';
+          return;
+        }
+        $('rb2-paste').value = text;
+        note.textContent = 'The words it read are in the box. Read them over and fix ' +
+          'anything that is wrong, then press Read my denial.';
+      };
+      var fail = function () {
+        note.textContent = 'The tool could not read that file. Try pasting the ' +
+          'letter instead.';
+      };
+      if (/\.txt$/.test(name) || file.type === 'text/plain') {
+        var reader = new FileReader();
+        reader.onload = function () { done(String(reader.result || '')); };
+        reader.onerror = fail;
+        reader.readAsText(file);
+      } else if (/\.pdf$/.test(name) || file.type === 'application/pdf') {
+        note.textContent = 'Reading your PDF on this device...';
+        extractPdf(file).then(done, fail);
+      } else {
+        note.textContent = 'Reading your photo on this device. This can take a ' +
+          'little while...';
+        extractImage(file).then(done, fail);
+      }
+    });
+
+    /* ---------- Sign on screen (optional, both stages) ---------- */
+    var sigState1 = { drawn: false };
+    var sigState2 = { drawn: false };
+
+    function sigTextFor(letter, state, closing) {
+      var typed = state.typedEl && state.typedEl.value ?
+        state.typedEl.value.replace(/\s+/g, ' ').trim() : '';
+      var insert = '';
+      if (typed) insert = typed;
+      else if (state.drawn) {
+        insert = '(Signed on screen. My drawn signature appears on the printed copy.)';
+      }
+      if (!insert) return letter;
+      var at = letter.indexOf(closing + '\n');
+      if (at < 0) return letter;
+      var cut = at + closing.length + 1;
+      return letter.slice(0, cut) + insert + '\n' + letter.slice(cut);
+    }
+
+    function renderMirror(mirror, letter, state, closing) {
+      if (!mirror) return;
+      mirror.textContent = '';
+      if (!letter) return;
+      var at = letter.indexOf(closing + '\n');
+      if (at < 0 || (!state.drawn && !(state.typedEl && state.typedEl.value))) {
+        mirror.textContent = letter;
+        return;
+      }
+      var cut = at + closing.length + 1;
+      mirror.appendChild(document.createTextNode(letter.slice(0, cut)));
+      if (state.drawn && state.pad && state.pad.toDataURL) {
+        var img = document.createElement('img');
+        img.className = 'rbsigimg';
+        img.src = state.pad.toDataURL('image/png');
+        img.alt = 'Signature';
+        mirror.appendChild(img);
+        mirror.appendChild(document.createTextNode('\n'));
+      } else if (state.typedEl && state.typedEl.value) {
+        var span = document.createElement('span');
+        span.className = 'rbsigtyped';
+        span.textContent = state.typedEl.value;
+        mirror.appendChild(span);
+        mirror.appendChild(document.createTextNode('\n'));
+      }
+      mirror.appendChild(document.createTextNode(letter.slice(cut)));
+    }
+    function renderMirror1() {
+      renderMirror($('rb1-mirror'), currentLetters1.join('\n'), sigState1, 'Sincerely,');
+    }
+    function renderMirror2() {
+      renderMirror($('rb2-mirror'), currentLetter2, sigState2, 'Respectfully submitted,');
+    }
+
+    function wireSig(prefix, state, renderFn) {
+      var pad = $(prefix + '-sig-pad');
+      state.pad = pad;
+      state.typedEl = $(prefix + '-sig-type');
+      if (!pad) return;
+      var drawing = false;
+      var ctx = pad.getContext ? pad.getContext('2d') : null;
+      function pos(evt) {
+        var r = pad.getBoundingClientRect ? pad.getBoundingClientRect() : { left: 0, top: 0 };
+        var x = (evt.clientX || 0) - r.left;
+        var y = (evt.clientY || 0) - r.top;
+        return [x, y];
+      }
+      pad.addEventListener('pointerdown', function (evt) {
+        drawing = true;
+        var p = pos(evt);
+        if (ctx) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); }
+      });
+      pad.addEventListener('pointermove', function (evt) {
+        if (!drawing) return;
+        state.drawn = true;
+        var p = pos(evt);
+        if (ctx) { ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+        renderFn();
+      });
+      pad.addEventListener('pointerup', function () { drawing = false; });
+      state.typedEl.addEventListener('input', renderFn);
+      $(prefix + '-sig-clear').addEventListener('click', function () {
+        state.drawn = false;
+        if (ctx && pad.width) ctx.clearRect(0, 0, pad.width, pad.height);
+        state.typedEl.value = '';
+        renderFn();
+      });
+    }
+    wireSig('rb1', sigState1, renderMirror1);
+    wireSig('rb2', sigState2, renderMirror2);
+
+    /* ---------- Filing checklist print ---------- */
+    $('rb2-check-print').addEventListener('click', function () {
+      var wrap = $('rb2-checkwrap');
+      wrap.className += ' rb-print-area';
+      if (typeof window !== 'undefined' && window.print) window.print();
+      setTimeout(function () {
+        wrap.className = wrap.className.replace(' rb-print-area', '');
+      }, 500);
     });
   });
 })();

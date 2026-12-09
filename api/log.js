@@ -8,8 +8,12 @@
  * "click" (a link was followed, detail is the link target, prefixed
  * here with its kind: "record" for a record file, "page" for another
  * page on this site, "outside" for any other site), "scroll" (the
- * reader passed a depth mark, detail is the percent), and "leave"
- * (the reader left, detail is the seconds spent on the page).
+ * reader passed a depth mark, detail is the percent), "leave"
+ * (the reader left, detail is the seconds spent on the page), and
+ * "build" (an anonymous use count from the request builder on the
+ * Law page; detail is one of a fixed list of kinds: "foia-build",
+ * "pac-build", "download", "denial-read"; anything else is dropped
+ * silently, and no letter text or tool input is ever carried).
  *
  * Beacons also carry the reader's persistent anonymous visitor ID
  * in "v" (a random string the client script keeps in the reader's
@@ -76,7 +80,8 @@ const MAX_PAGE = 300;
 const MAX_DETAIL = 500;
 const MAX_VID = 64;
 const MAX_TAG = 200;
-const EVENT_TYPES = new Set(["view", "click", "scroll", "leave"]);
+const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build"]);
+const BUILD_KINDS = new Set(["foia-build", "pac-build", "download", "denial-read"]);
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
 const ORG_LOOKUP_BASE = "https://ipapi.co/";
 const ORG_LOOKUP_TIMEOUT_MS = 800;
@@ -189,6 +194,9 @@ function detailFor(ev, raw) {
   }
   if (ev === "click") {
     return text ? clickKind(text) + " " + text : "";
+  }
+  if (ev === "build") {
+    return BUILD_KINDS.has(text) ? text : "";
   }
   return "";
 }
@@ -305,6 +313,10 @@ async function handler(req, res) {
     const payload = await payloadFromRequest(req);
     const page = payload.p.slice(0, MAX_PAGE) || "/";
     const ev = EVENT_TYPES.has(payload.ev) ? payload.ev : "view";
+    // Builder counts with an unlisted kind are dropped silently.
+    if (ev === "build" && !BUILD_KINDS.has(String(payload.d || "").slice(0, MAX_DETAIL))) {
+      return res.status(204).end();
+    }
     const forwarded = req.headers["x-forwarded-for"] || "";
     const ip = String(forwarded).split(",")[0].trim();
     const userAgent = req.headers["user-agent"] || "";

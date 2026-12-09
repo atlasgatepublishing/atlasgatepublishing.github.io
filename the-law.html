@@ -54,6 +54,17 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 .rbwarn p { margin: 0 0 8px; }
 .rbout { width: 100%; box-sizing: border-box; min-height: 320px; font-family: "Source Serif 4", Georgia, serif; font-size: 16px; padding: 10px 12px; border: 1px solid #c9d4e0; border-radius: 8px; }
 .rbmirror { display: none; }
+.rbintake { border: 2px solid #0d2438; border-radius: 10px; padding: 12px 16px 16px; margin: 0 0 14px; background: #f7fafc; }
+.rbintake h4 { font-family: Archivo, Arial, Helvetica, sans-serif; color: #0d2438; font-size: 19px; margin: 2px 0 6px; }
+.rbfind { border-top: 1px solid #c9d4e0; padding: 8px 0 2px; }
+.rbfind p { margin: 0 0 4px; font-size: 16px; }
+ul.rbnext { margin: 10px 0 4px; padding-left: 20px; }
+ul.rbnext li { margin-bottom: 5px; }
+.rbsig { margin: 12px 0 0; }
+.rbsig canvas { border: 1px solid #c9d4e0; border-radius: 8px; background: #ffffff; max-width: 100%; touch-action: none; }
+.rbsigimg { max-width: 220px; max-height: 80px; display: block; }
+.rbsigtyped { font-style: italic; font-size: 16pt; }
+#rb2-checkwrap h4 { font-family: Archivo, Arial, Helvetica, sans-serif; color: #0d2438; margin: 14px 0 4px; }
 .rbnote { font-size: 15px; }
 @media print {
   body * { visibility: hidden; }
@@ -216,10 +227,11 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 
 <h2 class="section" id="request-builder">Build your own request, and your own appeal</h2>
 <p>Everything above this section explains the law. This section puts it to work. The builder below writes two things: a request letter under the Act that you can send to any Illinois public body, and, if the body denies you, overcharges you, labels your request, or never answers, a Request for Review to the Public Access Counselor.</p>
-<p>Read this first. This is general information from a news outlet. It is not legal advice, and Atlas Gate Publishing is not a law firm. The letters are built entirely in your browser, on this page. Nothing you type into this tool is sent to us, sent anywhere else, or stored. When your letter is ready, you copy it or print it, and you send it yourself, under your own name, with your own signature. We never see it, and we never review or edit a reader's letter. The tool works the same way for every reader.</p>
+<p>Read this first. This is general information from a news outlet. It is not legal advice, and Atlas Gate Publishing is not a law firm. The letters are built entirely in your browser, on this page. Nothing you type into this tool is sent to us, sent anywhere else, or stored. When your letter is ready, you copy it or print it, and you send it yourself, under your own name, with your own signature. To be plain about the signing: the letter is yours, and you sign it yourself. Atlas Gate Publishing does not sign it, and does not send it for you. We never see it, and we never review or edit a reader's letter. The tool works the same way for every reader.</p>
 <p>The letter is made on your own device. Download it or print it. We never see it, and it is never emailed.</p>
+<p>We count how many letters get built and downloaded, and how many denial letters get read, the same anonymous counting the rest of this site uses, a random visitor number and nothing else. We never see the letters, or anything typed into them.</p>
 <p>One limit to know about. Parts of this page describe protections that belong to news media, including the definitions in Sections 2(f), 2(c-10), and 2(h) of the Act. The builder does not put those claims in your letter, because a letter may only claim what is true of the person who signs it. Your letter stands on the rights every requester has, which are most of them.</p>
-<p>There is also another route. A requester may sue in circuit court under Section 11 of the Act instead of asking the Counselor to review, or after. Court is the place where having a lawyer of your own may be worth the cost. This builder does not write court filings.</p>
+<p>There is another route. A requester may sue in circuit court under Section 11 of the Act instead of asking the Counselor to review, or after. Court is the place where having a lawyer of your own may be worth the cost. This builder does not write court filings.</p>
 
 <h3>Stage one: the request letter</h3>
 <p>Tell the builder what you want. Ask for records, not answers: a body has to hand over records, and a question it can answer with words produces no paper. Put one kind of record in each item, give a date range for each item, and name the office or person who keeps the record if you know it. You do not need the body's exact title for a record. If it is kept under a different name, the letter already says to treat your description as a request for the record that holds the information.</p>
@@ -241,6 +253,7 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <input type="text" id="rb1-audience" placeholder="Example: my neighbors and our neighborhood association">
 <label for="rb1-cap">Fee cap: the body must contact me before charges pass this many dollars</label>
 <input type="number" id="rb1-cap" value="25" min="0">
+<p class="rbhelp">If your fee waiver is turned down, the body must stop and contact you before any charge passes this amount. Twenty five dollars is a common setting; you can change it.</p>
 <div id="rb1-items"></div>
 <datalist id="rb-catlist">
 <option value="Contracts and agreements"></option>
@@ -276,15 +289,44 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <button type="button" id="rb1-copy">Copy the letter</button>
 <button type="button" id="rb1-print">Print the letter</button>
 <button type="button" id="rb1-download">Download the letter</button>
+<ul class="rbnext" id="rb1-next" style="display:none">
+<li>Sign it yourself. The letter is yours; Atlas Gate Publishing does not sign it and does not send it for you. You can sign on paper after printing, sign on screen below, or type your name where you sign.</li>
+<li>Send it to the body's FOIA officer, by email if the body publishes an address for requests.</li>
+<li>Keep your own copy, and the date you sent it.</li>
+<li>Expect an answer within five business days. If the body needs more time, it must tell you in writing. Silence past the deadline is a denial, and stage two below can appeal it.</li>
+</ul>
+<div class="rbsig">
+<p class="rbhelp">Sign on screen, if you want to. It is optional; the letter is complete without it. Draw with your finger or mouse, or type your name as your signature.</p>
+<canvas id="rb1-sig-pad" width="320" height="110"></canvas>
+<label for="rb1-sig-type">Or type your name as your signature</label>
+<input type="text" id="rb1-sig-type">
+<button type="button" id="rb1-sig-clear">Clear the signature</button>
+<p class="rbhelp">Your signature stays on your device, like everything else here.</p>
+</div>
 </div>
 </div>
 <p>Send the finished letter to the body's FOIA officer, by email if the body publishes an address for requests, and keep a copy of exactly what you sent, with the date. The body owes you a response within five business days. If it needs more time, it must tell you in writing, inside that period, why and by what date it will answer. Silence past the deadline is a denial, and that is what stage two is for.</p>
 
 <h3>Stage two: the Request for Review</h3>
+<p>Short on time? Go straight to the box below. It can read your denial letter and build the appeal from what the body actually said.</p>
 <p>If the body denied your request, charged you a fee the Act does not allow, put a label on your request, or never answered at all, you can ask the Public Access Counselor to review it. The Counselor is in the Attorney General's office. Review is free, and you do not need a lawyer.</p>
-<p>One clock controls everything here: a Request for Review must be filed within 60 calendar days of the denial, or of the day the response time ran out if the body never answered. Nothing pauses that clock. The builder counts it from the dates you enter and warns you on this page if the window may have closed. For a label, commercial or voluminous, do not spend the window arguing with the body. The guide posture, and the one this builder follows, is to go straight to the review.</p>
+<p>One clock controls everything here: a Request for Review must be filed within 60 calendar days of the denial, or of the day the response time ran out if the body never answered. Nothing pauses that clock. The builder counts it from the dates you enter and warns you on this page if the window may have closed. For a label, commercial or voluminous, do not spend the window arguing with the body. Our practice, and the one this builder follows, is to skip the argument and go straight to the review.</p>
 <p>Where a binding opinion from the Counselor matches your facts, the builder cites it by number. Where no decided opinion matches, the letter cites none and runs on the statute. It will not stretch an opinion to fit.</p>
 <div class="reqbox">
+<div class="rbintake" id="rb2-intake">
+<h4>Have your denial letter? Start here.</h4>
+<p>The tool can read it and build your appeal from what the agency actually said. Paste the letter in the box, or pick the letter as a file if it is a PDF.</p>
+<p class="rbhelp">Your document is read on your own device only. It is never sent to us and never stored. Check the words it read, and fix anything wrong before you build.</p>
+<label for="rb2-paste">Paste your denial letter here</label>
+<textarea id="rb2-paste" rows="6" placeholder="Paste the whole denial letter here"></textarea>
+<label for="rb2-docfile">Or pick the denial letter as a file</label>
+<input type="file" id="rb2-docfile" accept=".pdf,.txt">
+<p class="rbhelp">If the letter is in your email, this works too: open it, select all, copy, and paste it in the box. If all you have is paper, type the letter into the box.</p>
+<button type="button" id="rb2-read">Read my denial</button>
+<p class="rbnote" id="rb2-read-note"></p>
+<div id="rb2-findings"></div>
+<p class="rbnote" id="rb2-settled-note"></p>
+</div>
 <label for="rb2-name">Your name</label>
 <input type="text" id="rb2-name" autocomplete="name">
 <label for="rb2-contact">Your reply email, or your postal address</label>
@@ -295,6 +337,7 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <input type="date" id="rb2-reqdate">
 <label for="rb2-records">What records did you ask for? A short description</label>
 <input type="text" id="rb2-records" placeholder="Example: the village's water tower inspection reports for 2024 and 2025">
+<p class="rbhelp">A few words is enough, the way you would describe them to a neighbor.</p>
 <label for="rb2-what">What happened?</label>
 <select id="rb2-what">
 <option value="denied">The body denied my request</option>
@@ -303,14 +346,42 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <option value="silence">The body never answered at all</option>
 <option value="partial">The body sent some records and withheld the rest, with no written denial</option>
 </select>
+<p class="rbhelp">Pick what the body did. If it never answered at all, pick that one: silence counts as a denial, and you can appeal it.</p>
 <div id="rb2-denied-block">
 <label for="rb2-denied-sub">How did the body deny it?</label>
 <select id="rb2-denied-sub">
 <option value="exemption">It cited an exemption under Section 7</option>
 <option value="purpose">It gave no exemption, or it denied me because of my purpose in asking</option>
 </select>
+<p class="rbhelp">An exemption is the part of the law the body says lets it keep a record secret. The body has to name one and explain the facts behind it. A letter that only names a section has not explained anything.</p>
+<div id="rb2-q-exempt">
 <label for="rb2-exempt">The exemption the body cited, if it named one (optional)</label>
 <input type="text" id="rb2-exempt" placeholder="Example: Section 7(1)(c)">
+</div>
+<div id="rb2-q-explain">
+<label for="rb2-def-explain">Did the denial explain the facts behind the exemption, or did it just cite a section?</label>
+<select id="rb2-def-explain">
+<option value="unknown">I do not know</option>
+<option value="facts">It explained the facts</option>
+<option value="cite">It just cited a section</option>
+</select>
+</div>
+<div id="rb2-q-names">
+<label for="rb2-def-names">Did the denial name the people who made the decision, and give their titles?</label>
+<select id="rb2-def-names">
+<option value="unknown">I do not know</option>
+<option value="yes">Yes, it named them</option>
+<option value="no">No, it named no one</option>
+</select>
+</div>
+<div id="rb2-q-review">
+<label for="rb2-def-review">Did the denial tell you that you could ask the Public Access Counselor to review it, and give the Counselor's address?</label>
+<select id="rb2-def-review">
+<option value="unknown">I do not know</option>
+<option value="yes">Yes, it did</option>
+<option value="no">No, it did not</option>
+</select>
+</div>
 </div>
 <div id="rb2-fee-block">
 <label for="rb2-fee-amt">The amount the body wants to charge, in dollars</label>
@@ -339,6 +410,20 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <label for="rb2-cats">How many categories of records did your request cover, if you know? (optional)</label>
 <input type="number" id="rb2-cats" min="1">
 </div>
+<div id="rb2-def36-wrap">
+<label for="rb2-def-reasons">Did the body's notice list its reasons for calling your request voluminous?</label>
+<select id="rb2-def-reasons">
+<option value="unknown">I do not know</option>
+<option value="yes">Yes, it listed them</option>
+<option value="no">No, it did not</option>
+</select>
+<label for="rb2-def-review36">Did the notice tell you that you could ask the Public Access Counselor to review the determination?</label>
+<select id="rb2-def-review36">
+<option value="unknown">I do not know</option>
+<option value="yes">Yes, it did</option>
+<option value="no">No, it did not</option>
+</select>
+</div>
 <div id="rb2-confer-wrap">
 <label for="rb2-confer">Did the body offer to talk with you about narrowing the request?</label>
 <select id="rb2-confer">
@@ -356,6 +441,7 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <label for="rb2-eventdate"><span id="rb2-eventdate-label">Date of the denial</span></label>
 <input type="date" id="rb2-eventdate">
 </div>
+<p><strong>Before you build, have your copies ready.</strong> A Request for Review must attach two things: a copy of your request exactly as you sent it, and a copy of the body's denial or other answer. If the body never answered, there is no second copy, and the letter states that in its place. Reviews are turned away when the copies are missing, so find both before you file.</p>
 <button type="button" id="rb2-build">Build the Request for Review</button>
 <div class="rbwarn" id="rb2-warn">
 <p><strong>Warning about the deadline.</strong></p>
@@ -368,6 +454,33 @@ table.clocks th { background: #0d2438; color: #ffffff; font-family: Archivo, Ari
 <button type="button" id="rb2-copy">Copy the letter</button>
 <button type="button" id="rb2-print">Print the letter</button>
 <button type="button" id="rb2-download">Download the letter</button>
+<ul class="rbnext" id="rb2-next" style="display:none">
+<li>Sign it yourself. The letter is yours; Atlas Gate Publishing does not sign it and does not send it for you. You can sign on paper after printing, sign on screen below, or type your name where you sign.</li>
+<li>Attach the copies listed in the checklist below: your request, and the body's answer if it sent one.</li>
+<li>Send it to the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.</li>
+<li id="rb2-next-clock"></li>
+</ul>
+<div class="rbsig">
+<p class="rbhelp">Sign on screen, if you want to. It is optional; the letter is complete without it. Draw with your finger or mouse, or type your name as your signature.</p>
+<canvas id="rb2-sig-pad" width="320" height="110"></canvas>
+<label for="rb2-sig-type">Or type your name as your signature</label>
+<input type="text" id="rb2-sig-type">
+<button type="button" id="rb2-sig-clear">Clear the signature</button>
+<p class="rbhelp">Your signature stays on your device, like everything else here.</p>
+</div>
+<div id="rb2-checkwrap" style="display:none">
+<h4>Your filing checklist</h4>
+<p class="rbhelp">Tick each one as you put it in the envelope or the email. A review sent without the copies below is often turned away unread, so this part matters.</p>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck1"> The signed Request for Review: the letter above, signed by you.</label>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck2"> A copy of your request, exactly as you sent it.</label>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck3"> A copy of the body's denial or other answer. If no answer ever came, you have nothing to attach; the letter says so.</label>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck4"> Any other letters from the body, including any letter saying it needed more time.</label>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck5"> The dates, written down: the day you sent your request, and the day of the denial or the day the answer was due. They show you are inside your 60 days.</label>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck6"> Send it to: Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.</label>
+<label class="rbkeep"><input type="checkbox" id="rb2-ck7"> Keep a copy of everything you send, for yourself.</label>
+<p>What happens next: the Counselor writes to the body and sends it your letter. The body answers. Then the Counselor decides, and can issue a binding opinion.</p>
+<button type="button" id="rb2-check-print">Print the checklist</button>
+</div>
 </div>
 </div>
 <p>To file, send the finished letter, signed, with a copy of your request as you sent it and a copy of everything the body sent back, to the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov. If the body never answered, the letter says so in place of the missing response. Send complete copies: if you file by email, send the full emails, headers and all, not pasted text. A typed name at the end of the letter counts as a signature. Keep your own copies of everything. The Counselor's hotline is 1-877-299-FOIA (3642).</p>
