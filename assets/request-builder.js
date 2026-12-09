@@ -828,7 +828,7 @@ var AtlasGateRequestBuilder = (function () {
     try {
       if (typeof navigator === 'undefined' || !navigator.sendBeacon) return;
       navigator.sendBeacon('/api/log', JSON.stringify({
-        p: '/the-law.html', ev: 'build', d: kind, v: rbVid()
+        p: '/your-right-to-know.html', ev: 'build', d: kind, v: rbVid()
       }));
     } catch (e) {}
   }
