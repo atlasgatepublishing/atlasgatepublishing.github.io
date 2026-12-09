@@ -70,6 +70,18 @@
 @media (max-width:900px){.sport-index{columns:2}}
 @media (max-width:560px){.sport-index{columns:1}}
 .region-head{margin:30px 0 2px;color:#0d2438}
+.pro-note{color:#cfe2f2;font-size:.92rem;margin:0 6px 2px}
+.pro-league{margin:0 6px 14px}
+.pro-league:last-child{margin-bottom:8px}
+.pro-league h3{color:#fbd341;font-size:1.02rem;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 4px;padding-bottom:5px;border-bottom:1px solid rgba(27,149,229,.35)}
+.pro-game{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#e8f3fb;font-size:.95rem;line-height:1.4}
+.pro-game:last-child{border-bottom:0}
+.pro-match{flex:1 1 220px}
+.pro-score{font-weight:700;color:#fff;white-space:nowrap}
+.pro-status{color:#9fc3e8;white-space:nowrap;font-size:.88rem}
+.pro-status.live{color:#ff8585;font-weight:700}
+.pro-next{color:#9fc3e8;font-size:.86rem;margin:8px 0 2px;letter-spacing:.04em}
+.pro-msg{color:#cfe2f2;font-size:.92rem;margin:6px 0}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sports: Atlas Gate Publishing">
@@ -121,6 +133,17 @@
   <h2>Springfield and Taylorville Area <span>Scoreboard</span></h2>
   <div class="scorestream-widget-container" data-ss_widget_type="vertScoreboard" style="height:600px;" data-user-widget-id="71470"></div><script async="async" type="text/javascript" src="https://scorestream.com/apiJsCdn/widgets/embed.js"></script>
   <p class="sports-note">Scores are reported by fans, parents, and schools through <a href="https://scorestream.com">ScoreStream</a> and carried here as a reader service, the way newspapers have always carried the score wire. Atlas Gate Publishing does not report these scores itself. At a game? You can put your school's score on this board from the free ScoreStream app.</p>
+</section>
+
+<section class="board" id="pro-scores">
+  <h2>Pro <span>Scores</span></h2>
+  <p class="pro-note">Scores for the NBA, NFL, MLB, NHL, MLS, and WNBA, carried from the ESPN score wire as a reader service. These scores update on their own while this page is open.</p>
+  <div class="pro-league"><h3>NBA</h3><div class="pro-games" id="pro-nba"><p class="pro-msg">Loading scores...</p></div></div>
+  <div class="pro-league"><h3>NFL</h3><div class="pro-games" id="pro-nfl"><p class="pro-msg">Loading scores...</p></div></div>
+  <div class="pro-league"><h3>MLB</h3><div class="pro-games" id="pro-mlb"><p class="pro-msg">Loading scores...</p></div></div>
+  <div class="pro-league"><h3>NHL</h3><div class="pro-games" id="pro-nhl"><p class="pro-msg">Loading scores...</p></div></div>
+  <div class="pro-league"><h3>MLS</h3><div class="pro-games" id="pro-mls"><p class="pro-msg">Loading scores...</p></div></div>
+  <div class="pro-league"><h3>WNBA</h3><div class="pro-games" id="pro-wnba"><p class="pro-msg">Loading scores...</p></div></div>
 </section>
 
 <h2 class="section">Featured: Springfield and Taylorville Area High School Sports</h2>
@@ -381,5 +404,6 @@
 <script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/visit-log.js"></script>
 <script src="assets/ask-widget.js"></script>
+<script src="assets/pro-scores.js"></script>
 </body>
 </html>
