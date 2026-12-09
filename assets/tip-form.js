@@ -1,20 +1,26 @@
 /*
- * Tips drop box form for Atlas Gate Publishing.
+ * Documents drop box form for Atlas Gate Publishing.
  *
  * Sends the tips.html form to /api/tip as JSON without reloading
- * the page: the message, the optional contact line, and the
- * optional attached file read as base64. Shows plain sending,
- * success, and failure states in the status line next to the send
- * button. A failure always says the submission was not saved and
- * gives the outlet email address as the fallback. Any error in
- * this script leaves the plain form in place; nothing here can
- * break the page.
+ * the page: the attached file read as base64 (required, the box
+ * takes documents only), the optional note saying what the
+ * document is, and the optional sender details (first name,
+ * last name, address, phone, email, every one optional). Shows plain
+ * sending, success, and failure states in the status line next
+ * to the send button. A failure always says the submission was
+ * not saved and gives the outlet email address as the fallback.
+ * Any error in this script leaves the plain form in place;
+ * nothing here can break the page.
  */
 (function () {
   var form = document.getElementById("tip-form");
   if (!form) return;
   var messageBox = document.getElementById("tip-message");
-  var contactBox = document.getElementById("tip-contact");
+  var firstNameBox = document.getElementById("tip-first-name");
+  var lastNameBox = document.getElementById("tip-last-name");
+  var addressBox = document.getElementById("tip-address");
+  var phoneBox = document.getElementById("tip-phone");
+  var emailBox = document.getElementById("tip-email");
   var fileBox = document.getElementById("tip-file");
   var btn = document.getElementById("tip-btn");
   var status = document.getElementById("tip-status");
@@ -61,13 +67,14 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var message = messageBox.value.trim();
-    if (!message) {
-      status.textContent = "Write your tip or message first.";
-      messageBox.focus();
+    var file = fileBox.files && fileBox.files.length ? fileBox.files[0] : null;
+    if (!file) {
+      status.textContent =
+        "Attach the document or record you are sending first. If you have a tip but no document, email it to contact@atlasgatepublishing.com instead.";
+      fileBox.focus();
       return;
     }
-    var file = fileBox.files && fileBox.files.length ? fileBox.files[0] : null;
-    if (file && file.size > MAX_FILE_BYTES) {
+    if (file.size > MAX_FILE_BYTES) {
       fail(
         "That file is over 3 MB. Please attach a smaller file, or email it to contact@atlasgatepublishing.com."
       );
@@ -77,7 +84,16 @@
     btn.disabled = true;
     status.textContent = "Sending...";
 
-    var payload = { message: message, contact: contactBox.value.trim() };
+    var payload = {
+      message: message,
+      sender: {
+        firstName: firstNameBox.value.trim(),
+        lastName: lastNameBox.value.trim(),
+        address: addressBox.value.trim(),
+        phone: phoneBox.value.trim(),
+        email: emailBox.value.trim(),
+      },
+    };
 
     function send() {
       fetch("/api/tip", {
@@ -112,17 +128,13 @@
         });
     }
 
-    if (file) {
-      readFile(file)
-        .then(function (data) {
-          payload.file = { name: file.name, data: data };
-          send();
-        })
-        .catch(function () {
-          fail(FAIL_TEXT);
-        });
-    } else {
-      send();
-    }
+    readFile(file)
+      .then(function (data) {
+        payload.file = { name: file.name, data: data };
+        send();
+      })
+      .catch(function () {
+        fail(FAIL_TEXT);
+      });
   });
 })();

@@ -1,29 +1,41 @@
 /*
- * Tips drop box: Vercel serverless function.
+ * Documents drop box: Vercel serverless function behind the
+ * tips page.
  *
- * Receives submissions from the form on tips.html, sent by
- * assets/tip-form.js as JSON: a "message" (required), a "contact"
- * (optional, only a way to reach the sender if they want a reply),
- * and an optional "file" holding the attachment's "name" and its
- * contents base64 encoded in "data".
+ * The box is documents only. Receives submissions from the form
+ * on tips.html, sent by assets/tip-form.js as JSON: a "file"
+ * (required) holding the document's "name" and its contents
+ * base64 encoded in "data", a "message" (optional, a short note
+ * saying what the document is), and a "sender" object holding
+ * the sender's first name, last name, address, phone number,
+ * and email address. Every sender field is optional and none is
+ * ever required; they are there only so the outlet can reach
+ * the sender if the sender wants that. A tip with no document
+ * does not belong here; the page sends those to email.
  *
- * Validation: the message is required and capped at 20000
- * characters; the contact is capped at 300 characters; a file is
- * optional, capped at 3 MB once decoded, and its name must end in
- * one of the allowed types (pdf, png, jpg, jpeg, gif, txt, doc,
- * docx, zip). Files with a known signature (pdf, png, jpg, gif,
- * zip and docx, doc) must also match that signature, so a renamed
- * file of some other kind is refused. Anything that fails
- * validation is answered with a clear error and nothing is stored.
+ * Validation: a file is required, capped at 3 MB once decoded,
+ * and its name must end in one of the allowed types (pdf, png,
+ * jpg, jpeg, gif, txt, doc, docx, zip). Files with a known
+ * signature (pdf, png, jpg, gif, zip and docx, doc) must also
+ * match that signature, so a renamed file of some other kind is
+ * refused. The note is capped at 2000 characters. Sender fields
+ * are checked for length only, never for presence: first and
+ * last name 100 characters, address 300, phone number 50,
+ * email address 200. Anything that fails validation is
+ * answered with a clear error and nothing is stored.
  *
  * Where the data goes: each submission becomes one JSON line
- * (timestamp, message, contact, and, when a file was attached, the
- * file name and the path the file was stored at) appended to a
+ * (timestamp, the sender's note, whatever sender details were
+ * provided, the file name, and the path the file was stored
+ * at) appended to a
  * daily file at tips/YYYY-MM-DD.jsonl (UTC date) in a PRIVATE
- * GitHub repository named "atlasgate-visit-log", owned by
- * "atlasgatepublishing", the same repository the visit log uses.
- * The repository can be changed with the LOG_GH_REPO environment
- * variable (format "owner/repo"). An attached file is stored at
+ * GitHub repository named "atlasgate-tips", owned by
+ * "atlasgatepublishing". That repository holds tips only. Tips
+ * originally shared the visit log repository; they were moved to
+ * their own repository by Terry's decision on December 8, 2026.
+ * The repository is fixed in the code below and is never taken
+ * from an environment variable, so a configuration mistake cannot
+ * route a tip anywhere else. An attached file is stored at
  * tips/files/YYYY-MM-DD-<random suffix>.<ext> in the same
  * repository, written through the Git Data API (blobs and trees),
  * because the Contents API refuses files over 1 MB and an
@@ -32,12 +44,13 @@
  * to get its sha, then write back the old content plus the new
  * line.
  *
- * The GitHub token comes from the LOG_GH_TOKEN environment
- * variable, set in the Vercel project settings, the same token the
- * visit log uses. It is a fine grained personal access token with
- * Contents read and write permission on that one private
- * repository only. Without the token the function answers 503 and
- * stores nothing.
+ * The GitHub token comes from the TIP_GH_TOKEN environment
+ * variable, set in the Vercel project settings. It is a fine
+ * grained personal access token with Contents read and write
+ * permission on the tips repository only, separate from the visit
+ * log token. This function never uses the visit log token and
+ * never falls back to the visit log repository. Without the token
+ * the function answers 503 and stores nothing.
  *
  * Only submissions whose Origin or Referer host is
  * atlasgatepublishing.com or www.atlasgatepublishing.com are
@@ -61,13 +74,19 @@
 const crypto = require("crypto");
 
 const API_BASE = "https://api.github.com/repos/";
-const DEFAULT_REPO = "atlasgatepublishing/atlasgate-visit-log";
+const REPO = "atlasgatepublishing/atlasgate-tips";
 const ALLOWED_HOSTS = new Set([
   "atlasgatepublishing.com",
   "www.atlasgatepublishing.com",
 ]);
-const MAX_MESSAGE = 20000;
-const MAX_CONTACT = 300;
+const MAX_NOTE = 2000;
+const SENDER_FIELDS = [
+  ["firstName", 100, "first name"],
+  ["lastName", 100, "last name"],
+  ["address", 300, "address"],
+  ["phone", 50, "phone number"],
+  ["email", 200, "email address"],
+];
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const MAX_BODY_CHARS = 7000000;
 const MAX_FILE_NAME = 120;
@@ -305,7 +324,7 @@ async function writeBlobFile(token, repo, path, buffer) {
 }
 
 async function handler(req, res) {
-  const token = process.env.LOG_GH_TOKEN;
+  const token = process.env.TIP_GH_TOKEN;
   if (!token) {
     return res
       .status(503)
@@ -330,37 +349,47 @@ async function handler(req, res) {
   }
 
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
-  if (!message) {
-    return res.status(400).json({ error: "Write your tip or message first." });
-  }
-  if (message.length > MAX_MESSAGE) {
+  if (message.length > MAX_NOTE) {
     return res.status(400).json({
-      error: "That message is too long. Please keep it under 20000 characters.",
+      error: "That note is too long. Please keep it under 2000 characters.",
     });
   }
-  const contact = typeof payload.contact === "string" ? payload.contact.trim() : "";
-  if (contact.length > MAX_CONTACT) {
-    return res.status(400).json({
-      error: "That contact line is too long. Please keep it under 300 characters.",
-    });
+  const sender = {};
+  const rawSender =
+    payload.sender && typeof payload.sender === "object" ? payload.sender : {};
+  for (const field of SENDER_FIELDS) {
+    const key = field[0];
+    const cap = field[1];
+    const label = field[2];
+    const value = typeof rawSender[key] === "string" ? rawSender[key].trim() : "";
+    if (value.length > cap) {
+      return res.status(400).json({
+        error:
+          "That " + label + " is too long. Please keep it under " + cap + " characters.",
+      });
+    }
+    if (value) sender[key] = value;
   }
 
-  let fileInfo = null;
-  if (payload.file !== undefined && payload.file !== null) {
-    fileInfo = decodeFile(payload.file);
-    if (fileInfo.error) {
-      return res.status(400).json({ error: fileInfo.error });
-    }
+  if (payload.file === undefined || payload.file === null) {
+    return res.status(400).json({
+      error:
+        "Attach the document or record you are sending first. If you have a tip but no document, email it to contact@atlasgatepublishing.com instead.",
+    });
+  }
+  const fileInfo = decodeFile(payload.file);
+  if (fileInfo.error) {
+    return res.status(400).json({ error: fileInfo.error });
   }
 
   const now = new Date();
   const day = now.toISOString().slice(0, 10);
-  const repo = process.env.LOG_GH_REPO || DEFAULT_REPO;
+  const repo = REPO;
 
   const entry = {
     ts: now.toISOString(),
     message: message,
-    contact: contact,
+    sender: sender,
   };
 
   try {
