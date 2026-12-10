@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"rewrites":[{"destination":"/api/ask","source":"/.netlify/functions/ask"}]}
+{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"redirects":[{"destination":"/privacy.html","permanent":true,"source":"/privacy"},{"destination":"/story-2026-12-02-taylorville-foia.html","permanent":true,"source":"/story-2026-12-02-taylorville-foia"},{"destination":"/","permanent":true,"source":"/index.html"}],"rewrites":[{"destination":"/api/ask","source":"/.netlify/functions/ask"}]}
