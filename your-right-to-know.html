@@ -245,8 +245,24 @@ ul.rbnext li { margin-bottom: 5px; }
 <input type="text" id="rb2-name" autocomplete="name">
 <label for="rb2-contact">Your reply email, or your postal address</label>
 <input type="text" id="rb2-contact">
+<label for="rb2-reqtype">Which best describes you?</label>
+<select id="rb2-reqtype">
+<option value="individual">An individual member of the public</option>
+<option value="newsmedia">News media: I publish news</option>
+<option value="nonprofit">A non-profit, scientific, or academic organization</option>
+<option value="other">Something else</option>
+</select>
+<p class="rbhelp">This matters more than it looks. The Act gives news media and non-profit, scientific, and academic requesters protections the labels cannot override, and the letter states your status where the law gives it weight.</p>
+<div id="rb2-purpose-wrap" style="display:none">
+<label for="rb2-purpose">What will you do with the records? (optional, in your own words)</label>
+<textarea id="rb2-purpose" rows="2" placeholder="Example: report on how the village maintains its water towers"></textarea>
+<p class="rbhelp">For news media and non-profit requesters, the Act protects requests made to report the news, or for research and education. Stating the purpose here puts it in the letter, in the statute's own terms.</p>
+</div>
 <label for="rb2-body">The public body</label>
 <input type="text" id="rb2-body">
+<label for="rb2-officer">The body's FOIA officer, if you know the name (optional)</label>
+<input type="text" id="rb2-officer" placeholder="Example: Abby Hamelin, FOIA Officer">
+<p class="rbhelp">The officer's name usually signs the body's letters. Naming the officer in your letter is part of holding the body to what Section 9 requires of a denial.</p>
 <label for="rb2-reqdate">The date you sent your request</label>
 <input type="date" id="rb2-reqdate">
 <label for="rb2-records">What records did you ask for? A short description</label>
@@ -258,7 +274,8 @@ ul.rbnext li { margin-bottom: 5px; }
 <option value="fee">The body charged a fee I believe the Act does not allow</option>
 <option value="label">The body put a label on my request</option>
 <option value="silence">The body never answered at all</option>
-<option value="partial">The body sent some records and withheld the rest, with no written denial</option>
+<option value="partial">The body sent some records and withheld or redacted the rest</option>
+<option value="extended">The body extended its deadline past what the Act allows</option>
 </select>
 <p class="rbhelp">Pick what the body did. If it never answered at all, pick that one: silence counts as a denial, and you can appeal it.</p>
 <div id="rb2-denied-block">
@@ -279,6 +296,11 @@ ul.rbnext li { margin-bottom: 5px; }
 <option value="facts">It explained the facts</option>
 <option value="cite">It just cited a section</option>
 </select>
+</div>
+<div id="rb2-q-admin">
+<label for="rb2-admin">Were any of the records you asked for the body's own administrative records, such as a retention schedule, a log, or an index, rather than investigative records? List them here (optional)</label>
+<input type="text" id="rb2-admin" placeholder="Example: the records retention schedule and the case file index">
+<p class="rbhelp">Agencies sometimes withhold their own housekeeping records under exemptions written for investigations. If part of your request was administrative, naming it here gives the letter a separate issue on it.</p>
 </div>
 <div id="rb2-q-names">
 <label for="rb2-def-names">Did the denial name the people who made the decision, and give their titles?</label>
@@ -315,6 +337,7 @@ ul.rbnext li { margin-bottom: 5px; }
 <option value="commercial">Commercial purpose</option>
 <option value="voluminous">Voluminous request</option>
 <option value="burdensome">Unduly burdensome</option>
+<option value="recurrent">Recurrent requester</option>
 </select>
 <div id="rb2-use-wrap">
 <label for="rb2-use">What will you use the records for? Say it plainly, in your own words</label>
@@ -338,6 +361,15 @@ ul.rbnext li { margin-bottom: 5px; }
 <option value="no">No, it did not</option>
 </select>
 </div>
+<div id="rb2-recurrent-wrap">
+<label for="rb2-def-count">Did the body's notice say which threshold you met, or give a count of your requests?</label>
+<select id="rb2-def-count">
+<option value="unknown">I do not know</option>
+<option value="yes">Yes, it said which and gave a count</option>
+<option value="no">No, it named no threshold and gave no count</option>
+</select>
+<p class="rbhelp">A recurrent requester designation lives or dies on a count: 50 requests in 12 months, 15 in 30 days, or 7 in 7 days, and requests by news media and non-profit, scientific, and academic organizations for news, opinion, research, or education purposes are not counted at all. Section 3.2(b) also requires the notice to state the reasons for the designation.</p>
+</div>
 <div id="rb2-confer-wrap">
 <label for="rb2-confer">Did the body offer to talk with you about narrowing the request?</label>
 <select id="rb2-confer">
@@ -345,6 +377,24 @@ ul.rbnext li { margin-bottom: 5px; }
 <option value="yes">Yes, it offered</option>
 </select>
 </div>
+</div>
+<div id="rb2-partial-block">
+<label for="rb2-redacted">What was blacked out or withheld? (optional)</label>
+<input type="text" id="rb2-redacted" placeholder="Example: the requester name column of the log">
+<label for="rb2-redexempt">The exemption the body cited for the redactions, if it named one (optional)</label>
+<input type="text" id="rb2-redexempt" placeholder="Example: Section 7(1)(b)">
+<p class="rbhelp">Every redaction needs its own exemption and its own factual basis under Section 9(a). If the body blacked out names under Section 7(1)(b), the letter answers with the definition of private information in Section 2(c-5), which is a list of unique identifiers, and a name is not on it.</p>
+</div>
+<div id="rb2-extended-block">
+<label for="rb2-extpromised">The date the extension promised a response by</label>
+<input type="date" id="rb2-extpromised">
+<label for="rb2-extreason">What did the extension notice say?</label>
+<select id="rb2-extreason">
+<option value="listed">It gave one of the reasons Section 3(e) lists</option>
+<option value="none">It gave no reason at all</option>
+<option value="second">It was a second or later extension</option>
+</select>
+<p class="rbhelp">Section 3(e) allows one extension of not more than five additional business days, on written notice inside the first five days, stating a reason the section lists and the date the response will come. Anything longer takes your written agreement under Section 3(f).</p>
 </div>
 <div id="rb2-silence-block">
 <label><input type="checkbox" id="rb2-ext"> The body sent a written extension notice</label>
@@ -354,6 +404,11 @@ ul.rbnext li { margin-bottom: 5px; }
 <div id="rb2-eventdate-wrap">
 <label for="rb2-eventdate"><span id="rb2-eventdate-label">Date of the denial</span></label>
 <input type="date" id="rb2-eventdate">
+</div>
+<div id="rb2-more-wrap">
+<p class="rbhelp">Did you send this body more than one request, and get different answers? Add each other request here, with its own answer, and the letter will take each one up on its own facts instead of merging them. One body answering one request three different ways on the same day is exactly the case this is for.</p>
+<div id="rb2-extra-list"></div>
+<button type="button" id="rb2-addreq">Add another request</button>
 </div>
 <p><strong>Before you build, have your copies ready.</strong> A Request for Review must attach two things: a copy of your request exactly as you sent it, and a copy of the body's denial or other answer. If the body never answered, there is no second copy, and the letter states that in its place. Reviews are turned away when the copies are missing, so find both before you file.</p>
 <button type="button" id="rb2-build">Build the Request for Review</button>
@@ -1004,6 +1059,7 @@ ul.rbnext li { margin-bottom: 5px; }
 <script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/visit-log.js"></script>
 <script src="assets/ask-widget.js"></script>
+<script src="assets/pac-decisions.js"></script>
 <script src="assets/request-builder.js"></script>
 </body>
 </html>

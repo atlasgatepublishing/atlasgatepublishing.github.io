@@ -15,6 +15,30 @@ var AtlasGateRequestBuilder = (function () {
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
+  /* The PAC decisions library ships in this repository as its own data
+     file, assets/pac-decisions.js, loaded before this script. The builder
+     reads it at run time and slots the decisions that match the reader's
+     answers into the letter as citations with their holdings. If the
+     library is absent, the builder still works on the statute alone. */
+  var DECISIONS = [];
+  try {
+    if (typeof AtlasGatePacDecisions !== 'undefined' && AtlasGatePacDecisions) {
+      DECISIONS = AtlasGatePacDecisions;
+    }
+  } catch (e) { DECISIONS = []; }
+
+  function decisionById(id) {
+    for (var i = 0; i < DECISIONS.length; i++) {
+      if (DECISIONS[i].id === id) return DECISIONS[i];
+    }
+    return null;
+  }
+
+  function decisionSentence(id) {
+    var d = decisionById(id);
+    return d ? d.letterText : '';
+  }
+
   function parseDate(s) {
     if (!s) return null;
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s).slice(0, 10));
@@ -362,38 +386,40 @@ var AtlasGateRequestBuilder = (function () {
       'that denial.';
   }
 
-  function operativeDate(data) {
-    if (data.what === 'silence') {
-      if (data.extUsed && data.extDate) return data.extDate;
-      return addBusinessDays(data.reqDate, 5);
+  function operativeFor(r) {
+    if (r.what === 'silence') {
+      if (r.extUsed && r.extDate) return r.extDate;
+      return addBusinessDays(r.reqDate, 5);
     }
-    return data.eventDate;
+    return r.eventDate;
   }
 
-  function stageTwoLetter(data, citations) {
-    var L = [];
-    L.push(formatDateLong(data.today));
-    L.push('');
-    L.push('Public Access Counselor');
-    L.push('Office of the Illinois Attorney General');
-    L.push('500 S. 2nd Street');
-    L.push('Springfield, Illinois 62701');
-    L.push('');
-    var whatLine = {
-      denied: 'denial dated ' + formatDateLong(data.eventDate),
-      fee: 'fee notice dated ' + formatDateLong(data.eventDate),
-      commercial: 'commercial purpose determination dated ' + formatDateLong(data.eventDate),
-      voluminous: 'voluminous request determination dated ' + formatDateLong(data.eventDate),
-      burdensome: 'unduly burdensome denial dated ' + formatDateLong(data.eventDate),
+  function operativeDate(data) {
+    var ops = reqList(data).map(operativeFor).filter(function (x) { return !!x; }).sort();
+    return ops.length ? ops[ops.length - 1] : data.eventDate;
+  }
+
+  function reqList(data) {
+    if (data.requests && data.requests.length) return data.requests;
+    return [data];
+  }
+
+  function whatLineFor(r) {
+    return {
+      denied: 'denial dated ' + formatDateLong(r.eventDate),
+      fee: 'fee notice dated ' + formatDateLong(r.eventDate),
+      commercial: 'commercial purpose determination dated ' + formatDateLong(r.eventDate),
+      voluminous: 'voluminous request determination dated ' + formatDateLong(r.eventDate),
+      burdensome: 'unduly burdensome denial dated ' + formatDateLong(r.eventDate),
+      recurrent: 'recurrent requester designation dated ' + formatDateLong(r.eventDate),
+      extended: 'extension notice dated ' + formatDateLong(r.eventDate),
       silence: 'failure to respond',
-      partial: 'partial production dated ' + formatDateLong(data.eventDate)
-    }[data.what];
-    L.push('Re: Request for Review, ' + data.name + ' v. ' + data.body +
-      '; request dated ' + formatDateLong(data.reqDate) + '; ' + whatLine);
-    L.push('');
-    L.push('Dear Public Access Counselor:');
-    L.push('');
-    var door = {
+      partial: 'partial production dated ' + formatDateLong(r.eventDate)
+    }[r.what];
+  }
+
+  function doorFor(r) {
+    return {
       denied: 'I request review of a denial of a request for records, under Section 9.5(a) of ' +
         'the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).',
       fee: 'I request review of a fee charged on a request for records, under Section 9.5(a) of ' +
@@ -406,65 +432,371 @@ var AtlasGateRequestBuilder = (function () {
         '5 ILCS 140/9.5(b-5).',
       burdensome: 'I request review of a denial of my request as unduly burdensome, under ' +
         'Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).',
+      recurrent: 'I request review of the body\'s designation of me as a recurrent requester, ' +
+        'under Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).',
+      extended: 'I request review of the body\'s extension of its time to respond to my ' +
+        'request, under Section 9.5(a) of the Illinois Freedom of Information Act, ' +
+        '5 ILCS 140/9.5(a).',
       silence: 'The body never responded to my request. That failure is a denial, and I ' +
         'request review of it under Section 9.5(a) of the Illinois Freedom of ' +
         'Information Act, 5 ILCS 140/9.5(a).',
       partial: 'I request review of a partial denial of a request for records, under ' +
         'Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).'
-    }[data.what];
+    }[r.what];
+  }
+
+  function requesterText(data, requests) {
+    var t;
+    if (data.requesterType === 'newsmedia') {
+      t = 'I am a member of the news media as defined in Section 2(f) of the Act, ' +
+        '5 ILCS 140/2(f). I publish news at regular intervals, and I sought these records ' +
+        'to access and disseminate information concerning news and current or passing events';
+      t += clean(data.purpose) ? (': ' + clean(data.purpose)) : '';
+      t += '.';
+    } else if (data.requesterType === 'nonprofit') {
+      t = 'I write for a non-profit, scientific, or academic organization, and I sought ' +
+        'these records for the purpose of academic, scientific, or public research or ' +
+        'education';
+      t += clean(data.purpose) ? (': ' + clean(data.purpose)) : '';
+      t += '.';
+    } else if (data.requesterType === 'other') {
+      t = 'I am a member of the public.';
+    } else {
+      t = 'I am a member of the public.';
+    }
+    requests.forEach(function (r) {
+      if (r.what === 'commercial' && clean(r.useFor)) {
+        t += ' As to the request the body called commercial: I sought the records to ' +
+          clean(r.useFor) + '. I do not seek them for sale, resale, or solicitation or ' +
+          'advertisement for sales or services, and I will receive no commercial benefit ' +
+          'from them.';
+      }
+      if (r.what === 'recurrent' && clean(r.useFor)) {
+        t += ' I sought the records to ' + clean(r.useFor) + '.';
+      }
+    });
+    return t;
+  }
+
+  function responseStep(r, data, exNo) {
+    var d = formatDateLong(r.eventDate);
+    var off = clean(data.officer);
+    var sign = '';
+    if (off && (r.what === 'denied' || r.what === 'partial')) {
+      sign = ' The letter was signed by ' + off + '.';
+    }
+    var ex = 'Exhibit ' + exNo;
+    switch (r.what) {
+      case 'denied':
+        return 'On ' + d + ' the body denied the request' +
+          (clean(r.exemption) ? ', citing ' + clean(r.exemption) : '') +
+          '. A copy of the denial is ' + ex + '.' + sign;
+      case 'fee':
+        return 'On ' + d + ' the body sent a fee notice in the amount of $' +
+          clean(r.feeAmt) + '. A copy of the fee notice is ' + ex + '.';
+      case 'commercial':
+        return 'On ' + d + ' the body notified me that my request was designated a request ' +
+          'for a commercial purpose. A copy of the notice is ' + ex + '.';
+      case 'voluminous':
+        return 'On ' + d + ' the body notified me that my request was designated a ' +
+          'voluminous request. A copy of the notice is ' + ex + '.';
+      case 'burdensome':
+        return 'On ' + d + ' the body denied my request as unduly burdensome under ' +
+          'Section 3(g). A copy of the denial is ' + ex + '.';
+      case 'recurrent':
+        return 'On ' + d + ' the body notified me that it was treating me as a recurrent ' +
+          'requester under Section 3.2, and that it would answer on the recurrent ' +
+          'requester clock instead of the ordinary clock. A copy of the notice is ' +
+          ex + '.' + sign;
+      case 'extended':
+        return 'On ' + d + ' the body sent an extension notice' +
+          (r.extPromised ? ' promising a response by ' + formatDateLong(r.extPromised) : '') +
+          '. A copy of the notice is ' + ex + '.' + sign;
+      case 'partial':
+        return 'On ' + d + ' the body produced some of the records' +
+          (clean(r.redactedWhat) ? ', with ' + clean(r.redactedWhat) + ' redacted' : '') +
+          (clean(r.redExempt) ? ', citing ' + clean(r.redExempt) + ' for the redactions' : '') +
+          '. A copy of the production and the body\'s letter is ' + ex + '.' + sign;
+      case 'silence':
+        if (r.extUsed && r.extDate) {
+          return 'The body sent an extension notice promising a response by ' +
+            formatDateLong(r.extDate) + '. That date has passed. The body has produced no ' +
+            'records, sent no further notice, and issued no denial.';
+        }
+        return 'The response time under Section 3(d) expired on ' +
+          formatDateLong(addBusinessDays(r.reqDate, 5)) +
+          '. The body produced no records, sent no extension notice under Section 3(e), and ' +
+          'issued no denial.';
+    }
+    return '';
+  }
+
+  function standardIssue() {
+    return 'The standard the Counselor applies is Section 1.2 of the Act, 5 ILCS 140/1.2. ' +
+      'All records of a public body are presumed open to inspection and copying, and the ' +
+      'body bears the burden of proving, by clear and convincing evidence, that a record ' +
+      'it withholds or redacts is exempt, and that each determination it made under the ' +
+      'Act was proper. I ask the Counselor to hold the body to that burden on every ' +
+      'record and every determination in this filing.';
+  }
+
+  function segIssue(r) {
+    var t = 'Segregability. Sections 7(1) and 7(2) require the body to produce the ' +
+      'nonexempt portions of a record and to delete only the exempt material; a record ' +
+      'is not withheld whole because part of it is exempt. ';
+    var s = decisionSentence('2022-PAC-69962');
+    if (s) t += s + ' ';
+    t += 'I ask the Counselor to direct the body to produce every portion of ' +
+      clean(r.records) + ' that it cannot prove exempt.';
+    return t;
+  }
+
+  function adminIssue(r) {
+    var t = 'Part of what I asked for is not investigative material at all: ' +
+      clean(r.adminRecords) + '. Those are records of the body\'s own administration: ' +
+      'the schedules, logs, and indexes by which the body keeps its own house. ';
+    if (/\(d\)/.test(clean(r.exemption))) {
+      var s5 = decisionSentence('21-005');
+      if (s5) t += s5 + ' ';
+    }
+    var s9 = decisionSentence('19-005');
+    if (s9) t += s9 + ' ';
+    t += 'I ask the Counselor to direct the body to produce ' + clean(r.adminRecords) +
+      ', or to prove, record by record, how the exemption it cited reaches them.';
+    return t;
+  }
+
+  function redactionIssue(r) {
+    var t = 'The redactions need their own justification. Section 9(a) requires the ' +
+      'body to identify the exemption relied on for each portion withheld and to state ' +
+      'a detailed factual basis for the claim. ';
+    if (!clean(r.redExempt)) {
+      t += 'The body cited no exemption for these redactions at all. ';
+    } else {
+      t += 'The body cited ' + clean(r.redExempt) + ' for them. ';
+      if (/7\s*\(\s*1\s*\)\s*\(\s*b\s*\)|private information/i.test(clean(r.redExempt))) {
+        t += 'Section 2(c-5) defines private information as a list of unique identifiers: ' +
+          'a Social Security number, a driver\'s license number, an employee ' +
+          'identification number, biometric identifiers, personal financial information, ' +
+          'passwords or other access codes, medical records, personal telephone numbers ' +
+          'and personal email addresses, and a home address or personal license plate. ';
+        if (/name/i.test(clean(r.redactedWhat))) {
+          t += 'What was redacted here is names, and a name is none of those things. ';
+          var s2 = decisionSentence('18-002');
+          if (s2) t += s2 + ' ';
+          var s7 = decisionSentence('21-007');
+          if (s7) t += s7 + ' ';
+        } else {
+          t += 'The material redacted here, ' + clean(r.redactedWhat) + ', is not within ' +
+            'that definition as described. ';
+        }
+      }
+    }
+    t += 'I ask the Counselor to test each redaction against the exemption cited for it ' +
+      'and to direct production of every redaction the exemption does not reach.';
+    return t;
+  }
+
+  function recurrentIssues(r, data) {
+    var out = [];
+    var t = 'Section 2(g) defines a recurrent requester by count: a person who, in the ' +
+      '12 months immediately before a request, submitted to the same public body at ' +
+      'least 50 requests for records, or at least 15 requests within a 30 day period, ' +
+      'or at least 7 requests within a 7 day period. The designation is a conclusion ' +
+      'about a count, and the count has to be true. ';
+    var s = decisionSentence('12-001');
+    if (s) t += s + ' ';
+    if (data.requesterType === 'newsmedia' || data.requesterType === 'nonprofit') {
+      t += 'There is a further defect in my case. Section 2(g) provides that requests ' +
+        'by news media and non-profit, scientific, or academic organizations are not ' +
+        'counted toward those thresholds when the principal purpose of the requests is ' +
+        '(1) to access and disseminate information concerning news and current or ' +
+        'passing events, (2) for articles of opinion or features of interest to the ' +
+        'public, or (3) for the purpose of academic, scientific, or public research or ' +
+        'education. My requests were made for those purposes, as the requester ' +
+        'statement above shows, so they are not counted toward the thresholds at all. ';
+    }
+    t += 'I ask the Counselor to set the designation aside and to direct the body to ' +
+      'respond to my request under the ordinary clock in Section 3(d).';
+    out.push(t);
+    if (r.defCount === 'no') {
+      out.push('The designation notice did not say which threshold in Section 2(g) I am ' +
+        'said to meet, and it gave no count of my requests, no date range, and no list. ' +
+        'Section 3.2(b) requires a body that treats a request as a recurrent requester ' +
+        'request to notify the requester that it is doing so and of the reasons. A ' +
+        'notice that names no threshold and gives no count states no reasons.');
+    }
+    return out;
+  }
+
+  function extendedIssue(r) {
+    var due = addBusinessDays(r.reqDate, 5);
+    var maxExt = addBusinessDays(r.reqDate, 10);
+    var t = 'Section 3(d) gave the body five business days to respond, which ran out on ' +
+      formatDateLong(due) + '. Section 3(e) allows one extension of not more than five ' +
+      'additional business days, and only on written notice given inside the first ' +
+      'period, stating a reason the section lists and the date the response will be ' +
+      'given. Section 3(f) allows more time than that only by the requester\'s written ' +
+      'agreement, and I gave none. ';
+    if (r.extPromised) {
+      t += 'The body\'s notice promised a response by ' + formatDateLong(r.extPromised);
+      if (r.extPromised > maxExt) {
+        t += ', which is past ' + formatDateLong(maxExt) +
+          ', the last day Section 3(e) allows on this request';
+      }
+      t += '. ';
+    }
+    if (r.extReason === 'none') {
+      t += 'The notice stated no reason at all, although Section 3(e) requires the ' +
+        'notice to state one. ';
+    } else if (r.extReason === 'second') {
+      t += 'This was a second or later extension, and Section 3(e) allows one. ';
+    }
+    var s = decisionSentence('16-004');
+    if (s) t += s + ' ';
+    t += 'I ask the Counselor to find the extension improper and to direct the body to ' +
+      'respond to the request now.';
+    return t;
+  }
+
+  function reliefItems(data, requests) {
+    var items = ['Find that the body violated the Act, for the reasons set out in the ' +
+      'issues above.'];
+    requests.forEach(function (r) {
+      var rec = clean(r.records);
+      switch (r.what) {
+        case 'denied':
+          items.push('Direct the body to produce ' + rec + ', subject only to the ' +
+            'portions it proves exempt, with those portions redacted as Section 7(2) ' +
+            'requires.');
+          break;
+        case 'partial':
+          items.push('Direct the body to produce ' + rec + ' with only the redactions ' +
+            'it can support under Section 9(a), and to issue a written denial, stating ' +
+            'the exemption and the factual basis, for anything it still withholds.');
+          break;
+        case 'fee':
+          items.push('Limit the fee for ' + rec + ' to the charges Section 6 allows.');
+          break;
+        case 'commercial':
+          items.push('Set aside the commercial purpose determination on ' + rec +
+            ', and direct the body to respond under the ordinary clock and fee rules.');
+          break;
+        case 'voluminous':
+          items.push('Set aside the voluminous determination on ' + rec +
+            ', or direct the body to support it under Sections 2(h) and 3.6.');
+          break;
+        case 'burdensome':
+          items.push('Set aside the unduly burdensome denial of ' + rec +
+            ', and direct the body to confer with me about narrowing before it denies ' +
+            'on that ground again.');
+          break;
+        case 'recurrent':
+          items.push('Set aside the recurrent requester designation, and direct the ' +
+            'body to respond to ' + rec + ' under the ordinary five business day clock ' +
+            'in Section 3(d).');
+          break;
+        case 'extended':
+          items.push('Find that the extension on ' + rec + ' did not comply with ' +
+            'Sections 3(e) and 3(f), and direct the body to respond to the request now.');
+          break;
+        case 'silence':
+          items.push('Direct the body to produce ' + rec + ' without further delay, ' +
+            'without copying fees, and without treating the request as unduly burdensome.');
+          break;
+      }
+    });
+    items.push('Issue a binding opinion under Section 9.5(f).');
+    return items;
+  }
+
+  function stageTwoLetter(data, citations) {
+    var requests = reqList(data);
+    var multi = requests.length > 1;
+    var L = [];
+    L.push(formatDateLong(data.today));
+    L.push('');
+    L.push('Public Access Counselor');
+    L.push('Office of the Illinois Attorney General');
+    L.push('500 S. 2nd Street');
+    L.push('Springfield, Illinois 62701');
+    L.push('');
+    if (multi) {
+      var allDates = requests.map(function (r) { return formatDateLong(r.reqDate); });
+      var uniqDates = allDates.filter(function (d, i) { return allDates.indexOf(d) === i; });
+      var reqDates = uniqDates.join(' and ');
+      var respLines = requests.map(whatLineFor).join('; ');
+      L.push('Re: Request for Review, ' + data.name + ' v. ' + data.body +
+        '; requests dated ' + reqDates + '; ' + respLines);
+    } else {
+      L.push('Re: Request for Review, ' + data.name + ' v. ' + data.body +
+        '; request dated ' + formatDateLong(requests[0].reqDate) + '; ' +
+        whatLineFor(requests[0]));
+    }
+    L.push('');
+    L.push('Dear Public Access Counselor:');
+    L.push('');
+    var door;
+    if (multi) {
+      var sameWhat = requests.every(function (r) { return r.what === requests[0].what; });
+      if (sameWhat) {
+        door = doorFor(requests[0]);
+      } else {
+        door = 'I request review of the body\'s responses to my requests for records, ' +
+          'under Section 9.5(a) of the Illinois Freedom of Information Act, ' +
+          '5 ILCS 140/9.5(a).';
+        if (requests.some(function (r) { return r.what === 'commercial'; })) {
+          door += ' The commercial purpose determination is also presented for review ' +
+            'under Section 9.5(b).';
+        }
+        if (requests.some(function (r) { return r.what === 'voluminous'; })) {
+          door += ' The voluminous determination is also presented for review under ' +
+            'Section 9.5(b-5).';
+        }
+      }
+    } else {
+      door = doorFor(requests[0]);
+    }
     L.push(door + ' I ask the Counselor to issue a binding opinion under Section 9.5(f).');
     L.push('');
     L.push('The requester');
     L.push('');
-    var req = 'I am a member of the public. I asked ' + data.body + ' for ' +
-      clean(data.records) + '.';
-    if (data.what === 'commercial') {
-      req += ' I sought the records to ' + clean(data.useFor) +
-        '. I do not seek them for sale, resale, or solicitation or advertisement for sales or ' +
-        'services, and I will receive no commercial benefit from them.';
-    }
-    L.push(req);
+    L.push(requesterText(data, requests));
     L.push('');
-    L.push('The request and the body\'s response');
+    L.push(multi ? 'The requests and the body\'s responses' : 'The request and the body\'s response');
     L.push('');
-    L.push('1. On ' + formatDateLong(data.reqDate) + ' I sent ' + data.body +
-      ' a request under the Act for ' + clean(data.records) +
-      '. A copy of my request is Exhibit 1.');
-    var step2 = '';
-    if (data.what === 'denied') {
-      step2 = 'On ' + formatDateLong(data.eventDate) + ' the body denied the request' +
-        (clean(data.exemption) ? ', citing ' + clean(data.exemption) : '') +
-        '. A copy of the denial is Exhibit 2.';
-    } else if (data.what === 'fee') {
-      step2 = 'On ' + formatDateLong(data.eventDate) + ' the body sent a fee notice in the ' +
-        'amount of $' + clean(data.feeAmt) + '. A copy of the fee notice is Exhibit 2.';
-    } else if (data.what === 'commercial') {
-      step2 = 'On ' + formatDateLong(data.eventDate) + ' the body notified me that my request ' +
-        'was designated a request for a commercial purpose. A copy of the notice is Exhibit 2.';
-    } else if (data.what === 'voluminous') {
-      step2 = 'On ' + formatDateLong(data.eventDate) + ' the body notified me that my request ' +
-        'was designated a voluminous request. A copy of the notice is Exhibit 2.';
-    } else if (data.what === 'burdensome') {
-      step2 = 'On ' + formatDateLong(data.eventDate) + ' the body denied my request as unduly ' +
-        'burdensome under Section 3(g). A copy of the denial is Exhibit 2.';
-    } else if (data.what === 'partial') {
-      step2 = 'On ' + formatDateLong(data.eventDate) + ' the body produced some of the records. ' +
-        'It withheld the rest and issued no written denial for the records withheld.';
-    } else if (data.what === 'silence') {
-      if (data.extUsed && data.extDate) {
-        step2 = 'The body sent an extension notice promising a response by ' +
-          formatDateLong(data.extDate) + '. That date has passed. The body has produced no ' +
-          'records, sent no further notice, and issued no denial.';
+    var exCounter = 0;
+    var enclosures = [];
+    requests.forEach(function (r, i) {
+      var lead = multi ? ('Request ' + (i + 1) + '. ') : '';
+      exCounter += 1;
+      var reqEx = exCounter;
+      enclosures.push('Exhibit ' + reqEx + ', copy of my request dated ' +
+        formatDateLong(r.reqDate) + (multi ? ' (Request ' + (i + 1) + ')' : ''));
+      L.push((multi ? (2 * i + 1) : 1) + '. ' + lead + 'On ' + formatDateLong(r.reqDate) +
+        ' I sent ' + data.body + ' a request under the Act for ' + clean(r.records) +
+        '. A copy of my request is Exhibit ' + reqEx + '.');
+      if (r.what === 'silence') {
+        L.push((multi ? (2 * i + 2) : 2) + '. ' + responseStep(r, data, 0));
       } else {
-        step2 = 'The response time under Section 3(d) expired on ' +
-          formatDateLong(addBusinessDays(data.reqDate, 5)) +
-          '. The body produced no records, sent no extension notice under Section 3(e), and ' +
-          'issued no denial.';
+        exCounter += 1;
+        enclosures.push('Exhibit ' + exCounter + ', copy of the body\'s response dated ' +
+          formatDateLong(r.eventDate) + (multi ? ' (Request ' + (i + 1) + ')' : ''));
+        L.push((multi ? (2 * i + 2) : 2) + '. ' + responseStep(r, data, exCounter));
       }
-    }
-    L.push('2. ' + step2);
+    });
     L.push('');
-    buildIssues(data).forEach(function (text, i) {
+    var issues = [standardIssue()];
+    requests.forEach(function (r, i) {
+      buildIssuesFor(r, data).forEach(function (text) {
+        if (multi) {
+          text = 'As to Request ' + (i + 1) + ' (the request for ' + clean(r.records) +
+            '): ' + text;
+        }
+        issues.push(text);
+      });
+    });
+    issues.forEach(function (text, i) {
       L.push('Issue ' + (i + 1));
       L.push('');
       L.push(text);
@@ -472,96 +804,97 @@ var AtlasGateRequestBuilder = (function () {
     });
     L.push('Relief requested');
     L.push('');
-    L.push('I ask the Counselor to find that the body violated the Act, to direct the body to ' +
-      'produce the records subject only to lawful exemptions and lawful copying fees, and to ' +
-      'issue a binding opinion under Section 9.5(f). I also preserve my right to seek ' +
-      'judicial review under Sections 11 and 11.5 of the Act.');
+    L.push('I ask the Counselor to:');
+    reliefItems(data, requests).forEach(function (item, i) {
+      L.push((i + 1) + '. ' + item);
+    });
+    L.push('I also preserve my right to seek judicial review under Sections 11 and ' +
+      '11.5 of the Act.');
     L.push('');
     L.push('Respectfully submitted,');
     L.push('');
     L.push(data.name);
     L.push(data.contact);
     L.push('');
-    if (data.what === 'silence') {
-      L.push('Enclosures: Exhibit 1, copy of my request dated ' +
-        formatDateLong(data.reqDate) +
-        '. No second exhibit exists. The body sent no response of any kind, and this letter ' +
-        'states that fact in place of a response that never came.');
-    } else {
-      L.push('Enclosures: Exhibit 1, copy of my request dated ' +
-        formatDateLong(data.reqDate) + '. Exhibit 2, copy of the body\'s response dated ' +
-        formatDateLong(data.eventDate) + '.');
-    }
+    L.push('Enclosures: ' + enclosures.join('. ') + '.');
     return dedupeLetter(L.join('\n'));
   }
 
   /* Defect issues. The reader is asked, in plain words, what the body's
      letter did and did not do. Every defect they report becomes its own
      issue. Where the reader answers that they do not know, the letter
-     asserts nothing: it asks the Counselor to test the body's letter
-     against the requirement, in one sentence. Where the form was never
-     shown the question (the field is absent), no defect issue is added. */
-  function buildIssues(data) {
-    var issues = [issueText(data)];
-    if (data.what === 'denied') {
-      if (data.defExplain === 'cite') {
-        issues.push('The denial cited ' + (clean(data.exemption) || 'an exemption') +
+     asserts nothing and adds no issue: an unknown answer must never
+     become a claim in a filing, because the body's letter may in fact
+     have done the thing the reader could not recall. Where the form was
+     never shown the question (the field is absent), no defect issue is
+     added either. */
+  function buildIssuesFor(r, data) {
+    var issues = [];
+    if (r.what === 'recurrent') {
+      return recurrentIssues(r, data);
+    }
+    if (r.what === 'extended') {
+      issues.push(extendedIssue(r));
+      return issues;
+    }
+    if (r.what === 'partial') {
+      issues.push(issueText(r, data));
+      if (clean(r.redactedWhat) || clean(r.redExempt)) issues.push(redactionIssue(r));
+      issues.push(segIssue(r));
+      return issues;
+    }
+    issues.push(issueText(r, data));
+    if (r.what === 'denied') {
+      if (/\(d\)/.test(clean(r.exemption))) {
+        var dt = 'The exemption the body cited has a proof structure the Counselor has ' +
+          'enforced, record by record. ';
+        var s11 = decisionSentence('24-011');
+        if (s11) dt += s11 + ' ';
+        var s22 = decisionSentence('22-002');
+        if (s22 && /\(d\)\s*\(vii\)/.test(clean(r.exemption))) dt += s22 + ' ';
+        dt += 'I ask the Counselor to require that showing here, as to each record withheld.';
+        issues.push(dt);
+      }
+      if (clean(r.adminRecords)) issues.push(adminIssue(r));
+      issues.push(segIssue(r));
+      if (r.defExplain === 'cite') {
+        issues.push('The denial cited ' + (clean(r.exemption) || 'an exemption') +
           ' and nothing more. It stated no facts showing why the exemption fits these ' +
           'records. Section 9(a) requires a detailed factual basis, not a citation alone. ' +
           'I ask the Counselor to find the denial defective on that ground as well.');
-      } else if (data.defExplain === 'unknown') {
-        issues.push('I do not know whether the denial stated a detailed factual basis ' +
-          'for the exemption it cited. I ask the Counselor to test the denial against ' +
-          'Section 9(a), which requires one.');
       }
-      if (data.defNames === 'no') {
+      if (r.defNames === 'no') {
         issues.push('The denial did not name the people who made the decision or give ' +
           'their titles. Section 9(a) requires a denial to give the names and titles of ' +
           'the persons responsible for the denial. I ask the Counselor to find the denial ' +
           'defective for that omission.');
-      } else if (data.defNames === 'unknown') {
-        issues.push('I do not know whether the denial named the people responsible for ' +
-          'it and gave their titles. I ask the Counselor to test the denial against ' +
-          'Section 9(a), which requires their names and titles.');
       }
-      if (data.defReview === 'no') {
+      if (r.defReview === 'no') {
         issues.push('The denial did not tell me that I could ask the Public Access ' +
           'Counselor to review it, and it did not give the Counselor\'s address. ' +
           'Section 9(a) requires a denial to give that notice. I ask the Counselor to ' +
           'find the denial defective for leaving it out.');
-      } else if (data.defReview === 'unknown') {
-        issues.push('I do not know whether the denial told me of my right to ask the ' +
-          'Public Access Counselor for review. I ask the Counselor to test the denial ' +
-          'against Section 9(a), which requires that notice.');
       }
     }
-    if (data.what === 'voluminous') {
-      if (data.defReasons36 === 'no') {
+    if (r.what === 'voluminous') {
+      if (r.defReasons36 === 'no') {
         issues.push('The body\'s notice did not state the reasons for its determination. ' +
           'Section 3.6(a) requires the notice to state them. I ask the Counselor to find ' +
           'the notice defective on that ground.');
-      } else if (data.defReasons36 === 'unknown') {
-        issues.push('I do not know whether the body\'s notice stated its reasons for ' +
-          'the determination. I ask the Counselor to test the notice against ' +
-          'Section 3.6(a), which requires them.');
       }
-      if (data.defReview36 === 'no') {
+      if (r.defReview36 === 'no') {
         issues.push('The body\'s notice did not tell me that I could seek this review. ' +
           'Section 3.6(a) requires the notice to state the right to seek review under ' +
           'Section 9.5(b-5). I ask the Counselor to find the notice defective for ' +
           'leaving that out.');
-      } else if (data.defReview36 === 'unknown') {
-        issues.push('I do not know whether the body\'s notice told me of my right to ' +
-          'seek this review. I ask the Counselor to test the notice against ' +
-          'Section 3.6(a), which requires it to state that right.');
       }
     }
     return issues;
   }
 
-  function issueText(data) {
-    if (data.what === 'denied') {
-      if (data.deniedSub === 'purpose') {
+  function issueText(r, data) {
+    if (r.what === 'denied') {
+      if (r.deniedSub === 'purpose') {
         return 'The denial rested on my purpose, or gave no exemption at all. In Binding ' +
           'Opinion 17-014 (2017), the Counselor held that a public body may require a ' +
           'requester to specify a purpose only to determine commercial purpose or whether to ' +
@@ -570,56 +903,58 @@ var AtlasGateRequestBuilder = (function () {
           'A denial on that basis, citing no exemption under Section 7, violates Section 3(a). ' +
           'I ask the Counselor to apply Opinion 17-014.';
       }
-      var t = 'Section 1.2 of the Act, 5 ILCS 140/1.2, presumes that public records are open ' +
-        'to inspection and copying, and places the burden on the public body to prove by clear ' +
-        'and convincing evidence that a record is exempt. Section 9(a) requires a denial to ' +
-        'give the specific reasons for the denial, including a detailed factual basis and a ' +
-        'citation to the exemption relied on, and Section 7(2) requires the body to produce ' +
-        'the nonexempt portions of a record with only the exempt material deleted.';
-      t += ' I ask the Counselor to review whether the body has carried its burden as to each ' +
-        'withheld record, and to direct production of every portion the body cannot prove exempt.';
+      var t = 'The body withheld ' + clean(r.records) +
+        (clean(r.exemption) ? ', citing ' + clean(r.exemption) : '') +
+        '. Section 9(a) requires a denial to give the specific reasons for the denial, ' +
+        'including a detailed factual basis and a citation to the exemption relied on, ' +
+        'and Section 7(2) requires the body to produce the nonexempt portions of a ' +
+        'record with only the exempt material deleted. I ask the Counselor to review ' +
+        'whether the body has carried its burden as to each withheld record, and to ' +
+        'direct production of every portion the body cannot prove exempt.';
       return t;
     }
-    if (data.what === 'partial') {
+    if (r.what === 'partial') {
       return 'In Binding Opinion 13-013 (2013), the Counselor held that a body must furnish the ' +
         'nonexempt records and issue a written denial for the records it does not provide. The ' +
-        'body here produced part of what I asked for and withheld the rest in silence, with no ' +
-        'written denial and no exemption cited for the records withheld. I ask the Counselor ' +
+        'body here produced part of what I asked for' +
+        (clean(r.redactedWhat) ? ', with ' + clean(r.redactedWhat) + ' redacted' :
+          ' and withheld the rest') +
+        ', and the denial it issued does not justify each portion withheld. I ask the Counselor ' +
         'to apply Opinion 13-013 and to direct the body to produce the remaining records or ' +
         'issue a lawful written denial for each one.';
     }
-    if (data.what === 'fee') {
-      if (data.feeSub === 'hourly') {
+    if (r.what === 'fee') {
+      if (r.feeSub === 'hourly') {
         return 'In Binding Opinion 23-008 (2023), the Counselor held that the fees in ' +
           'Section 6(f), up to $10 per hour for search, retrieval, and review with the first ' +
           'eight hours free, apply only to requests for a commercial purpose, and that ' +
           'Section 6(b) otherwise bars charging a requester for the costs of searching for and ' +
           'reviewing records. My request is not for a commercial purpose. The fee notice of $' +
-          clean(data.feeAmt) + ' includes hourly charges for search or review time. Those ' +
+          clean(r.feeAmt) + ' includes hourly charges for search or review time. Those ' +
           'charges are not authorized for a request like mine. I ask the Counselor to apply ' +
           'Opinion 23-008 and to limit any fee to lawful copying charges under Section 6.';
       }
-      if (data.feeSub === 'flat') {
+      if (r.feeSub === 'flat') {
         return 'In Binding Opinion 25-013 (2025), the Counselor held that a flat charge to ' +
           'deliver a record by email was an improper fee, because under Section 6(a) the fee ' +
           'for records furnished in an electronic format may not exceed the cost of the storage ' +
           'medium, unless another statute expressly applies paper copy fees to electronic ' +
-          'copies. The body charged $' + clean(data.feeAmt) +
+          'copies. The body charged $' + clean(r.feeAmt) +
           ' as a flat fee for records I asked to receive electronically. I ask the Counselor ' +
           'to apply Opinion 25-013.';
       }
-      if (data.feeSub === 'redaction') {
+      if (r.feeSub === 'redaction') {
         return 'In Binding Opinion 25-014 (2025), the Counselor held that a charge calculated ' +
           'from the time spent redacting records was improper, and that under Section 6(a) the ' +
           'ceiling for records furnished in an electronic format is the actual cost of ' +
-          'purchasing a recording medium. The body charged $' + clean(data.feeAmt) +
+          'purchasing a recording medium. The body charged $' + clean(r.feeAmt) +
           ' calculated from redaction time. I ask the Counselor to apply Opinion 25-014.';
       }
-      if (data.feeSub === 'contractor') {
+      if (r.feeSub === 'contractor') {
         return 'In Binding Opinion 13-018 (2013), the Counselor held that a public body may not ' +
           'charge a requester for a third party contractor to locate and retrieve records in a ' +
           'request that is not for a commercial purpose. The fee notice of $' +
-          clean(data.feeAmt) + ' passes a contractor\'s charge through to me. I ask the ' +
+          clean(r.feeAmt) + ' passes a contractor\'s charge through to me. I ask the ' +
           'Counselor to apply Opinion 13-018.';
       }
       return 'Section 6(b) sets the lawful copying charges: the first 50 black and white letter ' +
@@ -627,11 +962,11 @@ var AtlasGateRequestBuilder = (function () {
         'Section 6(b) also bars charges for search, review, and personnel costs outside the ' +
         'commercial purpose fee provision of Section 6(f). In Binding Opinion 23-008 (2023), ' +
         'the Counselor confirmed that Section 6(f) hourly fees apply only to requests for a ' +
-        'commercial purpose. The fee notice charges $' + clean(data.feeAmt) +
+        'commercial purpose. The fee notice charges $' + clean(r.feeAmt) +
         '. I ask the Counselor to measure it against Section 6 and to limit any fee to what ' +
         'the Act allows.';
     }
-    if (data.what === 'commercial') {
+    if (r.what === 'commercial') {
       return 'Binding Opinion 23-008 (2023) is the only binding opinion deciding a commercial ' +
         'purpose determination. The Counselor held there that commercial purpose, under ' +
         'Section 2(c-10), means the use of public records for sale, resale, or solicitation or ' +
@@ -643,7 +978,7 @@ var AtlasGateRequestBuilder = (function () {
         'this designation aside, and to direct the body to respond to my request under the ' +
         'ordinary clock and the ordinary fee rules.';
     }
-    if (data.what === 'voluminous') {
+    if (r.what === 'voluminous') {
       var v = 'No binding opinion construes Section 3.6, and I cite none. This issue runs on ' +
         'the statute. Section 2(h) defines a voluminous request by categories: a request that ' +
         'includes more than five categories of records, in one submission or combined with ' +
@@ -651,8 +986,8 @@ var AtlasGateRequestBuilder = (function () {
         'records. Section 3.6 required the body to notify me in writing of the determination, ' +
         'of my right to narrow the request, and of my right to seek this review under ' +
         'Section 9.5(b-5), and it gave me the right to amend the request instead. ';
-      if (clean(data.cats)) {
-        v += 'My request covered ' + clean(data.cats) + ' categories of records. ';
+      if (clean(r.cats)) {
+        v += 'My request covered ' + clean(r.cats) + ' categories of records. ';
       }
       v += 'I also note how the Counselor has handled the neighboring unduly burdensome ' +
         'cases. In Binding Opinion 21-001 (2021), a body that denied a request as unduly ' +
@@ -664,13 +999,13 @@ var AtlasGateRequestBuilder = (function () {
         'Section 9.5(b-5) on the text of Sections 2(h) and 3.6.';
       return v;
     }
-    if (data.what === 'burdensome') {
+    if (r.what === 'burdensome') {
       var b = 'In Binding Opinion 21-001 (2021), the Counselor held that a body may not deny a ' +
         'request as unduly burdensome under Section 3(g) without first conferring with the ' +
         'requester in an effort to narrow the request. In Binding Opinion 23-007 (2023), ' +
         'the Counselor held that an unduly burdensome denial of a categorical request was ' +
         'improper. ';
-      if (data.confer === 'no') {
+      if (r.confer === 'no') {
         b += 'The body never offered to confer with me about narrowing this request. ';
       }
       b += 'I ask the Counselor to apply Opinions 21-001 and 23-007.';
@@ -689,6 +1024,7 @@ var AtlasGateRequestBuilder = (function () {
       '17-014 (2017), note 15, applying Section 3(d).';
     return s;
   }
+
 
   /* Denial scanner. Reads the text of a denial letter the reader pastes
      or loads from a file on their own device, and reports what it finds.
@@ -734,22 +1070,42 @@ var AtlasGateRequestBuilder = (function () {
   }
 
   function citationsFor(data) {
-    switch (data.what) {
-      case 'denied':
-        return data.deniedSub === 'purpose' ? ['17-014'] : [];
-      case 'partial': return ['13-013'];
-      case 'fee':
-        if (data.feeSub === 'hourly') return ['23-008'];
-        if (data.feeSub === 'flat') return ['25-013'];
-        if (data.feeSub === 'redaction') return ['25-014'];
-        if (data.feeSub === 'contractor') return ['13-018'];
-        return ['23-008'];
-      case 'commercial': return ['23-008'];
-      case 'voluminous': return [];
-      case 'burdensome': return ['21-001', '23-007'];
-      case 'silence': return ['12-002', '16-004', '14-007', '15-011', '17-014'];
-      default: return [];
-    }
+    var ids = [], seen = {};
+    function add(id) { if (id && !seen[id]) { seen[id] = 1; ids.push(id); } }
+    reqList(data).forEach(function (r) {
+      DECISIONS.forEach(function (d) {
+        var k = d.keys || {};
+        var ok = false;
+        if (k.what && k.what.indexOf(r.what) >= 0) ok = true;
+        if (k.exemption && clean(r.exemption).toLowerCase().indexOf(k.exemption) >= 0) ok = true;
+        if (k.topics) {
+          if (k.topics.indexOf('admin') >= 0 && r.what === 'denied' &&
+            clean(r.adminRecords)) ok = true;
+          if (k.topics.indexOf('factual') >= 0 && r.what === 'denied' &&
+            clean(r.adminRecords)) ok = true;
+          if (k.topics.indexOf('segregability') >= 0 &&
+            (r.what === 'denied' || r.what === 'partial')) ok = true;
+          if (k.topics.indexOf('names') >= 0 && r.what === 'partial' &&
+            /name/i.test(clean(r.redactedWhat))) ok = true;
+        }
+        if (ok) add(d.id);
+      });
+      if (r.what === 'denied' && r.deniedSub === 'purpose') add('17-014');
+      if (r.what === 'fee') {
+        if (r.feeSub === 'hourly') add('23-008');
+        else if (r.feeSub === 'flat') add('25-013');
+        else if (r.feeSub === 'redaction') add('25-014');
+        else if (r.feeSub === 'contractor') add('13-018');
+        else add('23-008');
+      }
+      if (r.what === 'commercial') add('23-008');
+      if (r.what === 'burdensome') { add('21-001'); add('23-007'); }
+      if (r.what === 'voluminous') add('21-001');
+      if (r.what === 'silence') {
+        ['12-002', '16-004', '14-007', '15-011', '17-014'].forEach(add);
+      }
+    });
+    return ids;
   }
 
   function buildStageTwo(data) {
@@ -1165,20 +1521,122 @@ var AtlasGateRequestBuilder = (function () {
       $('rb2-fee-block').style.display = w === 'fee' ? 'block' : 'none';
       $('rb2-label-block').style.display = w === 'label' ? 'block' : 'none';
       $('rb2-silence-block').style.display = w === 'silence' ? 'block' : 'none';
+      $('rb2-partial-block').style.display = w === 'partial' ? 'block' : 'none';
+      $('rb2-extended-block').style.display = w === 'extended' ? 'block' : 'none';
       $('rb2-eventdate-wrap').style.display = w === 'silence' ? 'none' : 'block';
       var lbl = {
         denied: 'Date of the denial', fee: 'Date of the fee notice',
-        label: 'Date of the notice', partial: 'Date you received the partial production'
+        label: 'Date of the notice', partial: 'Date you received the partial production',
+        extended: 'Date of the extension notice'
       }[w];
       if (lbl) $('rb2-eventdate-label').textContent = lbl;
       if (w === 'label') syncLabelBlocks();
     }
     function syncLabelBlocks() {
       var k = labelKind.value;
-      $('rb2-use-wrap').style.display = k === 'commercial' ? 'block' : 'none';
+      $('rb2-use-wrap').style.display =
+        (k === 'commercial' || k === 'recurrent') ? 'block' : 'none';
       $('rb2-cats-wrap').style.display = k === 'voluminous' ? 'block' : 'none';
       $('rb2-def36-wrap').style.display = k === 'voluminous' ? 'block' : 'none';
       $('rb2-confer-wrap').style.display = k === 'burdensome' ? 'block' : 'none';
+      $('rb2-recurrent-wrap').style.display = k === 'recurrent' ? 'block' : 'none';
+    }
+    function syncReqType() {
+      var t = $('rb2-reqtype').value;
+      $('rb2-purpose-wrap').style.display =
+        (t === 'newsmedia' || t === 'nonprofit') ? 'block' : 'none';
+    }
+    $('rb2-reqtype').addEventListener('change', syncReqType);
+    syncReqType();
+
+    /* Additional requests. Each extra request carries its own outcome,
+       and the builder takes each one up on its own facts. The detailed
+       defect questions live on the main form; an extra request carries
+       the fields its outcome needs. */
+    var extraCount = 0;
+    function extraBlockHTML(n) {
+      return '<h4>Request ' + (n + 1) + '</h4>' +
+        '<label>The date you sent this request <input type="date" class="xr-reqdate"></label>' +
+        '<label>What records did you ask for? A short description ' +
+        '<input type="text" class="xr-records"></label>' +
+        '<label>What happened? <select class="xr-what">' +
+        '<option value="denied">The body denied my request</option>' +
+        '<option value="partial">The body sent some records and withheld or redacted the rest</option>' +
+        '<option value="extended">The body extended its deadline past what the Act allows</option>' +
+        '<option value="recurrent">The body designated me a recurrent requester</option>' +
+        '<option value="commercial">The body called my request commercial</option>' +
+        '<option value="voluminous">The body called my request voluminous</option>' +
+        '<option value="burdensome">The body called my request unduly burdensome</option>' +
+        '<option value="fee">The body charged a fee I believe the Act does not allow</option>' +
+        '<option value="silence">The body never answered at all</option>' +
+        '</select></label>' +
+        '<label>Date of the body answer <input type="date" class="xr-eventdate"></label>' +
+        '<div class="xr-denied"><label>The exemption the body cited, if it named one (optional) ' +
+        '<input type="text" class="xr-exempt"></label>' +
+        '<label>Administrative records among what you asked for, such as a schedule, log, or index (optional) ' +
+        '<input type="text" class="xr-admin"></label></div>' +
+        '<div class="xr-partial" style="display:none"><label>What was blacked out or withheld? (optional) ' +
+        '<input type="text" class="xr-redacted"></label>' +
+        '<label>The exemption cited for the redactions, if one was named (optional) ' +
+        '<input type="text" class="xr-redexempt"></label></div>' +
+        '<div class="xr-extended" style="display:none"><label>The date the extension promised a response by ' +
+        '<input type="date" class="xr-extpromised"></label></div>' +
+        '<div class="xr-fee" style="display:none"><label>The amount the body wants to charge, in dollars ' +
+        '<input type="text" class="xr-feeamt"></label></div>' +
+        '<button type="button" class="xr-remove">Remove this request</button>';
+    }
+    function syncExtraBlock(block) {
+      var w = block.querySelector('.xr-what').value;
+      block.querySelector('.xr-denied').style.display = w === 'denied' ? 'block' : 'none';
+      block.querySelector('.xr-partial').style.display = w === 'partial' ? 'block' : 'none';
+      block.querySelector('.xr-extended').style.display = w === 'extended' ? 'block' : 'none';
+      block.querySelector('.xr-fee').style.display = w === 'fee' ? 'block' : 'none';
+    }
+    function addExtraRequest() {
+      if (extraCount >= 3) return;
+      extraCount += 1;
+      var block = el('div', 'rb2-extra');
+      block.innerHTML = extraBlockHTML(extraCount);
+      block.querySelector('.xr-what').addEventListener('change', function () {
+        syncExtraBlock(block);
+      });
+      block.querySelector('.xr-remove').addEventListener('click', function () {
+        block.parentNode.removeChild(block);
+        extraCount -= 1;
+        $('rb2-addreq').style.display = extraCount >= 3 ? 'none' : '';
+      });
+      $('rb2-extra-list').appendChild(block);
+      syncExtraBlock(block);
+      if (extraCount >= 3) $('rb2-addreq').style.display = 'none';
+    }
+    $('rb2-addreq').addEventListener('click', addExtraRequest);
+    function collectExtras() {
+      var out = [];
+      var blocks = $('rb2-extra-list').querySelectorAll('.rb2-extra');
+      for (var i = 0; i < blocks.length; i++) {
+        var b = blocks[i];
+        function v(cls) { var n = b.querySelector(cls); return n ? n.value || '' : ''; }
+        out.push({
+          reqDate: v('.xr-reqdate'),
+          records: v('.xr-records'),
+          what: v('.xr-what'),
+          eventDate: v('.xr-eventdate'),
+          deniedSub: 'exemption',
+          exemption: v('.xr-exempt'),
+          defExplain: 'unknown', defNames: 'unknown', defReview: 'unknown',
+          defReasons36: 'unknown', defReview36: 'unknown', defCount: 'unknown',
+          adminRecords: v('.xr-admin'),
+          redactedWhat: v('.xr-redacted'),
+          redExempt: v('.xr-redexempt'),
+          extPromised: v('.xr-extpromised'),
+          extReason: 'listed',
+          feeAmt: v('.xr-feeamt'),
+          feeSub: 'other',
+          useFor: '', cats: '', confer: 'no',
+          extUsed: false, extDate: ''
+        });
+      }
+      return out;
     }
     whatSel.addEventListener('change', syncStageTwoBlocks);
     labelKind.addEventListener('change', syncLabelBlocks);
@@ -1188,11 +1646,7 @@ var AtlasGateRequestBuilder = (function () {
       carryOver();
       var w = whatSel.value;
       var internal = w === 'label' ? labelKind.value : w;
-      var data = {
-        today: RB.todayISO(),
-        name: $('rb2-name').value || '',
-        contact: $('rb2-contact').value || '',
-        body: $('rb2-body').value || '',
+      var mainReq = {
         reqDate: $('rb2-reqdate').value || '',
         records: $('rb2-records').value || '',
         what: internal,
@@ -1204,6 +1658,12 @@ var AtlasGateRequestBuilder = (function () {
         defReview: $('rb2-def-review').value,
         defReasons36: $('rb2-def-reasons').value,
         defReview36: $('rb2-def-review36').value,
+        defCount: $('rb2-def-count').value,
+        adminRecords: $('rb2-admin').value || '',
+        redactedWhat: $('rb2-redacted').value || '',
+        redExempt: $('rb2-redexempt').value || '',
+        extPromised: $('rb2-extpromised').value || '',
+        extReason: $('rb2-extreason').value,
         feeAmt: $('rb2-fee-amt').value || '',
         feeSub: $('rb2-fee-sub').value,
         useFor: $('rb2-use').value || '',
@@ -1214,31 +1674,49 @@ var AtlasGateRequestBuilder = (function () {
       };
       var ov = intakeData();
       if (internal === 'denied') {
-        if (ov.exemption !== null) data.exemption = ov.exemption;
-        if (ov.defExplain) data.defExplain = ov.defExplain;
-        if (ov.defNames) data.defNames = ov.defNames;
-        if (ov.defReview) data.defReview = ov.defReview;
+        if (ov.exemption !== null) mainReq.exemption = ov.exemption;
+        if (ov.defExplain) mainReq.defExplain = ov.defExplain;
+        if (ov.defNames) mainReq.defNames = ov.defNames;
+        if (ov.defReview) mainReq.defReview = ov.defReview;
       }
       if (internal === 'voluminous') {
-        if (ov.defReasons36) data.defReasons36 = ov.defReasons36;
-        if (ov.defReview36) data.defReview36 = ov.defReview36;
+        if (ov.defReasons36) mainReq.defReasons36 = ov.defReasons36;
+        if (ov.defReview36) mainReq.defReview36 = ov.defReview36;
       }
+      var requests = [mainReq].concat(collectExtras());
+      var data = {
+        today: RB.todayISO(),
+        name: $('rb2-name').value || '',
+        contact: $('rb2-contact').value || '',
+        body: $('rb2-body').value || '',
+        officer: $('rb2-officer').value || '',
+        requesterType: $('rb2-reqtype').value,
+        purpose: $('rb2-purpose').value || '',
+        requests: requests
+      };
       var missing = !data.name.replace(/\s/g, '') || !data.contact.replace(/\s/g, '') ||
-        !data.body.replace(/\s/g, '') || !data.reqDate || !data.records.replace(/\s/g, '') ||
-        (internal !== 'silence' && !data.eventDate);
-      if (missing) {
+        !data.body.replace(/\s/g, '') || !mainReq.reqDate ||
+        !mainReq.records.replace(/\s/g, '') ||
+        (internal !== 'silence' && !mainReq.eventDate);
+      var extraMissing = false;
+      requests.slice(1).forEach(function (r) {
+        if (!r.reqDate || !r.records.replace(/\s/g, '') ||
+          (r.what !== 'silence' && !r.eventDate)) extraMissing = true;
+      });
+      if (missing || extraMissing) {
         currentLetter2 = '';
         $('rb2-output').value = '';
         $('rb2-mirror').textContent = '';
         $('rb2-note').textContent = 'The letter needs your name, a reply contact, the public ' +
           'body, the date you sent your request, a short description of the records, and the ' +
-          'date of what happened. The first empty one is highlighted above.';
+          'date of what happened, for every request you add. The first empty one is ' +
+          'highlighted above.';
         $('rb2-warn').style.display = 'none';
         if (!data.name.replace(/\s/g, '')) $('rb2-name').focus();
         else if (!data.contact.replace(/\s/g, '')) $('rb2-contact').focus();
         else if (!data.body.replace(/\s/g, '')) $('rb2-body').focus();
-        else if (!data.reqDate) $('rb2-reqdate').focus();
-        else if (!data.records.replace(/\s/g, '')) $('rb2-records').focus();
+        else if (!mainReq.reqDate) $('rb2-reqdate').focus();
+        else if (!mainReq.records.replace(/\s/g, '')) $('rb2-records').focus();
         else $('rb2-eventdate').focus();
         return;
       }
@@ -1253,9 +1731,24 @@ var AtlasGateRequestBuilder = (function () {
       $('rb2-output').value = res.letter;
       $('rb2-mirror').textContent = res.letter;
       renderMirror2();
-      $('rb2-note').textContent = 'Your Request for Review is ready. Print it or copy it, sign ' +
+      var noteText = 'Your Request for Review is ready. Print it or copy it, sign ' +
         'it (a typed name counts when you file by email), and send it with copies of your ' +
         'request and of everything the body sent back, as listed at the end of the letter.';
+      var anyUnknown = requests.some(function (r) {
+        return (r.what === 'denied' &&
+          (r.defExplain === 'unknown' || r.defNames === 'unknown' ||
+            r.defReview === 'unknown')) ||
+          (r.what === 'voluminous' &&
+            (r.defReasons36 === 'unknown' || r.defReview36 === 'unknown')) ||
+          (r.what === 'recurrent' && r.defCount === 'unknown');
+      });
+      if (anyUnknown) {
+        noteText += ' Questions you answered "I do not know" were left out of the letter ' +
+          'on purpose: the letter claims only what you confirmed. If you can check the ' +
+          'body\'s letter and answer them, build the letter again and it will take those ' +
+          'points up.';
+      }
+      $('rb2-note').textContent = noteText;
       rbBeacon('pac-build');
       var clockLi = $('rb2-next-clock');
       if (res.warning) {
