@@ -4,8 +4,10 @@
  * Sends small beacons to /api/log while a page is read: one when the
  * page loads ("view"), one when a link is followed ("click", with
  * the link target), one at each reading depth mark of 25, 50, 75,
- * and 100 percent ("scroll", with the percent), and one when the
- * reader leaves ("leave", with the seconds spent on the page).
+ * and 100 percent ("scroll", with the percent), one when the
+ * reader leaves ("leave", with the seconds spent on the page),
+ * and one the first time a story recording is played on the page
+ * ("play", with the audio file name).
  *
  * Every beacon carries a persistent anonymous visitor ID in "v".
  * The ID is a random string kept in the reader's own browser, in
@@ -177,6 +179,31 @@
         }
         if (link) {
           send({ p: page, ev: "click", d: link.href });
+        }
+      } catch (e) {
+        /* A failed beacon must never affect the page. */
+      }
+    },
+    true
+  );
+
+  /* Story recordings. The play event does not bubble, so it is
+   * heard in the capture phase. One beacon per recording per page
+   * load, the first time it starts playing, with the file name so
+   * plays can be counted per story. */
+  document.addEventListener(
+    "play",
+    function (event) {
+      try {
+        var el = event.target;
+        if (!el || !el.tagName || el.tagName.toLowerCase() !== "audio") {
+          return;
+        }
+        if (el.__agPlaySent) return;
+        el.__agPlaySent = true;
+        var src = el.currentSrc || el.src || "";
+        if (src) {
+          send({ p: page, ev: "play", d: src });
         }
       } catch (e) {
         /* A failed beacon must never affect the page. */

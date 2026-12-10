@@ -80,7 +80,7 @@ const MAX_PAGE = 300;
 const MAX_DETAIL = 500;
 const MAX_VID = 64;
 const MAX_TAG = 200;
-const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build"]);
+const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play"]);
 const BUILD_KINDS = new Set(["foia-build", "pac-build", "download", "denial-read"]);
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
 const ORG_LOOKUP_BASE = "https://ipapi.co/";
@@ -197,6 +197,13 @@ function detailFor(ev, raw) {
   }
   if (ev === "build") {
     return BUILD_KINDS.has(text) ? text : "";
+  }
+  if (ev === "play") {
+    return text
+      .split("/")
+      .pop()
+      .replace(/[^A-Za-z0-9._-]/g, "")
+      .slice(0, 120);
   }
   return "";
 }
