@@ -1,1 +1,0 @@
-Deployment recovery marker, December 10, 2026. This file carries no site content; it exists to trigger a fresh publish after a deployment failure and is removed once the site is verified.
