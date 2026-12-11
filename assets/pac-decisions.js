@@ -21,9 +21,13 @@
    Entry fields: id (the citation the letter uses), kind, year, cite,
    keys (what: the builder outcomes the decision matches; exemption: a
    fragment matched against the exemption text the user enters;
-   topics: admin, factual, names, segregability), holding (the decision
-   in plain words), proposition (what it supports in a letter), and
-   letterText (the sentence the builder slots into a generated letter).
+   topics: admin, factual, names, segregability; records: an optional
+   gate, a list of record kinds separated by |, present when the
+   decision's holding is about a specific kind of record, so the
+   entry is offered only when the request names that kind), holding
+   (the decision in plain words), proposition (what it supports in a
+   letter), and letterText (the sentence the builder slots into a
+   generated letter).
 
    An entry may also carry side: 'agency'. Those entries record what the
    Counselor has held for a public body on facts like the reader's. The
@@ -655,7 +659,7 @@
     {
       id: '17-011', kind: 'binding opinion', year: 2017,
       cite: 'Binding Opinion 17-011 (2017)',
-      keys: { exemption: '(d)' },
+      keys: { exemption: '(d)', records: '911|emergency call' },
       holding: '911 call recordings are subject to disclosure.',
       proposition: 'Emergency call audio is a public record, not investigative material as a class.',
       letterText: 'In Binding Opinion 17-011 (2017), the Counselor held that 911 call recordings are subject to disclosure.'
@@ -831,7 +835,7 @@
     {
       id: '19-005', kind: 'binding opinion', year: 2019,
       cite: 'Binding Opinion 19-005 (2019)',
-      keys: { topics: ['factual'] },
+      keys: { exemption: '(f)', topics: ['factual'] },
       holding: 'Section 7(1)(f) does not exempt purely factual information unless it is inextricably intertwined with deliberative material. A police department was directed to disclose a calendar that was a listing of officers with their work schedules and duties, because the entries were purely factual.',
       proposition: 'Listings, schedules, and other purely factual records are factual records, and an exemption aimed at protected content does not reach them on that character alone.',
       letterText: 'In Binding Opinion 19-005 (2019), the Counselor held that Section 7(1)(f) does not exempt purely factual information, and directed a police department to disclose a calendar that was a listing of officers with their work schedules and duties, because the entries were purely factual.'
@@ -928,7 +932,7 @@
     {
       id: '20-009', kind: 'binding opinion', year: 2020,
       cite: 'Binding Opinion 20-009 (2020)',
-      keys: { exemption: '(d)(i)' },
+      keys: { exemption: '(d)(i)', records: 'arrest report' },
       holding: 'A police department improperly withheld arrest reports and a field case report under Section 7(1)(d)(i). Section 2.15(a) requires disclosure of certain basic information about each arrest, and the department did not prove that any exception in Section 2.15(c) applied to the arrest reports. Its statement that prosecutions were pending for two of the arrestees was insufficient to demonstrate that disclosure of the records would interfere with the prosecutions, so it did not prove by clear and convincing evidence that the records were exempt under Section 7(1)(d)(i).',
       proposition: 'That a prosecution is pending, without more, does not prove that disclosure of arrest reports would interfere with it under Section 7(1)(d)(i).',
       letterText: 'In Binding Opinion 20-009 (2020), the Counselor held that a police department improperly withheld arrest reports and a field case report under Section 7(1)(d)(i), because a statement that prosecutions were pending was insufficient to demonstrate that disclosure would interfere with those prosecutions, and the department did not prove that any Section 2.15(c) exception applied to the arrest reports.'
@@ -969,7 +973,7 @@
     {
       id: '21-005', kind: 'binding opinion', year: 2021,
       cite: 'Binding Opinion 21-005 (2021)',
-      keys: { topics: ['admin'] },
+      keys: { exemption: '(d)', topics: ['admin'] },
       holding: 'A police department improperly withheld basic employee attendance records. Routine attendance records are not exempt under Section 7(1)(d)(v) or Section 7(1)(d)(vi).',
       proposition: 'Routine administrative records of a police department are not investigative records under Section 7(1)(d).',
       letterText: 'In Binding Opinion 21-005 (2021), the Counselor held that a police department improperly withheld basic employee attendance records, which are not exempt under Section 7(1)(d)(v) or Section 7(1)(d)(vi); routine records of who was on duty are administrative, not investigative.'
@@ -1001,7 +1005,7 @@
     {
       id: '21-012', kind: 'binding opinion', year: 2021,
       cite: 'Binding Opinion 21-012 (2021)',
-      keys: { exemption: '(d)' },
+      keys: { exemption: '(d)', records: '911|response time|emergency' },
       holding: '911 response times are subject to disclosure.',
       proposition: 'Response time data is a factual record of agency performance, not investigative material.',
       letterText: 'In Binding Opinion 21-012 (2021), the Counselor held that 911 response times are subject to disclosure.'
@@ -1270,7 +1274,7 @@
     {
       id: '25-002', kind: 'binding opinion', year: 2025,
       cite: 'Binding Opinion 25-002 (2025)',
-      keys: { exemption: '(d)(i)' },
+      keys: { exemption: '(d)(i)', records: 'resignation|termination|personnel' },
       holding: 'A police department improperly denied a request where it had withheld records under Sections 7(1)(d)(i), 7(1)(d)(ii), and 7(1)(d)(iii), together with Section 9.2 of the Illinois Police Training Act.',
       proposition: 'Resignation and termination records are not swept into the law enforcement exemptions by citation alone.',
       letterText: 'In Binding Opinion 25-002 (2025), the Counselor held that a police department improperly denied a request where it had withheld records under Sections 7(1)(d)(i), 7(1)(d)(ii), and 7(1)(d)(iii), together with Section 9.2 of the Illinois Police Training Act.'

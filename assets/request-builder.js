@@ -94,6 +94,22 @@ var AtlasGateRequestBuilder = (function () {
     return s;
   }
 
+  /* A free text answer, prepared to sit inside a letter sentence the
+     template completes: a leading yes or no is stripped when it is a
+     standalone answer word followed by more of the answer (a leading
+     "No. 5" is an item number, never an answer, and is left alone),
+     and trailing periods come off, so the sentence the answer lands
+     in carries exactly one ending period, never two. */
+  function phrase(s) {
+    var t = clean(s);
+    var m = /^(yes|no)[.!?,;:]\s+/i.exec(t);
+    if (m) {
+      var rest = t.slice(m[0].length);
+      if (rest && !/^\d/.test(rest)) t = rest;
+    }
+    return t.replace(/[.\s]+$/, '');
+  }
+
   /* Sentence splitting for the dedupe pass. A period ends a sentence only
      when it is followed by a new sentence (whitespace, then a capital or a
      digit), and never when it sits between two digits, so citations like
@@ -603,13 +619,13 @@ var AtlasGateRequestBuilder = (function () {
       t = 'I am a member of the news media as defined in Section 2(f) of the Act, ' +
         '5 ILCS 140/2(f). I publish news at regular intervals, and I sought these records ' +
         'to access and disseminate information concerning news and current or passing events';
-      t += clean(data.purpose) ? (': ' + clean(data.purpose)) : '';
+      t += phrase(data.purpose) ? (': ' + phrase(data.purpose)) : '';
       t += '.';
     } else if (data.requesterType === 'nonprofit') {
       t = 'I write for a non-profit, scientific, or academic organization, and I sought ' +
         'these records for the purpose of academic, scientific, or public research or ' +
         'education';
-      t += clean(data.purpose) ? (': ' + clean(data.purpose)) : '';
+      t += phrase(data.purpose) ? (': ' + phrase(data.purpose)) : '';
       t += '.';
     } else if (data.requesterType === 'other') {
       t = 'I am a member of the public.';
@@ -619,12 +635,12 @@ var AtlasGateRequestBuilder = (function () {
     requests.forEach(function (r) {
       if (r.what === 'commercial' && clean(r.useFor)) {
         t += ' As to the request the body called commercial: I sought the records to ' +
-          clean(r.useFor) + '. I do not seek them for sale, resale, or solicitation or ' +
+          phrase(r.useFor) + '. I do not seek them for sale, resale, or solicitation or ' +
           'advertisement for sales or services, and I will receive no commercial benefit ' +
           'from them.';
       }
       if (r.what === 'recurrent' && clean(r.useFor)) {
-        t += ' I sought the records to ' + clean(r.useFor) + '.';
+        t += ' I sought the records to ' + phrase(r.useFor) + '.';
       }
     });
     return t;
@@ -654,7 +670,7 @@ var AtlasGateRequestBuilder = (function () {
     switch (r.what) {
       case 'denied':
         return 'On ' + d + ' the body denied the request' +
-          (clean(r.exemption) ? ', citing ' + clean(r.exemption) : '') +
+          (clean(r.exemption) ? ', citing ' + phrase(r.exemption) : '') +
           '. A copy of the denial is ' + ex +
           (clean(r.exemption) ? ', which shows the denial and the exemption the body ' +
             'cited for it' : ', which shows the denial under review') + '.' + sign;
@@ -687,8 +703,8 @@ var AtlasGateRequestBuilder = (function () {
             'promised' : ', which shows the extension notice under review') + '.' + sign;
       case 'partial':
         return 'On ' + d + ' the body produced some of the records' +
-          (clean(r.redactedWhat) ? ', with ' + clean(r.redactedWhat) + ' redacted' : '') +
-          (clean(r.redExempt) ? ', citing ' + clean(r.redExempt) + ' for the redactions' : '') +
+          (clean(r.redactedWhat) ? ', with ' + phrase(r.redactedWhat) + ' redacted' : '') +
+          (clean(r.redExempt) ? ', citing ' + phrase(r.redExempt) + ' for the redactions' : '') +
           '. A copy of the production and the body\'s letter is ' + ex +
           ', which shows what the body produced and the redactions it made.' + sign;
       case 'silence':
@@ -721,22 +737,35 @@ var AtlasGateRequestBuilder = (function () {
     var s = decisionSentence('2022-PAC-69962');
     if (s) t += s + ' ';
     t += 'I ask the Counselor to direct the body to produce every portion of ' +
-      clean(r.records) + ' that it cannot prove exempt.';
+      phrase(r.records) + ' that it cannot prove exempt.';
     return t;
   }
 
   function adminIssue(r) {
-    var t = 'Part of what I asked for is not investigative material at all: ' +
-      clean(r.adminRecords) + '. Those are records of the body\'s own administration: ' +
+    /* The requester's description of the administrative records is
+       used once, framed as their description, and the closing asks
+       for the records described above instead of splicing the same
+       free text into a second sentence. */
+    var t = 'Part of what I asked for is not investigative material at all. ' +
+      'The requester describes those records as follows: ' + phrase(r.adminRecords) + '. ' +
+      'Those are records of the body\'s own administration: ' +
       'the schedules, logs, and indexes by which the body keeps its own house. ';
     if (/\(d\)/.test(clean(r.exemption))) {
       var s5 = decisionSentence('21-005');
       if (s5) t += s5 + ' ';
     }
-    var s9 = decisionSentence('19-005');
-    if (s9) t += s9 + ' ';
-    t += 'I ask the Counselor to direct the body to produce ' + clean(r.adminRecords) +
-      ', or to prove, record by record, how the exemption it cited reaches them.';
+    /* Public Access Opinion 19-005 is cited only where its holding
+       does work: it holds, under Section 7(1)(f), that purely factual
+       information is not exempt unless inextricably intertwined with
+       deliberative material. It is not a retention schedule opinion
+       and it decides nothing under Section 7(1)(d), so it is not
+       cited for a (d) denial. */
+    if (/\(f\)/.test(clean(r.exemption))) {
+      var s9 = decisionSentence('19-005');
+      if (s9) t += s9 + ' ';
+    }
+    t += 'I ask the Counselor to direct the body to produce the records described ' +
+      'above, or to prove, record by record, how the exemption it cited reaches them.';
     return t;
   }
 
@@ -747,7 +776,7 @@ var AtlasGateRequestBuilder = (function () {
     if (!clean(r.redExempt)) {
       t += 'The body cited no exemption for these redactions at all. ';
     } else {
-      t += 'The body cited ' + clean(r.redExempt) + ' for them. ';
+      t += 'The body cited ' + phrase(r.redExempt) + ' for them. ';
       if (/7\s*\(\s*1\s*\)\s*\(\s*b\s*\)|private information/i.test(clean(r.redExempt))) {
         t += 'Section 2(c-5) defines private information as a list of unique identifiers: ' +
           'a Social Security number, a driver\'s license number, an employee ' +
@@ -761,7 +790,7 @@ var AtlasGateRequestBuilder = (function () {
           var s7 = decisionSentence('21-007');
           if (s7) t += s7 + ' ';
         } else {
-          t += 'The material redacted here, ' + clean(r.redactedWhat) + ', is not within ' +
+          t += 'The material redacted here, ' + phrase(r.redactedWhat) + ', is not within ' +
             'that definition as described. ';
         }
       }
@@ -837,7 +866,7 @@ var AtlasGateRequestBuilder = (function () {
     var items = ['Find that the body violated the Act, for the reasons set out in the ' +
       'issues above.'];
     requests.forEach(function (r) {
-      var rec = clean(r.records);
+      var rec = phrase(r.records);
       switch (r.what) {
         case 'denied':
           items.push('Direct the body to produce ' + rec + ', subject only to the ' +
@@ -948,7 +977,7 @@ var AtlasGateRequestBuilder = (function () {
       enclosures.push('Exhibit ' + exhibitLetter(reqEx) + ', copy of my request dated ' +
         formatDateLong(r.reqDate) + (multi ? ' (Request ' + (i + 1) + ')' : ''));
       L.push((multi ? (2 * i + 1) : 1) + '. ' + lead + 'On ' + formatDateLong(r.reqDate) +
-        ' I sent ' + data.body + ' a request under the Act for ' + clean(r.records) +
+        ' I sent ' + data.body + ' a request under the Act for ' + phrase(r.records) +
         '. A copy of my request is Exhibit ' + exhibitLetter(reqEx) +
         ', which shows the records I asked for and the date I asked for them.');
       if (r.what === 'silence') {
@@ -976,7 +1005,7 @@ var AtlasGateRequestBuilder = (function () {
     requests.forEach(function (r, i) {
       buildIssuesFor(r, data).forEach(function (text) {
         if (multi) {
-          text = 'As to Request ' + (i + 1) + ' (the request for ' + clean(r.records) +
+          text = 'As to Request ' + (i + 1) + ' (the request for ' + phrase(r.records) +
             '): ' + text;
         }
         issues.push(text);
@@ -1032,8 +1061,25 @@ var AtlasGateRequestBuilder = (function () {
      For a partial production, the exemption the body cited for the
      redactions is matched as well, because that is the exemption the
      fight is about. */
+  /* A records gate, where an entry carries one: the entry's holding
+     is about a specific kind of record (a 911 recording, an arrest
+     report), and the entry is offered only when the records in the
+     request, or the administrative records described, name that kind.
+     An exemption match alone never carries a gated entry into a
+     letter about different records. */
+  function recordsGateOk(d, r) {
+    var gate = d.keys && d.keys.records;
+    if (!gate) return true;
+    var hay = (clean(r.records) + ' ' + clean(r.adminRecords)).toLowerCase();
+    return gate.toLowerCase().split('|').some(function (alt) {
+      alt = alt.trim();
+      return alt && hay.indexOf(alt) >= 0;
+    });
+  }
+
   function decisionMatches(d, r) {
     var k = d.keys || {};
+    if (!recordsGateOk(d, r)) return false;
     if (k.what && k.what.indexOf(r.what) >= 0) return true;
     var exText = clean(r.exemption).toLowerCase();
     if (r.what === 'partial') {
@@ -1041,9 +1087,17 @@ var AtlasGateRequestBuilder = (function () {
     }
     if (k.exemption && exText.indexOf(k.exemption) >= 0) return true;
     if (k.topics) {
-      if (k.topics.indexOf('admin') >= 0 && r.what === 'denied' &&
+      /* The admin and factual topics carry a decision about
+         administrative or purely factual records into a denial that
+         withholds some. They do not carry it across exemptions:
+         where the entry states the exemption its holding rests on,
+         that exemption must be in the fight, so a Section 7(1)(f)
+         factual information holding is not offered against a
+         Section 7(1)(d) denial. */
+      var topicGroundOk = !k.exemption || exText.indexOf(k.exemption) >= 0;
+      if (k.topics.indexOf('admin') >= 0 && topicGroundOk && r.what === 'denied' &&
         clean(r.adminRecords)) return true;
-      if (k.topics.indexOf('factual') >= 0 && r.what === 'denied' &&
+      if (k.topics.indexOf('factual') >= 0 && topicGroundOk && r.what === 'denied' &&
         clean(r.adminRecords)) return true;
       if (k.topics.indexOf('segregability') >= 0 &&
         (r.what === 'denied' || r.what === 'partial')) return true;
@@ -1083,11 +1137,12 @@ var AtlasGateRequestBuilder = (function () {
       if (sents.length >= 3) return;
       if (d.side === 'agency' || !d.letterText) return;
       if (already[d.id]) return;
+      if (!recordsGateOk(d, r)) return;
       var k = d.keys || {};
       if (k.exemption && exLow.indexOf(k.exemption) >= 0) sents.push(d.letterText);
     });
     if (!sents.length) return null;
-    var t = 'The Counselor has decided the reach of ' + clean(exemptionText) +
+    var t = 'The Counselor has decided the reach of ' + phrase(exemptionText) +
       ' in earlier cases, including these. ' + sents.join(' ') + ' ';
     t += isPartial ?
       'I ask the Counselor to test each redaction against those decisions.' :
@@ -1142,7 +1197,7 @@ var AtlasGateRequestBuilder = (function () {
       if (clean(r.adminRecords)) issues.push(adminIssue(r));
       issues.push(segIssue(r));
       if (r.defExplain === 'cite') {
-        issues.push('The denial cited ' + (clean(r.exemption) || 'an exemption') +
+        issues.push('The denial cited ' + (phrase(r.exemption) || 'an exemption') +
           ' and nothing more. It stated no facts showing why the exemption fits these ' +
           'records. Section 9(a) requires a detailed factual basis, not a citation alone. ' +
           'I ask the Counselor to find the denial defective on that ground as well.');
@@ -1209,8 +1264,8 @@ var AtlasGateRequestBuilder = (function () {
           'A denial on that basis, citing no exemption under Section 7, violates Section 3(a). ' +
           'I ask the Counselor to apply Opinion 17-014.';
       }
-      var t = 'The body withheld ' + clean(r.records) +
-        (clean(r.exemption) ? ', citing ' + clean(r.exemption) : '') +
+      var t = 'The body withheld ' + phrase(r.records) +
+        (clean(r.exemption) ? ', citing ' + phrase(r.exemption) : '') +
         '. Section 9(a) requires a denial to give the specific reasons for the denial, ' +
         'including a detailed factual basis and a citation to the exemption relied on, ' +
         'and Section 7(2) requires the body to produce the nonexempt portions of a ' +
@@ -1223,7 +1278,7 @@ var AtlasGateRequestBuilder = (function () {
       return 'In Binding Opinion 13-013 (2013), the Counselor held that a body must furnish the ' +
         'nonexempt records and issue a written denial for the records it does not provide. The ' +
         'body here produced part of what I asked for' +
-        (clean(r.redactedWhat) ? ', with ' + clean(r.redactedWhat) + ' redacted' :
+        (clean(r.redactedWhat) ? ', with ' + phrase(r.redactedWhat) + ' redacted' :
           ' and withheld the rest') +
         ', and the denial it issued does not justify each portion withheld. I ask the Counselor ' +
         'to apply Opinion 13-013 and to direct the body to produce the remaining records or ' +
@@ -1579,12 +1634,77 @@ var AtlasGateRequestBuilder = (function () {
     return null;
   }
 
+  /* Dates the body's words tie to a request. Two constructions count:
+     a date that follows a "dated" anchor ("your requests each dated
+     November 25, 2026"), including a later date in a list of dates
+     that one anchor opened, where nothing but other dates, commas,
+     and "and" sits between the anchor and the date; and a date the
+     words right after it name as a request's ("your November 29, 2026
+     emailed letter FOIA request"). Citation dates (a determination
+     the letter quotes) never count. */
+  function requestDateCandidates(body) {
+    var out = [], seen = {};
+    var DATE_SHAPE = /([A-Za-z]+\s+\d{1,2},\s*\d{4}|\d{1,2}\/\d{1,2}\/\d{4})/g;
+    scanDatesAt(body).forEach(function (d) {
+      var tied = false;
+      var after = body.slice(d.at + d.text.length, d.at + d.text.length + 45);
+      if (/^\s*(emailed\s+)?(letter\s+)?(FOIA\s+)?(requests?|emails?|letters?)\b/i.test(after)) {
+        tied = true;
+      }
+      if (!tied) {
+        var upto = body.slice(0, d.at);
+        var anchor = upto.toLowerCase().lastIndexOf('dated');
+        if (anchor >= 0 && d.at - anchor <= 420) {
+          var anchorCtx = body.slice(Math.max(0, anchor - 100), anchor);
+          if (/(request|letter|email)/i.test(anchorCtx)) {
+            var gap = body.slice(anchor + 5, d.at);
+            var rest = gap.replace(DATE_SHAPE, ' ').replace(/\band\b/gi, ' ')
+              .replace(/[\s,;:()]/g, '');
+            if (rest === '') tied = true;
+          }
+        }
+      }
+      if (!tied) return;
+      /* The citation guard here is the PAC determination guard only:
+         a date riding with a PAC number and an "issued" in the words
+         just before it belongs to a determination the letter quotes.
+         dateIsCitation's other branch, a date right after the word
+         "dated", does not apply to this finder: a date the body ties
+         to a request with that very word is the body's own dating of
+         the request, the opposite of a citation. */
+      var tail = body.slice(Math.max(0, d.at - 90), d.at).slice(-64);
+      if (/\bPAC\s*\d{3,}/.test(tail) && /issued/i.test(tail)) return;
+      if (!seen[d.iso]) { seen[d.iso] = 1; out.push(d); }
+    });
+    return out;
+  }
+
+  /* The Counselor's address, read tolerantly: the office sits at 500
+     South 2nd Street, Springfield, and a scan or an OCR pass mangles
+     the street suffix freely (the live Taylorville letter's own OCR
+     text renders it as 500 S. 2" Street). The 500 S. 2 prefix, with
+     Springfield and a 6270x ZIP in the words that follow, establishes
+     the address whatever characters the suffix carries. The clean
+     printed forms and the Counselor's email address also establish
+     it, as before. */
+  function hasCounselorAddress(body) {
+    if (/public\.access@ilag\.gov/i.test(body)) return true;
+    if (/500\s*S(?:\.|outh)?\s*(?:2nd|Second)\s*(?:Street|St\.)/i.test(body)) return true;
+    if (/62701/.test(body)) return true;
+    var m = /500\s*S(?:\.|outh)?\s*2/.exec(body);
+    if (m) {
+      var after = body.slice(m.index, m.index + 260);
+      if (/springfield/i.test(after) && /6270\d/.test(after)) return true;
+    }
+    return false;
+  }
+
   function analyzeAgencyText(text) {
     var t = String(text || '');
     var out = { exemptions: [], exemption: null, exemptionsPrinted: [],
       exemptionRenumbered: false, designations: [], formalDesignations: [],
       outcome: null, letterDateISO: null, letterDateText: null,
-      requestDateISO: null, requestDateText: null,
+      requestDateISO: null, requestDateText: null, requestDateRange: null,
       promisedDateISO: null, promisedDateText: null,
       feeAmounts: [], feeAmt: null, bodyName: null,
       reviewNotice: false, counselorAddress: false,
@@ -1621,15 +1741,34 @@ var AtlasGateRequestBuilder = (function () {
     }
     /* The request's date: the quoted request carries its own date at
        its head when the body quoted it whole. Otherwise the date the
-       body's words tie to the request. */
-    var requestDate = null;
-    if (span && /request|freedom of information/i.test(span.text)) {
-      var inQ = scanDatesAt(span.text);
-      if (inQ.length) requestDate = inQ[0];
+       body's words tie to the request. A letter that answers many
+       requests at once names many request dates, and no one of them
+       is the request date: when the body's words yield two or more
+       distinct candidates, the finding is the range they span, and
+       no single date is offered for the form. */
+    var reqCands = requestDateCandidates(body);
+    if (reqCands.length >= 2) {
+      var sortedCands = reqCands.slice().sort(function (a, b) {
+        return a.iso < b.iso ? -1 : (a.iso > b.iso ? 1 : 0);
+      });
+      out.requestDateRange = {
+        firstISO: sortedCands[0].iso, firstText: sortedCands[0].text,
+        lastISO: sortedCands[sortedCands.length - 1].iso,
+        lastText: sortedCands[sortedCands.length - 1].text,
+        count: sortedCands.length
+      };
     }
-    if (!requestDate) {
-      var rd = dateNear(body, /your request|your letter|the request|request dated|letter dated/i);
-      if (rd && (!letterDate || rd.iso !== letterDate.iso)) requestDate = rd;
+    var requestDate = null;
+    if (!out.requestDateRange) {
+      if (span && /request|freedom of information/i.test(span.text)) {
+        var inQ = scanDatesAt(span.text);
+        if (inQ.length) requestDate = inQ[0];
+      }
+      if (!requestDate && reqCands.length === 1) requestDate = reqCands[0];
+      if (!requestDate) {
+        var rd = dateNear(body, /your request|your letter|the request|request dated|letter dated/i);
+        if (rd && (!letterDate || rd.iso !== letterDate.iso)) requestDate = rd;
+      }
     }
     if (requestDate) {
       out.requestDateISO = requestDate.iso;
@@ -1671,8 +1810,7 @@ var AtlasGateRequestBuilder = (function () {
     }
 
     out.reviewNotice = /public access counselor/i.test(body);
-    out.counselorAddress = /500\s*S(?:\.|outh)?\s*(?:2nd|Second)\s*(?:Street|St\.)/i.test(body) ||
-      /62701/.test(body) || /public\.access@ilag\.gov/i.test(body);
+    out.counselorAddress = hasCounselorAddress(body);
     out.amendNotice = /you (may|can|could) amend|right to amend|amend your request within|opportunity to amend|invited? to amend/i.test(body);
     out.reasons36 = /categor/i.test(body) || /\b\d+\s*pages\b/i.test(body) ||
       /more than 500 pages/i.test(body) || /because/i.test(body);
@@ -2632,6 +2770,15 @@ var AtlasGateRequestBuilder = (function () {
           [['use', 'Use this date'],
           ['no', 'That is not the date of my request']]);
       }
+      if (f.requestDateRange) {
+        box.appendChild(el('p', null, 'Request dates: this letter answers more ' +
+          'than one request, dated ' + f.requestDateRange.firstText + ' through ' +
+          f.requestDateRange.lastText + ' (' + f.requestDateRange.count +
+          ' different dates in all). No one of them is the request date, so the ' +
+          'tool has not put a date in the form. Put the date of the request this ' +
+          'filing is about in the request date box below yourself, and add any ' +
+          'further requests under it.'));
+      }
       if (f.promisedDateISO) {
         findingSels.promised = findingRow('Promised date: it found a date ' +
           'the letter promises an answer by, ' + f.promisedDateText + '.',
@@ -2760,6 +2907,23 @@ var AtlasGateRequestBuilder = (function () {
       if (bodySel && bodySel.value === 'use') {
         $('rb2-body').value = lastFindings.bodyName;
       }
+      /* The outcome finding drives the What happened and Which label
+         selects, and only once the reader confirms it, the same rule
+         every other found value follows. A "that is mine to say"
+         answer leaves both selects where the reader put them. */
+      var ocApply = findingSels.outcome;
+      if (ocApply && ocApply.value === 'use' && lastFindings.outcome) {
+        if (lastFindings.outcome === 'commercial' ||
+          lastFindings.outcome === 'voluminous' ||
+          lastFindings.outcome === 'recurrent' ||
+          lastFindings.outcome === 'burdensome') {
+          whatSel.value = 'label';
+          labelKind.value = lastFindings.outcome;
+        } else {
+          whatSel.value = lastFindings.outcome;
+        }
+        syncStageTwoBlocks();
+      }
       var rs = confirmedValue('reasons36', lastFindings.reasons36);
       var am = confirmedValue('amend', lastFindings.amendNotice);
       if (rs !== null && am !== null && notice !== null && addr !== null) {
@@ -2785,16 +2949,10 @@ var AtlasGateRequestBuilder = (function () {
       }
       carryOver();
       var f = RB.analyzeAgencyText(text);
-      if (f.outcome === 'commercial' || f.outcome === 'voluminous' ||
-        f.outcome === 'recurrent' || f.outcome === 'burdensome') {
-        whatSel.value = 'label';
-        labelKind.value = f.outcome;
-      } else if (f.outcome) {
-        whatSel.value = f.outcome;
-      } else {
-        whatSel.value = 'denied';
-      }
-      syncStageTwoBlocks();
+      /* The What happened and Which label selects are NOT set from
+         the finding here: like every text field, they wait until the
+         reader confirms the outcome finding below, and
+         refreshSettled applies the confirmed outcome then. */
       renderFindings(f);
       rbBeacon('denial-read');
       $('rb2-read-note').textContent = 'Check each finding below. Change anything ' +

@@ -23,9 +23,10 @@
    Between intake and the ZIP sits a review. The module reads what it
    honestly can: text bearing files directly; PDFs and images by OCR
    that also runs on the reader's own device, using the libraries
-   vendored on this site under assets/vendor/ocr/ (pdf.js and
-   Tesseract.js), loaded lazily only when a review reaches a file that
-   needs them, never on page load. What cannot be read is taken on the
+   vendored on this site under assets/vendor/ (pdf.js and Tesseract.js,
+   the same vendored builds the intake reader on this page uses, so the
+   two readers stand or fall together), loaded lazily only when a
+   review reaches a file that needs them, never on page load. What cannot be read is taken on the
    reader's description, and the findings say which is which. The
    review checks the packet against what the filing needs, checks the
    letter against the paper, and records skips and acknowledgments on
@@ -354,16 +355,55 @@
     }
 
     /* Exhibits that will actually ship, in order: a slot with no
-       files is not an exhibit in the packet and takes no letter. */
+       files is not an exhibit in the packet. */
     function shippedExhibits() {
       return session.exhibits.filter(function (e) { return e.files.length > 0; });
     }
-    function letterOf(exhibit) {
-      var list = shippedExhibits();
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === exhibit.id) return exhibitLetter(i);
+    /* Lettering is anchored to the filing letter's own exhibit
+       scheme, never renumbered around empty slots: the request slots
+       and response slots take their letters by their order among the
+       request and response slots (a single request is Exhibit A, its
+       response Exhibit B; further pairs run C and D, and so on),
+       whether or not a given slot was filled. Correspondence,
+       supporting, and reader added exhibits take the following
+       letters in filing order, counting only exhibits that ship, so
+       a packet holding only the response and one supporting document
+       letters them B and C, matching the letter that cites them. */
+    function letterIndexOf(exhibit) {
+      var slots = session.exhibits, i, e, anchored = 0;
+      for (i = 0; i < slots.length; i++) {
+        if (slots[i].kind === 'request' || slots[i].kind === 'response') anchored++;
+      }
+      if (exhibit.kind === 'request' || exhibit.kind === 'response') {
+        var idx = 0;
+        for (i = 0; i < slots.length; i++) {
+          e = slots[i];
+          if (e.kind !== 'request' && e.kind !== 'response') continue;
+          if (e.id === exhibit.id) return idx;
+          idx++;
+        }
+        return null;
+      }
+      var n = anchored;
+      for (i = 0; i < slots.length; i++) {
+        e = slots[i];
+        if (e.kind === 'request' || e.kind === 'response') continue;
+        if (!e.files.length) continue;
+        if (e.id === exhibit.id) return n;
+        n++;
       }
       return null;
+    }
+    function letterOf(exhibit) {
+      var idx = letterIndexOf(exhibit);
+      return idx === null ? null : exhibitLetter(idx);
+    }
+    /* The letter the guided walk shows for a slot: the anchored
+       letter for a request or response slot even while it stands
+       empty, and a letter for any other slot only once it ships. */
+    function stepLetterOf(exhibit) {
+      if (exhibit.kind === 'request' || exhibit.kind === 'response') return letterOf(exhibit);
+      return exhibit.files.length ? letterOf(exhibit) : null;
     }
     function packetNameFor(exhibit, fileRec) {
       var letter = letterOf(exhibit);
@@ -488,7 +528,7 @@
             exhibitId: ex.id,
             kind: ex.kind,
             heading: ex.heading,
-            letter: letterOf(ex),
+            letter: stepLetterOf(ex),
             prompt: prompts[ex.kind] || prompts.supporting || '',
             fileCount: ex.files.length,
             skipped: !!session.skips[ex.id] && ex.files.length === 0,
@@ -818,13 +858,27 @@
     return false;
   }
 
+  /* The packet reader uses the same vendored libraries as the intake
+     reader on this page: the flat assets/vendor/ set (pdf.min.js and
+     pdf.worker.min.js for PDF, tesseract.min.js with worker.min.js
+     and the core wasm files for OCR), loaded by plain script tags.
+     An earlier packet engine of its own (a newer pdf.js build under
+     assets/vendor/ocr/) failed in the browser on APIs that build
+     needs, and every read fell back to the reader's description; the
+     shared stack is the one the intake proves on this page every day.
+     A base that still names the old ocr folder is mapped onto the
+     shared folder so an older wiring value cannot break the read. */
+  function normalizeVendorBase(base) {
+    if (!base) return base;
+    return String(base).replace(/ocr\/$/, '');
+  }
   function resolveVendorBase(session) {
-    if (session && session.vendorBase) return session.vendorBase;
-    if (ocrConfig.vendorBase) return ocrConfig.vendorBase;
+    if (session && session.vendorBase) return normalizeVendorBase(session.vendorBase);
+    if (ocrConfig.vendorBase) return normalizeVendorBase(ocrConfig.vendorBase);
     if (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) {
-      return document.currentScript.src.replace(/[^/]*$/, '') + 'vendor/ocr/';
+      return document.currentScript.src.replace(/[^/]*$/, '') + 'vendor/';
     }
-    return 'assets/vendor/ocr/';
+    return 'assets/vendor/';
   }
 
   function sourceToArrayBuffer(src) {
@@ -857,16 +911,18 @@
   function getTesseract(base) {
     if (root.Tesseract) return Promise.resolve(root.Tesseract);
     if (!_tesseractPromise) {
-      _tesseractPromise = loadScriptTag(base + 'tesseract/tesseract.min.js')
+      _tesseractPromise = loadScriptTag(base + 'tesseract.min.js')
         .then(function () { return root.Tesseract; });
     }
     return _tesseractPromise;
   }
   function getPdfjs(base) {
+    if (root.pdfjsLib) return Promise.resolve(root.pdfjsLib);
     if (!_pdfjsPromise) {
-      _pdfjsPromise = import(base + 'pdfjs/pdf.min.mjs').then(function (m) {
-        m.GlobalWorkerOptions.workerSrc = base + 'pdfjs/pdf.worker.min.mjs';
-        return m;
+      _pdfjsPromise = loadScriptTag(base + 'pdf.min.js').then(function () {
+        if (!root.pdfjsLib) throw new Error('the PDF reader did not load');
+        root.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js';
+        return root.pdfjsLib;
       });
     }
     return _pdfjsPromise;
@@ -882,11 +938,11 @@
       if (!workerPromise) {
         workerPromise = getTesseract(base).then(function (T) {
           return T.createWorker('eng', 1, {
-            workerPath: base + 'tesseract/worker.min.js',
-            corePath: base + 'tesseract/core',
-            langPath: base + 'tesseract/lang',
+            workerPath: base + 'worker.min.js',
+            corePath: base,
+            langPath: base,
             cacheMethod: 'none',
-            gzip: true
+            logger: function () {}
           });
         });
       }
@@ -899,20 +955,34 @@
         });
       });
     }
+    /* A page's text layer counts as usable only when it holds real
+       words, the same standard the intake reader applies: at least
+       50 non-space characters, of which at least 35 percent read as
+       word-like tokens. A scanned page's empty or garbage layer falls
+       through to the render and OCR branch instead of counting as
+       read. */
+    function pageTextUsable(t) {
+      var squashed = String(t || '').replace(/\s+/g, '');
+      if (squashed.length < 50) return false;
+      var tokens = String(t).split(/\s+/).filter(function (w) { return w; });
+      if (!tokens.length) return false;
+      var wordy = tokens.filter(function (w) { return /[A-Za-z]{2,}/.test(w); }).length;
+      return wordy / tokens.length >= 0.35;
+    }
     function readPdf(src) {
       return Promise.all([getPdfjs(base), sourceToArrayBuffer(src)]).then(function (pair) {
         var pdfjs = pair[0];
         return pdfjs.getDocument({ data: pair[1] }).promise.then(function (pdf) {
           var total = pdf.numPages;
           var cap = Math.min(total, OCR_PAGE_CAP);
-          var texts = [], confs = [], usedOcr = false;
+          var texts = [], confs = [], usedOcr = false, pageErrors = [];
           var chain = Promise.resolve();
           function pageStep(n) {
             chain = chain.then(function () {
               return pdf.getPage(n).then(function (page) {
                 return page.getTextContent().then(function (tc) {
                   var t = tc.items.map(function (i) { return i.str; }).join(' ');
-                  if (t.trim().length >= 20) { texts.push(t); return null; }
+                  if (pageTextUsable(t)) { texts.push(t); return null; }
                   usedOcr = true;
                   var viewport = page.getViewport({ scale: 2 });
                   var canvas = document.createElement('canvas');
@@ -928,13 +998,26 @@
                         texts.push(r.text);
                         if (typeof r.confidence === 'number') confs.push(r.confidence);
                       });
-                    });
+                    })
+                    .catch(function (err) { pageErrors.push(err); });
                 });
+              }).catch(function (err) {
+                /* A page that fails anywhere, including a render
+                   call that throws before it can return a promise,
+                   is recorded and the read moves on to the next
+                   page; one bad page never aborts the file. */
+                pageErrors.push(err);
               });
             });
           }
           for (var n = 1; n <= cap; n++) pageStep(n);
           return chain.then(function () {
+            /* One page's render or OCR failure does not discard the
+               words the other pages yielded. When nothing at all was
+               read, the first page error is thrown, so the review can
+               state the actual failure instead of resting silently on
+               the reader's description. */
+            if (!texts.join('').trim() && pageErrors.length) throw pageErrors[0];
             return {
               text: texts.join('\n'),
               via: usedOcr ? 'ocr' : 'text-layer',
@@ -969,8 +1052,12 @@
 
   /* Runs OCR for one file through the injected provider when there is
      one, else the built in browser engine. Resolves to a facts object
-     or to null when nothing could be read. */
-  function ocrReadFile(api, fileRec, builtinRun) {
+     or to null when nothing could be read. A read that FAILS (the
+     engine threw) is recorded in the errors map under the file's id,
+     so the findings can state the actual error instead of silently
+     falling back to the reader's description; a read that succeeds
+     but finds no words is not a failure and records nothing. */
+  function ocrReadFile(api, fileRec, builtinRun, errors) {
     var session = api._session;
     var provider = session.ocrProvider || ocrConfig.provider;
     var raw;
@@ -989,7 +1076,10 @@
       if (typeof result.pagesTotal === 'number') facts.pagesTotal = result.pagesTotal;
       facts.capHit = !!result.capHit;
       return facts;
-    }).catch(function () { return null; });
+    }).catch(function (err) {
+      if (errors) errors[fileRec.id] = String((err && err.message) || err);
+      return null;
+    });
   }
 
   /* The plain words that ride along when a check rests on OCR: that
@@ -1084,8 +1174,11 @@
     /* Read every shipped file once. Text first; a PDF or image that
        yields no text goes to OCR, through the injected provider when
        there is one, else the built in browser engine, which is only
-       created when a file actually needs it. */
+       created when a file actually needs it. A read that fails is
+       recorded with its error, so the findings state the error
+       instead of quietly resting on the reader's description. */
     var fileFacts = {};
+    var fileErrors = {};
     var builtinRun = null;
     function getBuiltinRun() {
       if (!builtinRun && typeof document !== 'undefined'
@@ -1098,10 +1191,13 @@
     shipped.forEach(function (ex) {
       ex.files.forEach(function (f) {
         chain = chain.then(function () {
-          return readFileFacts(f).then(function (ff) {
+          return readFileFacts(f).catch(function (err) {
+            fileErrors[f.id] = String((err && err.message) || err);
+            return null;
+          }).then(function (ff) {
             if (ff) { fileFacts[f.id] = ff; return null; }
             if (isOcrCandidate(f)) {
-              return ocrReadFile(api, f, getBuiltinRun()).then(function (of) {
+              return ocrReadFile(api, f, getBuiltinRun(), fileErrors).then(function (of) {
                 fileFacts[f.id] = of;
               });
             }
@@ -1183,12 +1279,24 @@
       function presenceReq(id, label, kind, extraDetail) {
         var list = filesOfKind(kind);
         if (!list.length) {
-          req(id, label, 'missing', 'Nothing has been put in the ' + label + ' slot yet.');
+          req(id, label, 'missing',
+            'Nothing has been put in the ' + label.replace(/^the\s+/i, '') + ' slot yet.');
         } else if (anyRead(list)) {
           req(id, label, 'read', 'Present, and the words were read by the tool.'
             + ocrNoteFor(factsOf(list)) + (extraDetail || ''));
         } else {
-          req(id, label, 'described', 'Present. The tool could not read this file, so it is taken on your description and the slot you chose.' + (extraDetail || ''));
+          /* A file that failed to read says why, with the reader's
+             own error, instead of the plain could not read line. */
+          var firstError = null;
+          list.forEach(function (it) {
+            if (!firstError && fileErrors[it.file.id]) firstError = fileErrors[it.file.id];
+          });
+          req(id, label, 'described',
+            (firstError
+              ? 'Present. The tool tried to read this file and could not: ' + firstError
+                + ' It is taken on your description and the slot you chose.'
+              : 'Present. The tool could not read this file, so it is taken on your description and the slot you chose.')
+            + (extraDetail || ''));
         }
       }
 
@@ -1268,7 +1376,7 @@
         }
         if (proofFound) req('proof-of-sending', 'proof of sending', proofFound.status, proofFound.detail);
         else req('proof-of-sending', 'proof of sending', 'missing',
-          'No proof of sending was found with the request. A sent mail receipt, a certified mail receipt, a delivery confirmation, or the email file itself belongs with Exhibit A.');
+          'No proof of sending was found with the request. A sent mail receipt, a certified mail receipt, a delivery confirmation, or the email file itself belongs with Exhibit A, the request as sent.');
 
         var outcome = String(facts.outcome || '').toLowerCase();
         var responseList = filesOfKind('response');
@@ -1499,8 +1607,13 @@
             'The letter agrees with the paper on every fact the tool could check: the dates, '
             + 'the citations, and the figures match what was read.');
         } else {
+          var firstReadError = null;
+          Object.keys(fileErrors).forEach(function (fid) {
+            if (!firstReadError) firstReadError = fileErrors[fid];
+          });
           req('letter-check', 'the letter against the paper', 'described',
-            'Nothing in the packet could be read, so the letter could not be checked against the paper.');
+            'Nothing in the packet could be read, so the letter could not be checked against the paper.'
+            + (firstReadError ? ' The reader reported this error: ' + firstReadError : ''));
         }
       }
 
@@ -1686,7 +1799,7 @@
     /* Global OCR wiring. A session's own options win over these.
        setOcrProvider replaces the built in browser engine everywhere;
        configure sets the vendored library base, which the parent
-       should pass explicitly as the path to assets/vendor/ocr/. */
+       should pass explicitly as the path to assets/vendor/. */
     setOcrProvider: function (fn) { ocrConfig.provider = fn || null; },
     configure: function (opts) {
       if (!opts) return;

@@ -134,7 +134,7 @@
   if (typeof document === 'undefined' || !document.getElementById) return;
   var P = root.AtlasGatePacket;
   if (!P || !P.create) return;
-  P.configure({ vendorBase: 'assets/vendor/ocr/' });
+  P.configure({ vendorBase: 'assets/vendor/' });
 
   function $(id) { return document.getElementById(id); }
   function val(id) { var n = $(id); return n ? (n.value || '') : ''; }
@@ -532,7 +532,7 @@
       createOptions: {
         track: 'foia',
         slots: foiaSlotsFor(requests, P.defaultSlots ? P.defaultSlots.foia : null) || undefined,
-        vendorBase: 'assets/vendor/ocr/'
+        vendorBase: 'assets/vendor/'
       },
       filingInfo: {
         title: 'Request for Review under the Freedom of Information Act',
@@ -581,7 +581,7 @@
     });
     return {
       signature: 'oma',
-      createOptions: { track: 'oma', vendorBase: 'assets/vendor/ocr/' },
+      createOptions: { track: 'oma', vendorBase: 'assets/vendor/' },
       filingInfo: {
         title: 'Request for Review under the Open Meetings Act',
         requester: name, body: body,
