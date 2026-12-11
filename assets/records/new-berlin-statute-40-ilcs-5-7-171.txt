@@ -1,6 +1,0 @@
-40 ILCS 5/7-171 Finance; taxes
-Source: https://www.ilga.gov/legislation/ilcs/fulltext?DocName=004000050K7-171 , fetched 2026-12-07 via browser.open, page crawled 2026-11-13
-
-(h) The revenue derived from any such tax levy shall be used only for the contributions required under Section 7-172 and, as collected, shall be paid to the treasurer of the municipality levying the tax.
-Full (a) and (b)(1) in report. Source: P.A. 96-1084, eff. 7-16-10; 97-933, eff. 8-10-12.
-Also IMRF Special Memo 285 (2004) and IMRF Authorized Agent Manual 7.25 state borrowing/transfer of IMRF levy revenue is not allowed; those are IMRF guidance, not the statute text itself.
