@@ -731,23 +731,89 @@
     return m ? m[1].trim() : null;
   }
 
+  /* The exemption citations in a text, at the same standard the
+     intake reader on this page applies, duplicated here because the
+     two modules share no code: a citation often runs on in
+     fragments that share its section number ("Sections 7(1) (d) (1)
+     and (d) (vii)" cites two exemptions, and the spaced groups and
+     the numeral 1 in the first of them are read the way the statute
+     prints them, as (d)(i)), and "7(1)(d)(i) and (vii)" cites two as
+     well. The continuation fragments after a full citation are read
+     with it, so no cited exemption is dropped and none collapses to
+     its bare letter. */
+  var ROMAN_FRAG = { '1': 'i', '2': 'ii', '3': 'iii', '4': 'iv', '5': 'v',
+    '6': 'vi', '7': 'vii', '8': 'viii', '9': 'ix', '10': 'x' };
+  function normSubFrag(s) {
+    s = String(s).toLowerCase();
+    return ROMAN_FRAG[s] || s;
+  }
+
   function extractExemptions(text, loose) {
     var found = [], seen = {};
-    function add(norm) { if (norm && !seen[norm]) { seen[norm] = 1; found.push(norm); } }
-    var re = /7\(1\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*(i{1,3}|iv|v|vi{0,3}|ix|x)\s*\))?/gi;
-    var m;
-    while ((m = re.exec(text))) {
-      add('(' + m[1].toLowerCase() + ')' + (m[2] ? '(' + m[2].toLowerCase() + ')' : ''));
+    function add(letter, sub) {
+      var norm = '(' + letter + ')' + (sub ? '(' + sub + ')' : '');
+      if (!seen[norm]) { seen[norm] = 1; found.push(norm); }
+    }
+    var t = String(text || '');
+    var exRe = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
+    var em;
+    while ((em = exRe.exec(t)) !== null) {
+      var letter = em[1].toLowerCase();
+      var sub = em[2] ? normSubFrag(em[2]) : null;
+      add(letter, sub);
+      var rest = t.slice(exRe.lastIndex, exRe.lastIndex + 60);
+      var cm;
+      var contRe = /^\s*(,|and|or)\s*(?:\(\s*([a-z])\s*\)\s*)?(?:\(\s*([a-z0-9]+)\s*\))?/;
+      while ((cm = contRe.exec(rest)) !== null) {
+        if (!cm[2] && !cm[3]) break;
+        if (cm[2]) {
+          add(cm[2].toLowerCase(), cm[3] ? normSubFrag(cm[3]) : null);
+        } else {
+          /* A bare second level fragment ("and (vii)") shares the
+             letter of the citation it follows. Roman fragments only:
+             a bare number after a citation is as likely the next
+             section ("and (2)") as a fragment. */
+          if (cm[1] === ',' || !/^(i{1,3}|iv|v|vi{0,3}|ix|x)$/i.test(cm[3])) break;
+          add(letter, normSubFrag(cm[3]));
+        }
+        if (!cm[0].length) break;
+        rest = rest.slice(cm[0].length);
+      }
     }
     if (loose) {
       /* OCR reads the 1 in 7(1) as a small l or a capital I often
          enough that the loose pass earns its place. */
+      var lm;
       var lre = /7\s*\(\s*[lI1]\s*\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*(i{1,3}|iv|v|vi{0,3}|ix|x)\s*\))?/gi;
-      while ((m = lre.exec(text))) {
-        add('(' + m[1].toLowerCase() + ')' + (m[2] ? '(' + m[2].toLowerCase() + ')' : ''));
+      while ((lm = lre.exec(t)) !== null) {
+        add(lm[1].toLowerCase(), lm[2] ? lm[2].toLowerCase() : null);
       }
     }
     return found;
+  }
+
+  /* Splits text into sentences for the letter check. A sentence
+     ends at a period, question mark, or exclamation point followed
+     by whitespace or the end of the line, and every line break ends
+     a sentence too. A point with no whitespace after it (the one in
+     Section 9.5, or in 7(1)) never ends a sentence. */
+  function splitSentences(text) {
+    var out = [];
+    String(text || '').split(/\r?\n/).forEach(function (line) {
+      var start = 0;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line.charAt(i);
+        if ((ch === '.' || ch === '?' || ch === '!')
+          && (i + 1 >= line.length || /\s/.test(line.charAt(i + 1)))) {
+          var s = line.slice(start, i + 1).trim();
+          if (s) out.push(s);
+          start = i + 1;
+        }
+      }
+      var tail = line.slice(start).trim();
+      if (tail) out.push(tail);
+    });
+    return out;
   }
 
   function extractFees(text) {
@@ -862,12 +928,13 @@
      reader on this page: the flat assets/vendor/ set (pdf.min.js and
      pdf.worker.min.js for PDF, tesseract.min.js with worker.min.js
      and the core wasm files for OCR), loaded by plain script tags.
-     An earlier packet engine of its own (a newer pdf.js build under
-     assets/vendor/ocr/) failed in the browser on APIs that build
+     An earlier packet engine of its own (a newer pdf.js module
+     build, since removed) failed in the browser on APIs that build
      needs, and every read fell back to the reader's description; the
      shared stack is the one the intake proves on this page every day.
-     A base that still names the old ocr folder is mapped onto the
-     shared folder so an older wiring value cannot break the read. */
+     A base that still names the old engine's folder is mapped onto
+     the shared folder so an older wiring value cannot break the
+     read. */
   function normalizeVendorBase(base) {
     if (!base) return base;
     return String(base).replace(/ocr\/$/, '');
@@ -1082,6 +1149,15 @@
     });
   }
 
+  /* The opening words of a read, cleaned to one line, so a finding
+     that rests on the read can show what was actually read and the
+     reader can check it against the original. About 300 characters;
+     a longer read is cut and the cut is marked. */
+  function excerptOfText(text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    return clean.length > 300 ? clean.slice(0, 300) + '...' : clean;
+  }
+
   /* The plain words that ride along when a check rests on OCR: that
      OCR read it, that the scan was poor when it was, and that the
      page cap was hit when it was. */
@@ -1125,12 +1201,25 @@
     var dates = extractDates(s);
     return dates.length ? dates[0].iso : null;
   }
+  /* The baseline the review checks the packet's paper against:
+     the exemptions the intake and the builder recorded. Entries
+     arrive as fragments ('(d)(i)'); an entry that carries a full
+     citation ('Section 7(1)(d)(i) and Section 7(1)(d)(vii)') is
+     first read with the module's own extractor, so the baseline is
+     the same fragments however the recorded exemptions were
+     worded. */
   function normalizeExemptions(list) {
     var out = [], seen = {};
+    function push(norm) { if (!seen[norm]) { seen[norm] = 1; out.push(norm); } }
     (list || []).forEach(function (e) {
-      var norm = String(e).toLowerCase().replace(/\s+/g, '');
-      if (norm.charAt(0) !== '(') norm = '(' + norm + ')';
-      if (!seen[norm]) { seen[norm] = 1; out.push(norm); }
+      var s = String(e);
+      var frags = /7\s*\(/.test(s) ? extractExemptions(s) : null;
+      var items = (frags && frags.length) ? frags : [s];
+      items.forEach(function (item) {
+        var norm = String(item).toLowerCase().replace(/\s+/g, '');
+        if (norm.charAt(0) !== '(') norm = '(' + norm + ')';
+        push(norm);
+      });
     });
     return out;
   }
@@ -1271,6 +1360,39 @@
         }
       });
 
+      /* What OCR read, shown. A finding that says only "read by the
+         reading tools on this device" gives the reader nothing to
+         check the read against, so every file OCR read contributes
+         the opening words of what it read, with the dates and
+         exemptions drawn from it, to the findings, to the slot
+         findings below, and to the index's review record. */
+      var ocrExcerpts = [];
+      shipped.forEach(function (ex) {
+        var letter = api._letterOf(ex);
+        ex.files.forEach(function (f) {
+          var ff = fileFacts[f.id];
+          if (ff && ff.via === 'ocr') {
+            ocrExcerpts.push({
+              letter: letter, kind: ex.kind, name: f.name,
+              excerpt: excerptOfText(ff.text),
+              dates: ff.dates.map(function (d) { return d.raw; }),
+              exemptions: ff.exemptions.slice()
+            });
+          }
+        });
+      });
+      function excerptNoteFor(list) {
+        var note = '';
+        list.forEach(function (it) {
+          var ff = fileFacts[it.file.id];
+          if (ff && ff.via === 'ocr') {
+            note += ' The words read from ' + it.file.name + ' begin: "'
+              + excerptOfText(ff.text) + '"';
+          }
+        });
+        return note;
+      }
+
       var requirements = [];
       function req(id, label, status, detail, required) {
         requirements.push({ id: id, label: label, status: status, detail: detail,
@@ -1283,7 +1405,7 @@
             'Nothing has been put in the ' + label.replace(/^the\s+/i, '') + ' slot yet.');
         } else if (anyRead(list)) {
           req(id, label, 'read', 'Present, and the words were read by the tool.'
-            + ocrNoteFor(factsOf(list)) + (extraDetail || ''));
+            + ocrNoteFor(factsOf(list)) + excerptNoteFor(list) + (extraDetail || ''));
         } else {
           /* A file that failed to read says why, with the reader's
              own error, instead of the plain could not read line. */
@@ -1428,17 +1550,28 @@
           }
         }
 
+        /* One read state per exhibit: this finding reads the
+           response through the same read result the response
+           presence finding above reported, so the two can never
+           disagree about whether the response was read. */
         if (bodyName) {
           if (letterText && !containsCI(letterText, bodyName)) {
             req('body-name', "the body's name", 'mismatched',
               'The filing letter does not name ' + bodyName + '. Check the letter before filing.');
-          } else if (responseList.length && anyRead(responseList)
-            && !containsCI(readText(responseList), bodyName)) {
-            req('body-name', "the body's name", 'read',
-              'The filing letter names ' + bodyName + '. That name does not appear in the response text the tool could read, which is common when a response sits on letterhead. Check the original if the name matters.');
-          } else {
+          } else if (responseList.length && anyRead(responseList)) {
+            if (containsCI(readText(responseList), bodyName)) {
+              req('body-name', "the body's name", 'read',
+                'The filing letter names ' + bodyName + ', and the review checked that name against the response it read: the name appears in the response too.');
+            } else {
+              req('body-name', "the body's name", 'read',
+                'The filing letter names ' + bodyName + '. That name does not appear in the response text the tool could read, which is common when a response sits on letterhead. Check the original if the name matters.');
+            }
+          } else if (responseList.length) {
             req('body-name', "the body's name", 'described',
               'The filing letter names ' + bodyName + '. The response could not be read, so the name rests on the letter and your account.');
+          } else {
+            req('body-name', "the body's name", 'described',
+              'The filing letter names ' + bodyName + '. No response is in the packet to check the name against, so it rests on the letter and your account.');
           }
         }
 
@@ -1543,21 +1676,45 @@
         }
         /* The letter's operative exemptions are the ones its citing
            sentences name ("denied the request, citing Section
-           7(1)(c)"). A whole letter scan also collects the statutory
-           cross references the letter argues from (Section 9.5(a),
-           9.5(f), and the like), which are not exemptions the body
-           cited. Scope to the citing sentences; fall back to the
-           whole letter when no sentence states the citing. */
+           7(1)(c)"): the sentences that attribute a citing to the
+           body, in the chronology and the denial description. The
+           scope is the sentence, not the line, because a paragraph
+           is one line here and a citing sentence can share its
+           paragraph with a discussion of what an opinion held.
+           Sentences that discuss an opinion's holding never count,
+           wherever they sit: they carry an opinion's citation, the
+           words Binding Opinion, a held that, or an opinion number,
+           and the exemptions inside them are the opinion's subject,
+           not exemptions the letter attributes to the body. When no
+           sentence states the citing, the check falls back to every
+           sentence that is not an opinion discussion, so a letter
+           that states its citing in other words is still checked. */
         var letterEx = (function () {
-          var scoped = [];
-          String(letterText || '').split(/\r?\n/).forEach(function (line) {
-            if (/cit(?:e|es|ed|ing)\b/i.test(line)) {
-              extractExemptions(line).forEach(function (f) {
-                if (scoped.indexOf(f) < 0) scoped.push(f);
+          function isOpinionSentence(s) {
+            return /binding opinion/i.test(s) || /held that/i.test(s)
+              || /\b\d{2}-\d{3}\b/.test(s) || /\bPAC\s+\d/i.test(s);
+          }
+          function attributesCiting(s) {
+            return /cit(?:e|es|ed|ing)\b/i.test(s) || /invok\w*/i.test(s)
+              || /relied on/i.test(s);
+          }
+          function collect(sentences) {
+            var out = [];
+            sentences.forEach(function (s) {
+              extractExemptions(s).forEach(function (f) {
+                if (out.indexOf(f) < 0) out.push(f);
               });
-            }
-          });
-          return scoped.length ? scoped : extractExemptions(letterText);
+            });
+            return out;
+          }
+          var sentences = splitSentences(letterText);
+          var scoped = collect(sentences.filter(function (s) {
+            return attributesCiting(s) && !isOpinionSentence(s);
+          }));
+          if (scoped.length) return scoped;
+          return collect(sentences.filter(function (s) {
+            return !isOpinionSentence(s);
+          }));
         })();
         var paperEx = (typeof respEx !== 'undefined' && respEx) ? respEx : [];
         if (letterEx.length && paperEx.length && !sameSet(letterEx, paperEx)) {
@@ -1623,6 +1780,7 @@
         exhibitsRead: exhibitsRead,
         exhibitsOcr: exhibitsOcr,
         exhibitsDescribed: exhibitsDescribed,
+        ocrExcerpts: ocrExcerpts,
         discrepancies: discrepancies,
         skips: appliedSkips,
         blockers: [],
@@ -1711,6 +1869,17 @@
         lines.push('Read by the tool using OCR on the requester\'s own device: Exhibit '
           + findings.exhibitsOcr.join(', Exhibit ') + '.');
       }
+      (findings.ocrExcerpts || []).forEach(function (x) {
+        lines.push('The words read from Exhibit ' + x.letter + ' (' + x.name + ') begin: "'
+          + x.excerpt + '"');
+        if (x.dates && x.dates.length) {
+          lines.push('Dates read in Exhibit ' + x.letter + ': ' + x.dates.join(', ') + '.');
+        }
+        if (x.exemptions && x.exemptions.length) {
+          lines.push('Exemptions read in Exhibit ' + x.letter + ': '
+            + x.exemptions.map(function (e) { return 'Section 7(1)' + e; }).join(', ') + '.');
+        }
+      });
       if (findings.exhibitsDescribed.length) {
         lines.push('Taken on the requester\'s description, because the tool could not read that file: Exhibit '
           + findings.exhibitsDescribed.join(', Exhibit ') + '.');

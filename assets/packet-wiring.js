@@ -33,22 +33,51 @@
 
   /* ---------------- pure helpers (the headless test surface) -------- */
 
-  /* The exemption fragments a reader typed into the stage two form,
-     in the packet review's own fragment shape: '(c)', '(d)(i)'. The
-     first pass looks for the Section 7(1) pattern the module's own
-     extractor uses; the fallback takes bare parenthesized fragments. */
+  /* The exemption fragments in the stage two form's text, in the
+     packet review's own fragment shape: '(c)', '(d)(i)'. Read at
+     the same standard the intake reader and the packet module
+     apply: spaced groups are read as printed groups, a numeral sub
+     fragment is read as the roman numeral the statute prints
+     ('(1)' as '(i)'), and a citation that runs on in fragments
+     sharing its section number ("Sections 7(1) (d) (1) and (d)
+     (vii)", "7(1)(d)(i) and (vii)") yields every fragment it
+     cites. The fallback takes bare parenthesized fragments. */
+  var ROMAN_FRAG = { '1': 'i', '2': 'ii', '3': 'iii', '4': 'iv', '5': 'v',
+    '6': 'vi', '7': 'vii', '8': 'viii', '9': 'ix', '10': 'x' };
+  function normSubFrag(s) {
+    s = String(s).toLowerCase();
+    return ROMAN_FRAG[s] || s;
+  }
   function exemptionFragments(text) {
     var out = [], seen = {};
-    function add(f) { if (f && !seen[f]) { seen[f] = 1; out.push(f); } }
+    function add(letter, sub) {
+      var f = '(' + letter + ')' + (sub ? '(' + sub + ')' : '');
+      if (!seen[f]) { seen[f] = 1; out.push(f); }
+    }
     var s = String(text || ''), m;
-    var re = /7\(1\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*(i{1,3}|iv|v|vi{0,3}|ix|x)\s*\))?/gi;
-    while ((m = re.exec(s))) {
-      add('(' + m[1].toLowerCase() + ')' + (m[2] ? '(' + m[2].toLowerCase() + ')' : ''));
+    var re = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
+    while ((m = re.exec(s)) !== null) {
+      var letter = m[1].toLowerCase();
+      add(letter, m[2] ? normSubFrag(m[2]) : null);
+      var rest = s.slice(re.lastIndex, re.lastIndex + 60);
+      var cm;
+      var contRe = /^\s*(,|and|or)\s*(?:\(\s*([a-z])\s*\)\s*)?(?:\(\s*([a-z0-9]+)\s*\))?/;
+      while ((cm = contRe.exec(rest)) !== null) {
+        if (!cm[2] && !cm[3]) break;
+        if (cm[2]) {
+          add(cm[2].toLowerCase(), cm[3] ? normSubFrag(cm[3]) : null);
+        } else {
+          if (cm[1] === ',' || !/^(i{1,3}|iv|v|vi{0,3}|ix|x)$/i.test(cm[3])) break;
+          add(letter, normSubFrag(cm[3]));
+        }
+        if (!cm[0].length) break;
+        rest = rest.slice(cm[0].length);
+      }
     }
     if (!out.length) {
       var re2 = /\(\s*([a-z])\s*\)\s*(?:\(\s*(i{1,3}|iv|v|vi{0,3}|ix|x)\s*\))?/g;
-      while ((m = re2.exec(s))) {
-        add('(' + m[1].toLowerCase() + ')' + (m[2] ? '(' + m[2].toLowerCase() + ')' : ''));
+      while ((m = re2.exec(s)) !== null) {
+        add(m[1].toLowerCase(), m[2] ? m[2].toLowerCase() : null);
       }
     }
     return out;
@@ -393,6 +422,17 @@
           findings.exhibitsDescribed.join(', Exhibit ') + '.');
       }
       if (readLine.length) fbox.appendChild(el('p', 'rbnote', readLine.join(' ')));
+      /* What OCR read, shown: the opening words of each read, with
+         the facts drawn from it, so the reader can check the read
+         against the original instead of taking the summary's word. */
+      (findings.ocrExcerpts || []).forEach(function (x) {
+        var t = 'What the tool read from Exhibit ' + x.letter + ' begins: "' + x.excerpt + '"';
+        if (x.dates && x.dates.length) t += ' Dates read in it: ' + x.dates.join(', ') + '.';
+        if (x.exemptions && x.exemptions.length) {
+          t += ' Exemptions read in it: ' + x.exemptions.join(', ') + '.';
+        }
+        fbox.appendChild(el('p', 'rbnote', t));
+      });
       findings.requirements.forEach(function (r) {
         var row = el('p', null);
         var strong = el('strong', null, r.label + ': ' + statusWord(r.status) + '. ');

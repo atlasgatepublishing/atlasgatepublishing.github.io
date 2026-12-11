@@ -2907,6 +2907,17 @@ var AtlasGateRequestBuilder = (function () {
       if (bodySel && bodySel.value === 'use') {
         $('rb2-body').value = lastFindings.bodyName;
       }
+      /* The confirmed exemption goes into the form's exemption box,
+         the same way the confirmed dates, fee, and body name do.
+         The packet panel reads the builder's recorded exemptions
+         out of that box; leaving the box empty while the letter
+         build applied the finding from the side made the packet
+         review report that the intake had recorded no exemptions. */
+      var exField = $('rb2-exempt');
+      if (exField && ex && lastFindings.exemption) {
+        if (ex.value === 'use') exField.value = lastFindings.exemption;
+        else if (ex.value === 'none') exField.value = '';
+      }
       /* The outcome finding drives the What happened and Which label
          selects, and only once the reader confirms it, the same rule
          every other found value follows. A "that is mine to say"
