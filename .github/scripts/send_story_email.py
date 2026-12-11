@@ -101,13 +101,15 @@ def extract_fallback_text(story_html):
     return "A new story has published at Atlas Gate Publishing."
 
 
-def api_call(method, url, key, auth_style, payload=None):
+def api_call(method, url, key, auth_style, payload=None, extra_headers=None):
     data = None
     headers = {"Accept": "application/json"}
     if auth_style == "token":
         headers["Authorization"] = f"Token {key}"
     else:
         headers["Authorization"] = f"Bearer {key}"
+    if extra_headers:
+        headers.update(extra_headers)
     if payload is not None:
         data = json.dumps(payload).encode()
         headers["Content-Type"] = "application/json"
@@ -129,7 +131,12 @@ def send_buttondown(key, title, short_text, story_url):
     )
     payload = {"subject": title, "body": body, "status": "about_to_send"}
     status, result = api_call(
-        "POST", "https://api.buttondown.com/v1/emails", key, "token", payload
+        "POST",
+        "https://api.buttondown.com/v1/emails",
+        key,
+        "token",
+        payload,
+        extra_headers={"X-Buttondown-Live-Dangerously": "true"},
     )
     return result.get("id", "unknown")
 
