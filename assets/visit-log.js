@@ -7,7 +7,10 @@
  * and 100 percent ("scroll", with the percent), one when the
  * reader leaves ("leave", with the seconds spent on the page),
  * and one the first time a story recording is played on the page
- * ("play", with the audio file name).
+ * ("play", with the audio file name). A click on the submit button
+ * of an email signup block sends one more ("signup", with the
+ * service name, "buttondown" or "mailerlite", taken from the
+ * block's data-ag-signup attribute).
  *
  * Every beacon carries a persistent anonymous visitor ID in "v".
  * The ID is a random string kept in the reader's own browser, in
@@ -179,6 +182,51 @@
         }
         if (link) {
           send({ p: page, ev: "click", d: link.href });
+        }
+      } catch (e) {
+        /* A failed beacon must never affect the page. */
+      }
+    },
+    true
+  );
+
+  /* Email signup buttons. A signup block carries a
+   * data-ag-signup attribute naming the service. When the click
+   * lands on a submit button inside such a block, one beacon goes
+   * out with the service name, so button clicks can be counted per
+   * service and per page against the signups the services report.
+   * Clicks anywhere else in the block, including the email field,
+   * send nothing. Capture phase, like the link clicks above, and
+   * nothing here touches the form itself. */
+  document.addEventListener(
+    "click",
+    function (event) {
+      try {
+        var node = event.target;
+        var button = null;
+        var service = "";
+        while (node && node !== document) {
+          if (!button && node.tagName) {
+            var tag = node.tagName.toLowerCase();
+            var type = "";
+            if (node.getAttribute) {
+              type = (node.getAttribute("type") || "").toLowerCase();
+            }
+            if (
+              (tag === "button" && type !== "button") ||
+              (tag === "input" && type === "submit")
+            ) {
+              button = node;
+            }
+          }
+          if (node.getAttribute && node.getAttribute("data-ag-signup")) {
+            service = node.getAttribute("data-ag-signup");
+            break;
+          }
+          node = node.parentNode;
+        }
+        if (button && service) {
+          send({ p: page, ev: "signup", d: service });
         }
       } catch (e) {
         /* A failed beacon must never affect the page. */

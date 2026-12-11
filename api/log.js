@@ -13,7 +13,11 @@
  * "build" (an anonymous use count from the request builder on the
  * Law page; detail is one of a fixed list of kinds: "foia-build",
  * "pac-build", "download", "denial-read"; anything else is dropped
- * silently, and no letter text or tool input is ever carried).
+ * silently, and no letter text or tool input is ever carried), and
+ * "signup" (a click on the submit button of an email signup block;
+ * detail is one of a fixed list of service names: "buttondown",
+ * "mailerlite"; anything else is dropped silently, and no email
+ * address or form input is ever carried).
  *
  * Beacons also carry the reader's persistent anonymous visitor ID
  * in "v" (a random string the client script keeps in the reader's
@@ -80,8 +84,9 @@ const MAX_PAGE = 300;
 const MAX_DETAIL = 500;
 const MAX_VID = 64;
 const MAX_TAG = 200;
-const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play"]);
+const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play", "signup"]);
 const BUILD_KINDS = new Set(["foia-build", "pac-build", "download", "denial-read"]);
+const SIGNUP_KINDS = new Set(["buttondown", "mailerlite"]);
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
 const ORG_LOOKUP_BASE = "https://ipapi.co/";
 const ORG_LOOKUP_TIMEOUT_MS = 800;
@@ -197,6 +202,9 @@ function detailFor(ev, raw) {
   }
   if (ev === "build") {
     return BUILD_KINDS.has(text) ? text : "";
+  }
+  if (ev === "signup") {
+    return SIGNUP_KINDS.has(text) ? text : "";
   }
   if (ev === "play") {
     return text
@@ -322,6 +330,10 @@ async function handler(req, res) {
     const ev = EVENT_TYPES.has(payload.ev) ? payload.ev : "view";
     // Builder counts with an unlisted kind are dropped silently.
     if (ev === "build" && !BUILD_KINDS.has(String(payload.d || "").slice(0, MAX_DETAIL))) {
+      return res.status(204).end();
+    }
+    // Signup counts with an unlisted service are dropped silently.
+    if (ev === "signup" && !SIGNUP_KINDS.has(String(payload.d || "").slice(0, MAX_DETAIL))) {
       return res.status(204).end();
     }
     const forwarded = req.headers["x-forwarded-for"] || "";

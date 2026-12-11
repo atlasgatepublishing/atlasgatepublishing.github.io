@@ -1043,3 +1043,70 @@ select:focus-visible {
 
   img { max-width: 100%; }
 }
+
+/* Read next and email signup blocks at the foot of the story pages,
+   and the email signup block on the homepage (added December 10,
+   2026). New classes only; nothing above this block changes. */
+
+.readnext {
+  border-top: 2px solid var(--navy);
+  margin: 34px 0 0;
+  padding: 18px 0 2px;
+}
+
+.readnext h2 {
+  font-family: Archivo, Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+
+.readnext ul { list-style: none; margin: 0; padding: 0; }
+
+.readnext li { margin: 0 0 8px; font-size: 1.05rem; }
+
+.signupbox {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px clamp(18px, 4vw, 32px);
+  margin: 26px 0;
+}
+
+.signupbox h2 {
+  font-family: Archivo, Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.signupbox h2 span { color: var(--gold-deep); }
+
+.signupbox p { margin: 0 0 14px; }
+
+.signup-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.signup-form label {
+  font-family: Archivo, Arial, Helvetica, sans-serif;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--navy);
+  width: 100%;
+}
+
+.signup-form input[type="email"] {
+  flex: 1 1 260px;
+  font: inherit;
+  font-size: 1rem;
+  padding: 11px 14px;
+  border: 1px solid #b9c9d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.signup-form .btn { border: 0; cursor: pointer; }
