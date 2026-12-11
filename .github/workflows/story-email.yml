@@ -1,0 +1,100 @@
+# Story email announcements
+#
+# When a NEW story page (a file matching story-*.html that this push adds to
+# the main branch) lands on the site, this workflow sends the story
+# announcement email through BOTH services:
+#   Buttondown, which serves the list collected by the homepage form.
+#   MailerLite, which serves the list collected by the story page forms.
+# The two sends run as separate steps, each wrapped so a failure in one
+# service never blocks the other. The final step writes the run summary and
+# names which services sent and which failed and why.
+#
+# Extraction rule (implemented in .github/scripts/send_story_email.py):
+#   Title: the story page's headline heading, with the page title as fallback.
+#   Short text: the story's card text from index.html, because the story page
+#   itself carries the full story. If no card is found, the story page's
+#   first long paragraph is used instead.
+#   Link: https://www.atlasgatepublishing.com/<story filename>
+#
+# Manual test: run this workflow from the Actions tab with the
+# workflow_dispatch trigger and give it a story page filename.
+
+name: Story email announcements
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "story-*.html"
+  workflow_dispatch:
+    inputs:
+      story_file:
+        description: "Story page filename to announce, for example story-2026-12-10-new-berlin-internet.html"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the new story pages
+        id: find
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "${{ inputs.story_file }}" > stories.txt
+          else
+            git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 'story-*.html' > stories.txt || true
+          fi
+          count=$(grep -c . stories.txt || true)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "New story pages found: $count"
+          cat stories.txt || true
+
+      - name: Send through Buttondown
+        if: steps.find.outputs.count != '0'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: |
+          while IFS= read -r story; do
+            [ -n "$story" ] || continue
+            python3 .github/scripts/send_story_email.py --service buttondown --story "$story" >> results.txt 2>&1 || true
+          done < stories.txt
+
+      - name: Send through MailerLite
+        if: always() && steps.find.outputs.count != '0'
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+        run: |
+          while IFS= read -r story; do
+            [ -n "$story" ] || continue
+            python3 .github/scripts/send_story_email.py --service mailerlite --story "$story" >> results.txt 2>&1 || true
+          done < stories.txt
+
+      - name: Write the run summary
+        if: always()
+        run: |
+          {
+            echo "## Story email announcements"
+            echo ""
+            if [ "${{ steps.find.outputs.count }}" = "0" ]; then
+              echo "No new story pages were added in this push. Nothing was sent."
+            elif [ -f results.txt ]; then
+              while IFS= read -r line; do
+                echo "- $line"
+              done < results.txt
+            else
+              echo "No send results were recorded."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f results.txt ] && grep -q "FAILED" results.txt; then
+            echo "At least one service failed. See the summary above."
+            exit 1
+          fi
