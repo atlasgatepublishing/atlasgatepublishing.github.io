@@ -192,7 +192,34 @@
     if (!panel || !mount || !buildBtn) return;
     var state = { packet: null, signature: null, findings: null, status: '' };
 
-    buildBtn.addEventListener('click', function () { refresh(); });
+    /* The letter builders register their own Build handlers when the
+       document is ready, which is after this file has run, so on a
+       real click their handlers run after this one and the letter
+       does not exist yet when this handler first looks. The refresh
+       therefore waits one turn of the event loop, until the letter
+       has been built, before it reads it. */
+    buildBtn.addEventListener('click', function () {
+      setTimeout(refreshSafely, 0);
+    });
+
+    /* If anything in the packet path fails, the failure is stated
+       inside the panel, with the panel visible: a reader who built a
+       letter always sees the packet panel and its opening line, and
+       is never left with a silent absence where the panel should be.
+       The letter above the panel is complete either way. */
+    function refreshSafely() {
+      try {
+        refresh();
+      } catch (err) {
+        state.packet = null;
+        panel.style.display = '';
+        mount.innerHTML = '';
+        mount.appendChild(el('p', 'rbnote',
+          'The packet panel could not be put together on this device: ' +
+          (err && err.message ? err.message : err) +
+          ' Your letter above is complete on its own; the packet is only an option.'));
+      }
+    }
 
     function refresh() {
       var out = $(cfg.outputId);
@@ -452,17 +479,23 @@
         return;
       }
       buildBtn.click();
-      if (!state.packet) return;
-      state.packet.markLetterCorrected();
-      state.packet.review().then(function (findings) {
-        state.findings = findings;
-        renderWalk();
-        setStatus('The letter was rebuilt with the date or wording from your paper, ' +
-          'and the packet was reviewed again. The index will name the letter as corrected after the evidence check.');
-      }).catch(function (err) {
-        setStatus('The letter was rebuilt, but the new review could not run: ' +
-          (err && err.message ? err.message : err));
-      });
+      /* The click's own refresh is queued ahead of this turn (the
+         Build handlers run first, the packet refresh one turn
+         later), so the rebuilt letter's packet is in place before
+         it is marked and reviewed again. */
+      setTimeout(function () {
+        if (!state.packet) return;
+        state.packet.markLetterCorrected();
+        state.packet.review().then(function (findings) {
+          state.findings = findings;
+          renderWalk();
+          setStatus('The letter was rebuilt with the date or wording from your paper, ' +
+            'and the packet was reviewed again. The index will name the letter as corrected after the evidence check.');
+        }).catch(function (err) {
+          setStatus('The letter was rebuilt, but the new review could not run: ' +
+            (err && err.message ? err.message : err));
+        });
+      }, 0);
     }
   }
 

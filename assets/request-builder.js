@@ -968,7 +968,8 @@ var AtlasGateRequestBuilder = (function () {
     if (opForLetter && lateDays !== null && lateDays >= 0 && lateDays <= 60) {
       L.push('This Request for Review is filed within 60 calendar days after ' +
         formatDateLong(opForLetter) + ', inside the filing period Section 9.5 ' +
-        'allows for seeking review.');
+        'allows for seeking review. The last day of that period is ' +
+        formatDateLong(addDays(opForLetter, 60)) + '.');
       L.push('');
     }
     var issues = [standardIssue()];
@@ -1377,78 +1378,289 @@ var AtlasGateRequestBuilder = (function () {
     return found;
   }
 
-  /* The first date in the text that the words just before it tie to the
-     pattern: a request, a response, a promise. Pattern matching only. */
+  /* Every date in the text, in the order the dates appear, each with
+     the place it sits. The letter date and the promised date are
+     positional questions, so the finder works from this scan. */
+  function scanDatesAt(t) {
+    var found = [];
+    var re = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/g;
+    var m;
+    while ((m = re.exec(t)) !== null) {
+      var mon = MONTH_INDEX[m[1].toLowerCase()];
+      if (mon !== undefined) {
+        found.push({ iso: m[3] + '-' + pad2(mon + 1) + '-' + pad2(+m[2]),
+          text: m[0], at: m.index });
+      }
+    }
+    var re2 = /(\d{1,2})\/(\d{1,2})\/(\d{4})/g;
+    while ((m = re2.exec(t)) !== null) {
+      found.push({ iso: m[3] + '-' + pad2(+m[1]) + '-' + pad2(+m[2]),
+        text: m[0], at: m.index });
+    }
+    found.sort(function (a, b) { return a.at - b.at; });
+    return found;
+  }
+
+  /* The first date in the text that the words just before it tie to
+     the pattern. Pattern matching only. */
   function dateNear(t, pattern) {
-    var dates = scanDates(t);
+    var dates = scanDatesAt(t);
     for (var i = 0; i < dates.length; i++) {
-      var at = t.indexOf(dates[i].text);
-      var before = t.slice(Math.max(0, at - 90), at);
+      var before = t.slice(Math.max(0, dates[i].at - 90), dates[i].at);
       if (pattern.test(before)) return dates[i];
     }
     return null;
   }
 
+  /* The span of the letter that is somebody else's words quoted back:
+     above all the requester's own request, which bodies quote at
+     length ("Your request mentioned: ..."). What the requester wrote
+     is not something the body did, so the label, fee, promised date,
+     and facts findings are read from the body's own words only, with
+     the quoted span cut out. Returns { start, end, text } for the
+     longest quoted span found, or null. */
+  function quotedSpan(t) {
+    var spans = [];
+    var m;
+    var curly = /“([^”]{60,})”/g;
+    while ((m = curly.exec(t)) !== null) {
+      spans.push({ start: m.index, end: m.index + m[0].length, text: m[1] });
+    }
+    var lead = /(your request|your letter|your email|you wrote|you stated|you said|states|stated|says|said|wrote|reads|read|mentioned|is as follows)\b[^"“]{0,60}["“]/gi;
+    while ((m = lead.exec(t)) !== null) {
+      var open = m.index + m[0].length - 1;
+      var closer = t.charAt(open) === '“' ? '”' : '"';
+      var close = t.indexOf(closer, open + 1);
+      if (close > open && close - open > 60) {
+        spans.push({ start: open, end: close + 1, text: t.slice(open + 1, close) });
+      }
+    }
+    if (!spans.length) return null;
+    spans.sort(function (a, b) { return b.text.length - a.text.length; });
+    return spans[0];
+  }
+
+  function withoutSpan(t, span) {
+    if (!span) return t;
+    return t.slice(0, span.start) + ' ' + t.slice(span.end);
+  }
+
+  /* A date is citation tainted when the words just before it tie it
+     to an opinion the letter quotes ("2023 PAC 77333 issued on July
+     31, 2023"), not to the letter itself. A letter's own date is
+     never read out of a citation. */
+  function dateIsCitation(t, d) {
+    var before = t.slice(Math.max(0, d.at - 90), d.at);
+    if (/(issued\s+on|dated)\s*$/i.test(before)) return true;
+    var tail = before.slice(-64);
+    return /\bPAC\s*\d{3,}/.test(tail) && /issued/i.test(tail);
+  }
+
+  /* The letter's own date: the date at the head of the letter first.
+     Failing that, the first date that is neither inside the quoted
+     request nor inside a citation. */
+  function pickLetterDate(t, span) {
+    var dates = scanDatesAt(t);
+    if (!dates.length) return null;
+    function inQuote(d) { return !!span && d.at >= span.start && d.at < span.end; }
+    var i;
+    for (i = 0; i < dates.length; i++) {
+      if (dates[i].at < 220 && !inQuote(dates[i])) return dates[i];
+    }
+    for (i = 0; i < dates.length; i++) {
+      if (!inQuote(dates[i]) && !dateIsCitation(t, dates[i])) return dates[i];
+    }
+    for (i = 0; i < dates.length; i++) {
+      if (!inQuote(dates[i])) return dates[i];
+    }
+    return dates[0];
+  }
+
+  /* The statute prints the second level of a Section 7(1) citation
+     as a roman numeral: (d)(i), (d)(vii). A body that prints a
+     numeral instead, (d)(1), means the same exemption. The finder
+     normalizes to the statute's form and keeps the printed form
+     beside it, so the finding can say what the letter wrote. */
+  var ROMAN_FRAG = { '1': 'i', '2': 'ii', '3': 'iii', '4': 'iv', '5': 'v',
+    '6': 'vi', '7': 'vii', '8': 'viii', '9': 'ix', '10': 'x' };
+  function normSubFrag(s) {
+    s = String(s).toLowerCase();
+    return ROMAN_FRAG[s] || s;
+  }
+
+  /* Every Section 7(1) exemption the text cites, with its full
+     fragment. A citation often runs on in fragments that share its
+     section number: "Sections 7(1)(d)(1) and (d)(vii)" cites two
+     exemptions, and "7(1)(d)(i) and (vii)" cites two as well. The
+     continuation fragments after a full citation are read with it,
+     so no cited exemption is dropped. */
+  function findExemptions(t) {
+    var list = [], printed = [], seen = {};
+    function add(letter, sub, printedLetter, printedSub) {
+      var full = 'Section 7(1)(' + letter + ')' + (sub ? '(' + sub + ')' : '');
+      var asPrinted = 'Section 7(1)(' + printedLetter + ')' +
+        (printedSub ? '(' + printedSub + ')' : '');
+      if (!seen[full]) { seen[full] = 1; list.push(full); printed.push(asPrinted); }
+    }
+    var exRe = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
+    var em;
+    while ((em = exRe.exec(t)) !== null) {
+      var letter = em[1].toLowerCase();
+      var sub = em[2] ? normSubFrag(em[2]) : null;
+      add(letter, sub, letter, em[2] ? em[2].toLowerCase() : null);
+      var rest = t.slice(exRe.lastIndex, exRe.lastIndex + 60);
+      var cm;
+      var contRe = /^\s*(,|and|or)\s*(?:\(\s*([a-z])\s*\)\s*)?(?:\(\s*([a-z0-9]+)\s*\))?/;
+      while ((cm = contRe.exec(rest)) !== null) {
+        if (!cm[2] && !cm[3]) break;
+        if (cm[2]) {
+          add(cm[2].toLowerCase(), cm[3] ? normSubFrag(cm[3]) : null,
+            cm[2].toLowerCase(), cm[3] ? cm[3].toLowerCase() : null);
+        } else {
+          /* A bare second level fragment ("and (vii)") shares the
+             letter of the citation it follows. Roman fragments only:
+             a bare number after a citation is as likely the next
+             section ("and (2)") as a fragment. */
+          if (cm[1] === ',' || !/^(i{1,3}|iv|v|vi{0,3}|ix|x)$/i.test(cm[3])) break;
+          add(letter, normSubFrag(cm[3]), letter, cm[3].toLowerCase());
+        }
+        if (!cm[0].length) break;
+        rest = rest.slice(cm[0].length);
+      }
+    }
+    return { list: list, printed: printed };
+  }
+
+  /* Designations the body applied to the request or the requester,
+     read sentence by sentence from the body's own words. A label
+     inside a negated clause ("this is not a request for a commercial
+     purpose") is not the body applying that label, and does not
+     count. A designation the body formally makes (it designates,
+     deems, determines, or treats the request as one, or it acts
+     under the designation section itself) outranks a label the body
+     only mentions or disputes, so the formal ones lead the list. */
+  var LABEL_PATTERNS = [
+    { key: 'commercial', re: /commercial (purpose|benefit)/i },
+    { key: 'voluminous', re: /voluminous/i },
+    { key: 'recurrent', re: /recurrent requester/i },
+    { key: 'burdensome', re: /unduly burdensome/i }
+  ];
+  function findDesignations(body) {
+    var applied = [], formal = [], seenA = {}, seenF = {};
+    splitSentences(body).forEach(function (s) {
+      LABEL_PATTERNS.forEach(function (lp) {
+        var m = lp.re.exec(s);
+        if (!m) return;
+        var before = s.slice(0, m.index);
+        if (/\b(not|never|no|n't|does not|do not|did not|is not|are not|was not|were not|cannot)\b/i.test(before)) return;
+        if (!seenA[lp.key]) { seenA[lp.key] = 1; applied.push(lp.key); }
+        var isFormal = /(designat|deem|determin|treat|classif|considered)\w*/i.test(s) ||
+          (lp.key === 'voluminous' && /3\.6|2\s*\(\s*h\s*\)/.test(s)) ||
+          (lp.key === 'recurrent' && /3\.2|2\s*\(\s*g\s*\)/.test(s));
+        if (isFormal && !seenF[lp.key]) { seenF[lp.key] = 1; formal.push(lp.key); }
+      });
+    });
+    var order = ['commercial', 'voluminous', 'recurrent', 'burdensome'];
+    var rest = order.filter(function (k) { return seenA[k] && !seenF[k]; });
+    return { designations: formal.concat(rest), formal: formal, applied: applied };
+  }
+
+  /* The public body's name, from the letter itself: the body's own
+     sentence about itself first ("The Sangamon County Sheriff's
+     Office received ..."), then a "by the City of ..." phrase, then
+     a letterhead line at the head of the letter. */
+  function extractBodyName(body) {
+    var m = body.match(/\bThe ([A-Z][A-Za-z.'&-]*(?: [A-Z][A-Za-z.'&-]*)* (?:Office|Department|County|District|Board|Commission|Authority|Agency|Bureau)) (?:received|has reviewed|has determined|denied|responded)/);
+    if (m) return m[1].replace(/\s+/g, ' ').trim();
+    m = body.match(/\bby the (City|Village|Township|County) of ([A-Z][a-z]+)/);
+    if (m) return m[1] + ' of ' + m[2];
+    m = body.match(/^([A-Z][A-Za-z.'& -]*(?:County|City|Village|Township|Department|Board|District|Commission|Authority))$/m);
+    if (m && m.index < 400) return m[1].replace(/\s+/g, ' ').trim();
+    return null;
+  }
+
   function analyzeAgencyText(text) {
     var t = String(text || '');
-    var out = { exemptions: [], exemption: null, designations: [],
+    var out = { exemptions: [], exemption: null, exemptionsPrinted: [],
+      exemptionRenumbered: false, designations: [], formalDesignations: [],
       outcome: null, letterDateISO: null, letterDateText: null,
       requestDateISO: null, requestDateText: null,
       promisedDateISO: null, promisedDateText: null,
-      feeAmounts: [], feeAmt: null,
+      feeAmounts: [], feeAmt: null, bodyName: null,
       reviewNotice: false, counselorAddress: false,
       amendNotice: false, reasons36: false,
       facts: 'unknown', words: 0 };
 
-    /* Every Section 7(1) exemption cited, with its full fragment,
-       including a second level fragment such as (d)(i) or (d)(vii). */
-    var exRe = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z0-9-]+)\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
-    var em;
-    var exSeen = {};
-    while ((em = exRe.exec(t)) !== null) {
-      var frag = '(' + em[1].toLowerCase() + ')' +
-        (em[2] ? '(' + em[2].toLowerCase() + ')' : '');
-      var full = 'Section 7(1)' + frag;
-      if (!exSeen[full]) { exSeen[full] = 1; out.exemptions.push(full); }
-    }
+    /* The body's own words, with any quoted request cut out. Every
+       finding below is read from these words, never from the quoted
+       request: a fee cap the requester set for himself is not a
+       charge the body made, a date inside his request is not a date
+       the body promised, and his own statement that his request is
+       not for a commercial purpose is not the body calling it one. */
+    var span = quotedSpan(t);
+    var body = withoutSpan(t, span);
+
+    var ex = findExemptions(body);
+    out.exemptions = ex.list;
+    out.exemptionsPrinted = ex.printed;
+    out.exemptionRenumbered = ex.list.some(function (f, i) {
+      return f !== ex.printed[i];
+    });
     if (out.exemptions.length) out.exemption = out.exemptions.join(' and ');
 
-    /* Designations the body may have applied to the request or the
-       requester. */
-    if (/commercial purpose|commercial benefit/i.test(t)) out.designations.push('commercial');
-    if (/voluminous/i.test(t)) out.designations.push('voluminous');
-    if (/recurrent requester/i.test(t)) out.designations.push('recurrent');
-    if (/unduly burdensome/i.test(t)) out.designations.push('burdensome');
+    var des = findDesignations(body);
+    out.designations = des.designations;
+    out.formalDesignations = des.formal;
 
-    /* Dates. The letter's own date is the first date in it. */
-    var dates = scanDates(t);
-    if (dates.length) {
-      out.letterDateISO = dates[0].iso;
-      out.letterDateText = dates[0].text;
+    /* Dates. The letter's own date is picked positionally, never out
+       of the quoted request and never out of a citation. */
+    var letterDate = pickLetterDate(t, span);
+    if (letterDate) {
+      out.letterDateISO = letterDate.iso;
+      out.letterDateText = letterDate.text;
     }
-    var rd = dateNear(t, /your request|your letter|the request|request dated|letter dated/i);
-    if (rd && !(dates.length && rd.iso === dates[0].iso && rd.text === dates[0].text)) {
-      out.requestDateISO = rd.iso;
-      out.requestDateText = rd.text;
-    } else if (rd && dates.length > 1) {
-      out.requestDateISO = rd.iso;
-      out.requestDateText = rd.text;
+    /* The request's date: the quoted request carries its own date at
+       its head when the body quoted it whole. Otherwise the date the
+       body's words tie to the request. */
+    var requestDate = null;
+    if (span && /request|freedom of information/i.test(span.text)) {
+      var inQ = scanDatesAt(span.text);
+      if (inQ.length) requestDate = inQ[0];
     }
-    var pd = dateNear(t, /respond|response|provided|produce|furnish|on or before|no later than|will answer|by/i);
-    if (pd && (!out.letterDateISO || pd.iso !== out.letterDateISO)) {
-      out.promisedDateISO = pd.iso;
-      out.promisedDateText = pd.text;
+    if (!requestDate) {
+      var rd = dateNear(body, /your request|your letter|the request|request dated|letter dated/i);
+      if (rd && (!letterDate || rd.iso !== letterDate.iso)) requestDate = rd;
+    }
+    if (requestDate) {
+      out.requestDateISO = requestDate.iso;
+      out.requestDateText = requestDate.text;
+    }
+    /* A promised answer date is a date the body's words promise an
+       answer by, and it falls after the letter's own date. A date
+       that merely sits near the word "by" is not a promise. */
+    var promiseRe = /on or before|no later than|will respond|will answer|respond by|answer by|response (will be|is due)|due (on|by)|extended to/i;
+    var pdates = scanDatesAt(body);
+    for (var pi = 0; pi < pdates.length; pi++) {
+      var cand = pdates[pi];
+      if (letterDate && cand.iso <= letterDate.iso) continue;
+      var beforeP = body.slice(Math.max(0, cand.at - 90), cand.at);
+      if (promiseRe.test(beforeP)) {
+        out.promisedDateISO = cand.iso;
+        out.promisedDateText = cand.text;
+        break;
+      }
     }
 
-    /* Fee amounts. Prefer an amount in a passage about fees or charges;
-       otherwise the largest amount in the letter. */
+    /* Fee amounts in the body's own words. Prefer an amount in a
+       passage about fees or charges; otherwise the largest amount
+       the body named. */
     var amtRe = /\$\s?([0-9][0-9,]*(?:\.[0-9]{2})?)/g;
     var am;
     var feeish = [];
-    while ((am = amtRe.exec(t)) !== null) {
+    while ((am = amtRe.exec(body)) !== null) {
       var val = am[1].replace(/,/g, '');
       out.feeAmounts.push(val);
-      var ctx = t.slice(Math.max(0, am.index - 90), am.index + am[0].length + 30);
+      var ctx = body.slice(Math.max(0, am.index - 90), am.index + am[0].length + 30);
       if (/fee|charge|cost|amount|total|due|estimate|owe/i.test(ctx)) feeish.push(val);
     }
     if (out.feeAmounts.length) {
@@ -1458,38 +1670,37 @@ var AtlasGateRequestBuilder = (function () {
       }, pool[0]);
     }
 
-    out.reviewNotice = /public access counselor/i.test(t);
-    out.counselorAddress = /500\s*S\.?\s*(?:2nd|Second)\s*(?:Street|St\.)/i.test(t) ||
-      /62701/.test(t) || /public\.access@ilag\.gov/i.test(t);
-    out.amendNotice = /amend/i.test(t);
-    out.reasons36 = /categor/i.test(t) || /\b\d+\s*pages\b/i.test(t) ||
-      /more than 500 pages/i.test(t) || /because/i.test(t);
+    out.reviewNotice = /public access counselor/i.test(body);
+    out.counselorAddress = /500\s*S(?:\.|outh)?\s*(?:2nd|Second)\s*(?:Street|St\.)/i.test(body) ||
+      /62701/.test(body) || /public\.access@ilag\.gov/i.test(body);
+    out.amendNotice = /you (may|can|could) amend|right to amend|amend your request within|opportunity to amend|invited? to amend/i.test(body);
+    out.reasons36 = /categor/i.test(body) || /\b\d+\s*pages\b/i.test(body) ||
+      /more than 500 pages/i.test(body) || /because/i.test(body);
+    out.bodyName = extractBodyName(body);
 
-    /* The outcome the letter most likely is. Designations first, then
-       an extension with a promised date, then a partial production,
-       then a denial, then a bare fee notice. Null when the text carries
-       none of the cues, and the manual flow then runs as before. */
+    /* The outcome the letter most likely is. A designation the body
+       formally made leads; any other applied label follows; then an
+       extension with a promised date, a partial production, a denial,
+       a bare fee notice. Null when the text carries none of the cues,
+       and the manual flow then runs as before. */
     if (out.designations.length) {
-      var order = ['commercial', 'voluminous', 'recurrent', 'burdensome'];
-      for (var oi = 0; oi < order.length; oi++) {
-        if (out.designations.indexOf(order[oi]) >= 0) { out.outcome = order[oi]; break; }
-      }
-    } else if (/section\s*3\s*\(\s*e\s*\)|extend(s|ed|ing)?\s+(the\s+)?(time|deadline|period)|extension of (time|the deadline)|additional (five|5) business days/i.test(t) &&
+      out.outcome = out.designations[0];
+    } else if (/section\s*3\s*\(\s*e\s*\)|extend(s|ed|ing)?\s+(the\s+)?(time|deadline|period)|extension of (time|the deadline)|additional (five|5) business days/i.test(body) &&
       out.promisedDateISO) {
       out.outcome = 'extended';
-    } else if (/partial(ly)?\s+(deni|denial|production|disclos)/i.test(t) ||
-      (out.exemption && /(enclosed|attached hereto|provided with this letter|records are attached)/i.test(t))) {
+    } else if (/partial(ly)?\s+(deni|denial|production|disclos)/i.test(body) ||
+      (out.exemption && /(enclosed|attached hereto|provided with this letter|records are attached)/i.test(body))) {
       out.outcome = 'partial';
     } else if (out.exemption ||
-      /deni(ed|es|al)\b|withh(old|eld|olding)|not subject to disclosure|exempt from disclosure/i.test(t)) {
+      /deni(ed|es|al)\b|withh(old|eld|olding)|not subject to disclosure|exempt from disclosure/i.test(body)) {
       out.outcome = 'denied';
-    } else if (out.feeAmt && /fee|charge|cost of/i.test(t)) {
+    } else if (out.feeAmt && /fee|charge|cost of/i.test(body)) {
       out.outcome = 'fee';
     }
 
-    var words = t.split(/\s+/).filter(function (w) { return w; }).length;
+    var words = body.split(/\s+/).filter(function (w) { return w; }).length;
     out.words = words;
-    var cues = (t.match(/contain|because|would reveal|specifically|prohibited|disclosure|consist|relates to|pertains/gi) || []).length;
+    var cues = (body.match(/contain|because|would reveal|specifically|prohibited|disclosure|consist|relates to|pertains/gi) || []).length;
     if (out.exemptions.length) {
       if (words < 90 && cues === 0) out.facts = 'cite';
       else if (cues >= 2) out.facts = 'facts';
@@ -1555,7 +1766,42 @@ var AtlasGateRequestBuilder = (function () {
     return out;
   }
 
+  /* The statute prints the second level of a Section 7(1) citation
+     as a roman numeral: 7(1)(d)(i), 7(1)(d)(vii). A body sometimes
+     prints a numeral instead, 7(1)(d)(1), and a reader may copy that
+     form into the form. Any exemption text the letter carries is
+     normalized here, at the one door every request passes through,
+     so the letter cites the exemption in the statute's form
+     everywhere it names it: the chronology and the issues alike. */
+  function normalizeExemptionText(s) {
+    return String(s || '').replace(
+      /(7\s*\(\s*1\s*\)\s*\(\s*[a-z]\s*\)\s*\(\s*)(\d{1,2})(\s*\))/gi,
+      function (m, pre, num, post) {
+        return ROMAN_FRAG[num] ? pre + ROMAN_FRAG[num] + post : m;
+      });
+  }
+
+  function normalizeDataExemptions(data) {
+    if (!data) return data;
+    var copy = {};
+    for (var k in data) copy[k] = data[k];
+    if (!data.requests) {
+      copy.exemption = normalizeExemptionText(data.exemption);
+      copy.redExempt = normalizeExemptionText(data.redExempt);
+      return copy;
+    }
+    copy.requests = data.requests.map(function (r) {
+      var c = {};
+      for (var j in r) c[j] = r[j];
+      c.exemption = normalizeExemptionText(r.exemption);
+      c.redExempt = normalizeExemptionText(r.redExempt);
+      return c;
+    });
+    return copy;
+  }
+
   function buildStageTwo(data) {
+    data = normalizeDataExemptions(data);
     data.today = data.today || todayISO();
     var op = operativeDate(data);
     var deadline = addDays(op, 60);
@@ -2186,6 +2432,7 @@ var AtlasGateRequestBuilder = (function () {
         purpose: $('rb2-purpose').value || '',
         requests: requests
       };
+      if (ov.body && !data.body) data.body = ov.body;
       var missing = !data.name.replace(/\s/g, '') || !data.contact.replace(/\s/g, '') ||
         !data.body.replace(/\s/g, '') || !mainReq.reqDate ||
         !mainReq.records.replace(/\s/g, '') ||
@@ -2261,10 +2508,12 @@ var AtlasGateRequestBuilder = (function () {
         clockLi.textContent = 'Your 60 days may already be gone. Send it today, and keep ' +
           'your proof of sending.';
       } else if (res.daysSince !== null && res.daysSince > 45) {
-        clockLi.textContent = 'You have used ' + res.daysSince + ' of your 60 days. Do not ' +
+        clockLi.textContent = 'You have used ' + res.daysSince + ' of your 60 days. ' +
+          'Your deadline is ' + RB.formatDateLong(res.deadline) + '. Do not ' +
           'sit on this.';
       } else {
-        clockLi.textContent = 'You are inside your 60 days. Keep a copy of everything ' +
+        clockLi.textContent = 'You are inside your 60 days. Your deadline is ' +
+          RB.formatDateLong(res.deadline) + '. Keep a copy of everything ' +
           'you send.';
       }
       $('rb2-next').style.display = 'block';
@@ -2340,10 +2589,26 @@ var AtlasGateRequestBuilder = (function () {
           f.exemption + '.', [['use', 'That is right, use it'],
           ['none', 'No, no exemption was cited'],
           ['other', 'It cited a different one (I will use the box below)']]);
+        if (f.exemptionRenumbered) {
+          var pairs = [];
+          (f.exemptionsPrinted || []).forEach(function (p, i) {
+            if (p !== f.exemptions[i]) pairs.push(p + ', read as ' + f.exemptions[i]);
+          });
+          box.appendChild(el('p', null, 'The letter as printed wrote one ' +
+            'of these with a numeral: ' + pairs.join('; ') + '. The statute ' +
+            'prints that part of the citation as a roman numeral, so the ' +
+            'tool uses the statute\'s form for the same exemption.'));
+        }
       } else {
         findingSels.exemption = findingRow('Exemption: it did not find one cited.',
           [['none', 'That is right, none was cited'],
           ['other', 'It did cite one (I will use the box below)']]);
+      }
+      if (f.bodyName) {
+        findingSels.body = findingRow('Public body: it found the letter ' +
+          'came from ' + f.bodyName + '.',
+          [['use', 'That is right, use it'],
+          ['no', 'That is wrong, I will fill it in myself below']]);
       }
       findingSels.notice = findingRow('Review notice: ' + (f.reviewNotice ?
         'it found the words Public Access Counselor in the letter.' :
@@ -2357,28 +2622,27 @@ var AtlasGateRequestBuilder = (function () {
         findingSels.date = findingRow('Date: it found ' + f.letterDateText +
           '. That looks like the date of the letter.',
           [['use', 'Use this date'], ['no', 'That is not the letter date']]);
-        $('rb2-eventdate').value = f.letterDateISO;
       } else {
         box.appendChild(el('p', null, 'Date: it did not find a date in the letter. ' +
           'Put the date of the letter in the date box below.'));
       }
       if (f.requestDateISO) {
-        $('rb2-reqdate').value = f.requestDateISO;
-        box.appendChild(el('p', null, 'It also found the date of your request ' +
-          'in the letter, ' + f.requestDateText + ', and put it in the request ' +
-          'date box below. Fix it there if it is wrong.'));
+        findingSels.reqdate = findingRow('Request date: it found the date ' +
+          'of your request in the letter, ' + f.requestDateText + '.',
+          [['use', 'Use this date'],
+          ['no', 'That is not the date of my request']]);
       }
       if (f.promisedDateISO) {
-        $('rb2-extpromised').value = f.promisedDateISO;
-        box.appendChild(el('p', null, 'It found a date the letter promises an ' +
-          'answer by, ' + f.promisedDateText + ', and put it in the promised ' +
-          'date box below. Fix it there if it is wrong.'));
+        findingSels.promised = findingRow('Promised date: it found a date ' +
+          'the letter promises an answer by, ' + f.promisedDateText + '.',
+          [['use', 'Use this date'],
+          ['no', 'That is not a date the letter promised']]);
       }
       if (f.feeAmt) {
-        $('rb2-fee-amt').value = f.feeAmt;
-        box.appendChild(el('p', null, 'It found a charge of $' + f.feeAmt +
-          ' in the letter and put it in the fee box below. Fix it there if ' +
-          'it is wrong.'));
+        findingSels.fee = findingRow('Fee: it found a charge of $' + f.feeAmt +
+          ' in the letter.',
+          [['use', 'That is right, use it'],
+          ['no', 'That is not a charge the body made']]);
       }
       var factsLine = f.facts === 'cite' ?
         'Facts: it looks like the letter only cites the section, with no facts behind it.' :
@@ -2417,8 +2681,13 @@ var AtlasGateRequestBuilder = (function () {
 
     function intakeData() {
       var ov = { exemption: null, defExplain: null, defNames: null, defReview: null,
-        defReasons36: null, defReview36: null, defAmend: null, outcome: null };
+        defReasons36: null, defReview36: null, defAmend: null, outcome: null,
+        body: null };
       if (!lastFindings) return ov;
+      var bd = findingSels.body;
+      if (bd && bd.value === 'use' && lastFindings.bodyName) {
+        ov.body = lastFindings.bodyName;
+      }
       var oc = findingSels.outcome;
       if (oc && oc.value === 'use' && lastFindings.outcome) {
         var o = lastFindings.outcome;
@@ -2469,7 +2738,27 @@ var AtlasGateRequestBuilder = (function () {
       if (notice !== null && addr !== null) $('rb2-q-review').style.display = 'none';
       var dateSel = findingSels.date;
       if (dateSel && dateSel.value === 'use') {
+        $('rb2-eventdate').value = lastFindings.letterDateISO;
         $('rb2-eventdate-wrap').style.display = 'none';
+      }
+      /* A found value reaches the form only when its own finding is
+         confirmed. Until then it is a suggestion on screen and the
+         form keeps whatever the reader put there. */
+      var rqSel = findingSels.reqdate;
+      if (rqSel && rqSel.value === 'use') {
+        $('rb2-reqdate').value = lastFindings.requestDateISO;
+      }
+      var prSel = findingSels.promised;
+      if (prSel && prSel.value === 'use') {
+        $('rb2-extpromised').value = lastFindings.promisedDateISO;
+      }
+      var feeSel2 = findingSels.fee;
+      if (feeSel2 && feeSel2.value === 'use') {
+        $('rb2-fee-amt').value = lastFindings.feeAmt;
+      }
+      var bodySel = findingSels.body;
+      if (bodySel && bodySel.value === 'use') {
+        $('rb2-body').value = lastFindings.bodyName;
       }
       var rs = confirmedValue('reasons36', lastFindings.reasons36);
       var am = confirmedValue('amend', lastFindings.amendNotice);
@@ -2532,45 +2821,87 @@ var AtlasGateRequestBuilder = (function () {
       }
       return pdfJsLoading;
     }
-    function extractPdf(file) {
-      return loadPdfJs().then(function (lib) {
-        return file.arrayBuffer().then(function (buf) {
-          return lib.getDocument({ data: new Uint8Array(buf) }).promise;
-        }).then(function (doc) {
-          var pages = [];
-          var chain = Promise.resolve('');
-          var addPage = function (p) {
-            return function (acc) {
-              return doc.getPage(p).then(function (page) {
-                return page.getTextContent();
-              }).then(function (tc) {
-                return acc + tc.items.map(function (i) { return i.str; }).join('\n') + '\n';
-              });
-            };
-          };
-          for (var p = 1; p <= doc.numPages; p++) chain = chain.then(addPage(p));
-          return chain;
-        });
-      });
-    }
     var tessLoading = null;
-    function extractImage(file) {
-      var start = function () {
-        return window.Tesseract.createWorker('eng', 1, {
+    function loadTesseract() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (!tessLoading) tessLoading = loadScript('assets/vendor/tesseract.min.js');
+      return tessLoading.then(function () { return window.Tesseract; });
+    }
+    function runOcr(source) {
+      return loadTesseract().then(function (T) {
+        return T.createWorker('eng', 1, {
           workerPath: 'assets/vendor/worker.min.js',
           corePath: 'assets/vendor/',
           langPath: 'assets/vendor/',
           cacheMethod: 'none',
           logger: function () {}
         }).then(function (worker) {
-          return worker.recognize(file).then(function (res) {
+          return worker.recognize(source).then(function (res) {
             return worker.terminate().then(function () { return res.data.text; });
           });
         });
+      });
+    }
+    function extractImage(file) {
+      return runOcr(file);
+    }
+
+    /* A PDF page's own text layer counts as read only when it
+       carries real words. A scanned page carries no layer at all, or
+       a partial layer of garble; either way the page is read with
+       the reading tools instead, the same standard the packet
+       reader uses, so a letter whose first page is a scan is read
+       whole: letterhead, date, and all. */
+    function pageTextUsable(text) {
+      var s = String(text || '');
+      if (s.replace(/\s+/g, '').length < 50) return false;
+      var tokens = s.split(/\s+/).filter(function (w) { return w.length > 1; });
+      if (!tokens.length) return false;
+      var wordy = tokens.filter(function (w) { return /[A-Za-z]{2,}/.test(w); }).length;
+      return (wordy / tokens.length) >= 0.35;
+    }
+    function ocrPdfPage(page) {
+      var viewport = page.getViewport({ scale: 2 });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+      if (!ctx) return Promise.reject(new Error('canvas unavailable'));
+      return page.render({ canvasContext: ctx, viewport: viewport }).promise
+        .then(function () { return runOcr(canvas); });
+    }
+    function readPdfDocument(doc, ocrPage) {
+      var chain = Promise.resolve('');
+      var addPage = function (p) {
+        return function (acc) {
+          return doc.getPage(p).then(function (page) {
+            return page.getTextContent().then(function (tc) {
+              var text = tc.items.map(function (i) { return i.str; }).join('\n');
+              if (pageTextUsable(text) || !ocrPage) return acc + text + '\n';
+              return ocrPage(page).then(function (ocrText) {
+                return acc + (ocrText && ocrText.replace(/\s/g, '') ? ocrText : text) + '\n';
+              }, function () { return acc + text + '\n'; });
+            });
+          });
+        };
       };
-      if (window.Tesseract) return start();
-      if (!tessLoading) tessLoading = loadScript('assets/vendor/tesseract.min.js');
-      return tessLoading.then(start);
+      for (var p = 1; p <= doc.numPages; p++) chain = chain.then(addPage(p));
+      return chain;
+    }
+    function extractPdf(file) {
+      return loadPdfJs().then(function (lib) {
+        return file.arrayBuffer().then(function (buf) {
+          return lib.getDocument({ data: new Uint8Array(buf) }).promise;
+        }).then(function (doc) {
+          return readPdfDocument(doc, ocrPdfPage);
+        });
+      });
+    }
+    if (typeof window !== 'undefined') {
+      window.AtlasGateIntakeReader = {
+        pageTextUsable: pageTextUsable,
+        readPdfDocument: readPdfDocument
+      };
     }
 
     $('rb2-docfile').addEventListener('change', function () {
