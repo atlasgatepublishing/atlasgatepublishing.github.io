@@ -36,7 +36,8 @@ var AtlasGateRequestBuilder = (function () {
 
   function decisionSentence(id) {
     var d = decisionById(id);
-    return d ? d.letterText : '';
+    if (!d || d.side === 'agency') return '';
+    return d.letterText || '';
   }
 
   function parseDate(s) {
@@ -235,6 +236,113 @@ var AtlasGateRequestBuilder = (function () {
       'them sooner puts them in the same count.';
   }
 
+  /* The requester status paragraph, for news media and for non-profit,
+     scientific, or academic requesters, in the words of the statute. It
+     does three jobs the sources name: identity under Section 2(f),
+     capacity, and the principal purpose under Section 2(c-10), tied to
+     this request by the reader's own purpose sentence when they gave
+     one. It then states what follows from that status: the request is
+     not for a commercial purpose, it is outside the Section 2(h)
+     definition of a voluminous request, and requests made for that
+     purpose are not counted toward the Section 2(g) recurrent requester
+     thresholds. Every sentence is either the statute's own test or a
+     fact the reader supplied (their outlet and their purpose). For an
+     individual or any other requester it returns nothing: the letter
+     claims no status the reader did not claim. */
+  function statusParagraph(data) {
+    var purpose = clean(data.purpose);
+    var outlet = clean(data.outlet);
+    if (data.rtype === 'newsmedia') {
+      var t = 'I make this request as news media, as Section 2(f) of the Act, ' +
+        '5 ILCS 140/2(f), defines that term, and in that capacity.';
+      if (outlet) t += ' I gather and publish news through ' + outlet + '.';
+      t += ' The principal purpose of this request is to access and disseminate ' +
+        'information concerning news and current or passing events, and for ' +
+        'articles of opinion or features of interest to the public.';
+      if (purpose) t += ' ' + sentence(purpose);
+      t += ' This request is not made for a commercial purpose under Section ' +
+        '2(c-10) of the Act, 5 ILCS 140/2(c-10): the records will not be used ' +
+        'for sale, resale, or solicitation or advertisement for sales or ' +
+        'services. Because this request is made by news media for that ' +
+        'purpose, it is not a voluminous request within Section 2(h) of the ' +
+        'Act, 5 ILCS 140/2(h), and requests made for that purpose are not ' +
+        'counted toward the recurrent requester thresholds in Section 2(g) ' +
+        'of the Act, 5 ILCS 140/2(g).';
+      return t;
+    }
+    if (data.rtype === 'nonprofit') {
+      var u = 'I make this request for a non-profit, scientific, or academic ' +
+        'organization.';
+      if (outlet) u += ' The organization is ' + outlet + '.';
+      u += ' The principal purpose of this request is academic, scientific, ' +
+        'or public research or education.';
+      if (purpose) u += ' ' + sentence(purpose);
+      u += ' This request is not made for a commercial purpose under Section ' +
+        '2(c-10) of the Act, 5 ILCS 140/2(c-10): the records will not be used ' +
+        'for sale, resale, or solicitation or advertisement for sales or ' +
+        'services. Because this request is made by a non-profit, scientific, ' +
+        'or academic organization for that purpose, it is not a voluminous ' +
+        'request within Section 2(h) of the Act, 5 ILCS 140/2(h), and ' +
+        'requests made for that purpose are not counted toward the recurrent ' +
+        'requester thresholds in Section 2(g) of the Act, 5 ILCS 140/2(g).';
+      return u;
+    }
+    return '';
+  }
+
+  /* The fee paragraph. When the reader asks for the waiver, it is built
+     on the five elements the one waiver request described in a binding
+     opinion carried (Opinion 23-008): the provision cited, the purpose
+     stated in the public interest, no personal or commercial benefit,
+     the requester status (carried by the status paragraph when there is
+     one), and the concrete public benefit in the reader's own words.
+     The public interest test is stated in Section 6(c)'s own words. The
+     reader's dissemination sentence and the denial of waiver sentence
+     (written reasons, an itemized estimate before any charge, and the
+     fee cap) follow. When the reader does not ask for the waiver, the
+     paragraph carries the estimate, itemization, and cap asks alone,
+     with the Section 6(b) rate facts stated as law. */
+  function feeParagraph(data) {
+    var cap = clean(data.cap) || '25';
+    if (data.waiver === 'no') {
+      return 'If any fee is claimed for these records, please itemize it by ' +
+        'category under Section 6 of the Act and give me the itemized ' +
+        'estimate before incurring it. Do not incur charges above $' + cap +
+        ' without contacting me first at ' + data.contact + '. The first ' +
+        '50 pages of black and white, letter or legal sized copies are ' +
+        'furnished without charge, and the charge for further pages of that ' +
+        'kind may not exceed 15 cents per page, under Section 6(b) of the ' +
+        'Act, 5 ILCS 140/6(b).';
+    }
+    var parts = [];
+    parts.push('I request a waiver or reduction of fees under Sections 6(a) ' +
+      'and 6(c) of the Act, 5 ILCS 140/6(a), 140/6(c), because disclosure ' +
+      'of these records is in the public interest: the principal purpose ' +
+      'of this request is to access and disseminate information regarding ' +
+      'the health, safety and welfare or the legal rights of the general ' +
+      'public, and it is not for the principal purpose of personal or ' +
+      'commercial benefit.');
+    if (clean(data.interest)) parts.push(sentence(data.interest));
+    parts.push('The records requested are records of ' + data.body + '.');
+    if (clean(data.audience)) {
+      if (!interestAlreadyShares(data.interest, data.audience)) {
+        parts.push('I intend to share what I learn with ' + clean(data.audience) + '.');
+      }
+    } else if (!interestHasSharing(data.interest)) {
+      parts.push('I intend to share what I learn with the public.');
+    }
+    if (data.rtype !== 'newsmedia' && data.rtype !== 'nonprofit') {
+      parts.push('This request is not made for a commercial purpose, and I ' +
+        'will receive no personal or commercial benefit from the records.');
+    }
+    parts.push('If the waiver is denied in whole or in part, please state ' +
+      'the reasons in writing, itemize any fee claimed by category under ' +
+      'Section 6, give me the itemized estimate before incurring any ' +
+      'charge, and do not incur charges above $' + cap + ' without ' +
+      'contacting me first at ' + data.contact + '.');
+    return parts.join(' ');
+  }
+
   function stageOneLetter(data, batchCats, batchNo, batchTotal) {
     var lines = [];
     lines.push(formatDateLong(data.today));
@@ -250,14 +358,32 @@ var AtlasGateRequestBuilder = (function () {
     lines.push(data.body);
     lines.push('');
     lines.push('Re: Freedom of Information Act Request');
+    /* The delivery line states, on the face of the letter, how and when
+       the request itself goes out, from the method the reader picked and
+       the letter's own date. It asserts nothing else. When the reader
+       has not picked a method, no line is added, and the page note tells
+       them to write the method and date on the copy they keep. */
+    var sendLines = {
+      email: 'This request is sent by email on ',
+      mail: 'This request is sent by mail on ',
+      hand: 'This request is hand delivered on ',
+      fax: 'This request is sent by fax on ',
+      portal: 'This request is submitted through the body\'s online portal on '
+    };
+    if (sendLines[data.sendMethod]) {
+      lines.push('');
+      lines.push(sendLines[data.sendMethod] + formatDateLong(data.today) + '.');
+    }
     lines.push('');
     lines.push('Dear FOIA Officer:');
     lines.push('');
     lines.push('Under the Illinois Freedom of Information Act, 5 ILCS 140, I request copies of ' +
       'the following records. As used in this request, "records" includes paper records and ' +
       'electronic records, including emails, text messages, database exports, and logs, wherever ' +
-      'they are kept. If a record is kept under a different title, please treat each item as a ' +
-      'request for the record containing that information, whatever its title.');
+      'they are kept, including messages about public business on personal accounts or devices, ' +
+      'to the extent the body has possession or control of them. If a record is kept under a ' +
+      'different title, please treat each item as a request for the record containing that ' +
+      'information, whatever its title.');
     if (batchTotal > 1) {
       lines.push('');
       lines.push('This letter is number ' + batchNo + ' of ' + batchTotal +
@@ -280,43 +406,26 @@ var AtlasGateRequestBuilder = (function () {
         lines.push(item);
       });
     });
-    lines.push('');
-    /* The fee waiver showings, one clean statement each: the subject
-       concerns the body's operations; the records add something the public
-       does not have; the reader will share what they learn; and no
-       commercial or personal benefit. The reader's own public interest
-       sentences sit between the ask and the showings. The dissemination
-       sentence built from the share field is skipped when the reader's
-       own text already names that audience, and the dedupe pass on the
-       assembled letter catches any identical sentence that remains. */
-    var waiverParts = [];
-    waiverParts.push('I request a waiver of fees under Sections 6(a) and 6(c) of the Act, ' +
-      '5 ILCS 140/6(a), 140/6(c), because disclosure of these records is in the public interest.');
-    if (clean(data.interest)) waiverParts.push(sentence(data.interest));
-    waiverParts.push('These records concern the operations of ' + data.body + '.');
-    waiverParts.push('They will show the public something it does not already have.');
-    if (clean(data.audience)) {
-      if (!interestAlreadyShares(data.interest, data.audience)) {
-        waiverParts.push('I intend to share what I learn with ' + clean(data.audience) + '.');
-      }
-    } else if (!interestHasSharing(data.interest)) {
-      waiverParts.push('I intend to share what I learn with the public.');
+    var status = statusParagraph(data);
+    if (status) {
+      lines.push('');
+      lines.push(status);
     }
-    waiverParts.push('This request is not made for a commercial purpose, and I will receive ' +
-      'no personal or commercial benefit from the records.');
-    waiverParts.push('If the waiver is denied in whole or in part, please state the reasons ' +
-      'in writing, itemize any fee claimed by category under Section 6, and do not incur ' +
-      'charges above $' + (clean(data.cap) || '25') + ' without contacting me first at ' +
-      data.contact + '.');
-    lines.push(waiverParts.join(' '));
+    lines.push('');
+    lines.push(feeParagraph(data));
     lines.push('');
     var isEmail = /@/.test(data.contact);
-    lines.push('Please send the records electronically, in the format in which they are ' +
-      'kept, to ' +
+    lines.push('Please produce the records electronically and deliver them to ' +
       (isEmail ? data.contact : 'the address above') +
-      '. If you cannot produce them in that format, please produce them in the format you ' +
-      'keep them in and say what that format is. Section 6(a) of the Act ' +
-      'provides for production in the format specified by the requester if feasible.');
+      '. For records kept electronically, please furnish them in their native ' +
+      'electronic format, and in searchable form where the record is a ' +
+      'document: the spreadsheet or database export itself, not a printout ' +
+      'or a picture of it. Section 6(a) of the Act, 5 ILCS 140/6(a), ' +
+      'provides that a record maintained in electronic format shall be ' +
+      'furnished in the electronic format specified by the requester if ' +
+      'feasible. If that is not feasible, please furnish the records in the ' +
+      'format in which they are maintained, or in paper format at my ' +
+      'option, and state which applies and why.');
     lines.push('');
     lines.push('If any record or part of a record is withheld, please identify the portion ' +
       'withheld, cite the specific exemption relied on, state the detailed factual basis for ' +
@@ -327,10 +436,18 @@ var AtlasGateRequestBuilder = (function () {
       'that item, including the custodians and systems searched and the search terms used.');
     lines.push('');
     lines.push('The Act requires a response within five business days after receipt of this ' +
-      'request. 5 ILCS 140/3(d). If more time is needed, Section 3(e) requires written notice ' +
-      'within that period stating the reason for the extension and the date by which a response ' +
-      'will be given. If the body does not respond, extend, or deny within that time, the ' +
-      'request is treated as denied, and I may ask the Public Access Counselor to review it.');
+      'request. 5 ILCS 140/3(d). Section 3(e) allows an extension of not more than five ' +
+      'business days for the reasons it lists, and Section 3(f) requires written notice ' +
+      'within the first five business days stating the reason for the extension and the date ' +
+      'by which a response will be given. A body that does not respond within the time the ' +
+      'Act allows, but later provides copies, may not impose a fee for those copies, and may ' +
+      'not treat the request as unduly burdensome. 5 ILCS 140/3(d), 140/3(f). If the body ' +
+      'does not respond, extend, or deny within that time, the request is treated as denied, ' +
+      'and I may ask the Public Access Counselor to review it.');
+    lines.push('');
+    lines.push('Questions about this request may be directed to me at ' + data.contact +
+      '. Please confirm any agreement about the scope, the fees, or the deadline for this ' +
+      'request in writing.');
     lines.push('');
     lines.push('Thank you for your attention to this request.');
     lines.push('');
@@ -371,6 +488,41 @@ var AtlasGateRequestBuilder = (function () {
       warning: cats.length > 5 ? twoHWarning(cats.length, batches.length) : null,
       heldNote: held.length ? heldNote(held) : null
     };
+  }
+
+  /* The note the page shows the reader after the request letter is
+     built. It is not part of the letter. It carries the record keeping
+     a court or the Counselor would ask for: the request exactly as
+     sent, the proof of sending, and every response kept with its
+     envelope or its email headers, because a copy of the request is
+     what a Request for Review, and a suit, are built on. It then states
+     what the body owes and by when, counting five business days from
+     the letter's own date on the stated assumption that the body
+     receives it that day: the Section 3(d) clock, the Section 3(e) and
+     3(f) extension shape, the deemed denial, and the 60 calendar day
+     window for asking the Counselor to review. */
+  function closingNote(data) {
+    var due = addBusinessDays(data.today, 5);
+    return 'Keep the record a court would ask for. Save this letter exactly ' +
+      'as you send it, and keep the proof of sending with it: the sent ' +
+      'email in your own mailbox, the mailing receipt, the portal ' +
+      'confirmation, or a date stamped copy if you hand deliver. Keep ' +
+      'every response the body sends, with the date it arrived written on ' +
+      'it, and keep the envelope if it comes by mail or the full email ' +
+      'with its headers if it comes by email. The body owes a response ' +
+      'within five business days after it receives the request, not ' +
+      'counting the day of receipt; if it receives this letter today, ' +
+      formatDateLong(data.today) + ', the response is due ' +
+      formatDateLong(due) + ', and a state holiday in between can move ' +
+      'that by a day. If the body needs more time, it must tell you in ' +
+      'writing inside that period, with the reason and the new date, and ' +
+      'it may take no more than five further business days. If it does ' +
+      'not respond, extend in writing, or deny inside that time, the ' +
+      'request is treated as denied, and you have 60 calendar days from ' +
+      'the denial to ask the Public Access Counselor to review it. Stage ' +
+      'two below builds that letter, and it travels with a copy of this ' +
+      'request and the body\'s response, which is why the pair is worth ' +
+      'keeping whole.';
   }
 
   function warn60(operativeISO, deadlineISO) {
@@ -478,6 +630,19 @@ var AtlasGateRequestBuilder = (function () {
     return t;
   }
 
+  /* Exhibit letters, on the packet convention the packet builder
+     uses: the filing letter itself is unnumbered, and the documents
+     behind it are lettered A, B, C in the order the letter references
+     them. A single request files as Exhibit A, the request as sent,
+     and Exhibit B, the body's response. The lettering runs past Z
+     the same way the packet builder's does. */
+  function exhibitLetter(n) {
+    var s = '';
+    n = n - 1;
+    do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0);
+    return s;
+  }
+
   function responseStep(r, data, exNo) {
     var d = formatDateLong(r.eventDate);
     var off = clean(data.officer);
@@ -490,33 +655,42 @@ var AtlasGateRequestBuilder = (function () {
       case 'denied':
         return 'On ' + d + ' the body denied the request' +
           (clean(r.exemption) ? ', citing ' + clean(r.exemption) : '') +
-          '. A copy of the denial is ' + ex + '.' + sign;
+          '. A copy of the denial is ' + ex +
+          (clean(r.exemption) ? ', which shows the denial and the exemption the body ' +
+            'cited for it' : ', which shows the denial under review') + '.' + sign;
       case 'fee':
         return 'On ' + d + ' the body sent a fee notice in the amount of $' +
-          clean(r.feeAmt) + '. A copy of the fee notice is ' + ex + '.';
+          clean(r.feeAmt) + '. A copy of the fee notice is ' + ex +
+          ', which shows the fee the body charged.';
       case 'commercial':
         return 'On ' + d + ' the body notified me that my request was designated a request ' +
-          'for a commercial purpose. A copy of the notice is ' + ex + '.';
+          'for a commercial purpose. A copy of the notice is ' + ex +
+          ', which shows the commercial purpose designation under review.';
       case 'voluminous':
         return 'On ' + d + ' the body notified me that my request was designated a ' +
-          'voluminous request. A copy of the notice is ' + ex + '.';
+          'voluminous request. A copy of the notice is ' + ex +
+          ', which shows the voluminous request determination under review.';
       case 'burdensome':
         return 'On ' + d + ' the body denied my request as unduly burdensome under ' +
-          'Section 3(g). A copy of the denial is ' + ex + '.';
+          'Section 3(g). A copy of the denial is ' + ex +
+          ', which shows the denial under review.';
       case 'recurrent':
         return 'On ' + d + ' the body notified me that it was treating me as a recurrent ' +
           'requester under Section 3.2, and that it would answer on the recurrent ' +
           'requester clock instead of the ordinary clock. A copy of the notice is ' +
-          ex + '.' + sign;
+          ex + ', which shows the recurrent requester designation under review.' + sign;
       case 'extended':
         return 'On ' + d + ' the body sent an extension notice' +
           (r.extPromised ? ' promising a response by ' + formatDateLong(r.extPromised) : '') +
-          '. A copy of the notice is ' + ex + '.' + sign;
+          '. A copy of the notice is ' + ex +
+          (r.extPromised ? ', which shows the extension and the response date the body ' +
+            'promised' : ', which shows the extension notice under review') + '.' + sign;
       case 'partial':
         return 'On ' + d + ' the body produced some of the records' +
           (clean(r.redactedWhat) ? ', with ' + clean(r.redactedWhat) + ' redacted' : '') +
           (clean(r.redExempt) ? ', citing ' + clean(r.redExempt) + ' for the redactions' : '') +
-          '. A copy of the production and the body\'s letter is ' + ex + '.' + sign;
+          '. A copy of the production and the body\'s letter is ' + ex +
+          ', which shows what the body produced and the redactions it made.' + sign;
       case 'silence':
         if (r.extUsed && r.extDate) {
           return 'The body sent an extension notice promising a response by ' +
@@ -771,21 +945,32 @@ var AtlasGateRequestBuilder = (function () {
       var lead = multi ? ('Request ' + (i + 1) + '. ') : '';
       exCounter += 1;
       var reqEx = exCounter;
-      enclosures.push('Exhibit ' + reqEx + ', copy of my request dated ' +
+      enclosures.push('Exhibit ' + exhibitLetter(reqEx) + ', copy of my request dated ' +
         formatDateLong(r.reqDate) + (multi ? ' (Request ' + (i + 1) + ')' : ''));
       L.push((multi ? (2 * i + 1) : 1) + '. ' + lead + 'On ' + formatDateLong(r.reqDate) +
         ' I sent ' + data.body + ' a request under the Act for ' + clean(r.records) +
-        '. A copy of my request is Exhibit ' + reqEx + '.');
+        '. A copy of my request is Exhibit ' + exhibitLetter(reqEx) +
+        ', which shows the records I asked for and the date I asked for them.');
       if (r.what === 'silence') {
         L.push((multi ? (2 * i + 2) : 2) + '. ' + responseStep(r, data, 0));
       } else {
         exCounter += 1;
-        enclosures.push('Exhibit ' + exCounter + ', copy of the body\'s response dated ' +
+        enclosures.push('Exhibit ' + exhibitLetter(exCounter) +
+          ', copy of the body\'s response dated ' +
           formatDateLong(r.eventDate) + (multi ? ' (Request ' + (i + 1) + ')' : ''));
-        L.push((multi ? (2 * i + 2) : 2) + '. ' + responseStep(r, data, exCounter));
+        L.push((multi ? (2 * i + 2) : 2) + '. ' +
+          responseStep(r, data, exhibitLetter(exCounter)));
       }
     });
     L.push('');
+    var opForLetter = operativeDate(data);
+    var lateDays = opForLetter ? daysBetween(opForLetter, data.today) : null;
+    if (opForLetter && lateDays !== null && lateDays >= 0 && lateDays <= 60) {
+      L.push('This Request for Review is filed within 60 calendar days after ' +
+        formatDateLong(opForLetter) + ', inside the filing period Section 9.5 ' +
+        'allows for seeking review.');
+      L.push('');
+    }
     var issues = [standardIssue()];
     requests.forEach(function (r, i) {
       buildIssuesFor(r, data).forEach(function (text) {
@@ -802,6 +987,23 @@ var AtlasGateRequestBuilder = (function () {
       L.push(text);
       L.push('');
     });
+    var withheldFight = requests.some(function (r) {
+      return r.what === 'denied' || r.what === 'partial' ||
+        r.what === 'silence' || r.what === 'burdensome';
+    });
+    if (withheldFight) {
+      var furnish = 'One further request. Under Section 9.5(c), the Counselor ' +
+        'specifies the records or other documents the public body shall furnish ' +
+        'to facilitate this review, and the body shall provide copies of the ' +
+        'records requested and shall otherwise fully cooperate with the ' +
+        'Counselor. I ask the Counselor to specify that the body furnish copies ' +
+        'of the records at issue in this review, so the Counselor can test the ' +
+        'body\'s claims against the records themselves. ';
+      var s12007 = decisionSentence('12-007');
+      if (s12007) furnish += s12007;
+      L.push(furnish);
+      L.push('');
+    }
     L.push('Relief requested');
     L.push('');
     L.push('I ask the Counselor to:');
@@ -811,6 +1013,10 @@ var AtlasGateRequestBuilder = (function () {
     L.push('I also preserve my right to seek judicial review under Sections 11 and ' +
       '11.5 of the Act.');
     L.push('');
+    L.push('Please direct all correspondence in this review to ' + data.contact +
+      '. I will furnish any further information or records the Counselor requires, ' +
+      'under Section 9.5(e), on request.');
+    L.push('');
     L.push('Respectfully submitted,');
     L.push('');
     L.push(data.name);
@@ -818,6 +1024,75 @@ var AtlasGateRequestBuilder = (function () {
     L.push('');
     L.push('Enclosures: ' + enclosures.join('. ') + '.');
     return dedupeLetter(L.join('\n'));
+  }
+
+  /* Does a library decision match this request, on the keys the library
+     itself assigns: the outcome, the exemption fragment, and the topics.
+     For a partial production, the exemption the body cited for the
+     redactions is matched as well, because that is the exemption the
+     fight is about. */
+  function decisionMatches(d, r) {
+    var k = d.keys || {};
+    if (k.what && k.what.indexOf(r.what) >= 0) return true;
+    var exText = clean(r.exemption).toLowerCase();
+    if (r.what === 'partial') {
+      exText = (exText + ' ' + clean(r.redExempt).toLowerCase()).trim();
+    }
+    if (k.exemption && exText.indexOf(k.exemption) >= 0) return true;
+    if (k.topics) {
+      if (k.topics.indexOf('admin') >= 0 && r.what === 'denied' &&
+        clean(r.adminRecords)) return true;
+      if (k.topics.indexOf('factual') >= 0 && r.what === 'denied' &&
+        clean(r.adminRecords)) return true;
+      if (k.topics.indexOf('segregability') >= 0 &&
+        (r.what === 'denied' || r.what === 'partial')) return true;
+      if (k.topics.indexOf('names') >= 0 && r.what === 'partial' &&
+        /name/i.test(clean(r.redactedWhat))) return true;
+    }
+    return false;
+  }
+
+  /* The letterText sentences of the library decisions that match this
+     request, in library order, skipping agency side entries (which a
+     requester's letter never cites) and any decision already quoted
+     elsewhere in the letter. Capped, so a letter argues from the
+     strongest decided cases instead of reciting the whole shelf. */
+  function matchedSentences(r, excludeIds, cap) {
+    var out = [];
+    DECISIONS.forEach(function (d) {
+      if (out.length >= cap) return;
+      if (d.side === 'agency') return;
+      if (excludeIds && excludeIds[d.id]) return;
+      if (!d.letterText) return;
+      if (decisionMatches(d, r)) out.push(d.letterText);
+    });
+    return out;
+  }
+
+  /* An issue built from the decided cases on the exemption the body
+     cited. Every sentence in it is the letterText of a decision in the
+     library that the library's own keys match to this exemption, so the
+     letter never stretches an opinion past the ground its entry claims. */
+  function decidedCasesIssue(r, exemptionText, isPartial) {
+    var already = { '24-011': 1, '22-002': 1, '19-005': 1, '21-005': 1,
+      '18-002': 1, '21-007': 1, '2022-PAC-69962': 1, '17-014': 1 };
+    var exLow = clean(exemptionText).toLowerCase();
+    var sents = [];
+    DECISIONS.forEach(function (d) {
+      if (sents.length >= 3) return;
+      if (d.side === 'agency' || !d.letterText) return;
+      if (already[d.id]) return;
+      var k = d.keys || {};
+      if (k.exemption && exLow.indexOf(k.exemption) >= 0) sents.push(d.letterText);
+    });
+    if (!sents.length) return null;
+    var t = 'The Counselor has decided the reach of ' + clean(exemptionText) +
+      ' in earlier cases, including these. ' + sents.join(' ') + ' ';
+    t += isPartial ?
+      'I ask the Counselor to test each redaction against those decisions.' :
+      'I ask the Counselor to test the body\'s claim against those decisions, ' +
+      'and to direct production of every portion the exemption does not reach.';
+    return t;
   }
 
   /* Defect issues. The reader is asked, in plain words, what the body's
@@ -839,12 +1114,20 @@ var AtlasGateRequestBuilder = (function () {
     }
     if (r.what === 'partial') {
       issues.push(issueText(r, data));
+      if (clean(r.redExempt)) {
+        var dcP = decidedCasesIssue(r, r.redExempt, true);
+        if (dcP) issues.push(dcP);
+      }
       if (clean(r.redactedWhat) || clean(r.redExempt)) issues.push(redactionIssue(r));
       issues.push(segIssue(r));
       return issues;
     }
     issues.push(issueText(r, data));
     if (r.what === 'denied') {
+      if (clean(r.exemption) && r.deniedSub !== 'purpose') {
+        var dcD = decidedCasesIssue(r, r.exemption, false);
+        if (dcD) issues.push(dcD);
+      }
       if (/\(d\)/.test(clean(r.exemption))) {
         var dt = 'The exemption the body cited has a proof structure the Counselor has ' +
           'enforced, record by record. ';
@@ -876,6 +1159,21 @@ var AtlasGateRequestBuilder = (function () {
           'find the denial defective for leaving it out.');
       }
     }
+    if (r.what === 'fee' && (r.feeSub === 'other' || !r.feeSub)) {
+      var feeSents = matchedSentences(r,
+        { '23-008': 1, '25-013': 1, '25-014': 1, '13-018': 1 }, 2);
+      if (feeSents.length) {
+        issues.push('The Counselor has decided other fee questions in ' +
+          'binding opinions as well. ' + feeSents.join(' '));
+      }
+    }
+    if (r.what === 'burdensome') {
+      var burSents = matchedSentences(r, { '21-001': 1, '23-007': 1 }, 3);
+      if (burSents.length) {
+        issues.push('The Counselor has decided other unduly burdensome ' +
+          'cases as well. ' + burSents.join(' '));
+      }
+    }
     if (r.what === 'voluminous') {
       if (r.defReasons36 === 'no') {
         issues.push('The body\'s notice did not state the reasons for its determination. ' +
@@ -887,6 +1185,13 @@ var AtlasGateRequestBuilder = (function () {
           'Section 3.6(a) requires the notice to state the right to seek review under ' +
           'Section 9.5(b-5). I ask the Counselor to find the notice defective for ' +
           'leaving that out.');
+      }
+      if (r.defAmend === 'no') {
+        issues.push('The body\'s notice also did not tell me that I could amend my ' +
+          'request within 10 business days so that the body would no longer treat ' +
+          'it as voluminous. Section 3.6(a) requires the notice to state that right ' +
+          'to amend. I ask the Counselor to find the notice defective for leaving ' +
+          'that out as well.');
       }
     }
     return issues;
@@ -989,6 +1294,20 @@ var AtlasGateRequestBuilder = (function () {
       if (clean(r.cats)) {
         v += 'My request covered ' + clean(r.cats) + ' categories of records. ';
       }
+      if (data.requesterType === 'newsmedia' || data.requesterType === 'nonprofit') {
+        v += 'There is a threshold defect in the determination. Section 2(h) also ' +
+          'provides that a voluminous request does not include a request made by ' +
+          'news media and non-profit, scientific, or academic organizations if the ' +
+          'principal purpose of the request is (1) to access and disseminate ' +
+          'information concerning news and current or passing events, (2) for ' +
+          'articles of opinion or features of interest to the public, or (3) for ' +
+          'the purpose of academic, scientific, or public research or education. ' +
+          'My status and my purpose are stated in the requester statement above. ' +
+          'A request within that exclusion is not a voluminous request within the ' +
+          'definition at all, so Section 3.6 never starts, and the body was required ' +
+          'to answer my request under the ordinary provisions of the Act. I ask the ' +
+          'Counselor to set the determination aside on that ground first. ';
+      }
       v += 'I also note how the Counselor has handled the neighboring unduly burdensome ' +
         'cases. In Binding Opinion 21-001 (2021), a body that denied a request as unduly ' +
         'burdensome without first conferring with the requester about narrowing acted ' +
@@ -1026,69 +1345,180 @@ var AtlasGateRequestBuilder = (function () {
   }
 
 
-  /* Denial scanner. Reads the text of a denial letter the reader pastes
-     or loads from a file on their own device, and reports what it finds.
-     It matches patterns only; it cannot judge meaning. The facts reading
-     is a looks like judgment from the text's length and cue words, and
-     the page presents it in those words. Nothing here asserts a defect:
-     the reader confirms or corrects every finding before any of it is
-     used in a letter. */
+  /* Agency letter scanner. Reads the text of whatever the body sent the
+     reader (a denial letter, a designation letter, an extension letter,
+     a fee notice, or the body's email), pasted or loaded from a file on
+     the reader's own device, and reports what it finds. It matches
+     patterns only; it cannot judge meaning. The facts reading is a
+     looks like judgment from the text's length and cue words, and the
+     page presents it in those words. Nothing here asserts a defect or
+     an outcome: the reader confirms or corrects every finding before
+     any of it is used in a letter. */
   var MONTH_INDEX = { january: 0, february: 1, march: 2, april: 3, may: 4,
     june: 5, july: 6, august: 7, september: 8, october: 9, november: 10,
     december: 11 };
 
-  function analyzeDenial(text) {
+  function scanDates(t) {
+    var found = [];
+    var seen = {};
+    function push(iso, text) {
+      if (iso && !seen[iso]) { seen[iso] = 1; found.push({ iso: iso, text: text }); }
+    }
+    var re = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/g;
+    var m;
+    while ((m = re.exec(t)) !== null) {
+      var mon = MONTH_INDEX[m[1].toLowerCase()];
+      if (mon !== undefined) push(m[3] + '-' + pad2(mon + 1) + '-' + pad2(+m[2]), m[0]);
+    }
+    var re2 = /(\d{1,2})\/(\d{1,2})\/(\d{4})/g;
+    while ((m = re2.exec(t)) !== null) {
+      push(m[3] + '-' + pad2(+m[1]) + '-' + pad2(+m[2]), m[0]);
+    }
+    return found;
+  }
+
+  /* The first date in the text that the words just before it tie to the
+     pattern: a request, a response, a promise. Pattern matching only. */
+  function dateNear(t, pattern) {
+    var dates = scanDates(t);
+    for (var i = 0; i < dates.length; i++) {
+      var at = t.indexOf(dates[i].text);
+      var before = t.slice(Math.max(0, at - 90), at);
+      if (pattern.test(before)) return dates[i];
+    }
+    return null;
+  }
+
+  function analyzeAgencyText(text) {
     var t = String(text || '');
-    var out = { exemption: null, reviewNotice: false, counselorAddress: false,
-      dateISO: null, dateText: null, facts: 'unknown', words: 0 };
-    var m = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z0-9]+)\s*\)/i.exec(t) ||
-      /140\s*\/\s*7\s*\(\s*1\s*\)\s*\(\s*([a-z0-9]+)\s*\)/i.exec(t);
-    if (m) out.exemption = 'Section 7(1)(' + m[1].toLowerCase() + ')';
+    var out = { exemptions: [], exemption: null, designations: [],
+      outcome: null, letterDateISO: null, letterDateText: null,
+      requestDateISO: null, requestDateText: null,
+      promisedDateISO: null, promisedDateText: null,
+      feeAmounts: [], feeAmt: null,
+      reviewNotice: false, counselorAddress: false,
+      amendNotice: false, reasons36: false,
+      facts: 'unknown', words: 0 };
+
+    /* Every Section 7(1) exemption cited, with its full fragment,
+       including a second level fragment such as (d)(i) or (d)(vii). */
+    var exRe = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z0-9-]+)\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
+    var em;
+    var exSeen = {};
+    while ((em = exRe.exec(t)) !== null) {
+      var frag = '(' + em[1].toLowerCase() + ')' +
+        (em[2] ? '(' + em[2].toLowerCase() + ')' : '');
+      var full = 'Section 7(1)' + frag;
+      if (!exSeen[full]) { exSeen[full] = 1; out.exemptions.push(full); }
+    }
+    if (out.exemptions.length) out.exemption = out.exemptions.join(' and ');
+
+    /* Designations the body may have applied to the request or the
+       requester. */
+    if (/commercial purpose|commercial benefit/i.test(t)) out.designations.push('commercial');
+    if (/voluminous/i.test(t)) out.designations.push('voluminous');
+    if (/recurrent requester/i.test(t)) out.designations.push('recurrent');
+    if (/unduly burdensome/i.test(t)) out.designations.push('burdensome');
+
+    /* Dates. The letter's own date is the first date in it. */
+    var dates = scanDates(t);
+    if (dates.length) {
+      out.letterDateISO = dates[0].iso;
+      out.letterDateText = dates[0].text;
+    }
+    var rd = dateNear(t, /your request|your letter|the request|request dated|letter dated/i);
+    if (rd && !(dates.length && rd.iso === dates[0].iso && rd.text === dates[0].text)) {
+      out.requestDateISO = rd.iso;
+      out.requestDateText = rd.text;
+    } else if (rd && dates.length > 1) {
+      out.requestDateISO = rd.iso;
+      out.requestDateText = rd.text;
+    }
+    var pd = dateNear(t, /respond|response|provided|produce|furnish|on or before|no later than|will answer|by/i);
+    if (pd && (!out.letterDateISO || pd.iso !== out.letterDateISO)) {
+      out.promisedDateISO = pd.iso;
+      out.promisedDateText = pd.text;
+    }
+
+    /* Fee amounts. Prefer an amount in a passage about fees or charges;
+       otherwise the largest amount in the letter. */
+    var amtRe = /\$\s?([0-9][0-9,]*(?:\.[0-9]{2})?)/g;
+    var am;
+    var feeish = [];
+    while ((am = amtRe.exec(t)) !== null) {
+      var val = am[1].replace(/,/g, '');
+      out.feeAmounts.push(val);
+      var ctx = t.slice(Math.max(0, am.index - 90), am.index + am[0].length + 30);
+      if (/fee|charge|cost|amount|total|due|estimate|owe/i.test(ctx)) feeish.push(val);
+    }
+    if (out.feeAmounts.length) {
+      var pool = feeish.length ? feeish : out.feeAmounts;
+      out.feeAmt = pool.reduce(function (a, b) {
+        return parseFloat(b) > parseFloat(a) ? b : a;
+      }, pool[0]);
+    }
+
     out.reviewNotice = /public access counselor/i.test(t);
     out.counselorAddress = /500\s*S\.?\s*(?:2nd|Second)\s*(?:Street|St\.)/i.test(t) ||
       /62701/.test(t) || /public\.access@ilag\.gov/i.test(t);
-    var dm = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/.exec(t);
-    if (dm && MONTH_INDEX[dm[1].toLowerCase()] !== undefined) {
-      var mon = MONTH_INDEX[dm[1].toLowerCase()];
-      out.dateISO = dm[3] + '-' + pad2(mon + 1) + '-' + pad2(+dm[2]);
-      out.dateText = dm[0];
-    } else {
-      var nm = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(t);
-      if (nm) {
-        out.dateISO = nm[3] + '-' + pad2(+nm[1]) + '-' + pad2(+nm[2]);
-        out.dateText = nm[0];
+    out.amendNotice = /amend/i.test(t);
+    out.reasons36 = /categor/i.test(t) || /\b\d+\s*pages\b/i.test(t) ||
+      /more than 500 pages/i.test(t) || /because/i.test(t);
+
+    /* The outcome the letter most likely is. Designations first, then
+       an extension with a promised date, then a partial production,
+       then a denial, then a bare fee notice. Null when the text carries
+       none of the cues, and the manual flow then runs as before. */
+    if (out.designations.length) {
+      var order = ['commercial', 'voluminous', 'recurrent', 'burdensome'];
+      for (var oi = 0; oi < order.length; oi++) {
+        if (out.designations.indexOf(order[oi]) >= 0) { out.outcome = order[oi]; break; }
       }
+    } else if (/section\s*3\s*\(\s*e\s*\)|extend(s|ed|ing)?\s+(the\s+)?(time|deadline|period)|extension of (time|the deadline)|additional (five|5) business days/i.test(t) &&
+      out.promisedDateISO) {
+      out.outcome = 'extended';
+    } else if (/partial(ly)?\s+(deni|denial|production|disclos)/i.test(t) ||
+      (out.exemption && /(enclosed|attached hereto|provided with this letter|records are attached)/i.test(t))) {
+      out.outcome = 'partial';
+    } else if (out.exemption ||
+      /deni(ed|es|al)\b|withh(old|eld|olding)|not subject to disclosure|exempt from disclosure/i.test(t)) {
+      out.outcome = 'denied';
+    } else if (out.feeAmt && /fee|charge|cost of/i.test(t)) {
+      out.outcome = 'fee';
     }
+
     var words = t.split(/\s+/).filter(function (w) { return w; }).length;
     out.words = words;
     var cues = (t.match(/contain|because|would reveal|specifically|prohibited|disclosure|consist|relates to|pertains/gi) || []).length;
-    if (out.exemption) {
+    if (out.exemptions.length) {
       if (words < 90 && cues === 0) out.facts = 'cite';
       else if (cues >= 2) out.facts = 'facts';
     }
     return out;
   }
 
+  /* The original denial only reading, kept for compatibility: it is the
+     agency letter reading, narrowed to the fields it always returned. */
+  function analyzeDenial(text) {
+    var a = analyzeAgencyText(text);
+    return { exemption: a.exemptions.length ? a.exemptions[0] : null,
+      reviewNotice: a.reviewNotice, counselorAddress: a.counselorAddress,
+      dateISO: a.letterDateISO, dateText: a.letterDateText,
+      facts: a.facts, words: a.words };
+  }
+
   function citationsFor(data) {
     var ids = [], seen = {};
-    function add(id) { if (id && !seen[id]) { seen[id] = 1; ids.push(id); } }
+    function add(id) {
+      if (!id || seen[id]) return;
+      var d = decisionById(id);
+      if (d && d.side === 'agency') return;
+      seen[id] = 1; ids.push(id);
+    }
     reqList(data).forEach(function (r) {
       DECISIONS.forEach(function (d) {
-        var k = d.keys || {};
-        var ok = false;
-        if (k.what && k.what.indexOf(r.what) >= 0) ok = true;
-        if (k.exemption && clean(r.exemption).toLowerCase().indexOf(k.exemption) >= 0) ok = true;
-        if (k.topics) {
-          if (k.topics.indexOf('admin') >= 0 && r.what === 'denied' &&
-            clean(r.adminRecords)) ok = true;
-          if (k.topics.indexOf('factual') >= 0 && r.what === 'denied' &&
-            clean(r.adminRecords)) ok = true;
-          if (k.topics.indexOf('segregability') >= 0 &&
-            (r.what === 'denied' || r.what === 'partial')) ok = true;
-          if (k.topics.indexOf('names') >= 0 && r.what === 'partial' &&
-            /name/i.test(clean(r.redactedWhat))) ok = true;
-        }
-        if (ok) add(d.id);
+        if (d.side === 'agency') return;
+        if (decisionMatches(d, r)) add(d.id);
       });
       if (r.what === 'denied' && r.deniedSub === 'purpose') add('17-014');
       if (r.what === 'fee') {
@@ -1108,6 +1538,23 @@ var AtlasGateRequestBuilder = (function () {
     return ids;
   }
 
+  /* Agency side warnings. Entries in the library marked side: 'agency'
+     record what the Counselor has held for a public body on facts like
+     the reader's. They are never cited in a letter. When a reader's
+     facts match one, its warningText is returned here so the page can
+     show it on screen before the reader files. */
+  function agencyWarningsFor(data) {
+    var out = [], seen = {};
+    reqList(data).forEach(function (r) {
+      DECISIONS.forEach(function (d) {
+        if (d.side !== 'agency' || !d.warningText) return;
+        if (seen[d.id]) return;
+        if (decisionMatches(d, r)) { seen[d.id] = 1; out.push(d.warningText); }
+      });
+    });
+    return out;
+  }
+
   function buildStageTwo(data) {
     data.today = data.today || todayISO();
     var op = operativeDate(data);
@@ -1118,6 +1565,7 @@ var AtlasGateRequestBuilder = (function () {
     return {
       letter: stageTwoLetter(data, citations),
       warning: warning,
+      agencyWarnings: agencyWarningsFor(data),
       operativeDate: op,
       deadline: deadline,
       daysSince: late,
@@ -1127,8 +1575,11 @@ var AtlasGateRequestBuilder = (function () {
 
   var api = {
     buildStageOne: buildStageOne,
+    closingNote: closingNote,
     buildStageTwo: buildStageTwo,
     analyzeDenial: analyzeDenial,
+    analyzeAgencyText: analyzeAgencyText,
+    agencyWarningsFor: agencyWarningsFor,
     groupItems: groupItems,
     planBatches: planBatches,
     suggestCategory: suggestCategory,
@@ -1309,12 +1760,27 @@ var AtlasGateRequestBuilder = (function () {
         contact: $('rb1-contact').value || '',
         body: $('rb1-body').value || '',
         officer: $('rb1-officer').value || '',
+        rtype: $('rb1-reqtype').value || 'individual',
+        outlet: $('rb1-outlet').value || '',
+        purpose: $('rb1-purpose').value || '',
+        waiver: $('rb1-waiver').value || 'yes',
+        sendMethod: $('rb1-send').value || '',
         interest: $('rb1-interest').value || '',
         audience: $('rb1-audience').value || '',
         cap: $('rb1-cap').value || '',
         items: items
       };
     }
+
+    /* The outlet and purpose boxes matter only for the two statuses
+       whose letters carry a status paragraph. */
+    function syncType1() {
+      var t = $('rb1-reqtype').value;
+      $('rb1-type-wrap').style.display =
+        (t === 'newsmedia' || t === 'nonprofit') ? 'block' : 'none';
+    }
+    $('rb1-reqtype').addEventListener('change', syncType1);
+    syncType1();
 
     function showStageOne(text, note) {
       $('rb1-output').value = text;
@@ -1323,15 +1789,32 @@ var AtlasGateRequestBuilder = (function () {
       renderMirror1();
     }
 
-    /* When the reader leaves the public interest box empty, the letter
-       still builds and still asks for the waiver, but the note says
-       plainly what is missing and how to fix it. */
+    /* When the reader leaves a box empty that the letter leans on, the
+       letter still builds, but the note says plainly what is missing
+       and how to fix it: the public interest sentence behind the fee
+       waiver, the purpose sentence behind a status paragraph, and the
+       sending method the letter states on its face. */
     function gapNote() {
-      if (($('rb1-interest').value || '').replace(/\s/g, '')) return '';
-      return ' One thing is missing: you left the public interest box empty, so the letter ' +
-        'asks for the fee waiver without a sentence in your own words saying why these ' +
-        'records matter. It is stronger with one. Add a sentence or two and build again ' +
-        'if you can.';
+      var out = '';
+      if (!($('rb1-interest').value || '').replace(/\s/g, '')) {
+        out += ' One thing is missing: you left the public interest box empty, so the letter ' +
+          'asks for the fee waiver without a sentence in your own words saying why these ' +
+          'records matter. It is stronger with one. Add a sentence or two and build again ' +
+          'if you can.';
+      }
+      var t = $('rb1-reqtype').value;
+      if ((t === 'newsmedia' || t === 'nonprofit') &&
+          !($('rb1-purpose').value || '').replace(/\s/g, '')) {
+        out += ' Your status paragraph would be stronger with one sentence in the box about ' +
+          'what you will do with the records, tied to this request. Add it and build again ' +
+          'if you can.';
+      }
+      if (!($('rb1-send').value || '')) {
+        out += ' You did not say how you will send the letter, so the letter does not state ' +
+          'it. Pick the method above so the letter carries it on its face, or write the ' +
+          'method and the date on the copy you keep.';
+      }
+      return out;
     }
 
     var pendingItems = null;
@@ -1362,7 +1845,7 @@ var AtlasGateRequestBuilder = (function () {
         currentLetters1 = plan.letters;
         showStageOne(plan.letters.join('\n'), 'Your letter is ready. Copy it or print it, and ' +
           'send it to the body\'s FOIA officer yourself. Keep a copy of what you send and the ' +
-          'date you sent it.' + gapNote());
+          'date you sent it.' + gapNote() + ' ' + RB.closingNote(data));
         rbBeacon('foia-build');
         $('rb1-next').style.display = 'block';
         return;
@@ -1418,7 +1901,7 @@ var AtlasGateRequestBuilder = (function () {
         var res = RB.buildStageOne(data, { release: 'first' });
         currentLetters1 = res.letters;
         showStageOne(res.letters[0], res.heldNote + ' The letter above covers the first five ' +
-          'categories only.' + gapNote());
+          'categories only.' + gapNote() + ' ' + RB.closingNote(data));
         rbBeacon('foia-build');
         $('rb1-next').style.display = 'block';
         return;
@@ -1442,7 +1925,8 @@ var AtlasGateRequestBuilder = (function () {
       currentLetters1 = res2.letters;
       showStageOne(res2.letters.join('\n'), 'Not in this letter: ' + dropped.join('; ') +
         '. You can request those later. Remember that the count in Section 2(h) combines ' +
-        'requests to the same body inside 20 business days.' + gapNote());
+        'requests to the same body inside 20 business days.' + gapNote() + ' ' +
+        RB.closingNote(data));
       rbBeacon('foia-build');
       $('rb1-next').style.display = 'block';
     });
@@ -1624,7 +2108,8 @@ var AtlasGateRequestBuilder = (function () {
           deniedSub: 'exemption',
           exemption: v('.xr-exempt'),
           defExplain: 'unknown', defNames: 'unknown', defReview: 'unknown',
-          defReasons36: 'unknown', defReview36: 'unknown', defCount: 'unknown',
+          defReasons36: 'unknown', defReview36: 'unknown', defAmend: 'unknown',
+          defCount: 'unknown',
           adminRecords: v('.xr-admin'),
           redactedWhat: v('.xr-redacted'),
           redExempt: v('.xr-redexempt'),
@@ -1644,6 +2129,12 @@ var AtlasGateRequestBuilder = (function () {
 
     $('rb2-build').addEventListener('click', function () {
       carryOver();
+      var ov = intakeData();
+      if (ov.outcome) {
+        whatSel.value = ov.outcome.sel;
+        if (ov.outcome.kind) labelKind.value = ov.outcome.kind;
+        syncStageTwoBlocks();
+      }
       var w = whatSel.value;
       var internal = w === 'label' ? labelKind.value : w;
       var mainReq = {
@@ -1658,6 +2149,7 @@ var AtlasGateRequestBuilder = (function () {
         defReview: $('rb2-def-review').value,
         defReasons36: $('rb2-def-reasons').value,
         defReview36: $('rb2-def-review36').value,
+        defAmend: $('rb2-def-amend') ? $('rb2-def-amend').value : 'unknown',
         defCount: $('rb2-def-count').value,
         adminRecords: $('rb2-admin').value || '',
         redactedWhat: $('rb2-redacted').value || '',
@@ -1672,7 +2164,6 @@ var AtlasGateRequestBuilder = (function () {
         extUsed: $('rb2-ext').checked,
         extDate: $('rb2-extdate').value || ''
       };
-      var ov = intakeData();
       if (internal === 'denied') {
         if (ov.exemption !== null) mainReq.exemption = ov.exemption;
         if (ov.defExplain) mainReq.defExplain = ov.defExplain;
@@ -1682,6 +2173,7 @@ var AtlasGateRequestBuilder = (function () {
       if (internal === 'voluminous') {
         if (ov.defReasons36) mainReq.defReasons36 = ov.defReasons36;
         if (ov.defReview36) mainReq.defReview36 = ov.defReview36;
+        if (ov.defAmend) mainReq.defAmend = ov.defAmend;
       }
       var requests = [mainReq].concat(collectExtras());
       var data = {
@@ -1728,18 +2220,32 @@ var AtlasGateRequestBuilder = (function () {
       } else {
         $('rb2-warn').style.display = 'none';
       }
+      var awBox = $('rb2-agency-warn');
+      if (awBox) {
+        if (res.agencyWarnings && res.agencyWarnings.length) {
+          $('rb2-agency-text').textContent = res.agencyWarnings.join(' ');
+          awBox.style.display = 'block';
+        } else {
+          awBox.style.display = 'none';
+        }
+      }
       $('rb2-output').value = res.letter;
       $('rb2-mirror').textContent = res.letter;
       renderMirror2();
       var noteText = 'Your Request for Review is ready. Print it or copy it, sign ' +
         'it (a typed name counts when you file by email), and send it with copies of your ' +
-        'request and of everything the body sent back, as listed at the end of the letter.';
+        'request and of everything the body sent back, as listed at the end of the letter. ' +
+        'Keep a copy of the complete filing exactly as you send it, exhibits included, ' +
+        'and keep proof of the filing date: the sent email in your mailbox if you file ' +
+        'by email, or the mailing receipt if you file by mail. If the case ever reaches ' +
+        'a court, that copy and that proof are the record the court works from.';
       var anyUnknown = requests.some(function (r) {
         return (r.what === 'denied' &&
           (r.defExplain === 'unknown' || r.defNames === 'unknown' ||
             r.defReview === 'unknown')) ||
           (r.what === 'voluminous' &&
-            (r.defReasons36 === 'unknown' || r.defReview36 === 'unknown')) ||
+            (r.defReasons36 === 'unknown' || r.defReview36 === 'unknown' ||
+              r.defAmend === 'unknown')) ||
           (r.what === 'recurrent' && r.defCount === 'unknown');
       });
       if (anyUnknown) {
@@ -1768,7 +2274,8 @@ var AtlasGateRequestBuilder = (function () {
     /* ---------- Carry over between the stages ---------- */
     function carryOver() {
       var pairs = [['rb1-name', 'rb2-name'], ['rb1-contact', 'rb2-contact'],
-        ['rb1-body', 'rb2-body']];
+        ['rb1-body', 'rb2-body'], ['rb1-reqtype', 'rb2-reqtype'],
+        ['rb1-purpose', 'rb2-purpose']];
       pairs.forEach(function (pr) {
         if (!$(pr[1]).value && $(pr[0]).value) $(pr[1]).value = $(pr[0]).value;
       });
@@ -1795,6 +2302,17 @@ var AtlasGateRequestBuilder = (function () {
       return sel;
     }
 
+    var OUTCOME_WORDS = {
+      denied: 'the body denied your request',
+      partial: 'the body sent some records and withheld or redacted the rest',
+      fee: 'the body charged you a fee',
+      commercial: 'the body called your request a commercial purpose request',
+      voluminous: 'the body called your request voluminous',
+      recurrent: 'the body called you a recurrent requester',
+      burdensome: 'the body called your request unduly burdensome',
+      extended: 'the body extended its deadline'
+    };
+
     function renderFindings(f) {
       lastFindings = f;
       findingSels = {};
@@ -1802,8 +2320,23 @@ var AtlasGateRequestBuilder = (function () {
       box.textContent = '';
       box.appendChild(el('p', null, 'Here is what the tool found. Check each one. ' +
         'Nothing it found is used until you say it is right.'));
+      if (f.outcome) {
+        findingSels.outcome = findingRow('What happened: it looks like ' +
+          OUTCOME_WORDS[f.outcome] + '.', [['use', 'That is right'],
+          ['mine', 'That is wrong, I will pick it myself below']]);
+        if (f.designations && f.designations.length > 1) {
+          box.appendChild(el('p', null, 'It found more than one label in the ' +
+            'letter: ' + f.designations.join(', ') + '. The form takes one as ' +
+            'the main answer. If the other label matters, add another request ' +
+            'below to cover it.'));
+        }
+      } else {
+        box.appendChild(el('p', null, 'What happened: it could not tell what ' +
+          'kind of letter this is. Pick what happened in the form below.'));
+      }
       if (f.exemption) {
-        findingSels.exemption = findingRow('Exemption: it found this one: ' +
+        findingSels.exemption = findingRow('Exemption: it found ' +
+          (f.exemptions.length > 1 ? 'these: ' : 'this one: ') +
           f.exemption + '.', [['use', 'That is right, use it'],
           ['none', 'No, no exemption was cited'],
           ['other', 'It cited a different one (I will use the box below)']]);
@@ -1820,23 +2353,54 @@ var AtlasGateRequestBuilder = (function () {
         'it found the Counselor\'s address in the letter.' :
         'it did not find the Counselor\'s address in the letter.'),
         [['right', 'That is right'], ['flip', 'That is wrong, it is the other way']]);
-      if (f.dateISO) {
-        findingSels.date = findingRow('Date: it found ' + f.dateText +
-          '. That looks like the date of the denial.',
-          [['use', 'Use this date'], ['no', 'That is not the denial date']]);
-        $('rb2-eventdate').value = f.dateISO;
+      if (f.letterDateISO) {
+        findingSels.date = findingRow('Date: it found ' + f.letterDateText +
+          '. That looks like the date of the letter.',
+          [['use', 'Use this date'], ['no', 'That is not the letter date']]);
+        $('rb2-eventdate').value = f.letterDateISO;
       } else {
         box.appendChild(el('p', null, 'Date: it did not find a date in the letter. ' +
-          'Put the date of the denial in the date box below.'));
+          'Put the date of the letter in the date box below.'));
+      }
+      if (f.requestDateISO) {
+        $('rb2-reqdate').value = f.requestDateISO;
+        box.appendChild(el('p', null, 'It also found the date of your request ' +
+          'in the letter, ' + f.requestDateText + ', and put it in the request ' +
+          'date box below. Fix it there if it is wrong.'));
+      }
+      if (f.promisedDateISO) {
+        $('rb2-extpromised').value = f.promisedDateISO;
+        box.appendChild(el('p', null, 'It found a date the letter promises an ' +
+          'answer by, ' + f.promisedDateText + ', and put it in the promised ' +
+          'date box below. Fix it there if it is wrong.'));
+      }
+      if (f.feeAmt) {
+        $('rb2-fee-amt').value = f.feeAmt;
+        box.appendChild(el('p', null, 'It found a charge of $' + f.feeAmt +
+          ' in the letter and put it in the fee box below. Fix it there if ' +
+          'it is wrong.'));
       }
       var factsLine = f.facts === 'cite' ?
-        'Facts: it looks like the denial only cites the section, with no facts behind it.' :
+        'Facts: it looks like the letter only cites the section, with no facts behind it.' :
         (f.facts === 'facts' ?
-          'Facts: it looks like the denial states facts behind the exemption.' :
-          'Facts: the tool cannot tell whether the denial states facts behind the exemption.');
+          'Facts: it looks like the letter states facts behind the exemption.' :
+          'Facts: the tool cannot tell whether the letter states facts behind the exemption.');
       findingSels.facts = findingRow(factsLine,
         [['right', 'That is right'], ['cite', 'It only cites the section'],
         ['facts', 'It states facts']]);
+      if (f.outcome === 'voluminous' ||
+        (f.designations && f.designations.indexOf('voluminous') >= 0)) {
+        findingSels.reasons36 = findingRow('Reasons for the label: ' +
+          (f.reasons36 ?
+            'it found the letter talking about categories or page counts.' :
+            'it did not find the letter stating any reasons for the label.'),
+          [['right', 'That is right'], ['flip', 'That is wrong, it is the other way']]);
+        findingSels.amend = findingRow('Amendment notice: ' +
+          (f.amendNotice ?
+            'it found words in the letter about amending the request.' :
+            'it did not find the letter telling you that you could amend the request.'),
+          [['right', 'That is right'], ['flip', 'That is wrong, it is the other way']]);
+      }
       Object.keys(findingSels).forEach(function (k) {
         findingSels[k].addEventListener('change', refreshSettled);
       });
@@ -1853,8 +2417,18 @@ var AtlasGateRequestBuilder = (function () {
 
     function intakeData() {
       var ov = { exemption: null, defExplain: null, defNames: null, defReview: null,
-        defReasons36: null, defReview36: null };
+        defReasons36: null, defReview36: null, defAmend: null, outcome: null };
       if (!lastFindings) return ov;
+      var oc = findingSels.outcome;
+      if (oc && oc.value === 'use' && lastFindings.outcome) {
+        var o = lastFindings.outcome;
+        if (o === 'commercial' || o === 'voluminous' || o === 'recurrent' ||
+          o === 'burdensome') {
+          ov.outcome = { sel: 'label', kind: o };
+        } else {
+          ov.outcome = { sel: o, kind: null };
+        }
+      }
       var ex = findingSels.exemption;
       if (ex && ex.value === 'use') ov.exemption = lastFindings.exemption;
       if (ex && ex.value === 'none') ov.exemption = '';
@@ -1868,8 +2442,19 @@ var AtlasGateRequestBuilder = (function () {
       }
       var notice = confirmedValue('notice', lastFindings.reviewNotice);
       var addr = confirmedValue('address', lastFindings.counselorAddress);
-      if (notice === false || addr === false) ov.defReview = 'no';
-      else if (notice === true && addr === true) ov.defReview = 'yes';
+      if (notice === false || addr === false) {
+        ov.defReview = 'no';
+        ov.defReview36 = 'no';
+      } else if (notice === true && addr === true) {
+        ov.defReview = 'yes';
+        ov.defReview36 = 'yes';
+      }
+      var rs = confirmedValue('reasons36', lastFindings.reasons36);
+      if (rs === true) ov.defReasons36 = 'yes';
+      else if (rs === false) ov.defReasons36 = 'no';
+      var am = confirmedValue('amend', lastFindings.amendNotice);
+      if (am === true) ov.defAmend = 'yes';
+      else if (am === false) ov.defAmend = 'no';
       return ov;
     }
 
@@ -1886,25 +2471,42 @@ var AtlasGateRequestBuilder = (function () {
       if (dateSel && dateSel.value === 'use') {
         $('rb2-eventdate-wrap').style.display = 'none';
       }
+      var rs = confirmedValue('reasons36', lastFindings.reasons36);
+      var am = confirmedValue('amend', lastFindings.amendNotice);
+      if (rs !== null && am !== null && notice !== null && addr !== null) {
+        var w36 = $('rb2-def36-wrap');
+        if (w36) w36.style.display = 'none';
+      }
+      var ocSel = findingSels.outcome;
       var settled = ex && ex.value && factsSel && factsSel.value &&
-        notice !== null && addr !== null && (!dateSel || dateSel.value === 'use');
+        notice !== null && addr !== null && (!dateSel || dateSel.value === 'use') &&
+        (!ocSel || ocSel.value);
       $('rb2-settled-note').textContent = settled ?
-        'The denial gave the tool everything it settles. Fill in anything above that ' +
+        'The letter gave the tool everything it settles. Fill in anything above that ' +
         'is still empty, then press Build the Request for Review.' : '';
     }
 
     $('rb2-read').addEventListener('click', function () {
       var text = $('rb2-paste').value || '';
       if (!text.replace(/\s/g, '')) {
-        $('rb2-read-note').textContent = 'Paste your denial letter in the box first, ' +
-          'or pick the file.';
+        $('rb2-read-note').textContent = 'Paste the letter the body sent you in ' +
+          'the box first, or pick the file.';
         $('rb2-paste').focus();
         return;
       }
       carryOver();
-      whatSel.value = 'denied';
+      var f = RB.analyzeAgencyText(text);
+      if (f.outcome === 'commercial' || f.outcome === 'voluminous' ||
+        f.outcome === 'recurrent' || f.outcome === 'burdensome') {
+        whatSel.value = 'label';
+        labelKind.value = f.outcome;
+      } else if (f.outcome) {
+        whatSel.value = f.outcome;
+      } else {
+        whatSel.value = 'denied';
+      }
       syncStageTwoBlocks();
-      renderFindings(RB.analyzeDenial(text));
+      renderFindings(f);
       rbBeacon('denial-read');
       $('rb2-read-note').textContent = 'Check each finding below. Change anything ' +
         'that is wrong.';
@@ -1984,7 +2586,7 @@ var AtlasGateRequestBuilder = (function () {
         }
         $('rb2-paste').value = text;
         note.textContent = 'The words it read are in the box. Read them over and fix ' +
-          'anything that is wrong, then press Read my denial.';
+          'anything that is wrong, then press Read my letter.';
       };
       var fail = function () {
         note.textContent = 'The tool could not read that file. Try pasting the ' +

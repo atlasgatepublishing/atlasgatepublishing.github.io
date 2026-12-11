@@ -12,7 +12,7 @@
  * (the reader left, detail is the seconds spent on the page), and
  * "build" (an anonymous use count from the request builder on the
  * Law page; detail is one of a fixed list of kinds: "foia-build",
- * "pac-build", "download", "denial-read"; anything else is dropped
+ * "pac-build", "oma-build", "download", "denial-read"; anything else is dropped
  * silently, and no letter text or tool input is ever carried), and
  * "signup" (a click on the submit button of an email signup block;
  * detail is one of a fixed list of service names: "buttondown",
@@ -85,7 +85,7 @@ const MAX_DETAIL = 500;
 const MAX_VID = 64;
 const MAX_TAG = 200;
 const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play", "signup"]);
-const BUILD_KINDS = new Set(["foia-build", "pac-build", "download", "denial-read"]);
+const BUILD_KINDS = new Set(["foia-build", "pac-build", "oma-build", "download", "denial-read"]);
 const SIGNUP_KINDS = new Set(["buttondown", "mailerlite"]);
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
 const ORG_LOOKUP_BASE = "https://ipapi.co/";

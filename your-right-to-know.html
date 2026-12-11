@@ -65,6 +65,17 @@ ul.rbnext li { margin-bottom: 5px; }
 .rbsigimg { max-width: 220px; max-height: 80px; display: block; }
 .rbsigtyped { font-style: italic; font-size: 16pt; }
 #rb2-checkwrap h4 { font-family: Archivo, Arial, Helvetica, sans-serif; color: #0d2438; margin: 14px 0 4px; }
+#rb3-checkwrap h4 { font-family: Archivo, Arial, Helvetica, sans-serif; color: #0d2438; margin: 14px 0 4px; }
+.rbtrackpick { border: 2px solid #0d2438; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; background: #f7fafc; }
+.rbtrackpick label { display: block; margin: 6px 0; }
+.rbpacket { border-top: 2px solid #0d2438; margin: 16px 0 0; padding: 10px 0 0; }
+.rbpacket h4 { font-family: Archivo, Arial, Helvetica, sans-serif; color: #0d2438; margin: 6px 0; }
+.pkstep { border-top: 1px solid #c9d4e0; padding: 8px 0; }
+.pkstep label { display: block; margin: 6px 0; }
+.pkfiles { margin: 6px 0; }
+.pkcontrols { margin: 12px 0; }
+.pkcontrols button { margin-right: 8px; }
+.pkfindings p { margin: 6px 0; }
 .rbvideo { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #c9d4e0; border-radius: 10px; overflow: hidden; margin: 0 0 14px; background: #000000; }
 .rbvideo iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 .rbnote { font-size: 15px; }
@@ -144,11 +155,17 @@ ul.rbnext li { margin-bottom: 5px; }
 <p>Read this first. This is general information from a news outlet. It is not legal advice, and Atlas Gate Publishing is not a law firm. The letters are built entirely in your browser, on this page. Nothing you type into this tool is sent to us, sent anywhere else, or stored. When your letter is ready, you copy it or print it, and you send it yourself, under your own name, with your own signature. To be plain about the signing: the letter is yours, and you sign it yourself. Atlas Gate Publishing does not sign it, and does not send it for you. We never see it, and we never review or edit a reader's letter. The tool works the same way for every reader.</p>
 <p>The letter is made on your own device. Download it or print it. We never see it, and it is never emailed.</p>
 <p>We count how many letters get built and downloaded, and how many denial letters get read, the same anonymous counting the rest of this site uses, a random visitor number and nothing else. We never see the letters, or anything typed into them.</p>
-<p>One limit to know about. Parts of this page describe protections that belong to news media, including the definitions in Sections 2(f), 2(c-10), and 2(h) of the Act. The builder does not put those claims in your letter, because a letter may only claim what is true of the person who signs it. Your letter stands on the rights every requester has, which are most of them.</p>
+<p>One thing to know about status. Parts of this page describe protections that belong to news media and to non-profit, scientific, and academic requesters, in Sections 2(f), 2(c-10), and 2(h) of the Act. The builder asks which kind of requester you are, and it states that status in your letter, in the statute's own words, only when you claim it, because a letter may only claim what is true of the person who signs it. If none of those is you, your letter stands on the rights every requester has, which are most of them.</p>
 <p>There is another route. A requester may sue in circuit court under Section 11 of the Act instead of asking the Counselor to review, or after. Court is the place where having a lawyer of your own may be worth the cost. This builder does not write court filings.</p>
 
+<div class="rbtrackpick" role="group" aria-label="Which tool do you need">
+<label><input type="radio" name="rbtrack" id="rb-track-foia" checked> The body will not give me records (Freedom of Information Act)</label>
+<label><input type="radio" name="rbtrack" id="rb-track-oma"> A meeting was held wrong: closed doors, no notice, no public comment (Open Meetings Act)</label>
+</div>
+<div id="rbwrap-foia">
 <h3>Stage one: the request letter</h3>
 <p>Tell the builder what you want. Ask for records, not answers: a body has to hand over records, and a question it can answer with words produces no paper. Put one kind of record in each item, give a date range for each item, and name the office or person who keeps the record if you know it. You do not need the body's exact title for a record. If it is kept under a different name, the letter already says to treat your description as a request for the record that holds the information.</p>
+<p>It also asks who you are, whether you want a fee waiver, and how you will send the letter. Those answers are not decoration. Your status, stated in the statute's words, is what answers a commercial or voluminous label before it is ever applied, the waiver paragraph is built on the purpose you state, and the letter states its own delivery method and date on its face, so the copy you keep reads like the first exhibit it may one day need to be.</p>
 <p>The builder groups your items into categories of records, by kind, and shows you the grouping before it writes anything. Categories are not a technicality. Section 2(h) counts them, and if your items form more than five categories for one body, the builder will stop, explain the counting rule, and make you pick between narrowing the ask and holding the rest for later. It will not quietly print a stack of letters as if that avoided the count, because it does not.</p>
 <div class="reqbox">
 <label for="rb1-name">Your name</label>
@@ -160,6 +177,36 @@ ul.rbnext li { margin-bottom: 5px; }
 <input type="text" id="rb1-body" placeholder="Example: Village of Pawnee, Illinois">
 <label for="rb1-officer">The body's FOIA officer, if you know the name (optional)</label>
 <input type="text" id="rb1-officer">
+<label for="rb1-reqtype">Which of these describes you?</label>
+<select id="rb1-reqtype">
+<option value="individual">An individual member of the public</option>
+<option value="newsmedia">News media: I publish news</option>
+<option value="nonprofit">A non-profit, scientific, or academic organization</option>
+<option value="other">Something else</option>
+</select>
+<p class="rbhelp">This matters more than it looks. The Act gives news media and non-profit, scientific, and academic requesters protections the labels cannot override, and the letter states your status where the law gives it weight. Claim only a status that is true of you: the letter may only claim what is true of the person who signs it.</p>
+<div id="rb1-type-wrap" style="display:none">
+<label for="rb1-outlet">Your outlet or organization (optional; the letter names it if you give it)</label>
+<input type="text" id="rb1-outlet">
+<label for="rb1-purpose">What will you do with the records? (optional, in your own words)</label>
+<input type="text" id="rb1-purpose">
+</div>
+<label for="rb1-waiver">Do you want the letter to ask for a fee waiver?</label>
+<select id="rb1-waiver">
+<option value="yes">Yes, ask for a waiver</option>
+<option value="no">No, I will pay the lawful fees up to my cap</option>
+</select>
+<p class="rbhelp">A body may waive or reduce fees when disclosure is in the public interest: when the main purpose is to get and share information about the health, safety and welfare or the legal rights of the general public, and not mainly for a personal or commercial benefit. Ask only if those statements are true of your request. Either way, the letter makes the body itemize any fee and stop at your cap.</p>
+<label for="rb1-send">How will you send the letter?</label>
+<select id="rb1-send">
+<option value="">Pick how you will send it</option>
+<option value="email">Email</option>
+<option value="mail">Mail</option>
+<option value="hand">Hand delivery</option>
+<option value="fax">Fax</option>
+<option value="portal">The body's online portal</option>
+</select>
+<p class="rbhelp">The letter states the method and the date on its face, so the copy you keep shows how and when it went out.</p>
 <label for="rb1-interest">Why are these records in the public interest? One or two sentences, in your own words</label>
 <textarea id="rb1-interest" rows="2"></textarea>
 <p class="rbhelp">The fee waiver turns on this, so write what is true: what the records concern, and how disclosure serves the public, not just you.</p>
@@ -206,7 +253,8 @@ ul.rbnext li { margin-bottom: 5px; }
 <ul class="rbnext" id="rb1-next" style="display:none">
 <li>Sign it yourself. The letter is yours; Atlas Gate Publishing does not sign it and does not send it for you. You can sign on paper after printing, sign on screen below, or type your name where you sign.</li>
 <li>Send it to the body's FOIA officer, by email if the body publishes an address for requests.</li>
-<li>Keep your own copy, and the date you sent it.</li>
+<li>Keep your own copy of the letter exactly as you sent it, and keep the proof of sending with it: the sent email, the mailing receipt, the portal confirmation, or a date stamped copy.</li>
+<li>Keep every response the body sends, with the date it arrived written on it, and keep the envelope if it comes by mail or the full email with its headers if it comes by email.</li>
 <li>Expect an answer within five business days. If the body needs more time, it must tell you in writing. Silence past the deadline is a denial, and stage two below can appeal it.</li>
 </ul>
 <div class="rbsig">
@@ -222,21 +270,21 @@ ul.rbnext li { margin-bottom: 5px; }
 <p>Send the finished letter to the body's FOIA officer, by email if the body publishes an address for requests, and keep a copy of exactly what you sent, with the date. The body owes you a response within five business days. If it needs more time, it must tell you in writing, inside that period, why and by what date it will answer. Silence past the deadline is a denial, and that is what stage two is for.</p>
 
 <h3>Stage two: the Request for Review</h3>
-<p>Short on time? Go straight to the box below. It can read your denial letter and build the appeal from what the body actually said.</p>
+<p>Short on time? Go straight to the box below. It can read the letter the agency sent you and build the appeal from what the agency actually said.</p>
 <p>If the body denied your request, charged you a fee the Act does not allow, put a label on your request, or never answered at all, you can ask the Public Access Counselor to review it. The Counselor is in the Attorney General's office. Review is free, and you do not need a lawyer.</p>
 <p>One clock controls everything here: a Request for Review must be filed within 60 calendar days of the denial, or of the day the response time ran out if the body never answered. Nothing pauses that clock. The builder counts it from the dates you enter and warns you on this page if the window may have closed. For a label, commercial or voluminous, do not spend the window arguing with the body. Our practice, and the one this builder follows, is to skip the argument and go straight to the review.</p>
-<p>Where a binding opinion from the Counselor matches your facts, the builder cites it by number. Where no decided opinion matches, the letter cites none and runs on the statute. It will not stretch an opinion to fit.</p>
+<p>Where a binding opinion from the Counselor matches your facts, the builder cites it by number. Where no decided opinion matches, the letter cites none and runs on the statute. It will not stretch an opinion to fit. The builder draws on the verified Public Access Counselor decisions library kept on this page: every decision in it was read in full, or in a full verified digest of its text, before it was entered, and no entry states a holding broader than the decision states.</p>
 <div class="reqbox">
 <div class="rbintake" id="rb2-intake">
-<h4>Have your denial letter? Start here.</h4>
-<p>The tool can read it and build your appeal from what the agency actually said. Paste the letter in the box, or pick the letter as a file if it is a PDF.</p>
-<p class="rbhelp">Your document is read on your own device only. It is never sent to us and never stored. Check the words it read, and fix anything wrong before you build.</p>
-<label for="rb2-paste">Paste your denial letter here</label>
-<textarea id="rb2-paste" rows="6" placeholder="Paste the whole denial letter here"></textarea>
-<label for="rb2-docfile">Or pick the denial letter as a file</label>
+<h4>Have the agency's letter? Start here.</h4>
+<p>The tool can read whatever the agency sent you and build your appeal from what it actually said: a denial letter, a fee notice, a letter calling your request commercial or voluminous, a letter calling you a recurrent requester, an extension letter, or the agency's email. Paste the words in the box, or pick the letter as a file if it is a PDF.</p>
+<p class="rbhelp">Your document is read on your own device only. Nothing you paste or load here leaves your browser. It is never sent to us and never stored. Check the words it read, and fix anything wrong before you build.</p>
+<label for="rb2-paste">Paste the agency's letter here</label>
+<textarea id="rb2-paste" rows="6" placeholder="Paste the whole letter here"></textarea>
+<label for="rb2-docfile">Or pick the letter as a file</label>
 <input type="file" id="rb2-docfile" accept=".pdf,.txt">
 <p class="rbhelp">If the letter is in your email, this works too: open it, select all, copy, and paste it in the box. If all you have is paper, type the letter into the box.</p>
-<button type="button" id="rb2-read">Read my denial</button>
+<button type="button" id="rb2-read">Read my letter</button>
 <p class="rbnote" id="rb2-read-note"></p>
 <div id="rb2-findings"></div>
 <p class="rbnote" id="rb2-settled-note"></p>
@@ -360,6 +408,12 @@ ul.rbnext li { margin-bottom: 5px; }
 <option value="yes">Yes, it did</option>
 <option value="no">No, it did not</option>
 </select>
+<label for="rb2-def-amend">Did the notice tell you that you could amend your request within 10 business days so it would no longer be treated as voluminous?</label>
+<select id="rb2-def-amend">
+<option value="unknown">I do not know</option>
+<option value="yes">Yes, it did</option>
+<option value="no">No, it did not</option>
+</select>
 </div>
 <div id="rb2-recurrent-wrap">
 <label for="rb2-def-count">Did the body's notice say which threshold you met, or give a count of your requests?</label>
@@ -416,6 +470,10 @@ ul.rbnext li { margin-bottom: 5px; }
 <p><strong>Warning about the deadline.</strong></p>
 <p id="rb2-warn-text"></p>
 </div>
+<div class="rbwarn" id="rb2-agency-warn" style="display:none">
+<p><strong>Before you file, read this.</strong></p>
+<p id="rb2-agency-text"></p>
+</div>
 <div id="rb2-outwrap">
 <p class="rbnote" id="rb2-note"></p>
 <textarea class="rbout" id="rb2-output" readonly placeholder="Your finished Request for Review will appear here."></textarea>
@@ -451,8 +509,167 @@ ul.rbnext li { margin-bottom: 5px; }
 <button type="button" id="rb2-check-print">Print the checklist</button>
 </div>
 </div>
+<div class="rbpacket" id="rb2-packet" style="display:none">
+<h4>Assemble your filing packet</h4>
+<p>Optional: build a filing packet. Your letter above is a complete filing on its own. This packet simply gathers the letter and your exhibits into one ZIP, in filing order, with an exhibit index. Skip it entirely if you do not need it; nothing is lost.</p>
+<p class="rbhelp">Your files are assembled on your own device only. Nothing you add here leaves your browser. It is never sent to us and never stored. The packet is built on this page and downloaded straight to you.</p>
+<p class="rbhelp">When the review needs to read a scan or a PDF, it reads it here on your own device, using reading tools stored on this site. The words it reads never leave your browser either.</p>
+<div id="rb2-packet-mount"></div>
+</div>
 </div>
 <p>To file, send the finished letter, signed, with a copy of your request as you sent it and a copy of everything the body sent back, to the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov. If the body never answered, the letter says so in place of the missing response. Send complete copies: if you file by email, send the full emails, headers and all, not pasted text. A typed name at the end of the letter counts as a signature. Keep your own copies of everything. The Counselor's hotline is 1-877-299-FOIA (3642).</p>
+</div>
+<div id="rbwrap-oma" style="display:none">
+<h3>Build your own Open Meetings Act Request for Review</h3>
+<p>The Open Meetings Act is the other half of your right to know. It governs how public bodies meet: what they must give notice of, what little they may close, what they must let the public say, and what records of the meeting they must keep. When a body breaks those rules, Section 3.5 of the Act, 5 ILCS 120/3.5, lets you ask the Public Access Counselor to review what happened, and the Counselor can issue a binding opinion. This builder writes that Request for Review from your answers, on the Act and on the binding opinions that match your facts.</p>
+<p>The same promise as the FOIA builder: the letter is built entirely in your browser, on this page. Nothing you type into this tool is sent to us, sent anywhere else, or stored. When your letter is ready, you copy it or print it, and you send it yourself, under your own name, with your own signature. Atlas Gate Publishing does not sign it, and does not send it for you.</p>
+<p>One clock controls this track, and it runs from the meeting, not from any letter: a Request for Review must be filed within 60 days after the violation. The tool counts it from the meeting date you give and warns you here when the window has closed or is close. Count it twice yourself as well.</p>
+<div class="reqbox">
+<div class="rbintake" id="rb3-intake">
+<h4>Have the notice, the agenda, or the minutes? Start here.</h4>
+<p>The tool can read what you paste and point the form at what it finds. Paste the meeting notice, the agenda, the minutes, or the body's answer to a complaint you already made.</p>
+<p class="rbhelp">What you paste is read on your own device only. It is never sent to us and never stored. Check what it read, and fix anything wrong before you build. This intake takes pasted text only; unlike the FOIA intake, it does not read a PDF file.</p>
+<label for="rb3-paste">Paste the notice, agenda, minutes, or the body's answer here</label>
+<textarea id="rb3-paste" rows="6" placeholder="Paste the whole document here"></textarea>
+<button type="button" id="rb3-read">Read what I pasted</button>
+<p class="rbnote" id="rb3-read-note"></p>
+<div id="rb3-findings"></div>
+</div>
+<label for="rb3-name">Your name</label>
+<input type="text" id="rb3-name" autocomplete="name">
+<label for="rb3-contact">Your reply email, or your postal address</label>
+<input type="text" id="rb3-contact">
+<label for="rb3-body">The public body that met</label>
+<input type="text" id="rb3-body" placeholder="Example: Village of Pawnee, Illinois">
+<label for="rb3-committee">The committee or board that actually met, if it was one (optional)</label>
+<input type="text" id="rb3-committee" placeholder="Example: Finance Committee">
+<label for="rb3-date">The date of the meeting</label>
+<input type="date" id="rb3-date">
+<p class="rbhelp">Your 60 days run from this date, under Section 3.5 of the Act. Count it twice. The tool counts it too, and warns you here when the window has closed or is close.</p>
+<label for="rb3-kind">What kind of meeting was it?</label>
+<select id="rb3-kind">
+<option value="regular">A regular meeting</option>
+<option value="special">A special meeting</option>
+<option value="committee">A committee meeting</option>
+<option value="other">Something else, or I do not know</option>
+</select>
+<label><input type="checkbox" id="rb3-remote"> The meeting was held remotely, by video or phone</label>
+<label for="rb3-attended">Were you at the meeting?</label>
+<select id="rb3-attended">
+<option value="unknown">I would rather not say, or it does not matter</option>
+<option value="yes">Yes, I attended</option>
+<option value="no">No, I did not attend</option>
+</select>
+<fieldset>
+<legend>What did the body do? Check every one that happened.</legend>
+<label><input type="checkbox" class="rb3-wrong" value="closed-session-discussion"> It discussed something in closed session that the exception it cited does not cover</label>
+<label><input type="checkbox" class="rb3-wrong" value="closed-session-final-action"> It took final action in closed session</label>
+<label><input type="checkbox" class="rb3-wrong" value="agenda-final-action"> It took final action on a matter that was not on the agenda, or not identified on it</label>
+<label><input type="checkbox" class="rb3-wrong" value="public-comment"> Public comment was refused, cut off, or kept behind rules the body never established and recorded</label>
+<label><input type="checkbox" class="rb3-wrong" value="public-recital"> Before taking final action, it did not publicly recite the nature of the matter</label>
+<label><input type="checkbox" class="rb3-wrong" value="private-meeting"> The members gathered and deliberated with no notice to the public at all</label>
+<label><input type="checkbox" class="rb3-wrong" value="notice-minutes-recording"> Notice, minutes, or recording failures: notice not given or posted, minutes missing, late, or short of what the Act requires, a closed session not recorded, or recording an open meeting refused</label>
+<label><input type="checkbox" class="rb3-wrong" value="access-convenience"> The meeting was not convenient and open to the public: a place or time the public could not reasonably attend, or the public kept out</label>
+<label><input type="checkbox" class="rb3-wrong" value="subsidiary-body"> A committee or other subsidiary body met and acted as if the Act did not apply to it</label>
+</fieldset>
+<div id="rb3-exception-wrap">
+<label for="rb3-exception">If the body closed the meeting, the exception it cited, if it named one (optional)</label>
+<input type="text" id="rb3-exception" placeholder="Example: Section 2(c)(1)">
+<p class="rbhelp">The body has to name the exception before it closes the doors, and the discussion may reach only what that exception covers. Naming it here lets the letter answer with the decisions that construe that same exception.</p>
+</div>
+<label for="rb3-subject">What was discussed or decided? A short description, in your own words</label>
+<textarea id="rb3-subject" rows="2" placeholder="Example: the hiring of a new police chief"></textarea>
+<label for="rb3-agenda">What did the agenda say about the matter, if anything? (optional)</label>
+<input type="text" id="rb3-agenda" placeholder="Example: the agenda listed only 'personnel' with no name or position">
+<fieldset>
+<legend>What do you hold? Check each one you can attach a copy of.</legend>
+<label><input type="checkbox" class="rb3-proof" value="notice"> The notice of the meeting</label>
+<label><input type="checkbox" class="rb3-proof" value="agenda"> The agenda</label>
+<label><input type="checkbox" class="rb3-proof" value="minutes"> The minutes</label>
+<label><input type="checkbox" class="rb3-proof" value="recording"> A recording of the meeting</label>
+<label><input type="checkbox" class="rb3-proof" value="notes"> My own notes, taken at the time</label>
+</fieldset>
+<label for="rb3-prior">Did you already write to the body about this?</label>
+<select id="rb3-prior">
+<option value="none">No, this filing is the first word</option>
+<option value="wrote">Yes, I wrote to the body</option>
+</select>
+<div id="rb3-prior-wrap" style="display:none">
+<label for="rb3-priordate">The date of your letter or email to the body</label>
+<input type="date" id="rb3-priordate">
+<label for="rb3-priortext">What did you ask it to do? Finish this sentence in your own words: I asked it to...</label>
+<input type="text" id="rb3-priortext" placeholder="Example: take the vote again in open session">
+</div>
+<p><strong>Before you build, have your copies ready.</strong> A Request for Review should attach what you hold: the notice, the agenda, the minutes, and any recording. If you hold none of them, the letter says so and asks the Counselor to obtain them from the body.</p>
+<button type="button" id="rb3-build">Build the Request for Review</button>
+<div class="rbwarn" id="rb3-warn" style="display:none">
+<p><strong>Warning about the deadline.</strong></p>
+<p id="rb3-warn-text"></p>
+</div>
+<div id="rb3-defwarn" style="display:none"></div>
+<div id="rb3-outwrap">
+<p class="rbnote" id="rb3-note"></p>
+<textarea class="rbout" id="rb3-output" readonly placeholder="Your finished Request for Review will appear here."></textarea>
+<pre class="rbmirror" id="rb3-mirror"></pre>
+<button type="button" id="rb3-copy">Copy the letter</button>
+<button type="button" id="rb3-print">Print the letter</button>
+<button type="button" id="rb3-download">Download the letter</button>
+<ul class="rbnext" id="rb3-next" style="display:none">
+<li>Sign it yourself. The letter is yours; Atlas Gate Publishing does not sign it and does not send it for you. You can sign on paper after printing, sign on screen below, or type your name where you sign.</li>
+<li>Attach the copies listed in the checklist below: the notice, the agenda, the minutes, and any recording you hold.</li>
+<li>Send it to the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.</li>
+<li id="rb3-next-clock"></li>
+</ul>
+<div class="rbsig">
+<p class="rbhelp">Sign on screen, if you want to. It is optional; the letter is complete without it. Draw with your finger or mouse, or type your name as your signature.</p>
+<canvas id="rb3-sig-pad" width="320" height="110"></canvas>
+<label for="rb3-sig-type">Or type your name as your signature</label>
+<input type="text" id="rb3-sig-type">
+<button type="button" id="rb3-sig-clear">Clear the signature</button>
+<p class="rbhelp">Your signature stays on your device, like everything else here.</p>
+</div>
+<div id="rb3-checkwrap" style="display:none">
+<h4>Your filing checklist</h4>
+<p class="rbhelp">Tick each one as you put it in the envelope or the email.</p>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck1"> The signed Request for Review: the letter above, signed by you.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck2"> A copy of the notice and the agenda for the meeting, if you hold them.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck3"> A copy of the minutes, if you hold them.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck4"> Your recording of the meeting, or your notes, if you hold them.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck5"> Your letter to the body about the violation, if you sent one.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck6"> The dates, written down: the day of the meeting, and the last day of your 60 days. They show you are inside the window.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck7"> Send it to: Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.</label>
+<label class="rbkeep"><input type="checkbox" id="rb3-ck8"> Keep a copy of everything you send, for yourself.</label>
+<p>What happens next: the Counselor writes to the body and sends it your letter. The body answers. Then the Counselor decides, and can issue a binding opinion.</p>
+<button type="button" id="rb3-check-print">Print the checklist</button>
+</div>
+</div>
+<div class="rbpacket" id="rb3-packet" style="display:none">
+<h4>Assemble your filing packet</h4>
+<p>Optional: build a filing packet. Your letter above is a complete filing on its own. This packet simply gathers the letter and your exhibits into one ZIP, in filing order, with an exhibit index. Skip it entirely if you do not need it; nothing is lost.</p>
+<p class="rbhelp">Your files are assembled on your own device only. Nothing you add here leaves your browser. It is never sent to us and never stored. The packet is built on this page and downloaded straight to you.</p>
+<p class="rbhelp">When the review needs to read a scan or a PDF, it reads it here on your own device, using reading tools stored on this site. The words it reads never leave your browser either.</p>
+<div id="rb3-packet-mount"></div>
+</div>
+</div>
+<p>To file, send the finished letter, signed, with copies of what you hold, to the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov. A typed name counts as a signature. Keep your own copies of everything. The Counselor's hotline is 1-877-299-FOIA (3642).</p>
+</div>
+<script>
+(function () {
+  var f = document.getElementById('rb-track-foia');
+  var o = document.getElementById('rb-track-oma');
+  var wf = document.getElementById('rbwrap-foia');
+  var wo = document.getElementById('rbwrap-oma');
+  if (!f || !o || !wf || !wo) return;
+  function pick() {
+    var oma = !!o.checked;
+    wf.style.display = oma ? 'none' : '';
+    wo.style.display = oma ? '' : 'none';
+  }
+  f.addEventListener('change', pick);
+  o.addEventListener('change', pick);
+  pick();
+})();
+</script>
 <p>If you use the builder, we would like to know how it went: what the body did, and whether the Counselor acted. Telling us is voluntary, and it is the only way we will ever hear about your letter, because the builder itself sends us nothing. The way to tell us is the <a href="tips.html">tips page</a>.</p>
 
 <h2 class="section" id="definitions">The three definitions the fights turn on</h2>
@@ -1061,5 +1278,10 @@ ul.rbnext li { margin-bottom: 5px; }
 <script src="assets/ask-widget.js"></script>
 <script src="assets/pac-decisions.js"></script>
 <script src="assets/request-builder.js"></script>
+<script src="assets/oma-decisions.js"></script>
+<script src="assets/entries-defense.js"></script>
+<script src="assets/request-builder-oma.js"></script>
+<script src="assets/packet-builder.js"></script>
+<script src="assets/packet-wiring.js"></script>
 </body>
 </html>
