@@ -45,6 +45,14 @@ December 9, 2026, which removed 63 entries that were not individually
 referenced on their story pages; all 63 were restored the same
 night.)
 
+Exception, December 11, 2026 (Terry's decision): the Norma J. Lipskis
+case records are carried in the library as a records collection with
+no published story. The collection lives in its own public repository
+(the repurposed atlasgatepublishing/trace-public) and the library
+carries a hand written section linking into it, the same pattern as
+the December 11, 2026 per story repository migrations. Do not unlist
+it under the no published story rule above.
+
 ## The one limit
 
 The caption line comes from us at filing time. No program can read a
