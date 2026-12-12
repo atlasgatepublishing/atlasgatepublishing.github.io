@@ -110,6 +110,29 @@ var AtlasGateRequestBuilder = (function () {
     return t.replace(/[.\s]+$/, '');
   }
 
+  /* The reader's answer to "what will you do with the records",
+     prepared to stand inside the status paragraph as a proper
+     clause. The field collects verb phrases and fragments ("Publish
+     news reporting on ..."), and printing one raw made it a
+     subjectless fragment sentence standing alone in the letter.
+     A text that already opens with I or We is a sentence of the
+     reader's own and stands as written; a leading "To" comes off;
+     a phrase opening on an -ing word or an -ing second word reads
+     as a noun phrase and takes "for"; anything else is read as the
+     verb phrase it almost always is and takes "to". */
+  function purposeClause(p) {
+    var t = phrase(p);
+    if (!t) return '';
+    if (/^(I|We)\b/.test(t)) return sentence(t);
+    var body = t.replace(/^To\s+/i, '');
+    var words = body.split(/\s+/);
+    var lc = body.charAt(0).toLowerCase() + body.slice(1);
+    if (/ing$/i.test(words[0] || '') || /ing$/i.test(words[1] || '')) {
+      return 'I will use the records for ' + lc + '.';
+    }
+    return 'I will use the records to ' + lc + '.';
+  }
+
   /* Sentence splitting for the dedupe pass. A period ends a sentence only
      when it is followed by a new sentence (whitespace, then a capital or a
      digit), and never when it sits between two digits, so citations like
@@ -275,7 +298,7 @@ var AtlasGateRequestBuilder = (function () {
       t += ' The principal purpose of this request is to access and disseminate ' +
         'information concerning news and current or passing events, and for ' +
         'articles of opinion or features of interest to the public.';
-      if (purpose) t += ' ' + sentence(purpose);
+      if (purpose) t += ' ' + purposeClause(purpose);
       t += ' This request is not made for a commercial purpose under Section ' +
         '2(c-10) of the Act, 5 ILCS 140/2(c-10): the records will not be used ' +
         'for sale, resale, or solicitation or advertisement for sales or ' +
@@ -292,7 +315,7 @@ var AtlasGateRequestBuilder = (function () {
       if (outlet) u += ' The organization is ' + outlet + '.';
       u += ' The principal purpose of this request is academic, scientific, ' +
         'or public research or education.';
-      if (purpose) u += ' ' + sentence(purpose);
+      if (purpose) u += ' ' + purposeClause(purpose);
       u += ' This request is not made for a commercial purpose under Section ' +
         '2(c-10) of the Act, 5 ILCS 140/2(c-10): the records will not be used ' +
         'for sale, resale, or solicitation or advertisement for sales or ' +
@@ -342,7 +365,7 @@ var AtlasGateRequestBuilder = (function () {
     parts.push('The records requested are records of ' + data.body + '.');
     if (clean(data.audience)) {
       if (!interestAlreadyShares(data.interest, data.audience)) {
-        parts.push('I intend to share what I learn with ' + clean(data.audience) + '.');
+        parts.push('I intend to share what I learn with ' + phrase(data.audience) + '.');
       }
     } else if (!interestHasSharing(data.interest)) {
       parts.push('I intend to share what I learn with the public.');
@@ -372,6 +395,12 @@ var AtlasGateRequestBuilder = (function () {
       lines.push('FOIA Officer');
     }
     lines.push(data.body);
+    /* The officer's email address, when the reader supplies it,
+       prints in the address block only, so the reader's own copy of
+       the letter is complete when they send it themselves. This page
+       sends nothing, for anyone, ever; the field exists so the
+       printed letter carries the address the reader already has. */
+    if (clean(data.officerEmail)) lines.push('Email: ' + clean(data.officerEmail));
     lines.push('');
     lines.push('Re: Freedom of Information Act Request');
     /* The delivery line states, on the face of the letter, how and when
@@ -405,22 +434,41 @@ var AtlasGateRequestBuilder = (function () {
       lines.push('This letter is number ' + batchNo + ' of ' + batchTotal +
         ' letters in this request, and it covers the categories listed in it.');
     }
+    /* Items print in the order the reader entered them, always.
+       Categories count the items for the Section 2(h) batching and
+       for the warning, but a category never moves an item: grouping
+       the letter by category used to carry an item ahead of the one
+       the reader wrote before it. A category heading prints only
+       for a category the reader set themselves (typed, or picked
+       from the list), and only when it changes; an item whose
+       category the tool merely suggested prints plainly under the
+       reader's own words, so a wrong or forced suggestion never
+       becomes a misleading heading over the item. */
     var n = 0;
-    batchCats.forEach(function (cat) {
-      lines.push('');
-      lines.push(cat.name + ':');
-      cat.items.forEach(function (it) {
-        n += 1;
-        var item = n + '. ' + sentence(it.desc);
-        if (it.start && it.end) {
-          item += ' Covering ' + formatDateLong(it.start) + ' through ' +
-            formatDateLong(it.end) + ', inclusive.';
-        } else if (it.start) {
-          item += ' Covering the period beginning ' + formatDateLong(it.start) + '.';
-        }
-        if (clean(it.cust)) item += ' These records are held by ' + clean(it.cust) + '.';
-        lines.push(item);
-      });
+    var batchSet = {};
+    batchCats.forEach(function (cat) { batchSet[clean(cat.name).toLowerCase()] = true; });
+    var lastHeading = null;
+    (data.items || []).forEach(function (it) {
+      var catName = clean(it.cat) || suggestCategory(it.desc);
+      if (!batchSet[catName.toLowerCase()]) return;
+      var readerSet = !!clean(it.cat) && !it.catAuto;
+      if (readerSet && catName !== lastHeading) {
+        lines.push('');
+        lines.push(catName + ':');
+        lastHeading = catName;
+      } else if (!readerSet) {
+        lastHeading = null;
+      }
+      n += 1;
+      var item = n + '. ' + sentence(it.desc);
+      if (it.start && it.end) {
+        item += ' Covering ' + formatDateLong(it.start) + ' through ' +
+          formatDateLong(it.end) + ', inclusive.';
+      } else if (it.start) {
+        item += ' Covering the period beginning ' + formatDateLong(it.start) + '.';
+      }
+      if (clean(it.cust)) item += ' These records are held by ' + phrase(it.cust) + '.';
+      lines.push(item);
     });
     var status = statusParagraph(data);
     if (status) {
@@ -667,6 +715,14 @@ var AtlasGateRequestBuilder = (function () {
       sign = ' The letter was signed by ' + off + '.';
     }
     var ex = 'Exhibit ' + exNo;
+    /* A designation notice that also sets a fee carries the fee in
+       the chronology. The designation letters state the fee as a
+       computation and a total ("$20 x 28 = $560"); a chronology
+       that named the designation and dropped the fee understated
+       what the body did, and the fee is half of what the review
+       is about. */
+    var feeNote = clean(r.feeAmt) ? ' The notice also set a fee of $' +
+      clean(r.feeAmt) + '.' : '';
     switch (r.what) {
       case 'denied':
         return 'On ' + d + ' the body denied the request' +
@@ -681,11 +737,11 @@ var AtlasGateRequestBuilder = (function () {
       case 'commercial':
         return 'On ' + d + ' the body notified me that my request was designated a request ' +
           'for a commercial purpose. A copy of the notice is ' + ex +
-          ', which shows the commercial purpose designation under review.';
+          ', which shows the commercial purpose designation under review.' + feeNote;
       case 'voluminous':
         return 'On ' + d + ' the body notified me that my request was designated a ' +
           'voluminous request. A copy of the notice is ' + ex +
-          ', which shows the voluminous request determination under review.';
+          ', which shows the voluminous request determination under review.' + feeNote;
       case 'burdensome':
         return 'On ' + d + ' the body denied my request as unduly burdensome under ' +
           'Section 3(g). A copy of the denial is ' + ex +
@@ -694,7 +750,8 @@ var AtlasGateRequestBuilder = (function () {
         return 'On ' + d + ' the body notified me that it was treating me as a recurrent ' +
           'requester under Section 3.2, and that it would answer on the recurrent ' +
           'requester clock instead of the ordinary clock. A copy of the notice is ' +
-          ex + ', which shows the recurrent requester designation under review.' + sign;
+          ex + ', which shows the recurrent requester designation under review.' +
+          feeNote + sign;
       case 'extended':
         return 'On ' + d + ' the body sent an extension notice' +
           (r.extPromised ? ' promising a response by ' + formatDateLong(r.extPromised) : '') +
@@ -1551,18 +1608,34 @@ var AtlasGateRequestBuilder = (function () {
      so no cited exemption is dropped. */
   function findExemptions(t) {
     var list = [], printed = [], seen = {};
+    var entries = [];
+    var curPos = -1, curSpaced = false;
     function add(letter, sub, printedLetter, printedSub) {
       var full = 'Section 7(1)(' + letter + ')' + (sub ? '(' + sub + ')' : '');
       var asPrinted = 'Section 7(1)(' + printedLetter + ')' +
         (printedSub ? '(' + printedSub + ')' : '');
-      if (!seen[full]) { seen[full] = 1; list.push(full); printed.push(asPrinted); }
+      if (!seen[full]) {
+        seen[full] = 1; list.push(full); printed.push(asPrinted);
+        entries.push({ letter: letter, sub: sub, pL: printedLetter, pS: printedSub,
+          pos: curPos, spaced: curSpaced });
+      }
     }
     var exRe = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
     var em;
     while ((em = exRe.exec(t)) !== null) {
       var letter = em[1].toLowerCase();
       var sub = em[2] ? normSubFrag(em[2]) : null;
+      curPos = em.index;
+      /* A citation printed with a space between the (1) and the
+         fragment that follows it ("7(1) (i)") is marked, because a
+         spaced roman fragment after an earlier letter-only citation
+         is the second half of one citation split across the words
+         of the statute the letter quotes, not a citation of its
+         own. Agencies print a citation that stands alone whole,
+         with no space. */
+      curSpaced = /7\s*\(\s*1\s*\)\s+\(/.test(em[0]);
       add(letter, sub, letter, em[2] ? em[2].toLowerCase() : null);
+      curPos = -1; curSpaced = false;
       var rest = t.slice(exRe.lastIndex, exRe.lastIndex + 60);
       var cm;
       var contRe = /^\s*(,|and|or)\s*(?:\(\s*([a-z])\s*\)\s*)?(?:\(\s*([a-z0-9]+)\s*\))?/;
@@ -1582,6 +1655,47 @@ var AtlasGateRequestBuilder = (function () {
         if (!cm[0].length) break;
         rest = rest.slice(cm[0].length);
       }
+    }
+    /* The split citation repair. A form denial letter quotes the
+       statute as it denies: "5 ILCS 140/7(1)(d) Records in the
+       possession of any public body created in the interest of
+       law enforcement ... the disclosure of which would:
+       5 ILCS 140/7(1) (i) interfere with pending or actually and
+       reasonably contemplated law enforcement proceedings". Read
+       flat, that is two citations, 7(1)(d) and 7(1)(i), and the
+       second one is wrong: the (i) is the second half of
+       7(1)(d)(i), split from its letter by the quoted words and
+       printed with a space. When a spaced roman fragment entry
+       follows an earlier letter-only entry, the two are one
+       citation: the fragment folds back into the letter entry as
+       its subparagraph, and the fragment entry comes out. A
+       fragment printed whole, with no space, is left exactly as
+       found, so a genuine 7(1)(d)(1) or a standalone citation is
+       never disturbed. */
+    var ROMAN_ONLY = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/;
+    for (var mi = 0; mi < entries.length; mi++) {
+      var frag = entries[mi];
+      if (!frag.spaced || frag.sub || frag.pos < 0 || !ROMAN_ONLY.test(frag.letter)) continue;
+      var host = null;
+      for (var mj = 0; mj < entries.length; mj++) {
+        var cand = entries[mj];
+        if (cand.pos >= 0 && cand.pos < frag.pos && cand.letter && !cand.sub &&
+            !ROMAN_ONLY.test(cand.letter)) { host = cand; break; }
+      }
+      if (!host) continue;
+      host.sub = frag.letter;
+      host.pS = frag.pL;
+      entries.splice(mi, 1);
+      var rebuiltSeen = {};
+      list = []; printed = [];
+      entries.forEach(function (e) {
+        var full = 'Section 7(1)(' + e.letter + ')' + (e.sub ? '(' + e.sub + ')' : '');
+        if (rebuiltSeen[full]) return;
+        rebuiltSeen[full] = 1;
+        list.push(full);
+        printed.push('Section 7(1)(' + e.pL + ')' + (e.pS ? '(' + e.pS + ')' : ''));
+      });
+      break;
     }
     return { list: list, printed: printed };
   }
@@ -1807,6 +1921,32 @@ var AtlasGateRequestBuilder = (function () {
       out.feeAmt = pool.reduce(function (a, b) {
         return parseFloat(b) > parseFloat(a) ? b : a;
       }, pool[0]);
+      /* Two readings outrank the largest-amount rule. An amount
+         the letter itself calls the total ("it is estimated to
+         result in a total fee of $560.00") is the fee, whatever
+         else the letter lists. And a fee stated as a computation
+         ("$20.00 x 28 reports = $560.00") is the product, not the
+         unit price: taking the largest feeish amount alone reads
+         the $20 unit as a candidate and can drop the $560 total
+         the letter actually demands. */
+      function amountEntry(target) {
+        for (var ai = 0; ai < out.feeAmounts.length; ai++) {
+          if (Math.abs(parseFloat(out.feeAmounts[ai]) - target) < 0.005) {
+            return out.feeAmounts[ai];
+          }
+        }
+        return null;
+      }
+      var totalM = body.match(/total[^$]{0,80}?\$\s?([0-9][0-9,]*(?:\.[0-9]{2})?)/i);
+      var unitM = body.match(/\$\s?([0-9][0-9,]*(?:\.[0-9]{2})?)\s*(?:x|×)\s*(\d+)/);
+      if (totalM) {
+        var totalEntry = amountEntry(parseFloat(totalM[1].replace(/,/g, '')));
+        if (totalEntry) out.feeAmt = totalEntry;
+      } else if (unitM) {
+        var computed = parseFloat(unitM[1].replace(/,/g, '')) * parseInt(unitM[2], 10);
+        var computedEntry = amountEntry(computed);
+        if (computedEntry) out.feeAmt = computedEntry;
+      }
     }
 
     out.reviewNotice = /public access counselor/i.test(body);
@@ -2075,7 +2215,8 @@ var AtlasGateRequestBuilder = (function () {
       var rm = el('button', 'rbsmall', 'Remove this item');
       rm.setAttribute('type', 'button');
       wrap.appendChild(rm);
-      var row = { wrap: wrap, desc: desc, start: start, end: end, cust: cust, cat: cat };
+      var row = { wrap: wrap, desc: desc, start: start, end: end, cust: cust, cat: cat,
+        autoCat: false };
       rm.addEventListener('click', function () {
         var i = rows.indexOf(row);
         if (i >= 0) rows.splice(i, 1);
@@ -2084,9 +2225,14 @@ var AtlasGateRequestBuilder = (function () {
         refreshGroups();
       });
       desc.addEventListener('blur', function () {
-        if (!cat.value) cat.value = RB.suggestCategory(desc.value);
+        if (!cat.value) { cat.value = RB.suggestCategory(desc.value); row.autoCat = true; }
         refreshGroups();
       });
+      /* A category the reader types or picks is theirs; one the
+         blur handler filled in is the tool's suggestion. The letter
+         builder prints a heading only for the reader's own, so the
+         flag rides with the row. */
+      cat.addEventListener('input', function () { row.autoCat = false; });
       [desc, start, end, cust, cat].forEach(function (f) {
         f.addEventListener('input', refreshGroups);
       });
@@ -2107,7 +2253,8 @@ var AtlasGateRequestBuilder = (function () {
       rows.forEach(function (r) {
         var it = {
           desc: r.desc.value || '', start: r.start.value || '',
-          end: r.end.value || '', cust: r.cust.value || '', cat: r.cat.value || ''
+          end: r.end.value || '', cust: r.cust.value || '', cat: r.cat.value || '',
+          catAuto: r.autoCat ? true : false
         };
         if (it.desc.replace(/\s/g, '') || it.cat.replace(/\s/g, '')) out.push(it);
       });
@@ -2144,6 +2291,7 @@ var AtlasGateRequestBuilder = (function () {
         contact: $('rb1-contact').value || '',
         body: $('rb1-body').value || '',
         officer: $('rb1-officer').value || '',
+        officerEmail: (($('rb1-officer-email') || {}).value) || '',
         rtype: $('rb1-reqtype').value || 'individual',
         outlet: $('rb1-outlet').value || '',
         purpose: $('rb1-purpose').value || '',

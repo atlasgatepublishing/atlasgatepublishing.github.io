@@ -750,9 +750,14 @@
 
   function extractExemptions(text, loose) {
     var found = [], seen = {};
+    var entries = [];
+    var curPos = -1, curSpaced = false;
     function add(letter, sub) {
       var norm = '(' + letter + ')' + (sub ? '(' + sub + ')' : '');
-      if (!seen[norm]) { seen[norm] = 1; found.push(norm); }
+      if (!seen[norm]) {
+        seen[norm] = 1; found.push(norm);
+        entries.push({ letter: letter, sub: sub, pos: curPos, spaced: curSpaced });
+      }
     }
     var t = String(text || '');
     var exRe = /(?:section\s*)?7\s*\(\s*1\s*\)\s*\(\s*([a-z])\s*\)\s*(?:\(\s*([a-z0-9]+)\s*\))?/gi;
@@ -760,7 +765,19 @@
     while ((em = exRe.exec(t)) !== null) {
       var letter = em[1].toLowerCase();
       var sub = em[2] ? normSubFrag(em[2]) : null;
+      curPos = em.index;
+      /* A citation printed with a space between the (1) and the
+         fragment that follows it ("7(1) (i)") is marked: a spaced
+         roman fragment after an earlier letter-only citation is
+         the second half of one citation split across the quoted
+         statute's words (the Springfield form denial's 7(1)(d)(i)),
+         not a citation of its own. Kept in step with the intake
+         reader in request-builder.js, so the packet's reading of
+         the response and the intake's reading of the same letter
+         can never disagree about the citation. */
+      curSpaced = /7\s*\(\s*1\s*\)\s+\(/.test(em[0]);
       add(letter, sub);
+      curPos = -1; curSpaced = false;
       var rest = t.slice(exRe.lastIndex, exRe.lastIndex + 60);
       var cm;
       var contRe = /^\s*(,|and|or)\s*(?:\(\s*([a-z])\s*\)\s*)?(?:\(\s*([a-z0-9]+)\s*\))?/;
@@ -779,6 +796,32 @@
         if (!cm[0].length) break;
         rest = rest.slice(cm[0].length);
       }
+    }
+    /* The split citation repair, mirroring the intake reader: a
+       spaced roman fragment entry that follows an earlier
+       letter-only entry folds back into it as its subparagraph. */
+    var ROMAN_ONLY = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/;
+    for (var mi = 0; mi < entries.length; mi++) {
+      var frag = entries[mi];
+      if (!frag.spaced || frag.sub || frag.pos < 0 || !ROMAN_ONLY.test(frag.letter)) continue;
+      var host = null;
+      for (var mj = 0; mj < entries.length; mj++) {
+        var cand = entries[mj];
+        if (cand.pos >= 0 && cand.pos < frag.pos && cand.letter && !cand.sub &&
+            !ROMAN_ONLY.test(cand.letter)) { host = cand; break; }
+      }
+      if (!host) continue;
+      host.sub = frag.letter;
+      entries.splice(mi, 1);
+      var rebuiltSeen = {};
+      found = [];
+      entries.forEach(function (e) {
+        var norm = '(' + e.letter + ')' + (e.sub ? '(' + e.sub + ')' : '');
+        if (rebuiltSeen[norm]) return;
+        rebuiltSeen[norm] = 1;
+        found.push(norm);
+      });
+      break;
     }
     if (loose) {
       /* OCR reads the 1 in 7(1) as a small l or a capital I often
@@ -1232,6 +1275,16 @@
   function containsCI(haystack, needle) {
     return !!needle && String(haystack || '').toLowerCase().indexOf(String(needle).toLowerCase()) >= 0;
   }
+  /* A body's name as it was read off the letterhead often carries
+     the state with it ("City of Springfield, Illinois") where the
+     letter the reader filed uses the short form ("City of
+     Springfield"). Either form counts as the name appearing; the
+     bare mismatch fired on that difference alone. */
+  function nameAppears(haystack, name) {
+    if (containsCI(haystack, name)) return true;
+    var short = String(name || '').replace(/,\s*(Illinois|IL)\s*$/i, '');
+    return short !== String(name || '') && containsCI(haystack, short);
+  }
 
   /* Acknowledgments can arrive after a review has run, so the flags
      and the blocker list are refreshed from the session on every
@@ -1555,16 +1608,25 @@
            presence finding above reported, so the two can never
            disagree about whether the response was read. */
         if (bodyName) {
-          if (letterText && !containsCI(letterText, bodyName)) {
+          if (letterText && !nameAppears(letterText, bodyName)) {
             req('body-name', "the body's name", 'mismatched',
               'The filing letter does not name ' + bodyName + '. Check the letter before filing.');
           } else if (responseList.length && anyRead(responseList)) {
-            if (containsCI(readText(responseList), bodyName)) {
+            if (nameAppears(readText(responseList), bodyName)) {
               req('body-name', "the body's name", 'read',
                 'The filing letter names ' + bodyName + ', and the review checked that name against the response it read: the name appears in the response too.');
             } else {
-              req('body-name', "the body's name", 'read',
-                'The filing letter names ' + bodyName + '. That name does not appear in the response text the tool could read, which is common when a response sits on letterhead. Check the original if the name matters.');
+              /* Not a checked finding. A body's name very often
+                 sits only in the response's letterhead, and the
+                 text a PDF or a scan yields is the body text: the
+                 letterhead rides in a graphic the read cannot
+                 see. Reporting the name as checked-and-absent
+                 fired on exactly that letterhead case, so an
+                 absent name in a read response is recorded as
+                 resting on the letter, the same state as an
+                 unread response, and not as a verification. */
+              req('body-name', "the body's name", 'described',
+                'The filing letter names ' + bodyName + '. That name does not appear in the response text the tool could read, which is common when a response sits on letterhead, so the name rests on the letter and your account.');
             }
           } else if (responseList.length) {
             req('body-name', "the body's name", 'described',

@@ -113,9 +113,15 @@
      single request and the track's default slots already agree with
      the letter. Requests are { what } shaped like the builder's own
      request objects; a silence request takes no response slot,
-     because the letter exhibits no response for it. */
+     because the letter exhibits no response for it. That holds for
+     a single request too: the default slots always carry a response
+     slot, and a single silence filing seeded from them lettered
+     its first supporting document C, around a response slot for a
+     response that does not exist and that the letter never cites,
+     so the packet's letters drifted from the letter's. */
   function foiaSlotsFor(requests, defaults) {
-    if (!requests || requests.length <= 1) return null;
+    if (!requests || !requests.length) return null;
+    if (requests.length === 1 && requests[0].what !== 'silence') return null;
     function dflt(kind) {
       if (!defaults) return null;
       for (var i = 0; i < defaults.length; i++) {
