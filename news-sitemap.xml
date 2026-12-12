@@ -136,4 +136,12 @@
       <news:title>The Village Lent Itself $2.15 Million</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-10-new-berlin-internet.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-10</news:publication_date>
+      <news:title>The Internet Company on the Water Bill</news:title>
+    </news:news>
+  </url>
 </urlset>
