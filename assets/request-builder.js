@@ -252,11 +252,18 @@ var AtlasGateRequestBuilder = (function () {
 
   var TWO_H_WARNING_INTRO = 'Before any letter is built, read this. Section 2(h) of the Act, ' +
     '5 ILCS 140/2(h), counts categories of records across requests. A request is a voluminous ' +
-    'request when it includes more than five categories of records in one submission, or combined ' +
-    'with other requests to the same body inside 20 business days, or when it requires more than ' +
-    '500 pages of records. Splitting the same categories across several letters inside the same ' +
+    'request when it includes more than 5 individual requests for more than 5 different ' +
+    'categories of records, in one submission or combined with other requests to the same body ' +
+    'in a period of 20 business days, or when it requires the compilation of more than 500 ' +
+    'letter or legal sized pages of records, unless a single requested record exceeds 500 ' +
+    'pages. Splitting the same categories across several letters inside the same ' +
     '20 business days does not avoid the count. The Act combines them. So this tool will not simply ' +
-    'print a stack of letters and pretend that solves anything.';
+    'print a stack of letters and pretend that solves anything. One more thing: if you are news ' +
+    'media, or a non-profit, scientific or academic organization, and your principal purpose ' +
+    'is one of the purposes Section 2(h) lists, the definition does not include your request ' +
+    'at all. This builder still stops at five categories because the body may dispute your ' +
+    'status or your purpose. Narrowing or waiting is the cautious course, not a statement ' +
+    'that the label applies to you.';
 
   function twoHWarning(totalCategories, totalBatches) {
     return TWO_H_WARNING_INTRO + ' Your items form ' + totalCategories +
@@ -292,9 +299,14 @@ var AtlasGateRequestBuilder = (function () {
     var purpose = clean(data.purpose);
     var outlet = clean(data.outlet);
     if (data.rtype === 'newsmedia') {
-      var t = 'I make this request as news media, as Section 2(f) of the Act, ' +
-        '5 ILCS 140/2(f), defines that term, and in that capacity.';
-      if (outlet) t += ' I gather and publish news through ' + outlet + '.';
+      var t = 'I make this request as news media within Section 2(f) of the Act, ' +
+        '5 ILCS 140/2(f): a newspaper or other periodical issued at regular ' +
+        'intervals, a news service, a radio station, a television station, a ' +
+        'television network, or a community antenna television service, in ' +
+        'print or electronic format as the definition provides, or a person or ' +
+        'corporation engaged in making news reels or other motion picture news ' +
+        'for public showing.';
+      if (outlet) t += ' I publish as ' + outlet + '.';
       t += ' The principal purpose of this request is to access and disseminate ' +
         'information concerning news and current or passing events, and for ' +
         'articles of opinion or features of interest to the public.';
@@ -313,8 +325,11 @@ var AtlasGateRequestBuilder = (function () {
       var u = 'I make this request for a non-profit, scientific, or academic ' +
         'organization.';
       if (outlet) u += ' The organization is ' + outlet + '.';
-      u += ' The principal purpose of this request is academic, scientific, ' +
-        'or public research or education.';
+      u += ' The principal purpose of this request is [state the one purpose ' +
+        'that is true of this request: to access and disseminate information ' +
+        'concerning news and current or passing events, or for articles of ' +
+        'opinion or features of interest to the public, or for the purpose of ' +
+        'academic, scientific, or public research or education].';
       if (purpose) u += ' ' + purposeClause(purpose);
       u += ' This request is not made for a commercial purpose under Section ' +
         '2(c-10) of the Act, 5 ILCS 140/2(c-10): the records will not be used ' +
@@ -354,13 +369,13 @@ var AtlasGateRequestBuilder = (function () {
         'Act, 5 ILCS 140/6(b).';
     }
     var parts = [];
-    parts.push('I request a waiver or reduction of fees under Sections 6(a) ' +
-      'and 6(c) of the Act, 5 ILCS 140/6(a), 140/6(c), because disclosure ' +
-      'of these records is in the public interest: the principal purpose ' +
-      'of this request is to access and disseminate information regarding ' +
-      'the health, safety and welfare or the legal rights of the general ' +
-      'public, and it is not for the principal purpose of personal or ' +
-      'commercial benefit.');
+    parts.push('I request a waiver or reduction of fees under Section 6(c) ' +
+      'of the Act, 5 ILCS 140/6(c). The specific purpose of this request is ' +
+      'stated in this letter. Disclosure is in the public interest because ' +
+      'the principal purpose of this request is to access and disseminate ' +
+      'information regarding the health, safety and welfare or the legal ' +
+      'rights of the general public, and it is not for the principal ' +
+      'purpose of personal or commercial benefit.');
     if (clean(data.interest)) parts.push(sentence(data.interest));
     parts.push('The records requested are records of ' + data.body + '.');
     if (clean(data.audience)) {
@@ -493,11 +508,14 @@ var AtlasGateRequestBuilder = (function () {
     lines.push('');
     lines.push('If any record or part of a record is withheld, please identify the portion ' +
       'withheld, cite the specific exemption relied on, state the detailed factual basis for ' +
-      'applying it, and give the names and titles of the persons responsible for the decision, ' +
-      'as Section 9(a) of the Act, 5 ILCS 140/9(a), requires. Please produce the remainder of ' +
-      'each record with redactions only where an exemption applies, as Sections 7(1) and 7(2) ' +
-      'provide. If no records are found for any item, please describe the search conducted for ' +
-      'that item, including the custodians and systems searched and the search terms used.');
+      'applying it, cite supporting legal authority, and give the names and titles or positions ' +
+      'of the persons responsible for the decision, as Sections 9(a) and 9(b) of the Act, ' +
+      '5 ILCS 140/9(a) and 140/9(b), require. Your denial notice must also tell me of my right ' +
+      'to review by the Public Access Counselor, with the Counselor address and phone number, ' +
+      'and of my right to judicial review under Section 11. Please produce the remainder of ' +
+      'each record, deleting only the exempt material, as Section 7(1) provides. If no records ' +
+      'are found for any item, please describe the search conducted for that item, including ' +
+      'the custodians and systems searched and the search terms used.');
     lines.push('');
     lines.push('The Act requires a response within five business days after receipt of this ' +
       'request. 5 ILCS 140/3(d). Section 3(e) allows an extension of not more than five ' +
@@ -782,13 +800,14 @@ var AtlasGateRequestBuilder = (function () {
     return 'The standard the Counselor applies is Section 1.2 of the Act, 5 ILCS 140/1.2. ' +
       'All records of a public body are presumed open to inspection and copying, and the ' +
       'body bears the burden of proving, by clear and convincing evidence, that a record ' +
-      'it withholds or redacts is exempt, and that each determination it made under the ' +
-      'Act was proper. I ask the Counselor to hold the body to that burden on every ' +
-      'record and every determination in this filing.';
+      'it withholds or redacts is exempt. I ask the Counselor to hold the body to that ' +
+      'burden on every record it withholds, and to require the body to support each other ' +
+      'determination it made in this matter with the facts and the authority the Act ' +
+      'requires for it.';
   }
 
   function segIssue(r) {
-    var t = 'Segregability. Sections 7(1) and 7(2) require the body to produce the ' +
+    var t = 'Segregability. Section 7(1) requires the body to produce the ' +
       'nonexempt portions of a record and to delete only the exempt material; a record ' +
       'is not withheld whole because part of it is exempt. ';
     var s = decisionSentence('2022-PAC-69962');
@@ -835,11 +854,12 @@ var AtlasGateRequestBuilder = (function () {
     } else {
       t += 'The body cited ' + phrase(r.redExempt) + ' for them. ';
       if (/7\s*\(\s*1\s*\)\s*\(\s*b\s*\)|private information/i.test(clean(r.redExempt))) {
-        t += 'Section 2(c-5) defines private information as a list of unique identifiers: ' +
-          'a Social Security number, a driver\'s license number, an employee ' +
+        t += 'Section 2(c-5) defines private information as unique identifiers, ' +
+          'including a Social Security number, a driver\'s license number, an employee ' +
           'identification number, biometric identifiers, personal financial information, ' +
-          'passwords or other access codes, medical records, personal telephone numbers ' +
-          'and personal email addresses, and a home address or personal license plate. ';
+          'passwords or other access codes, medical records, home or personal telephone ' +
+          'numbers, and personal email addresses. Private information also includes home ' +
+          'address and personal license plates. ';
         if (/name/i.test(clean(r.redactedWhat))) {
           t += 'What was redacted here is names, and a name is none of those things. ';
           var s2 = decisionSentence('18-002');
@@ -896,7 +916,7 @@ var AtlasGateRequestBuilder = (function () {
       formatDateLong(due) + '. Section 3(e) allows one extension of not more than five ' +
       'additional business days, and only on written notice given inside the first ' +
       'period, stating a reason the section lists and the date the response will be ' +
-      'given. Section 3(f) allows more time than that only by the requester\'s written ' +
+      'given. Section 3(e) allows more time than that only by the requester\'s written ' +
       'agreement, and I gave none. ';
     if (r.extPromised) {
       t += 'The body\'s notice promised a response by ' + formatDateLong(r.extPromised);
@@ -1097,8 +1117,9 @@ var AtlasGateRequestBuilder = (function () {
     reliefItems(data, requests).forEach(function (item, i) {
       L.push((i + 1) + '. ' + item);
     });
-    L.push('I also preserve my right to seek judicial review under Sections 11 and ' +
-      '11.5 of the Act.');
+    L.push('I also preserve my right to sue under Section 11 of the Act, and, if a ' +
+      'binding opinion issues against me, to seek administrative review of it under ' +
+      'Section 11.5.');
     L.push('');
     L.push('Please direct all correspondence in this review to ' + data.contact +
       '. I will furnish any further information or records the Counselor requires, ' +
@@ -2127,7 +2148,7 @@ var AtlasGateRequestBuilder = (function () {
   return api;
 })();
 
-/* Browser wiring for the request builder section of the-law.html.
+/* Browser wiring for the request builder section of your-right-to-know.html.
    Reads field values, calls the pure builders above, writes the finished
    letter into a read only text area. It sends nothing anywhere. */
 (function () {

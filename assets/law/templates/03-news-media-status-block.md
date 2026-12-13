@@ -4,7 +4,7 @@ Use when: pasted into every request, and sent standalone when an agency question
 
 ---
 
-Atlas Gate Publishing is news media under Section 2(f) of the Illinois Freedom of Information Act, 5 ILCS 140/2(f). It is an organization engaged in gathering and disseminating news and information of public interest to the public. It publishes reporting on its website and its public pages, built on public records, and its published work has been cited and relied on by other outlets and by members of the public in proceedings before public bodies.
+Atlas Gate Publishing is news media under Section 2(f) of the Illinois Freedom of Information Act, 5 ILCS 140/2(f). It is a periodical issued at regular intervals in electronic format, and a news service in electronic format: it publishes reporting on its website and its public pages, built on public records, at regular intervals. Its published work has been cited and relied on by other outlets and by members of the public in proceedings before public bodies.
 
 Its status does not depend on revenue, advertising, paid staff, circulation numbers, or press credentials, none of which the Section 2(f) definition requires. It earns no revenue, sells nothing, carries no advertising, and pays nobody. Facts about its operation can be verified on request, and its published record speaks for itself.
 

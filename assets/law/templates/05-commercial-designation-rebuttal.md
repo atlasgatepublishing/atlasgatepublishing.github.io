@@ -15,7 +15,7 @@ Dear [Name]:
 
 Your letter of [date] designates our request of [date] a request for a commercial purpose and [charges / demands] [$ amount]. The designation should be withdrawn.
 
-1. The statutory test is use. A commercial purpose exists only where records are to be used for sale, resale, solicitation, or commercial benefit as Section 2(c-10), 5 ILCS 140/2(c-10), defines it. Atlas Gate Publishing will use these records for published reporting. It earns no revenue, sells nothing obtained under the Act, carries no advertising, and pays nobody.
+1. The statutory test is use. A commercial purpose exists only where records are to be used for sale, resale, or solicitation or advertisement for sales or services, as Section 2(c-10), 5 ILCS 140/2(c-10), defines it. Atlas Gate Publishing will use these records for published reporting. It earns no revenue, sells nothing obtained under the Act, carries no advertising, and pays nobody.
 
 2. The Public Access Counselor has decided this question. In Binding Opinion 23-008 (May 26, 2023), the PAC held a commercial designation improper where the public body could point to no facts of sale, resale, or solicitation use, and ordered production subject only to the copying fees allowed by Sections 6(a) and 6(b). Charging hourly personnel fees under Section 6(f) is the commercial treatment itself and cannot be used to prove the label that authorizes it.
 
