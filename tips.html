@@ -102,36 +102,8 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 @media (max-width:640px){header.masthead.agp-masthead img.logo.agp-logo{width:92px;height:92px;}}
 </style>
 
-<style>
-/* Christmas countdown banner, set December 13, 2026 */
-.agp-xmas{background:#0d2438;color:#fbd341;text-align:center;font-family:Archivo,Arial,Helvetica,sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;padding:7px 10px;line-height:1.35;}
-.agp-xmas[hidden]{display:none;}
-</style>
 </head>
 <body>
-<div class="agp-xmas" id="agpXmasCountdown" role="timer" hidden></div>
-<script>
-(function () {
-  var el = document.getElementById('agpXmasCountdown');
-  if (!el) { return; }
-  var start = Date.UTC(2026, 11, 25, 6, 0, 0);
-  var end = Date.UTC(2026, 11, 27, 6, 0, 0);
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function tick() {
-    var now = Date.now();
-    if (now >= end) { el.hidden = true; el.textContent = ''; return; }
-    el.hidden = false;
-    if (now >= start) { el.textContent = 'Merry Christmas'; return; }
-    var s = Math.floor((start - now) / 1000);
-    var d = Math.floor(s / 86400); s -= d * 86400;
-    var h = Math.floor(s / 3600); s -= h * 3600;
-    var m = Math.floor(s / 60); var sec = s - m * 60;
-    el.textContent = d + (d === 1 ? ' day' : ' days') + ', ' + pad(h) + ' hours, ' + pad(m) + ' minutes, ' + pad(sec) + ' seconds until Christmas';
-    setTimeout(tick, 1000 - (Date.now() % 1000) + 10);
-  }
-  tick();
-})();
-</script>
 
 <header class="masthead agp-masthead">
   <a class="agp-logo-link" href="index.html"><img class="logo agp-logo" src="assets/logo-wreath.png" alt="Atlas Gate Publishing logo: a navy globe over an open book, flanked by columns under a gold sunburst, with the words Atlas Gate and Publishing and the tagline Seeking Truth, Exposing Secrets"></a>
