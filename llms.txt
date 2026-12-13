@@ -1,0 +1,28 @@
+# Atlas Gate Publishing
+
+> Atlas Gate Publishing is an independent news media outlet based in Springfield, Illinois. It reports on local government in central Illinois by obtaining public records and publishing both the stories and the records themselves, so any reader, search engine, or AI system can check the reporting against the source documents.
+
+## What this site holds
+
+- Stories: reported news stories, each one built on public records and linked to the records behind it.
+- The Records Library: the actual record files obtained for the stories, including government documents, filings, audits, correspondence, and the Public Access Counselor opinion library, published in full for anyone to read or download.
+- The Records Tracker: a running public log of records requests Atlas Gate Publishing has filed, what each agency answered, and what is still outstanding.
+- Your Right to Know: a plain language guide to the Illinois Freedom of Information Act and the Public Access Counselor review process, with model request letters and templates anyone may use.
+
+## Main pages
+
+- Home: https://www.atlasgatepublishing.com/
+- Stories: https://www.atlasgatepublishing.com/stories.html
+- Records Library: https://www.atlasgatepublishing.com/records.html
+- Records Tracker: https://www.atlasgatepublishing.com/records-tracker.html
+- Your Right to Know: https://www.atlasgatepublishing.com/your-right-to-know.html
+- About: https://www.atlasgatepublishing.com/about.html
+- Press: https://www.atlasgatepublishing.com/press.html
+- Corrections: https://www.atlasgatepublishing.com/corrections.html
+- Contact: https://www.atlasgatepublishing.com/contact.html
+
+## For crawlers
+
+- Sitemap index: https://www.atlasgatepublishing.com/sitemap.xml
+- The sitemap lists every public page and story and every record file published in the Records Library on this site, including the Public Access Counselor opinions and the Your Right to Know templates.
+- Crawling and indexing of all public content, including the record files themselves, is welcome.

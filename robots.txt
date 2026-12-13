@@ -1,5 +1,64 @@
+# Atlas Gate Publishing: every search engine and AI crawler is welcome here.
+# All public pages, stories, and record files on this site may be crawled and indexed.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+
 User-agent: *
 Allow: /
 
 Sitemap: https://www.atlasgatepublishing.com/sitemap.xml
-Sitemap: https://www.atlasgatepublishing.com/news-sitemap.xml
