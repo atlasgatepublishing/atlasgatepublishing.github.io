@@ -460,3 +460,21 @@ header.masthead.agp-masthead::after {
     url("assets/garland2.png") repeat-x left top / auto 52px;
   z-index: 5;
 }
+
+/* ---- Masthead logo, bare artwork (Dec 13, 2026): the white card
+   and the gold glow are gone. The glow and the rounded card frame
+   were CSS (the rebuilt pages' own masthead styles, plus the
+   border in .masthead .logo above); the white itself was baked
+   into the old logo.jpg, so the centred masthead now points at
+   assets/logo-wreath.png, the same artwork with its white
+   background removed, used nowhere else on the site. This rule
+   outranks the pages' own masthead style block and strips every
+   frame, radius, shadow, and filter from the image, so all that
+   sits in the middle of the wreath is the logo itself. ---- */
+header.masthead.agp-masthead a.agp-logo-link img.logo.agp-logo {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  background: transparent;
+}
