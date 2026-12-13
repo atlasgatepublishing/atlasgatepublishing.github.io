@@ -17,6 +17,7 @@
 .masthead{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
 .masthead .logo{width:128px;height:128px;border-radius:12px;filter:drop-shadow(0 0 10px rgba(251,211,65,.95)) drop-shadow(0 0 28px rgba(251,211,65,.6)) drop-shadow(0 0 54px rgba(27,149,229,.5))}
 .masthead .tagline-new{font-family:Archivo,Arial,Helvetica,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:4px 0 0}
+.xmas-countdown{background:var(--navy);color:var(--gold);font-family:Archivo,Arial,Helvetica,sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-align:center;padding:8px 12px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +32,7 @@
 <meta name="twitter:image" content="https://www.atlasgatepublishing.com/assets/logo.jpg">
 </head>
 <body>
+<div class="xmas-countdown" id="xmas-countdown">Counting down to Christmas Day</div>
 <div class="utility"><div class="in">
   <span>Springfield, Illinois</span>
   <span><a href="sports.html">Scores</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/people/Atlas-Gate-Publishing/61586066668348/">Facebook</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a></span>
@@ -573,5 +575,26 @@
 <script data-goatcounter="https://atlasgatepublishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/visit-log.js"></script>
 <script src="assets/ask-widget.js"></script>
+<script>
+(function () {
+  var el = document.getElementById('xmas-countdown');
+  if (!el) { return; }
+  var target = Date.UTC(2026, 11, 25, 6, 0, 0);
+  var hideAfter = Date.UTC(2026, 11, 27, 6, 0, 0);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var now = Date.now();
+    if (now >= hideAfter) { el.style.display = 'none'; clearInterval(timer); return; }
+    if (now >= target) { el.textContent = 'Merry Christmas'; return; }
+    var s = Math.floor((target - now) / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60); s -= m * 60;
+    el.textContent = d + (d === 1 ? ' day, ' : ' days, ') + h + (h === 1 ? ' hour, ' : ' hours, ') + pad(m) + ' minutes, ' + pad(s) + ' seconds until Christmas Day';
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+})();
+</script>
 </body>
 </html>
