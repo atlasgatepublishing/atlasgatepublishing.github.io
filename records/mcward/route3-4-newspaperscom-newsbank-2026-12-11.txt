@@ -1,0 +1,19 @@
+ROUTE 3 AND 4 CAPTURE: Newspapers.com catalog page; NewsBank and GenealogyBank surfaces
+Date: December 11, 2026
+
+ROUTE 3, Newspapers.com.
+Fetched page: https://www.newspapers.com/paper/the-taylorville-daily-breeze-courier/35887/?locale=en-US (crawled copy dated 2026-03-06).
+The page states: "The Taylorville Daily Breeze Courier, Taylorville, Illinois, 1894-2026, includes 463,447 searchable pages from 1894-2026." Source information: "The Taylorville Daily Breeze Courier, 1934-2026 [database on-line]. Lehi, UT, USA: Ancestry.com Operations, Inc., 2026. Last updated: March 3, 2026." A second crawl of the same catalog (November 27, 2026) puts the count at 466,068 pages. Paper history on the same page lists the predecessor titles: Taylorville Daily News, The Daily Breeze, The Taylorville Daily Breeze.
+So the complete Breeze Courier run for 2019 to 2022 EXISTS in searchable form in exactly one public facing place, Newspapers.com, and keyword searching it and viewing its pages requires a paid Newspapers.com account. No account was used; no login was attempted.
+Free index layer checks, December 11, 2026:
+Query: newspapers.com "McWard" Taylorville Illinois attorney. Results: court directory pages, lawyer directories, a 2023 Breeze Courier legal notice. No Newspapers.com page image or snippet on the resignation, the ARDC case, or the suspension.
+Query: site:newspapers.com McWard Illinois. Results: three old page images (a 1980 Decatur Herald and Review sports page, an 1885 Kansas paper, a 1988 Mississippi paper), all OCR noise hits on the surname in unrelated centuries and states. Nothing from Illinois 2019 to 2022.
+Route 3 verdict: WALLED (subscription account required for the keyword search that would settle the Breeze Courier 2019 to 2022 run). The wall is now documented with the archive's own catalog page, coverage 1894 to 2026, which includes the entire window in question. This is the single defined remainder for the county paper of record.
+
+ROUTE 4, NewsBank, including GenealogyBank.
+The State Journal-Register's text archive is a NewsBank product: sj-r.newsbank.com, whose own about line states the archive "contains articles from 1831 to the present." Search result pages from that host are partially visible to the public web index (recent 2026 items were returned), so an index layer exists.
+Query: site:sj-r.newsbank.com McWard. Result: no results found. The index layer over the NewsBank SJ-R archive returns nothing for the surname at all.
+Running a keyword search inside sj-r.newsbank.com itself requires an archive account. No account was used.
+GenealogyBank (NewsBank's consumer arm): its own State Journal-Register archive search page (ngpasites.newsbank.com) describes its SJ-R run as "Newspaper Archives (1974 - 2018)." That run ENDS in 2018, before the June 2019 resignation, so GenealogyBank cannot answer the question for the SJ-R in any case. Its Breeze Courier holding, per its own Illinois source list, is obituaries only, 07/03/2000 to current. Query: site:genealogybank.com McWard Illinois. Result: no results found. GenealogyBank searching also requires a subscription.
+The Abraham Lincoln Presidential Library's digital resources page confirms the institutional picture: NewsBank Illinois News Sources and the State Journal-Register historical and current files are marked "For use in the library only," i.e. the full archives are reachable at a library terminal, not on the open web.
+Route 4 verdict: WALLED (account or in library access required) for the NewsBank SJ-R full text archive, with its public index layer EMPTY BY THIS METHOD (site:sj-r.newsbank.com McWard, no results). GenealogyBank is WALLED and, for the SJ-R 2019 to 2022 window, out of scope on its own stated dates (1974 to 2018).

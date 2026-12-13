@@ -1,0 +1,31 @@
+Batch 3 evidence capture
+Name: Droke, Michael
+Date of search: December 6, 2026
+Route: web search for IDOC offender records, public records only
+Note: Dates of birth and IDOC numbers are not recorded in this file. A date of birth shown on the reproducing page is redacted here and is not copied.
+
+Query 1: "Droke, Michael" IDOC
+Result: Strong hit. A page reproducing Illinois IDOC based criminal record data, at illinoisprisontalk.org, lists: DROKE, MICHAEL, Holding Offense: METH DELIVERY less than 5 GRAMS, Custody Date: May 25, 2017, Sentence: 7 year, Sentencing County: Christian, Prison: Southwestern Illinois CC, Projected Release: October 10, 2020.
+
+Query 2: Michael Droke Illinois Department of Corrections inmate
+Result: The Christian County page on the same reproducing site lists Michael Droke with Sentence Date: May 25, 2017, Sentence: 7Y, Admission Date: May 26, 2017, Admission Type: Discharged and recommitted, Projected Discharge: October 10, 2022. A WCIA news item also returned: Edinburg man sentenced on drug charge in Taylorville, reporting Michael Droke sentenced to seven years after pleading guilty to unlawful possession of methamphetamine with intent to deliver in Taylorville, with Christian County Court records referenced.
+
+Query 3: Michael Droke Christian County Illinois conviction OR sentenced OR prison
+Result: Same Christian County reproducing page and same WCIA item returned, both tying Michael Droke to a seven year sentence in Christian County. Other hits were for a different Michael Droke who is a lawyer in Seattle and other unrelated people.
+
+Extra query 4: "Michael Droke" IDOC Southwestern Illinois meth delivery Christian
+Result: Same two sources returned at the top, the WCIA Taylorville sentencing report and the Christian County reproducing page.
+
+Opened page 1: Illinois Criminal Records page, D section, at illinoisprisontalk.org
+URL: https://illinoisprisontalk.org/index.php?abc=D&pg=479
+Relevant line confirmed on the opened page: DROKE, MICHAEL, Holding Offense: METH DELIVERY less than 5 GRAMS, Custody Date: May 25, 2017, Sentence: 7 year, Sentencing County: Christian, Prison: Southwestern Illinois CC, Projected Release: October 10, 2020. Date of birth on that line is not recorded here.
+
+Opened page 2: Arrest Records, Christian County, IL, at illinoisprisontalk.org
+URL: https://illinoisprisontalk.org/index.php?city=Christian&cpg=2
+Relevant line confirmed on the opened page: Michael DROKE, Sentence Date: May 25, 2017, Sentence: 7Y, Admission Date: May 26, 2017, Admission Type: Discharged and recommitted, Projected Discharge: October 10, 2022.
+
+Opened page 3: WCIA, Edinburg man sentenced on drug charge in Taylorville
+URL: https://www.wcia.com/crime/edinburg-man-sentenced-on-drug-charges-in-taylorville/
+What it shows: Taylorville, Illinois. A man from Edinburg will spend the next seven years in prison after pleading guilty to drug offenses in Taylorville. Michael Droke pleaded guilty to unlawful possession of methamphetamine with intent to deliver, a Class 2 felony. Christian County Court records are referenced in the article. Published November 20, 2023, updated November 21, 2023, per the page. Note: the WCIA report describes a later Taylorville sentencing with the same seven year length and the same meth delivery type offense. The IDOC based record above is the 2017 Christian County record that closes this row under the counting rule.
+
+Verdict for this file: IDOC found. Christian County, meth delivery, seven year sentence, Southwestern Illinois Correctional Center, custody date May 25, 2017.

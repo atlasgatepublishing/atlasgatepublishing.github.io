@@ -1,0 +1,17 @@
+ROUTE 9 CAPTURE: Other public newspaper indexes: Chronicling America, Illinois Digital Newspaper Collections, NewspaperArchive
+Date of searches: December 11, 2026
+
+Chronicling America (Library of Congress, National Digital Newspaper Program).
+Program scope, from the Library of Congress material returned in search: the program digitizes public domain newspapers; its chronological window, as expanded, runs 1690 to 1963, and only public domain papers are selected. A program that ends in 1963 cannot hold a 2019 to 2022 newspaper.
+Title check: the University of Illinois History, Philosophy and Newspaper Library record for "Taylorville Daily Breeze Courier (Taylorville, Ill. : 1934)" lists microfilm holdings (Terence A. Tanner Collection, summary dates 1937 to 1945, scattered issues) and one 1968 print portfolio issue, and lists no online collection for the title. The Illinois Newspaper Project directory record for the title family likewise lists microfilm at the Abraham Lincoln Presidential Library and the Christian County Genealogical Society, no digitized run.
+Verdict: OUT OF SCOPE BY THE PROGRAM'S OWN DATES. Chronicling America holds nothing from 2019 to 2022 for any paper, and no digitized Breeze Courier run of any date was listed in the university's records. Not a route to the window.
+
+Illinois Digital Newspaper Collections (IDNC, University of Illinois at Urbana Champaign).
+The IDNC is the university's free online archive of digitized historic newspapers, on Veridian software. The same university newspaper database records checked above list the Taylorville titles' holdings as microfilm and print only, with no IDNC online collection for the Breeze Courier. A web search for the collection and the title together returned the directory and database records only, no IDNC title page for the Breeze Courier.
+Verdict: EMPTY BY THIS METHOD. The collection does not carry the Breeze Courier for the window, or for any period this lane could find; the paper's digitized full run exists, per Route 3, only at Newspapers.com.
+
+NewspaperArchive (newspaperarchive.com).
+Query: newspaperarchive.com McWard Taylorville Illinois Breeze Courier
+Results: the University of Illinois title records, a Christian County board PDF, an Abraham Lincoln Presidential Library obituary index page, and WCIA and Legacy items. NO NewspaperArchive page image, snippet, or title hit on the resignation, the ARDC case, or the suspension.
+The service itself is a subscription newspaper archive; page viewing requires an account. No account was used.
+Verdict: WALLED (subscription), with its free index layer returning nothing on point.

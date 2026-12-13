@@ -1,0 +1,13 @@
+URL: https://www.christiancountyil.gov/calendar/
+Page: Christian County Illinois Calendar, showing July 2026 agendas
+Fetched: 2026-12-06 via browser.open
+
+July 15, 2026 Audit, Finance and Purchasing Committee agenda items include:
+"8. State Mandated Percentage Increase for State's Attorney, Public Defender, and Sheriff"
+"6. FY 2027 Budget Discussions"
+
+July 21, 2026 Christian County Board agenda, Executive/Personnel/Liquor/Legislative 07/14/2026 items include:
+"7. State's Attorney Employee Residency Waiver"
+"8. State Mandated Percentage Increase for State's Attorney, Public Defender, and Sheriff"
+Audit, Finance and Purchasing Committee 07/15/2026 items include the same State Mandated Percentage Increase item.
+No dollar amounts are printed in these agenda listings. These are agendas only; no outcome/minutes were in the fetched calendar text.

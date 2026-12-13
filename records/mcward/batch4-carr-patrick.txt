@@ -1,0 +1,20 @@
+Batch 4 IDOC lookup evidence
+Name: Carr, Patrick
+County sought: Christian County, Illinois
+Route: web search only, public records only, nobody contacted
+Note: Dates of birth and IDOC numbers are not recorded in this file by instruction. An identifier that appeared on one aggregator page is therefore omitted here.
+
+Queries run, language_code en:
+1. "Carr, Patrick" IDOC
+2. Patrick Carr Illinois Department of Corrections inmate
+3. Patrick Carr Christian County Illinois conviction sentenced prison
+4. site:idoc.illinois.gov Patrick Carr (extra, no results found)
+5. "Patrick Carr" idoc.illinois.gov offender (extra)
+
+What came back:
+Query 1: No Illinois IDOC offender page. Hits were Indiana parole board agendas, a Massachusetts public records appeal, an Alabama warrant record, and unrelated professional listings.
+Query 2: An InmateAid page titled Inmate Search: Patrick Carr, Springfield, Illinois, stated that Patrick Carr is or was recently an inmate at the Illinois Department of Correction, located in Springfield, Illinois, and gave the IDOC Springfield mailing address at 1301 Concordia Court. The page was opened and read in full. It showed no offense, no sentencing county, no sentence length, no admission date, and no facility assignment beyond the Springfield IDOC address. A Cook County listing on illinoisprisontalk.org showed a Patrick Carr entry with a sentence date of September 11, 1991, a sentence listed as LIFE, and an admission date of September 13, 1991. That timeframe is far outside the roughly 2017 to 2025 window in the task, and the listing was organized by Cook County, not Christian County. Other hits concerned an Alabama inmate named Patrick Carr in a 1990 correctional officer murder case, a California Patrick Carr, and an Iowa case for a Michael Patrick Carr. None of those tied to Christian County, Illinois.
+Query 3: The same InmateAid page and the same 1991 Cook County listing appeared again. No Christian County conviction, sentence, or IDOC detail appeared.
+Queries 4 and 5, extra: The site restricted search returned no results. The broader IDOC phrasing search returned the same InmateAid page and unrelated registry and property records, with no IDOC detail page.
+
+Assessment captured here: Possible match only, not a closure. An aggregator page places a Patrick Carr in Illinois Department of Correction custody in Springfield, and an older listing shows a life sentence from 1991, but neither source shows Christian County, an offense, or a timeframe consistent with a Christian County forfeiture era case.

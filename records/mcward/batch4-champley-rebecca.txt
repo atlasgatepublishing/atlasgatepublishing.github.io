@@ -1,0 +1,19 @@
+Batch 4 IDOC lookup evidence
+Name: Champley, Rebecca
+County sought: Christian County, Illinois
+Route: web search only, public records only, nobody contacted
+Note: Dates of birth and IDOC numbers are not recorded in this file by instruction.
+
+Queries run, language_code en:
+1. "Champley, Rebecca" IDOC
+2. Rebecca Champley Illinois Department of Corrections inmate
+3. Rebecca Champley Christian County Illinois conviction sentenced prison
+4. "Rebecca Champley" sentenced 9 years meth Taylorville (extra)
+
+What came back:
+Query 1: No IDOC offender page. Hits were people search pages placing a Rebecca Champley, also shown as Becky Marie Champley and Rebecca Marie Champley, in Taylorville, Illinois, and an Indiana Department of Correction page with no Champley record.
+Query 2: A WCIA report was a key hit and was opened and read in full. Headline: Two women arrested on drug charges in Taylorville. Published January 21, 2025. The report stated that Taylorville Police, Community Action Team and Emergency Response Team executed a search warrant for a home on Market Street and seized methamphetamine, fentanyl, scales, and thousands of dollars in cash. Rebecca Champley, 49, was arrested on charges of possession of meth with intent to deliver, possession of fentanyl with intent to deliver, and criminal fortification of a residence. Chief Dwayne Wheeler was quoted, and the report thanked the Christian County States Attorney and the judge who signed the warrant. The report is an arrest report only and shows no conviction or sentence. A Breeze Courier Court and Crime page carried the same arrest, specifying possession of methamphetamine with intent to deliver between 15 and 100 grams. A Taylorville Police Department Facebook post dated July 24, 2025 was summarized in search results as reporting sentences handed down the previous day, July 23, 2025, with commenters discussing an eight year burglary sentence and a nine year meth sentence as too lenient, discussing a Michael Morrissey and a Becky Champley, and expressing sadness about Beckys addiction and frustration about recidivism. The search summary did not state in so many words which of the two people received the nine year meth sentence, and the underlying post text was not opened as an IDOC record.
+Query 3: The same WCIA and Breeze Courier arrest items and the same July 2025 Taylorville Police Facebook summary appeared again. No IDOC page, no court sentencing report naming Rebecca Champley, and no sentence detail tied directly to her appeared.
+Query 4, extra: The same arrest items and the same July 2025 Facebook summary appeared again, with no additional sentencing source.
+
+Assessment captured here: Possible match only, not a closure. The Christian County arrest is documented in news reports, and a police Facebook post from July 2025 appears to discuss a nine year meth sentence in a thread that includes Becky Champley, but no IDOC record or page reproducing an IDOC record ties Rebecca Champley to a conviction, a sentencing county, or a sentence length on this evidence.

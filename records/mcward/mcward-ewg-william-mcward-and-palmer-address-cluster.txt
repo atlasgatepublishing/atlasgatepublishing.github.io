@@ -1,0 +1,10 @@
+Source: EWG Farm Subsidy Database, recipient "William Mcward", as returned in search results, December 6, 2026
+URL: https://farm.ewg.org/persondetail.php?custnumber=B06956538&summlevel=detailbyyear
+
+"USDA subsidy information for William Mcward
+Payment Breakdown: Total Commodity Programs $11,262 (1995 to 2025), composed of Emergency Commodity Assistance Program (ECAP) $11,090 (all in 2025), Agricultural Risk Coverage (ARC-CO) $146 (2015: $100, 2016: $46), Price Loss Coverage $26 (2022)."
+
+Address cluster (from the EWG address pages for "Susa Jane Mcward Exempt Tr Fbo Harry J Mcward", custnumber E00106910, and for "Diane C Mcward-sullivan", custnumber A03011132, both read in search results December 6, 2026):
+At the Palmer, IL 62556 address on file for those recipients, "Other recipients at this address" include: William Mcward, $11,262; Diane C Mcward, $48,638; Harry Mcward Fbo Susa Jane Mcward, $2,016.
+
+Note: this corrects the December 6, 2026 farms lane statement that EWG held no entry for William McWard. A name search on the EWG site returned nothing in that lane; the recipient page above exists and was located through a web search in this pass. The EWG record gives no middle initial for this William.

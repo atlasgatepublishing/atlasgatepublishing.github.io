@@ -1,0 +1,18 @@
+Name: Scott, Mary
+Batch: 1
+Date of search: December 6, 2026
+Route: web search for IDOC records, public records only
+Note: No date of birth and no IDOC number is recorded in this file.
+
+Queries run:
+1. "Scott, Mary" IDOC
+2. Mary Scott Illinois Department of Corrections inmate
+3. Mary Scott Christian County Illinois conviction OR sentenced OR prison
+
+What came back:
+Query 1 returned no Illinois IDOC offender detail page for this name. Top results were an Indiana corrections search page and unrelated obituaries and other Mary Scott references.
+Query 2 returned two kinds of hits. First, an InmateAid page for a Mary Ann Scott at the Christian County Jail in Taylorville, Illinois. That is a county jail listing, not an IDOC record, and it shows no conviction, offense, sentencing county, or sentence. Second, a page at illinoisprisontalk.org grouped under Cook County listed a Mary Scott with sentence date December 14, 2006, sentence 3 years 6 months, admission date December 20, 2006, admission type direct from court, projected discharge August 11, 2009. That entry was confirmed when the page was opened. It shows no offense and its date is well before the 2017 to 2025 window, and its grouping is Cook County, not Christian County.
+Query 3 returned repeated DEA press release listings about a Mary Scott of Springfield, Illinois, sentenced on January 12, 2024 in federal court to 60 months in prison for possession with intent to distribute meth. That is a federal sentence, not an IDOC record, and the release ties her to Springfield, not to Christian County. The rest of the results were unrelated Christian County booking posts about other people.
+
+Assessment for evidence file:
+A Mary Scott IDOC style entry exists, but it is from 2006, is grouped with Cook County, and shows no offense. The 2024 Springfield meth sentence is federal and is not an IDOC record. The Taylorville jail listing is not IDOC and shows no conviction. Nothing ties an IDOC record for Mary Scott to Christian County or to the 2017 to 2025 window. Label: Possible match, weak and uncertain.

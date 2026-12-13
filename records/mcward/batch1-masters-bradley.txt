@@ -1,0 +1,18 @@
+Name: Masters, Bradley
+Batch: 1
+Date of search: December 6, 2026
+Route: web search for IDOC records, public records only
+Note: No date of birth and no IDOC number is recorded in this file.
+
+Queries run:
+1. "Masters, Bradley" IDOC
+2. Bradley Masters Illinois Department of Corrections inmate
+3. Bradley Masters Christian County Illinois conviction OR sentenced OR prison
+
+What came back:
+Query 1 returned Indiana parole board PDFs and unrelated Bradley Masters references, including an obituary for an older Bradley S. Masters of Dixon, Illinois. No Illinois IDOC offender detail page for this name appeared.
+Query 2 returned an IDOC hosted PDF, a Kewanee Horizons newsletter, Volume 44, at idoc.illinois.gov. The PDF was opened. Its contents list includes a Defy Class of 2023 section, and the search snippet for that document lists Bradley Masters among the members of a group class of 2023 at Kewanee. The document is an IDOC facility newsletter, not an offender detail record. It shows no offense, no sentencing county, and no sentence for Bradley Masters. The same query also returned a people search result for a Bradley Masters, age 34, in Stonington, Illinois. Stonington is in Christian County, but a residence listing is not a sentencing record.
+Query 3 returned the same IDOC newsletter PDF and the same Stonington listing, plus unrelated Bradley and Masters cases. No Christian County conviction, sentencing, or prison result for Bradley Masters appeared.
+
+Assessment for evidence file:
+An IDOC publication places a Bradley Masters in a 2023 program group at an IDOC facility, which suggests IDOC custody in 2023, and a separate listing places a Bradley Masters in Stonington in Christian County. Neither source shows an offense, a sentencing county, or a sentence, and the two may or may not be the same person. Label: Possible match, weak and uncertain.

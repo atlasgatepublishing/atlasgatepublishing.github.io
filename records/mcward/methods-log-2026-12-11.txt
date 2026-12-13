@@ -1,0 +1,19 @@
+Lane 6 continuation, search methods log, December 11, 2026.
+Tool: web search (browser.search) and page fetch (browser.open). No FOIA. No agency contact. No browser bypass attempted; one Wayback fetch refused with HTTP 403 was not retried.
+
+Queries run, in order, with the outcome that matters to this lane:
+1. "John McWard Sangamon County assistant state's attorney resigned June 2019" : no 2019 resignation coverage of John McWard returned. Top hits were a 2018 Sangamon County finance committee minute listing John McWard among others present, WCIA's November 8, 2022 results page, and the September 2024 Invisible Institute / IPM / Illinois Times Adkins investigation.
+2. ""McWard" attorney suspended 90 days ARDC 2021 news Springfield Illinois" : the only disciplinary hit was the ISBA Bar News January 2021 digest already held in captures. Remaining hits concerned Monroe McWard (the father, a Springfield defense attorney) or unrelated Ohio discipline dockets.
+3. "site:sj-r.com McWard attorney disciplinary suspension" : two results, both about Monroe McWard as defense counsel in 2026 Sangamon County cases. No State Journal Register item about John McWard's discipline.
+4. ""John McWard" OR "John H. McWard" Taylorville 2022 election Poggenpohl state's attorney race WCIA OR WICS OR "Breeze Courier"" : no race coverage returned beyond results pages and later board coverage.
+5. ""McWard" "resign or be fired" OR "resigning or being fired" prosecutor Sangamon" : no hit on John McWard. Top hit was the Illinois Times story "Prosecutor quits under fire," about Sangamon ASA Edward Brandt, who resigned December 30, 2019.
+6. "site:breezecourier.com McWard" : Breeze Courier items returned were the March 23, 2023 CO2 board meeting story and unrelated school statements of affairs. No 2019, 2020, or 2021 Breeze Courier item about John McWard's resignation or discipline was returned.
+7. ""McWard" ARDC complaint 2020 prosecutor lied judge bond hearing board Springfield" : no news coverage returned; hits were Ohio discipline dockets and the 2024 Adkins investigation.
+8. ""John McWard" Taylorville interview quote state's attorney meth OR drugs OR "SAFE-T" 2023 OR 2024" : returned the Illinois Times "Cash bail comes to an end" (September 21, 2023) with McWard quotes, and People v. Cline, 2023 IL App (5th) 230849.
+9. ""Dan Wright" Sangamon County state's attorney "McWard" 2019 assistant resigned" : no statement by Wright or his office about McWard returned. Hits were again the Brandt story and general Wright items.
+10. ""McWard" Christian County Republican primary June 2022 state's attorney Havera" : returned WCIA's November 8, 2022 results (McWard 7,218, 58.20 percent; Poggenpohl 5,183, 41.80 percent) and the Christian County June 28, 2022 Republican specimen ballot publication, which lists the State's Attorney race as "For an unexpired 2-year term." No primary campaign coverage returned.
+11. ""John McWard" OR "McWard" Taylorville attorney license suspended 2021 herald-review OR wandtv OR newschannel20" : no Herald & Review, WAND, or NewsChannel 20 item on the suspension returned. Hits were WCIA case stories from his tenure (Dyer, Rost, Grove, Gray) and county committee minutes.
+
+Pages fetched in full: Illinois Times "Cash bail comes to an end" (McWard passage extracted to a capture); WCIA Dyer sentencing story (extracted to a capture); Breeze Courier CO2 board meeting story of March 23, 2023 (quotes extracted to a capture).
+
+Databases and archives relied on: the Wayback Machine CDX index for johnmcward.com (held in captures), the Wayback captures held in captures, the ISBA Bar News page held in captures, and the live johnmcward.com About page held in captures. Paywalled archives (Breeze Courier e-edition back to 2019, NewsBank, Newspapers.com) were not accessible through the tools available and are named in LANE-6.md as a limit on the negative findings.

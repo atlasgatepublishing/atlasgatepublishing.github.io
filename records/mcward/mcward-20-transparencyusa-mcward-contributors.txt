@@ -1,0 +1,32 @@
+URL: https://www.transparencyusa.org/il/candidate/john-mcward/contributors?cycle=2017-to-now
+Source: Transparency USA, "John McWard - Illinois Candidate", Contributors page, cumulative for selected cycle (page as fetched 2026-12-06)
+Fetched: 2026-12-06 via browser.open
+
+Contributors as printed:
+$1,651.85 Aggregated Unitemized Contributions - INDIVIDUAL
+$1,000.00 Mckinnie and Son Trucking LLC - ENTITY
+$960.00 Samuel Sassatelli - INDIVIDUAL
+$519.00 Mike Nation - INDIVIDUAL
+$500.00 Austin Peters - INDIVIDUAL
+$500.00 Courtney Anderson - INDIVIDUAL
+$500.00 Star Electric Service - ENTITY
+$481.45 Adam McKinnie - INDIVIDUAL
+$481.45 Maxx Craggs - INDIVIDUAL
+$481.45 Micah King - INDIVIDUAL
+$400.00 Brad Johnson - INDIVIDUAL
+$400.00 Chase Miceneheimer - INDIVIDUAL [spelling as printed]
+$400.00 Jennifer Endres - INDIVIDUAL
+$400.00 Joe Murray - INDIVIDUAL
+$400.00 Keith Jacobs - INDIVIDUAL
+$400.00 Mark Geobel - INDIVIDUAL
+$400.00 Mark Puccetti - INDIVIDUAL
+$385.10 Chase Dickey - INDIVIDUAL
+$385.10 Isabella Tryon - INDIVIDUAL
+$250.00 Laurie McWard - INDIVIDUAL
+$200.00 Alyssa Haaker - INDIVIDUAL
+$200.00 Curtis Micenheimer - INDIVIDUAL
+$200.00 Mary Barry - INDIVIDUAL
+$200.00 Sgro Law LLP - ENTITY
+$200.00 The Filling Station - ENTITY
+
+Caveat: Transparency USA page does not, in the fetched text, break these totals down by year or by the 2022 vs 2024 vs 2026 cycle, and the underlying Illinois D-2 for 4/1/2026-6/30/2026 (Friends of John McWard, filed 7/14/2026) itemizes some of the same names for 2026. Do not assign a date to a Transparency USA cumulative total without the underlying D-2.

@@ -1,0 +1,22 @@
+IDOC search evidence, batch 2
+Name: Haworth, Chism
+Date of searches: December 6, 2026
+Route: web search for IDOC offender records, plus opening of a page reproducing IDOC records.
+Note: birth dates and IDOC numbers are intentionally not recorded in this file.
+
+Queries run:
+1. "Haworth, Chism" IDOC
+2. Chism Haworth Illinois Department of Corrections inmate
+3. Chism Haworth Christian County Illinois conviction OR sentenced OR prison
+
+What came back:
+
+Query 1: A page reproducing IDOC records at illinoisprisontalk.org listed: HAWORTH, CHISM L., Holding Offense: POSS OF METH < 5 GRAMS, Custody Date: April 04, 2019, Sentence: 2 year, Sentencing County: Christian, Prison: Vandalia CC, Projected Release: April 04, 2020.
+
+Query 2: No direct IDOC detail page for this name. Results were unrelated IDOC pages for other offenders and general inmate search pages. The reproduction found in query 1 remained the key record.
+
+Query 3: A WCIA report, carried on the WCIA digital release feed, stated: Taylorville, Illinois. Chism Haworth, 41, pleaded guilty to delivering methamphetamine after selling meth to an undercover Taylorville Police officer, and would spend eight years behind bars. The report quoted Christian County States Attorney Wes Poggenpohl. That report describes a later and separate delivery case with a longer term. It is a news report, not an IDOC record, so the closure in this batch rests on the IDOC reproduction in query 1.
+
+Opened page confirmation: the illinoisprisontalk.org H page was opened on December 6, 2026 and the Haworth entry above was read directly on the page, with Christian shown as the sentencing county.
+
+Assessment captured here: IDOC found. Christian County, possession of meth under 5 grams, 2 year sentence, custody date April 4, 2019, Vandalia Correctional Center, projected release April 4, 2020.

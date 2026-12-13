@@ -1,0 +1,16 @@
+SOURCE CAPTURE (text, relevant passages)
+Source: Christian County Audit/Finance/Purchasing Committee minutes archive for 2018 (county website PDF, "2018-AFP-Archive.pdf")
+URL: https://www.christiancountyil.gov/wp-content/uploads/2018-AFP-Archive.pdf
+Retrieved: December 6, 2026. Note: the county site blocks direct file download from this machine (bot wall), so these are text captures of the passages relied on, read from the PDF as rendered.
+
+JANUARY 11, 2018 (Audit/Finance/Purchasing Committee):
+"Present: Becky Edwards, Chairman, Aaron Allen, Paul Schmitz, Vicki McMahon, Matt Wells. Absent: None. Others present: Venise McWard, Mike Gianasi, and Jan Bland."
+Website item: "Additionally, Venise McWard was asked to facilitate the task. A motion was made by Matt Wells and seconded by Paul Schmitz for Venise to seek the additional quotes for a new and updated County website with a goal to return quotes for review in March. The motion carried."
+
+FEBRUARY 15, 2018 (minutes headed February 20, 2018; Audit/Finance/Purchasing Committee):
+"Present: Becky Edwards, Chairman, Aaron Allen, Paul Schmitz, Vicki McMahon. Absent: Matt Wells. Others present: Tim Carlson, Mike Gianasi, Mike Havera, Bruce Engeling, Bruce Kettelkamp, Julie Mayer, Betty Asmussen, Owen Lasswell and Jan Bland."
+(Venise McWard is not listed in this meeting's attendance.)
+
+MARCH 15, 2018 (joint Audit/Finance/Purchasing and Executive/Personnel/Liquor Committees):
+"Present: Becky Edwards, Chairwoman, Donna Hibbetts, Chairwoman, Aaron Allen, Vicki McMahon, Venise McWard, Molly Alaria, Paul Schmitz, Ben Curtin. Absent: Marilyn Voggetzer and Matt Wells. Others present: Tim Carlson, Mike Gianasi, Mike Havera, Bruce Kettelkamp, Julie Mayer, Betty Asmussen, Chad Coady, Amy Winans, Mellissa Schilling, Bryan Hahlbeck, Bob DeClerck, Mary Rhodes, Tom Latonis and Jan Bland."
+Later in the same minutes: "Venise McWard will contact several board members/elected office holders to evaluate the various quotes and return to the committee"; and a motion "by Venise McWard" on a Capital Improvement Fund item appears in these minutes.

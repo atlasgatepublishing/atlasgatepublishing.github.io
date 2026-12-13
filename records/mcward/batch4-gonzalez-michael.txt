@@ -1,0 +1,19 @@
+Batch 4 IDOC lookup evidence
+Name: Gonzalez, Michael
+County sought: Christian County, Illinois
+Route: web search only, public records only, nobody contacted
+Note: Dates of birth and IDOC numbers are not recorded in this file by instruction.
+
+Queries run, language_code en:
+1. "Gonzalez, Michael" IDOC
+2. Michael Gonzalez Illinois Department of Corrections inmate
+3. Michael Gonzalez Christian County Illinois conviction sentenced prison
+4. "Michael Gonzalez" Taylorville Illinois meth OR cannabis OR delivery (extra)
+
+What came back:
+Query 1: No Illinois IDOC offender page for this name. Top hits were an Idaho Department of Correction resident search listing a Michael Gonzalez in Idaho, a Texas county booking, and unrelated Florida and Missouri records. None tied to Illinois, Christian County, or IDOC in Illinois.
+Query 2: A 2020 Illinois appellate summary, People v. Gonzalez, 2020 IL App (1st) 190130 U, described a Michael Gonzalez convicted of aggravated driving under the influence and sentenced to four years in the Illinois Department of Corrections. The summary gave no Christian County connection, and the First District and the DUI offense do not match the Christian County forfeiture era pattern described in the task. Other hits were a Chicago area federal drug affidavit naming a Michael A. Gonzalez as one of many defendants, and unrelated Florida execution coverage for a different Gonzalez.
+Query 3: The same 2020 aggravated DUI appellate summary appeared again. A Cook County listing on illinoisprisontalk.org showed several entries under the name Michael Gonzalez with sentence dates in 2006, 2007, 2008, 2010, and 2013, with sentences ranging from one year to twenty two years. The listing was organized by Cook County, gave no Christian County connection, and the name is very common, so no single entry can be tied to the Christian County person. No Christian County result appeared.
+Query 4, extra: A Woodward Community Media Springfield item reported that a Michael Gonzalez of Taylorville was arrested after a standoff, for reckless discharge of a firearm, and was also initially charged with unlawful use of a weapon by a felon, with several weapons recovered. That item reported an arrest and initial charges only. It showed no conviction, no sentence, and no IDOC record.
+
+Assessment captured here: Possible match only, not a closure. IDOC related records exist under this very common name, but none shows Christian County as the sentencing county, and none can be tied to the right person or timeframe on this evidence.

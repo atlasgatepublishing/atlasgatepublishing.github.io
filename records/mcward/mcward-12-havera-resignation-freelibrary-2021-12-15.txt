@@ -1,0 +1,8 @@
+SOURCE CAPTURE (text, relevant passage)
+Source: "Mike Havera resigns, accepts new position as special prosecutor," Pana News Group article submitted by the Office of Mike Havera, published in the Daily Herald (Arlington Heights, IL), December 15, 2021; copy at The Free Library.
+URL: https://www.thefreelibrary.com/Mike+Havera+resigns%2c+accepts+new+position+as+special+prosecutor.-a0686882254
+Retrieved: December 6, 2026. Note: the site blocks direct file download (bot wall), so this is a text capture of the passage relied on.
+
+"Christian County State's Attorney Mike Havera has announced that he has accepted a new position with the Illinois States Attorneys Appellate Prosecutor's Office in the Special Prosecution Unit effective January 1, 2022."
+
+"Havera has been Christian County State's Attorney since 2012. Prior to that he served as the County's Chief Public Defender for 4 years."

@@ -1,0 +1,15 @@
+CAPTURE: Taylorville Daily News, "For the Record" page
+Source URL: https://taylorvilledailynews.linkedupradio.com/for-the-record
+Captured: December 11, 2026, by page text fetch.
+Method limit, stated plainly: the fetch service serves only its August 30, 2026 crawl of this page, and a forced fresh fetch failed. Direct download of the live page returned an empty reply from the server (curl exit 52, three attempts). The live September to December 2026 sections of this page are therefore NOT held. The entries below are verbatim from the crawl the fetch service holds.
+
+ENTRY 1, section headed 07/10/2026 (Round 1 logged the entry under July 10, 2026; a search extract of the same page also surfaced the identical text under a section headed 08/06/2026; the sectioning discrepancy is in the crawled page as served and is flagged, not resolved):
+"Tyler R. Martin – Guilty of unlawful posession of a firearm, and charged with armed violence (Category 1). A motion to remove states attorney John H. Mcward due to a conflict of interest ws filed. Matter reset for 07/24/2026."
+(Spelling as in the source: "posession", "ws".)
+
+ENTRY 2, section headed 08/07/2026:
+"Robert W. Retzloff – Charged with 8 counts of child porn reproduction. A status hearing is set for 09/17/2026."
+
+ENTRY 3, Williamson entries in the cached page are all pre dismissal, in the 08/06, 08/10, 08/11, and 08/17/2026 sections. The 08/17/2026 entry records that the autopsy was completed with the defense's expert present, that the state was seeking additional examination by a forensic pathologist, and that a preliminary hearing was set for 09/01/26.
+
+No later Martin entry and no later Retzloff entry exists anywhere in the cached page. The other Martin hits in the page are Steven Martinez, Bradley E. Martin, and Daniel R. Martin, none of them Tyler R. Martin.

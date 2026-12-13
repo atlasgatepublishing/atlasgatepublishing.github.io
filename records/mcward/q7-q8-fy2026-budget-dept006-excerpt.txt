@@ -1,0 +1,14 @@
+CAPTURE: Christian County Fiscal Year 2026 Budget (FY December 1, 2025 to November 30, 2026), approved by the Christian County Board on November 19, 2025, Department 006 (State's Attorney) and General Fund revenue lines.
+Source URL: https://www.christiancountyil.gov/wp-content/uploads/2026-Fiscal-Year-Budget.pdf
+Captured: December 11, 2026, via the search engine crawler copy of the county's posted PDF (direct download refused by the county site's Cloudflare check; figures below are the budget's own text as indexed).
+
+Revenue line: 001-006-402001 STATES ATTNY SALARY REIMB: 2024 Budget $175,600; 2025 Budget $192,000; 2026 Budget $197,400.
+Department 006 totals: 2024 Budget $830,973; 2025 Budget $844,395; 2026 Budget $914,926.
+001-006-510101 SALARY-DEPT HEAD: 2024 $197,436; 2025 $206,716; 2026 $219,326.
+001-006-510117 SALARY-VCVA GRANT: 2024 $27,000; 2025 $28,000; 2026 $26,500.
+001-006-510119 SALARY-VICTIM WITNESS: 2024 $16,730; 2025 $17,000; 2026 $20,075.
+001-006-510120 SALARY-EMPLOYEES: 2024 $178,500; 2025 $157,572; 2026 $142,015.
+001-006-510121 SALARY-PT & OVERTIME: 2024 $29,000; 2025 $29,000; 2026 $15,000.
+001-006-510134 SALARY-FIRST ASSISTANT: 2024 $120,000; 2025 $120,000; 2026 $180,000.
+001-006-510135 SALARY-SECOND ASSISTANT: 2024 $95,000; 2025 $100,000; 2026 $110,000.
+001-006-590644 APPELLATE PROJECT: 2024 $15,000; 2025 $18,000; 2026 $19,000.

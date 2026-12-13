@@ -1,0 +1,5 @@
+SOURCE: https://taylorvilledailynews.linkedupradio.com/local-news/770599
+CAPTURED: December 11, 2026
+CAPTURE STATUS: page text fetched in full earlier on December 11, 2026; a repeat direct grab the same day failed to connect (HTTP 000), so no page grab file is held. Flagged in LANE-3.md as text fetch held, page grab not held.
+WHAT IT IS: Taylorville Daily News local news piece on the swearing in of Christian County officials after the 2024 election.
+CONTENT: Jeff Voorhees, Austin Peters, and John McWard were sworn in by Judge Brad Paisley on a Monday morning; McWard, reelected, thanked the voters. The piece carries no printed article date in the fetched text. The Monday matching the start of the new term is December 2, 2024; the item is labeled Reported with that note.
