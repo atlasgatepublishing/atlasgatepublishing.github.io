@@ -7,6 +7,7 @@
 <title>Springfield's ShotSpotter Program, in the City's Own Records: Atlas Gate Publishing</title>
 <meta name="description" content="November 23, 2026. We had asked the Springfield Police Department for its ShotSpotter alert logs and disposition summaries from January 1, 2024 forward: for each alert, the date and time, the location by ward, and whether the alert was classified.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="christmas.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -127,7 +128,7 @@
 <p class="kicker">Springfield, ShotSpotter</p>
 <h1 class="headline">Springfield's ShotSpotter Program, in the City's Own Records</h1>
 <p class="byline">Atlas Gate Publishing, November 23, 2026</p>
-<div class="listenbar" data-audio="https://atlasgatepublishing.github.io/story-shotspotter/audio/story-2026-11-23-shotspotter-full.mp3" data-label="Listen to the full story" data-minutes="16"><button class="listen-btn" type="button">&#9654; Listen to the full story</button><button class="listen-stop" type="button">Stop</button> <label class="listen-speed">Speed <select><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option></select></label></div>
+
 <figure class="exhibit">
 <img src="assets/images/shotspotter-feature.jpg" alt="A ShotSpotter acoustic sensor mounted on a streetlight on Rutledge Street in Springfield, Illinois">
 <figcaption>A ShotSpotter sensor on a streetlight on Rutledge Street in Springfield, photographed in February 2023. Salisburymistake, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
@@ -199,5 +200,189 @@
 <script src="assets/visit-log.js"></script>
 <script src="assets/listen.js"></script>
 <script src="assets/ask-widget.js"></script>
+<!-- ============================================================
+     Atlas Gate Publishing: Christmas carol playlist player, PASS TWO.
+     Paste this whole snippet into a page just before </body>,
+     together with the christmas.css <link> in the <head>. Same
+     snippet, every page. It pulls in the countdown bar script,
+     the divider decorator, and the snow at the end.
+
+     The songs do NOT live in the website repository. They live in
+     their own public repository, atlasgatepublishing/christmas-songs,
+     and this player streams them from that repository's Pages
+     address. See APPLY-NOTES.md.
+
+     Behaviour: browsers forbid autoplay, so the first play needs
+     one tap on the round gold button. After that the sixty two
+     tracks play back to back and loop on their own. Each visit
+     shuffles the set, so the loop does not always begin at the
+     same song. Within a visit, the current track and position are
+     kept in localStorage, so moving to another page restores the
+     same carol at roughly the same spot; one tap resumes it.
+     Twenty nine tracks are our own synthesized renders of traditional
+     public domain carols, full length; thirty three are verified public
+     domain sung recordings (see LICENCES.md in the songs repository).
+     ============================================================ -->
+<div class="agp-xmas-player" id="agpXmasPlayer">
+  <button class="agp-xmas-toggle" id="agpXmasToggle" type="button" aria-label="Play the Christmas carols">&#9654;</button>
+  <div class="agp-xmas-meta">
+    <span class="agp-xmas-label">Christmas carols</span>
+    <span class="agp-xmas-title" id="agpXmasTitle">Silent Night</span>
+  </div>
+  <span class="agp-xmas-note">Traditional carols, played back to back</span>
+  <button class="agp-xmas-next" id="agpXmasNext" type="button" aria-label="Next carol">&#9654;&#9654;</button>
+  <audio id="agpXmasAudio" preload="none"></audio>
+</div>
+<script>
+(function () {
+  var BASE = "https://raw.githubusercontent.com/atlasgatepublishing/christmas-songs/main/";
+  var TRACKS = [
+    ["Silent Night", "01-silent-night.mp3"],
+    ["Joy to the World", "02-joy-to-the-world.mp3"],
+    ["O Come All Ye Faithful", "03-o-come-all-ye-faithful.mp3"],
+    ["Hark the Herald Angels Sing", "04-hark-the-herald-angels-sing.mp3"],
+    ["Angels We Have Heard on High", "05-angels-we-have-heard-on-high.mp3"],
+    ["O Holy Night", "06-o-holy-night.mp3"],
+    ["The First Noel", "07-the-first-noel.mp3"],
+    ["God Rest Ye Merry Gentlemen", "08-god-rest-ye-merry-gentlemen.mp3"],
+    ["Deck the Halls", "09-deck-the-halls.mp3"],
+    ["Away in a Manger", "10-away-in-a-manger.mp3"],
+    ["O Little Town of Bethlehem", "11-o-little-town-of-bethlehem.mp3"],
+    ["We Wish You a Merry Christmas", "12-we-wish-you-a-merry-christmas.mp3"],
+    ["Jingle Bells", "13-jingle-bells.mp3"],
+    ["We Three Kings", "14-we-three-kings.mp3"],
+    ["O Christmas Tree", "15-o-christmas-tree.mp3"],
+    ["Good King Wenceslas", "16-good-king-wenceslas.mp3"],
+    ["It Came Upon the Midnight Clear", "17-it-came-upon-the-midnight-clear.mp3"],
+    ["What Child Is This", "18-what-child-is-this.mp3"],
+    ["The Twelve Days of Christmas", "19-the-twelve-days-of-christmas.mp3"],
+    ["Ding Dong Merrily on High", "20-ding-dong-merrily-on-high.mp3"],
+    ["The Holly and the Ivy", "21-the-holly-and-the-ivy.mp3"],
+    ["I Saw Three Ships", "22-i-saw-three-ships.mp3"],
+    ["Here We Come A-Wassailing", "23-here-we-come-a-wassailing.mp3"],
+    ["Go Tell It on the Mountain", "24-go-tell-it-on-the-mountain.mp3"],
+    ["Once in Royal David's City", "25-once-in-royal-davids-city.mp3"],
+    ["Angels from the Realms of Glory", "26-angels-from-the-realms-of-glory.mp3"],
+    ["In the Bleak Midwinter", "27-in-the-bleak-midwinter.mp3"],
+    ["Coventry Carol", "28-coventry-carol.mp3"],
+    ["Carol of the Bells", "29-carol-of-the-bells.mp3"],
+    ["Silent Night (Singing Sergeants)", "silent-night-singing-sergeants.mp3"],
+    ["Silent Night (U.S. Army Band Chorus)", "silent-night-us-army-chorus.mp3"],
+    ["Joy to the World (U.S. Army Band Chorus)", "joy-to-the-world-us-army-band.mp3"],
+    ["Joy to the World (LibriVox a cappella)", "joy-to-the-world-librivox-acappella.mp3"],
+    ["Hark the Herald Angels Sing (Singing Sergeants)", "hark-the-herald-singing-sergeants.mp3"],
+    ["Hark the Herald Angels Sing (U.S. Army Band Chorus)", "hark-the-herald-us-army-band.mp3"],
+    ["Angels We Have Heard on High (U.S. Army Band Chorus)", "angels-we-have-heard-us-army-band.mp3"],
+    ["Angels We Have Heard on High (LibriVox)", "angels-we-have-heard-librivox-2009.mp3"],
+    ["O Little Town of Bethlehem (Singing Sergeants)", "o-little-town-of-bethlehem-singing-sergeants.mp3"],
+    ["It Came Upon the Midnight Clear (Singing Sergeants)", "it-came-upon-a-midnight-clear-singing-sergeants.mp3"],
+    ["I Saw Three Ships and O Come All Ye Faithful (Singing Sergeants)", "i-saw-three-ships-o-come-all-ye-faithful-singing-sergeants.mp3"],
+    ["O Holy Night (Singing Sergeants)", "o-holy-night-singing-sergeants.mp3"],
+    ["O Holy Night (LibriVox)", "o-holy-night-librivox-2006.mp3"],
+    ["Carols of the Season Medley (Singing Sergeants)", "carols-of-the-season-medley-singing-sergeants.mp3"],
+    ["Coventry Carol (U.S. Army Band Chorus)", "coventry-carol-us-army-band.mp3"],
+    ["Good King Wenceslas (U.S. Army Band Chorus)", "good-king-wenceslas-us-army-band.mp3"],
+    ["We Wish You a Merry Christmas (USAF Band of Mid-America)", "we-wish-you-a-merry-christmas-usaf-mid-america.mp3"],
+    ["God Rest Ye Merry Gentlemen (LibriVox 2006)", "god-rest-ye-merry-gentlemen-librivox-2006.mp3"],
+    ["God Rest Ye Merry Gentlemen (LibriVox 2009)", "god-rest-ye-merry-gentlemen-librivox-2009.mp3"],
+    ["The First Noel (LibriVox 2006)", "the-first-noel-librivox-2006.mp3"],
+    ["The First Noel (LibriVox 2013)", "the-first-noel-librivox-2013.mp3"],
+    ["What Child Is This (LibriVox)", "what-child-is-this-librivox-2009.mp3"],
+    ["Deck the Halls (LibriVox)", "deck-the-halls-librivox-2009.mp3"],
+    ["O Come All Ye Faithful, sung as Adeste Fideles (LibriVox)", "o-come-all-ye-faithful-adeste-fideles-librivox-2009.mp3"],
+    ["O Come All Ye Faithful (LibriVox 2016)", "o-come-all-ye-faithful-librivox-2016.mp3"],
+    ["In the Bleak Midwinter (LibriVox)", "in-the-bleak-midwinter-librivox-2009.mp3"],
+    ["Go Tell It on the Mountain (LibriVox)", "go-tell-it-on-the-mountain-librivox-2009.mp3"],
+    ["Away in a Manger (LibriVox)", "away-in-a-manger-librivox-2009.mp3"],
+    ["Jingle Bells (LibriVox)", "jingle-bells-librivox-2009.mp3"],
+    ["We Three Kings (LibriVox)", "we-three-kings-librivox-2009.mp3"],
+    ["The Holly and the Ivy (LibriVox)", "the-holly-and-the-ivy-librivox-2010.mp3"],
+    ["O Christmas Tree (LibriVox)", "o-christmas-tree-librivox-2010.mp3"],
+    ["I Saw Three Ships (LibriVox)", "i-saw-three-ships-librivox-2020.mp3"]
+  ];
+  var audio = document.getElementById("agpXmasAudio");
+  var toggle = document.getElementById("agpXmasToggle");
+  var nextBtn = document.getElementById("agpXmasNext");
+  var title = document.getElementById("agpXmasTitle");
+  var K_TRACK = "agpXmasTrack", K_POS = "agpXmasPos", K_ORDER = "agpXmasOrder";
+
+  // This visit's play order: a shuffle of the whole set, made once
+  // per visit and kept in sessionStorage, so page to page movement
+  // inside one visit follows the same shuffled order, and the next
+  // visit shuffles afresh and starts at the top of its own order.
+  var order = null, newVisit = false;
+  try { order = JSON.parse(sessionStorage.getItem(K_ORDER) || "null"); } catch (e) {}
+  if (!order || order.length !== TRACKS.length) {
+    order = TRACKS.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    newVisit = true;
+    try { sessionStorage.setItem(K_ORDER, JSON.stringify(order)); } catch (e) {}
+  }
+  function nextIndex(cur) {
+    var p = order.indexOf(cur);
+    return order[(p + 1) % order.length];
+  }
+
+  var idx, savedPos;
+  if (newVisit) {
+    idx = order[0];
+    savedPos = 0;
+    localStorage.setItem(K_TRACK, String(idx));
+    localStorage.setItem(K_POS, "0");
+  } else {
+    idx = parseInt(localStorage.getItem(K_TRACK) || "0", 10);
+    if (isNaN(idx) || idx < 0 || idx >= TRACKS.length) idx = order[0];
+    savedPos = parseFloat(localStorage.getItem(K_POS) || "0");
+  }
+  var restored = false;
+
+  function load(i, keepPos) {
+    idx = (i + TRACKS.length) % TRACKS.length;
+    title.textContent = TRACKS[idx][0];
+    audio.src = BASE + TRACKS[idx][1];
+    localStorage.setItem(K_TRACK, String(idx));
+    if (!keepPos) localStorage.setItem(K_POS, "0");
+  }
+
+  audio.addEventListener("loadedmetadata", function () {
+    if (!restored && savedPos > 3 && savedPos < audio.duration - 5) {
+      try { audio.currentTime = savedPos; } catch (e) {}
+    }
+    restored = true;
+  });
+  audio.addEventListener("timeupdate", function () {
+    if (Math.floor(audio.currentTime) % 5 === 0) {
+      localStorage.setItem(K_POS, String(audio.currentTime));
+    }
+  });
+  audio.addEventListener("ended", function () {
+    load(nextIndex(idx), false);
+    audio.play();
+  });
+  window.addEventListener("pagehide", function () {
+    localStorage.setItem(K_POS, String(audio.currentTime || 0));
+  });
+
+  toggle.addEventListener("click", function () {
+    if (audio.paused) { audio.play(); } else { audio.pause(); }
+  });
+  nextBtn.addEventListener("click", function () {
+    var wasPlaying = !audio.paused;
+    load(nextIndex(idx), false);
+    if (wasPlaying) audio.play();
+  });
+  audio.addEventListener("play", function () { toggle.innerHTML = "&#10073;&#10073;"; toggle.setAttribute("aria-label", "Pause the Christmas carols"); });
+  audio.addEventListener("pause", function () { toggle.innerHTML = "&#9654;"; toggle.setAttribute("aria-label", "Play the Christmas carols"); });
+
+  load(idx, true);
+})();
+</script>
+<script src="christmas-countdown.js" defer></script>
+<script src="christmas-decorate.js" defer></script>
+<script src="christmas-snow.js" defer></script>
+
 </body>
 </html>
