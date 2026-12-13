@@ -179,7 +179,7 @@ nav.main {
   background: linear-gradient(180deg, var(--xmas-green), var(--xmas-green-800));
   border-bottom: 3px solid var(--xmas-gold);
   box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
-  margin-top: 58px; /* clear of the masthead garland */
+  margin-top: 58px; /* the band the garland drape hangs in, on both templates */
 }
 nav.main a { color: #fdf6d8; }
 nav.main a:hover { color: var(--xmas-gold); background: rgba(251, 211, 65, .12); }
@@ -432,7 +432,31 @@ header.masthead.agp-masthead .logo {
 header.masthead.agp-masthead::before {
   left: 50%;
   transform: translateX(-50%);
-  top: 14px;
+  top: 16px; /* ring centred on the logo: 22px masthead padding + half the 112px logo */
   width: 124px;
   height: 124px;
+}
+@media (max-width: 640px) {
+  header.masthead.agp-masthead::before {
+    top: 6px; /* the logo is 92px at this width; keep the ring centred on it */
+  }
+}
+/* On these rebuilt pages the order runs masthead, utility bar, nav,
+   so the masthead's garland drape (.masthead::after, hanging 58px
+   below the masthead) lands straight across the utility bar's
+   words. Kill the drape here and hang the same drape off the
+   utility bar's own bottom edge instead, in the empty band above
+   the nav, so the bar reads clean (Dec 13, 2026). The classic
+   pages run utility, masthead, nav; their drape already hangs in
+   the empty band below the masthead and is not touched. */
+header.masthead.agp-masthead::after {
+  content: none;
+}
+.agp-masthead + .utility::after {
+  bottom: -58px;
+  height: 58px;
+  background:
+    url("assets/lights.png") repeat-x left bottom / auto 22px,
+    url("assets/garland2.png") repeat-x left top / auto 52px;
+  z-index: 5;
 }

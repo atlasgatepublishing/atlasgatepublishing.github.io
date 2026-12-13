@@ -341,13 +341,17 @@
      and this player streams them from that repository's Pages
      address. See APPLY-NOTES.md.
 
-     Behaviour: browsers forbid autoplay, so the first play needs
-     one tap on the round gold button. After that the sixty two
-     tracks play back to back and loop on their own. Each visit
-     shuffles the set, so the loop does not always begin at the
-     same song. Within a visit, the current track and position are
-     kept in localStorage, so moving to another page restores the
-     same carol at roughly the same spot; one tap resumes it.
+     Behaviour: the player tries to start on its own as soon as
+     the page loads. Where the browser blocks autoplay, the music
+     starts on the visitor's first touch anywhere on the page (a
+     tap, a click, a keypress, a scroll). The round gold button
+     still plays and pauses, and the double arrow skips to the
+     next carol. The sixty two tracks play back to back and loop
+     on their own. Each visit shuffles the set, so the loop does
+     not always begin at the same song. Within a visit, the
+     current track and position are kept in localStorage, so
+     moving to another page restores the same carol at roughly
+     the same spot, and the autostart picks it back up.
      Twenty nine tracks are our own synthesized renders of traditional
      public domain carols, full length; thirty three are verified public
      domain sung recordings (see LICENCES.md in the songs repository).
@@ -506,7 +510,37 @@
   audio.addEventListener("play", function () { toggle.innerHTML = "&#10073;&#10073;"; toggle.setAttribute("aria-label", "Pause the Christmas carols"); });
   audio.addEventListener("pause", function () { toggle.innerHTML = "&#9654;"; toggle.setAttribute("aria-label", "Play the Christmas carols"); });
 
+  // Autostart (Dec 13, 2026): try to play the moment the page is
+  // ready. Browsers that block autoplay leave the audio paused;
+  // for those, the same start is armed once on the visitor's
+  // first interaction anywhere on the page (pointerdown, click,
+  // keypress, scroll, touch). The starter never fights the
+  // visitor: a touch inside the player belongs to its own buttons,
+  // and once anything has played the starter disarms for good,
+  // so music a visitor paused stays paused.
+  var playerBox = document.getElementById("agpXmasPlayer");
+  var startArmed = true;
+  function disarmStart() {
+    if (!startArmed) return;
+    startArmed = false;
+    ["pointerdown", "click", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+      window.removeEventListener(ev, firstTouch, true);
+    });
+  }
+  function firstTouch(e) {
+    if (e && e.target && playerBox && playerBox.contains(e.target)) return;
+    disarmStart();
+    var p = audio.play();
+    if (p && p.catch) { p.catch(function () {}); }
+  }
+  audio.addEventListener("play", disarmStart);
+
   load(idx, true);
+  var attempt = audio.play();
+  if (attempt && attempt.catch) { attempt.catch(function () {}); }
+  ["pointerdown", "click", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, firstTouch, true);
+  });
 })();
 </script>
 <script src="christmas-countdown.js" defer></script>
