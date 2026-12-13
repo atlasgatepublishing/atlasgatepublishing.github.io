@@ -350,6 +350,9 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <p class="rbhelp">The officer's name usually signs the body's letters. Naming the officer in your letter is part of holding the body to what Section 9 requires of a denial.</p>
 <label for="rb2-reqdate">The date you sent your request</label>
 <input type="date" id="rb2-reqdate">
+<label for="rb2-receiptdate">The date the body received your request, if you know it (optional)</label>
+<input type="date" id="rb2-receiptdate">
+<p class="rbhelp">The difference matters. The response clock in Section 3(d) runs from the day the body received your request, not the day you sent it, so a request that spent two days in the mail gets two more days than a count from sending would give it. If you have a delivery confirmation, a portal date stamp, or a date stamped copy, enter that date here. If you do not know it, leave this blank: the letter then counts from the day you sent the request and says, in terms, that the true deadline is no earlier than the date it names.</p>
 <label for="rb2-records">What records did you ask for? A short description</label>
 <input type="text" id="rb2-records" placeholder="Example: the village's water tower inspection reports for 2024 and 2025">
 <p class="rbhelp">A few words is enough, the way you would describe them to a neighbor.</p>
@@ -485,7 +488,7 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <option value="none">It gave no reason at all</option>
 <option value="second">It was a second or later extension</option>
 </select>
-<p class="rbhelp">Section 3(e) allows one extension of not more than five additional business days, on written notice inside the first five days, stating a reason the section lists and the date the response will come. Anything longer takes your written agreement with the body, under the last paragraph of Section 3(e).</p>
+<p class="rbhelp">Section 3(e) allows one extension of not more than five additional business days, on written notice inside the first five days, stating a reason the section lists and the date the response will come. Anything longer takes your written agreement with the body, under the last paragraph of Section 3(e). One thing to know before you build: an extension notice by itself is not a denial, so there is nothing to appeal until the promised date passes. If that date has already passed and the body still has not answered, the builder treats the missed date as the denial, under Section 3(f), and writes the review of that failure, with the extension's own defects argued in it.</p>
 </div>
 <div id="rb2-silence-block">
 <label><input type="checkbox" id="rb2-ext"> The body sent a written extension notice</label>
@@ -821,12 +824,13 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 
 <h2 class="section" id="templates">The templates</h2>
 <p>Eleven copy ready letters and blocks, written for Illinois law. Each one states at its head when to use it and the authority it rests on. Read them here, or download the file and work from it. Bracketed text is yours to fill in from your own record. Nothing in these templates sends itself: check every fact against your file before anything goes out.</p>
+<p><strong>A warning about whose name is on these letters.</strong> These templates are Atlas Gate Publishing's own letters. They carry this newsroom's name and its newsroom addresses in the letterhead, the signature blocks, and the sending instructions. Before you send any of them, replace all of that with your own name and your own address, and make sure every statement in the letter is true of your own request. A letter that goes out under this newsroom's name, or carrying facts that are not yours, does not help you and can hurt your request.</p>
 
 <details class="template">
 <summary>Model FOIA Request, News Media (<a href="assets/law/templates/01-model-foia-request-news-media.md">download the template file</a>)</summary>
 <div class="template-body">
 <h4>Model FOIA Request, News Media</h4>
-<p>Use when: filing any new request as Atlas Gate Publishing. Keep one subject per letter so no voluminous label can stick (see 04-writing-requests). Send from newsroom@atlasgatepublishing.com, replies to foia@atlasgatepublishing.com.</p>
+<p>Use when: filing any new request as Atlas Gate Publishing. Keep one subject per letter so no voluminous label can stick. Send from newsroom@atlasgatepublishing.com, replies to foia@atlasgatepublishing.com.</p>
 <p>[Date]</p>
 <p>[FOIA Officer Name] [Public Body] [Address / FOIA email]</p>
 <p>Re: Freedom of Information Act Request</p>
@@ -855,7 +859,7 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <summary>News Media Status Block (<a href="assets/law/templates/03-news-media-status-block.md">download the template file</a>)</summary>
 <div class="template-body">
 <h4>News Media Status Block</h4>
-<p>Use when: pasted into every request, and sent standalone when an agency questions news media status or denies a waiver on that ground. Legal basis: 5 ILCS 140/2(f) defines news media by function, not by credentials, circulation, or revenue. Binding Opinion 17-014 holds a purpose inquiry is lawful only to determine commercial purpose or a fee waiver, 5 ILCS 140/3(c). No binding opinion or statute found in this project imposes a credential condition on the Section 2(f) definition; any agency claim of one should be answered with a demand for its citation (see 05-responding-to-the-agency, Chapter 4).</p>
+<p>Use when: pasted into every request, and sent standalone when an agency questions news media status or denies a waiver on that ground. Legal basis: 5 ILCS 140/2(f) defines news media by function, not by credentials, circulation, or revenue. Binding Opinion 17-014 holds a purpose inquiry is lawful only to determine commercial purpose or a fee waiver, 5 ILCS 140/3(c). No binding opinion or statute found in this project imposes a credential condition on the Section 2(f) definition; any agency claim of one should be answered with a demand for its citation.</p>
 <p>Atlas Gate Publishing is news media under Section 2(f) of the Illinois Freedom of Information Act, 5 ILCS 140/2(f). It is a periodical issued at regular intervals in electronic format, and a news service in electronic format: it publishes reporting on its website and its public pages, built on public records, at regular intervals. Its published work has been cited and relied on by other outlets and by members of the public in proceedings before public bodies.</p>
 <p>Its status does not depend on revenue, advertising, paid staff, circulation numbers, or press credentials, none of which the Section 2(f) definition requires. It earns no revenue, sells nothing, carries no advertising, and pays nobody. Facts about its operation can be verified on request, and its published record speaks for itself.</p>
 <p>Any determination that Atlas Gate Publishing is not news media should be stated in writing with the factual basis and the legal authority relied on, so the determination can be tested on review.</p>
@@ -865,14 +869,14 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <summary>Voluminous Designation Rebuttal (<a href="assets/law/templates/04-voluminous-rebuttal.md">download the template file</a>)</summary>
 <div class="template-body">
 <h4>Voluminous Designation Rebuttal</h4>
-<p>Use when: an agency designates a request, or a set of requests, voluminous under 5 ILCS 140/2(h) and Section 3.6. Note before sending: the PAC first rule says for a baseless label, skip the rebuttal and use Template 09 (PAC notice) instead. Use this full rebuttal when the record benefits from one written answer, for example where the designation letter has factual errors worth correcting on paper. Key law: Section 2(h) excludes requests by news media from parts of the voluminous framework as analyzed in the Taylorville filing; Section 3.6(a) requires the agency notice to contain eight specified items; no PAC binding opinion construes Section 3.6 (see 02-pac-binding-opinions/voluminous.md), so the fight runs on the statute text and the Section 9.5(b-5) review right.</p>
+<p>Use when: an agency designates a request, or a set of requests, voluminous under 5 ILCS 140/2(h) and Section 3.6. Note before sending: the PAC first rule says for a baseless label, skip the rebuttal and use Template 09 (PAC notice) instead. Use this full rebuttal when the record benefits from one written answer, for example where the designation letter has factual errors worth correcting on paper. Key law: Section 2(h) excludes requests by news media from parts of the voluminous framework as analyzed in the Taylorville filing; Section 3.6(a) requires the agency notice to contain eight specified items; no PAC binding opinion construes Section 3.6, so the fight runs on the statute text and the Section 9.5(b-5) review right.</p>
 <p>[Date]</p>
 <p>[FOIA Officer Name] [Public Body]</p>
 <p>Re: Voluminous designation dated [date], concerning request(s) dated [date(s)]</p>
 <p>Dear [Name]:</p>
 <p>We write in response to your letter of [date] designating the above request(s) voluminous under Section 2(h) of the Freedom of Information Act and invoking Section 3.6.</p>
 <ol><li>The designation does not state the factual basis required. Section 3.6(a) requires the written notice to state [identify each missing item from the 3.6(a) list: the reason the request is voluminous, the fee estimate and its basis, the opportunity to narrow, and the other items the section requires]. Your notice omits [items].</li></ol>
-<ol><li>The requester is news media. Atlas Gate Publishing is news media under Section 2(f), 5 ILCS 140/2(f), gathering records to disseminate information of public interest. [State the specific statutory point on the news media treatment under 2(h) and 3.6 as it applies to these requests, in the form used in the Taylorville Request for Review: see worked-examples/worked-example-taylorville-rfr.md.]</li></ol>
+<ol><li>The requester is news media. Atlas Gate Publishing is news media under Section 2(f), 5 ILCS 140/2(f), gathering records to disseminate information of public interest. [State the specific statutory point on the news media treatment under 2(h) and 3.6 as it applies to these requests.]</li></ol>
 <ol><li>The count is wrong. Your letter counts [number] requests. The requests were [number] separate letters, each on a single subject, each separately answerable: [list dates and subjects]. [Or: the request was a single letter with [number] numbered items, not [number] separate requests.]</li></ol>
 <ol><li>Narrowing. Without conceding the designation, we are willing to discuss sequencing of production. We do not withdraw any item.</li></ol>
 <p>Please withdraw the voluminous designation and process the request(s) within the time the Act allows. If the designation stands, we will treat this letter and yours as part of the record on a Request for Review to the Public Access Counselor under Section 9.5, including Section 9.5(b-5), and will ask for a binding opinion under Section 9.5(f).</p>
@@ -901,7 +905,7 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <summary>Fee Estimate Challenge (<a href="assets/law/templates/06-fee-estimate-challenge.md">download the template file</a>)</summary>
 <div class="template-body">
 <h4>Fee Estimate Challenge</h4>
-<p>Use when: an agency sends a fee estimate or prepayment demand that looks inflated, uses hourly personnel charges, or prices per record without a statutory basis. Legal basis: Section 6 limits fees to actual copying costs at the rates the section sets for noncommercial requests; hourly search and review fees under Section 6(f) apply only to commercial purpose requests (Binding Opinion 23-008); Section 3.6 estimates in voluminous matters must be itemized. Sage Information Services v. Humm, 2012 IL App (5th) 110580, is the leading appellate fee case and involved an expressly commercial requester; do not let an agency cite it against a news media requester without that distinction (see 06-case-law).</p>
+<p>Use when: an agency sends a fee estimate or prepayment demand that looks inflated, uses hourly personnel charges, or prices per record without a statutory basis. Legal basis: Section 6 limits fees to actual copying costs at the rates the section sets for noncommercial requests; hourly search and review fees under Section 6(f) apply only to commercial purpose requests (Binding Opinion 23-008); Section 3.6 estimates in voluminous matters must be itemized. Sage Information Services v. Humm, 2012 IL App (5th) 110580, is the leading appellate fee case and involved an expressly commercial requester; do not let an agency cite it against a news media requester without that distinction.</p>
 <p>[Date]</p>
 <p>[FOIA Officer Name] [Public Body]</p>
 <p>Re: Fee estimate dated [date], request dated [date]</p>
@@ -917,7 +921,7 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <summary>Extension Objection (<a href="assets/law/templates/07-extension-objection.md">download the template file</a>)</summary>
 <div class="template-body">
 <h4>Extension Objection</h4>
-<p>Use when: an agency takes an extension without the written notice Section 3(e) requires, extends for a reason the section does not allow, or strings extensions together. Legal basis: 5 ILCS 140/3(d) (five business days), 140/3(e) (extension of up to five additional business days, for listed reasons, with written notice to the requester stating the reason and the date a response will be given), 140/3(f) (written notice of the extension, stating the reason and the date the response will come), 140/3(e) (further time only by written agreement). Failure to respond at all violates Section 3(d): Binding Opinions 16-005 and 25-005 (see 02-pac-binding-opinions/timelines-extensions.md).</p>
+<p>Use when: an agency takes an extension without the written notice Section 3(e) requires, extends for a reason the section does not allow, or strings extensions together. Legal basis: 5 ILCS 140/3(d) (five business days), 140/3(e) (extension of up to five additional business days, for listed reasons, with written notice to the requester stating the reason and the date a response will be given), 140/3(f) (written notice of the extension, stating the reason and the date the response will come), 140/3(e) (further time only by written agreement). Failure to respond at all violates Section 3(d): Binding Opinions 16-005 and 25-005.</p>
 <p>[Date]</p>
 <p>[FOIA Officer Name] [Public Body]</p>
 <p>Re: Request dated [date]; extension claimed [date]</p>
@@ -980,7 +984,7 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
 <summary>Model PAC Request for Review (<a href="assets/law/templates/11-model-pac-request-for-review.md">download the template file</a>)</summary>
 <div class="template-body">
 <h4>Model PAC Request for Review</h4>
-<p>Use when: filing a Request for Review under 5 ILCS 140/9.5 after a denial, a designation (commercial under 9.5(b), voluminous under 9.5(b-5)), or a failure to respond. The filing clock is 60 calendar days from the denial, or from the expiry of the response time when the body never answered; do not let it run (see 03-pac-practice). Attach: copy of the request, the body's response or designation letter, and this letter. Ask expressly for a binding opinion under 9.5(f). Modeled on the Taylorville Request for Review filed December 2, 2026 (see worked-examples). File with the Public Access Counselor, Illinois Attorney General, at the addresses in the PAC's How to Submit a FOIA Request for Review guidance (saved in 03-pac-practice/sources.md).</p>
+<p>Use when: filing a Request for Review under 5 ILCS 140/9.5 after a denial, a designation (commercial under 9.5(b), voluminous under 9.5(b-5)), or a failure to respond. The filing clock is 60 calendar days from the denial, or from the expiry of the response time when the body never answered; do not let it run. Attach: copy of the request, the body's response or designation letter, and this letter. Ask expressly for a binding opinion under 9.5(f). Modeled on the Taylorville Request for Review filed December 2, 2026. File with the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.</p>
 <p>[Date]</p>
 <p>Public Access Counselor Office of the Illinois Attorney General 500 S. 2nd Street Springfield, Illinois 62701 Email: public.access@ilag.gov</p>
 <p>Re: Request for Review, [Requester] v. [Public Body]; request dated [date]; [denial / designation] dated [date]</p>

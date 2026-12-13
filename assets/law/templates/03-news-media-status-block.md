@@ -1,6 +1,6 @@
 # News Media Status Block
 
-Use when: pasted into every request, and sent standalone when an agency questions news media status or denies a waiver on that ground. Legal basis: 5 ILCS 140/2(f) defines news media by function, not by credentials, circulation, or revenue. Binding Opinion 17-014 holds a purpose inquiry is lawful only to determine commercial purpose or a fee waiver, 5 ILCS 140/3(c). No binding opinion or statute found in this project imposes a credential condition on the Section 2(f) definition; any agency claim of one should be answered with a demand for its citation (see 05-responding-to-the-agency, Chapter 4).
+Use when: pasted into every request, and sent standalone when an agency questions news media status or denies a waiver on that ground. Legal basis: 5 ILCS 140/2(f) defines news media by function, not by credentials, circulation, or revenue. Binding Opinion 17-014 holds a purpose inquiry is lawful only to determine commercial purpose or a fee waiver, 5 ILCS 140/3(c). No binding opinion or statute found in this project imposes a credential condition on the Section 2(f) definition; any agency claim of one should be answered with a demand for its citation.
 
 ---
 

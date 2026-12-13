@@ -1,6 +1,6 @@
 # Fee Estimate Challenge
 
-Use when: an agency sends a fee estimate or prepayment demand that looks inflated, uses hourly personnel charges, or prices per record without a statutory basis. Legal basis: Section 6 limits fees to actual copying costs at the rates the section sets for noncommercial requests; hourly search and review fees under Section 6(f) apply only to commercial purpose requests (Binding Opinion 23-008); Section 3.6 estimates in voluminous matters must be itemized. Sage Information Services v. Humm, 2012 IL App (5th) 110580, is the leading appellate fee case and involved an expressly commercial requester; do not let an agency cite it against a news media requester without that distinction (see 06-case-law).
+Use when: an agency sends a fee estimate or prepayment demand that looks inflated, uses hourly personnel charges, or prices per record without a statutory basis. Legal basis: Section 6 limits fees to actual copying costs at the rates the section sets for noncommercial requests; hourly search and review fees under Section 6(f) apply only to commercial purpose requests (Binding Opinion 23-008); Section 3.6 estimates in voluminous matters must be itemized. Sage Information Services v. Humm, 2012 IL App (5th) 110580, is the leading appellate fee case and involved an expressly commercial requester; do not let an agency cite it against a news media requester without that distinction.
 
 ---
 

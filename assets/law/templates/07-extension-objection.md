@@ -1,6 +1,6 @@
 # Extension Objection
 
-Use when: an agency takes an extension without the written notice Section 3(e) requires, extends for a reason the section does not allow, or strings extensions together. Legal basis: 5 ILCS 140/3(d) (five business days), 140/3(e) (extension of up to five additional business days, for listed reasons, with written notice to the requester stating the reason and the date a response will be given), 140/3(f) (written notice of the extension, stating the reason and the date a response will be given), 140/3(e) (further time only by written agreement). Failure to respond at all violates Section 3(d): Binding Opinions 16-005 and 25-005 (see 02-pac-binding-opinions/timelines-extensions.md).
+Use when: an agency takes an extension without the written notice Section 3(e) requires, extends for a reason the section does not allow, or strings extensions together. Legal basis: 5 ILCS 140/3(d) (five business days), 140/3(e) (extension of up to five additional business days, for listed reasons, with written notice to the requester stating the reason and the date a response will be given), 140/3(f) (written notice of the extension, stating the reason and the date a response will be given), 140/3(e) (further time only by written agreement). Failure to respond at all violates Section 3(d): Binding Opinions 16-005 and 25-005.
 
 ---
 

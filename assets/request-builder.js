@@ -68,13 +68,93 @@ var AtlasGateRequestBuilder = (function () {
     return toISO(d);
   }
 
+  /* Illinois state holidays: the days state government offices are
+     closed, on the schedule the Department of Central Management
+     Services publishes for each year. A business day, for the clocks
+     this builder counts, is a day that is not a Saturday, a Sunday,
+     or one of these holidays. The table is built by rule rather than
+     listed year by year, so it covers any date a reader enters: a
+     fixed date holiday that falls on a Saturday is observed on the
+     Friday before, and one that falls on a Sunday on the Monday
+     after, the way the state observes them. Casimir Pulaski Day and
+     Good Friday are commemorative days on which state offices stay
+     open, so they are not counted as holidays here. General Election
+     Day is a state holiday in even numbered years only, when a
+     general election is held. */
+  var IL_HOLIDAY_CACHE = {};
+
+  function nthWeekday(year, month, weekday, n) {
+    var first = new Date(Date.UTC(year, month - 1, 1));
+    var shift = (weekday - first.getUTCDay() + 7) % 7;
+    return new Date(Date.UTC(year, month - 1, 1 + shift + (n - 1) * 7));
+  }
+
+  function lastWeekday(year, month, weekday) {
+    var next = new Date(Date.UTC(year, month, 1));
+    var lastDay = next.getUTCDate();
+    var shift = (next.getUTCDay() - weekday + 7) % 7;
+    return new Date(Date.UTC(year, month - 1, lastDay - shift));
+  }
+
+  function observedFixed(year, month, day) {
+    var d = new Date(Date.UTC(year, month - 1, day));
+    var dow = d.getUTCDay();
+    if (dow === 6) d.setUTCDate(d.getUTCDate() - 1);
+    else if (dow === 0) d.setUTCDate(d.getUTCDate() + 1);
+    return d;
+  }
+
+  function ilHolidays(year) {
+    if (IL_HOLIDAY_CACHE[year]) return IL_HOLIDAY_CACHE[year];
+    var set = {};
+    function add(d) { set[toISO(d)] = 1; }
+    function addFixed(y, m, dd) {
+      var d = observedFixed(y, m, dd);
+      if (d.getUTCFullYear() === year) add(d);
+    }
+    addFixed(year, 1, 1);
+    /* Next year's New Year, when it falls on a Saturday, is observed
+       on this year's last Friday, so it belongs to this year's set. */
+    addFixed(year + 1, 1, 1);
+    add(nthWeekday(year, 1, 1, 3));
+    addFixed(year, 2, 12);
+    add(nthWeekday(year, 2, 1, 3));
+    add(lastWeekday(year, 5, 1));
+    addFixed(year, 6, 19);
+    addFixed(year, 7, 4);
+    add(nthWeekday(year, 9, 1, 1));
+    add(nthWeekday(year, 10, 1, 2));
+    addFixed(year, 11, 11);
+    var thanksgiving = nthWeekday(year, 11, 4, 4);
+    add(thanksgiving);
+    var dayAfter = new Date(thanksgiving.getTime());
+    dayAfter.setUTCDate(dayAfter.getUTCDate() + 1);
+    add(dayAfter);
+    addFixed(year, 12, 25);
+    if (year % 2 === 0) {
+      var firstMonday = nthWeekday(year, 11, 1, 1);
+      var election = new Date(firstMonday.getTime());
+      election.setUTCDate(election.getUTCDate() + 1);
+      add(election);
+    }
+    IL_HOLIDAY_CACHE[year] = set;
+    return set;
+  }
+
+  function isBusinessDay(iso) {
+    var d = parseDate(iso);
+    if (!d) return false;
+    var dow = d.getUTCDay();
+    if (dow === 0 || dow === 6) return false;
+    return !ilHolidays(d.getUTCFullYear())[iso];
+  }
+
   function addBusinessDays(iso, n) {
     var d = parseDate(iso);
     var left = n;
     while (left > 0) {
       d.setUTCDate(d.getUTCDate() + 1);
-      var dow = d.getUTCDay();
-      if (dow !== 0 && dow !== 6) left -= 1;
+      if (isBusinessDay(toISO(d))) left -= 1;
     }
     return toISO(d);
   }
@@ -595,8 +675,8 @@ var AtlasGateRequestBuilder = (function () {
       'within five business days after it receives the request, not ' +
       'counting the day of receipt; if it receives this letter today, ' +
       formatDateLong(data.today) + ', the response is due ' +
-      formatDateLong(due) + ', and a state holiday in between can move ' +
-      'that by a day. If the body needs more time, it must tell you in ' +
+      formatDateLong(due) + '. That count skips Saturdays, Sundays, ' +
+      'and Illinois state holidays. If the body needs more time, it must tell you in ' +
       'writing inside that period, with the reason and the new date, and ' +
       'it may take no more than five further business days. If it does ' +
       'not respond, extend in writing, or deny inside that time, the ' +
@@ -608,24 +688,77 @@ var AtlasGateRequestBuilder = (function () {
   }
 
   function warn60(operativeISO, deadlineISO) {
-    return 'Warning: the 60 day window may have closed. A Request for Review must be filed ' +
+    return warn60Text('', operativeISO, deadlineISO, false);
+  }
+
+  function warn60Text(subject, operativeISO, deadlineISO, assumed) {
+    var t = (subject ? subject + ': the' : 'Warning: the') +
+      ' 60 day window may have closed. A Request for Review must be filed ' +
       'within 60 calendar days after the denial, or after the day the response time ran out. ' +
       'Counting from ' + formatDateLong(operativeISO) + ', the last day was ' +
-      formatDateLong(deadlineISO) + '. The Public Access Counselor can refuse a filing that ' +
+      formatDateLong(deadlineISO) + '. ';
+    if (assumed) {
+      t += 'That door states no filing period of its own, so the 60 days counted ' +
+        'here is the Section 9.5(a) period, used as the safe course. ';
+    }
+    t += 'The Public Access Counselor can refuse a filing that ' +
       'arrives late, and nothing pauses the clock, not negotiation with the agency and not ' +
       'further letters to it. The letter below is still built, in case the dates in the ' +
       'agency file differ from the dates entered here, but do not count on it being accepted. ' +
       'If the records are still being withheld, one reliable way to open a fresh clock is to ' +
       'send a new request and, if it is denied or ignored, file for review within 60 days of ' +
       'that denial.';
+    return t;
   }
 
+  function warn60For(r, idx, multi, clock) {
+    var subject = multi ? ('Request ' + (idx + 1) + ' (the request for ' +
+      phrase(r.records) + ')') : '';
+    return warn60Text(subject, clock.operative, clock.deadline, clock.assumed);
+  }
+
+  /* The date one request's filing clock runs from. For a written
+     answer it is the date of the body's letter. For silence it is
+     the day the response time ran out: five business days after the
+     body received the request, because Section 3(d) runs from
+     receipt, using the receipt date where the reader knows it and
+     the date the request was sent where they do not (the letter
+     says which it used), or the date an extension promised a
+     response by, once that date has passed with no answer. For an
+     extension that promised a date and got no answer, the operative
+     date is the promised date itself: the denial is the failure to
+     respond by it, under Section 3(f), not the notice that came
+     before it. */
   function operativeFor(r) {
     if (r.what === 'silence') {
       if (r.extUsed && r.extDate) return r.extDate;
-      return addBusinessDays(r.reqDate, 5);
+      return addBusinessDays(r.receiptDate || r.reqDate, 5);
     }
+    if (r.what === 'extended' && r.extPromised) return r.extPromised;
     return r.eventDate;
+  }
+
+  /* One request's own filing clock: its operative date, the last day
+     of its own 60 day period, and how many days of that period have
+     run by today. Section 9.5(a) allows a Request for Review not
+     later than 60 days after the date of the final denial. Sections
+     9.5(b) and 9.5(b-5), the commercial and voluminous doors, state
+     no filing period of their own. For those two the builder still
+     counts 60 days from the determination, as the safe course, and
+     marks the clock assumed, so the letter and the warning disclose
+     it instead of stating it as the section's own rule. */
+  function clockFor(r, today) {
+    var op = operativeFor(r);
+    if (!op) return null;
+    var assumed = r.what === 'commercial' || r.what === 'voluminous';
+    return {
+      operative: op,
+      deadline: addDays(op, 60),
+      days: daysBetween(op, today),
+      assumed: assumed,
+      door: r.what === 'commercial' ? 'Section 9.5(b)' :
+        (r.what === 'voluminous' ? 'Section 9.5(b-5)' : 'Section 9.5(a)')
+    };
   }
 
   function operativeDate(data) {
@@ -639,6 +772,10 @@ var AtlasGateRequestBuilder = (function () {
   }
 
   function whatLineFor(r) {
+    if (r.what === 'silence' && r.extFromExtended) {
+      return 'extension notice dated ' + formatDateLong(r.eventDate) +
+        ', and no response by the date it promised';
+    }
     return {
       denied: 'denial dated ' + formatDateLong(r.eventDate),
       fee: 'fee notice dated ' + formatDateLong(r.eventDate),
@@ -668,9 +805,10 @@ var AtlasGateRequestBuilder = (function () {
         'Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).',
       recurrent: 'I request review of the body\'s designation of me as a recurrent requester, ' +
         'under Section 9.5(a) of the Illinois Freedom of Information Act, 5 ILCS 140/9.5(a).',
-      extended: 'I request review of the body\'s extension of its time to respond to my ' +
-        'request, under Section 9.5(a) of the Illinois Freedom of Information Act, ' +
-        '5 ILCS 140/9.5(a).',
+      extended: 'The body extended its time to respond and then did not respond by the ' +
+        'date its notice promised. That failure is a denial under Section 3(f), and I ' +
+        'request review of it under Section 9.5(a) of the Illinois Freedom of ' +
+        'Information Act, 5 ILCS 140/9.5(a).',
       silence: 'The body never responded to my request. That failure is a denial, and I ' +
         'request review of it under Section 9.5(a) of the Illinois Freedom of ' +
         'Information Act, 5 ILCS 140/9.5(a).',
@@ -784,14 +922,32 @@ var AtlasGateRequestBuilder = (function () {
           ', which shows what the body produced and the redactions it made.' + sign;
       case 'silence':
         if (r.extUsed && r.extDate) {
-          return 'The body sent an extension notice promising a response by ' +
+          var extStep = 'The body sent an extension notice promising a response by ' +
             formatDateLong(r.extDate) + '. That date has passed. The body has produced no ' +
             'records, sent no further notice, and issued no denial.';
+          if (r.extFromExtended && exNo) {
+            extStep += ' A copy of the extension notice is ' + ex +
+              ', which shows the extension and the response date the body promised.';
+          }
+          return extStep;
         }
-        return 'The response time under Section 3(d) expired on ' +
+        if (r.receiptDate) {
+          return 'Counting 5 business days from ' + formatDateLong(r.receiptDate) +
+            ', the date the body received my request, the response time under ' +
+            'Section 3(d) expired on ' +
+            formatDateLong(addBusinessDays(r.receiptDate, 5)) +
+            '. The body produced no records, sent no extension notice under ' +
+            'Section 3(e), and issued no denial.';
+        }
+        return 'Counting 5 business days from the date the body received my request, ' +
+          'the response time under Section 3(d) expired no earlier than ' +
           formatDateLong(addBusinessDays(r.reqDate, 5)) +
-          '. The body produced no records, sent no extension notice under Section 3(e), and ' +
-          'issued no denial.';
+          ', the date reached by counting from the day I sent it. I use ' +
+          formatDateLong(addBusinessDays(r.reqDate, 5)) +
+          ' as the operative date for the 60 day period in Section 9.5(a). If the ' +
+          'body received the request later than the date I sent it, the period runs ' +
+          'from the later receipt based date. The body produced no records, sent no ' +
+          'extension notice under Section 3(e), and issued no denial.';
     }
     return '';
   }
@@ -910,9 +1066,11 @@ var AtlasGateRequestBuilder = (function () {
   }
 
   function extendedIssue(r) {
-    var due = addBusinessDays(r.reqDate, 5);
-    var maxExt = addBusinessDays(r.reqDate, 10);
-    var t = 'Section 3(d) gave the body five business days to respond, which ran out on ' +
+    var base = r.receiptDate || r.reqDate;
+    var due = addBusinessDays(base, 5);
+    var maxExt = addBusinessDays(base, 10);
+    var t = 'Section 3(d) gave the body five business days after it received my ' +
+      'request, which ran out on ' +
       formatDateLong(due) + '. Section 3(e) allows one extension of not more than five ' +
       'additional business days, and only on written notice given inside the first ' +
       'period, stating a reason the section lists and the date the response will be ' +
@@ -1034,6 +1192,8 @@ var AtlasGateRequestBuilder = (function () {
             'Section 9.5(b-5).';
         }
       }
+    } else if (requests[0].what === 'silence' && requests[0].extFromExtended) {
+      door = doorFor({ what: 'extended' });
     } else {
       door = doorFor(requests[0]);
     }
@@ -1057,27 +1217,63 @@ var AtlasGateRequestBuilder = (function () {
         ' I sent ' + data.body + ' a request under the Act for ' + phrase(r.records) +
         '. A copy of my request is Exhibit ' + exhibitLetter(reqEx) +
         ', which shows the records I asked for and the date I asked for them.');
-      if (r.what === 'silence') {
+      if (r.what === 'silence' && !r.extFromExtended) {
         L.push((multi ? (2 * i + 2) : 2) + '. ' + responseStep(r, data, 0));
       } else {
         exCounter += 1;
         enclosures.push('Exhibit ' + exhibitLetter(exCounter) +
-          ', copy of the body\'s response dated ' +
-          formatDateLong(r.eventDate) + (multi ? ' (Request ' + (i + 1) + ')' : ''));
+          (r.what === 'silence'
+            ? ', copy of the body\'s extension notice dated ' + formatDateLong(r.eventDate)
+            : ', copy of the body\'s response dated ' + formatDateLong(r.eventDate)) +
+          (multi ? ' (Request ' + (i + 1) + ')' : ''));
         L.push((multi ? (2 * i + 2) : 2) + '. ' +
           responseStep(r, data, exhibitLetter(exCounter)));
       }
     });
     L.push('');
-    var opForLetter = operativeDate(data);
-    var lateDays = opForLetter ? daysBetween(opForLetter, data.today) : null;
-    if (opForLetter && lateDays !== null && lateDays >= 0 && lateDays <= 60) {
-      L.push('This Request for Review is filed within 60 calendar days after ' +
-        formatDateLong(opForLetter) + ', inside the filing period Section 9.5 ' +
-        'allows for seeking review. The last day of that period is ' +
-        formatDateLong(addDays(opForLetter, 60)) + '.');
-      L.push('');
-    }
+    /* Each request's timeliness is stated on its own clock, never on
+       the latest date in the filing: merging them could call an early
+       request timely when its own 60 days had run. An in time request
+       is stated in time on its own operative date. A late one is
+       stated on its dates, with no claim of timeliness the dates do
+       not support. For the commercial and voluminous doors, which
+       state no filing period of their own, the letter discloses that
+       the 60 days it files inside is the Section 9.5(a) period, used
+       as the safe course. */
+    requests.forEach(function (r, i) {
+      var c = clockFor(r, data.today);
+      if (!c || c.days === null || c.days < 0) return;
+      var lead = multi ? ('As to Request ' + (i + 1) + ' (the request for ' +
+        phrase(r.records) + '), this') : 'This';
+      if (c.days <= 60 && !c.assumed) {
+        L.push(lead + ' Request for Review is filed within 60 calendar days after ' +
+          formatDateLong(c.operative) + ', inside the filing period Section 9.5 ' +
+          'allows for seeking review. The last day of that period is ' +
+          formatDateLong(c.deadline) + '.');
+        L.push('');
+      } else if (c.days <= 60) {
+        L.push(lead + ' Request for Review is filed within 60 days after ' +
+          formatDateLong(c.operative) + ', the date of the determination under ' +
+          'review. ' + c.door + ' states no filing period of its own for this ' +
+          'review, so I file inside the 60 days Section 9.5(a) allows after a ' +
+          'denial, as the safe course, and I do not present that period as one ' +
+          c.door + ' itself sets. Counted that way, the last day is ' +
+          formatDateLong(c.deadline) + '.');
+        L.push('');
+      } else {
+        var lateText = lead + ' Request for Review is filed on the dates stated ' +
+          'above. Its operative date is ' + formatDateLong(c.operative) +
+          ', and the last day of its own 60 day period was ' +
+          formatDateLong(c.deadline) + '.';
+        if (c.assumed) {
+          lateText += ' ' + c.door + ' states no filing period of its own; the ' +
+            '60 days counted here is the Section 9.5(a) period, used as the ' +
+            'safe course.';
+        }
+        L.push(lateText);
+        L.push('');
+      }
+    });
     var issues = [standardIssue()];
     requests.forEach(function (r, i) {
       buildIssuesFor(r, data).forEach(function (text) {
@@ -1254,6 +1450,19 @@ var AtlasGateRequestBuilder = (function () {
       }
       if (clean(r.redactedWhat) || clean(r.redExempt)) issues.push(redactionIssue(r));
       issues.push(segIssue(r));
+      return issues;
+    }
+    if (r.what === 'silence' && r.extFromExtended) {
+      /* The reader came in through the extension outcome, and the
+         promised date has passed with no answer. The denial under
+         review is the failure to respond by that date, under
+         Section 3(f), and the extension's own defects ride with it. */
+      var extLead = 'The body extended its time to respond and then did not respond by ' +
+        formatDateLong(r.extDate || r.extPromised) + ', the date its notice promised. ' +
+        'Section 3(f) makes a failure to respond within the time permitted for ' +
+        'extension a denial of the request, and it is that denial I ask the Counselor ' +
+        'to review. ';
+      issues.push(extLead + extendedIssue(r));
       return issues;
     }
     issues.push(issueText(r, data));
@@ -2102,18 +2311,36 @@ var AtlasGateRequestBuilder = (function () {
   function buildStageTwo(data) {
     data = normalizeDataExemptions(data);
     data.today = data.today || todayISO();
-    var op = operativeDate(data);
-    var deadline = addDays(op, 60);
-    var late = daysBetween(op, data.today);
-    var warning = (late !== null && late > 60) ? warn60(op, deadline) : null;
+    var requests = reqList(data);
+    var multi = requests.length > 1;
+    /* Every request is tested against its own clock. Testing only
+       the latest operative date in the filing would leave an early,
+       time barred request unwarned. */
+    var clocks = requests.map(function (r) { return clockFor(r, data.today); });
+    var warnings = [];
+    clocks.forEach(function (c, i) {
+      if (c && c.days !== null && c.days > 60) {
+        warnings.push(warn60For(requests[i], i, multi, c));
+      }
+    });
+    /* The page's next steps line speaks of a single deadline: show
+       the most urgent one, the request whose 60 days are furthest
+       run. */
+    var shown = null;
+    clocks.forEach(function (c) {
+      if (c && (shown === null || (c.days !== null &&
+        (shown.days === null || c.days > shown.days)))) shown = c;
+    });
     var citations = citationsFor(data);
     return {
       letter: stageTwoLetter(data, citations),
-      warning: warning,
+      warning: warnings.length ? warnings.join(' ') : null,
+      warnings: warnings,
+      clocks: clocks,
       agencyWarnings: agencyWarningsFor(data),
-      operativeDate: op,
-      deadline: deadline,
-      daysSince: late,
+      operativeDate: shown ? shown.operative : (data.eventDate || null),
+      deadline: shown ? shown.deadline : null,
+      daysSince: shown ? shown.days : null,
       citations: citations
     };
   }
@@ -2131,6 +2358,7 @@ var AtlasGateRequestBuilder = (function () {
     twoHWarning: twoHWarning,
     heldNote: heldNote,
     warn60: warn60,
+    clockFor: clockFor,
     operativeDate: operativeDate,
     addBusinessDays: addBusinessDays,
     addDays: addDays,
@@ -2594,6 +2822,8 @@ var AtlasGateRequestBuilder = (function () {
     function extraBlockHTML(n) {
       return '<h4>Request ' + (n + 1) + '</h4>' +
         '<label>The date you sent this request <input type="date" class="xr-reqdate"></label>' +
+        '<label>The date the body received this request, if you know it (optional) ' +
+        '<input type="date" class="xr-receiptdate"></label>' +
         '<label>What records did you ask for? A short description ' +
         '<input type="text" class="xr-records"></label>' +
         '<label>What happened? <select class="xr-what">' +
@@ -2655,6 +2885,7 @@ var AtlasGateRequestBuilder = (function () {
         function v(cls) { var n = b.querySelector(cls); return n ? n.value || '' : ''; }
         out.push({
           reqDate: v('.xr-reqdate'),
+          receiptDate: v('.xr-receiptdate'),
           records: v('.xr-records'),
           what: v('.xr-what'),
           eventDate: v('.xr-eventdate'),
@@ -2671,7 +2902,7 @@ var AtlasGateRequestBuilder = (function () {
           feeAmt: v('.xr-feeamt'),
           feeSub: 'other',
           useFor: '', cats: '', confer: 'no',
-          extUsed: false, extDate: ''
+          extUsed: false, extDate: '', extFromExtended: false
         });
       }
       return out;
@@ -2692,6 +2923,7 @@ var AtlasGateRequestBuilder = (function () {
       var internal = w === 'label' ? labelKind.value : w;
       var mainReq = {
         reqDate: $('rb2-reqdate').value || '',
+        receiptDate: $('rb2-receiptdate').value || '',
         records: $('rb2-records').value || '',
         what: internal,
         eventDate: $('rb2-eventdate').value || '',
@@ -2740,6 +2972,48 @@ var AtlasGateRequestBuilder = (function () {
         requests: requests
       };
       if (ov.body && !data.body) data.body = ov.body;
+      /* The extension outcome gets a date check before anything is
+         built. An extension notice is not a denial: under Section
+         3(f), the denial is the failure to respond within the time
+         permitted for extension. So where the promised date has not
+         passed yet, no letter is built and the reader is told to
+         wait for the date; where it has passed with no answer, the
+         request is rebuilt on the silence track, with the extension
+         notice as the body's response and the missed promised date
+         as the denial under review. */
+      if (internal === 'extended') {
+        if (!mainReq.extPromised || mainReq.extPromised >= RB.todayISO()) {
+          currentLetter2 = '';
+          $('rb2-output').value = '';
+          $('rb2-mirror').textContent = '';
+          $('rb2-warn').style.display = 'none';
+          $('rb2-next').style.display = 'none';
+          $('rb2-checkwrap').style.display = 'none';
+          if (!mainReq.extPromised) {
+            $('rb2-note').textContent = 'Enter the date the extension notice promised ' +
+              'a response by. The builder has to check that date before it can write ' +
+              'this letter: an extension notice is not a denial until the promised ' +
+              'date passes with no answer.';
+            $('rb2-extpromised').focus();
+          } else {
+            $('rb2-note').textContent = 'The extension promised a response by ' +
+              RB.formatDateLong(mainReq.extPromised) + ', and that date has not ' +
+              'passed yet, so there is no denial to review yet. The denial comes ' +
+              'when the promised date passes with no response, under Section 3(f). ' +
+              'If that date passes and the body still has not answered, come back, ' +
+              'choose "The body never answered at all", tick the extension box, and ' +
+              'the builder will write the review of that failure.';
+          }
+          return;
+        }
+        if (mainReq.eventDate) {
+          mainReq.what = 'silence';
+          mainReq.extUsed = true;
+          mainReq.extDate = mainReq.extPromised;
+          mainReq.extFromExtended = true;
+          internal = 'silence';
+        }
+      }
       var missing = !data.name.replace(/\s/g, '') || !data.contact.replace(/\s/g, '') ||
         !data.body.replace(/\s/g, '') || !mainReq.reqDate ||
         !mainReq.records.replace(/\s/g, '') ||

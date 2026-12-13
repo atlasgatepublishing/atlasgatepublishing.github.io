@@ -1,6 +1,6 @@
 # Model PAC Request for Review
 
-Use when: filing a Request for Review under 5 ILCS 140/9.5 after a denial, a designation (commercial under 9.5(b), voluminous under 9.5(b-5)), or a failure to respond. The filing clock is 60 calendar days from the denial, or from the expiry of the response time when the body never answered; do not let it run (see 03-pac-practice). Attach: copy of the request, the body's response or designation letter, and this letter. Ask expressly for a binding opinion under 9.5(f). Modeled on the Taylorville Request for Review filed December 2, 2026 (see worked-examples). File with the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.
+Use when: filing a Request for Review under 5 ILCS 140/9.5 after a denial, a designation (commercial under 9.5(b), voluminous under 9.5(b-5)), or a failure to respond. The filing clock is 60 calendar days from the denial, or from the expiry of the response time when the body never answered; do not let it run. Attach: copy of the request, the body's response or designation letter, and this letter. Ask expressly for a binding opinion under 9.5(f). Modeled on the Taylorville Request for Review filed December 2, 2026. File with the Public Access Counselor, Office of the Illinois Attorney General, 500 S. 2nd Street, Springfield, Illinois 62701, or by email to public.access@ilag.gov.
 
 ---
 

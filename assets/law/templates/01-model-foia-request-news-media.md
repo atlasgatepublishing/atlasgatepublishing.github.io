@@ -1,6 +1,6 @@
 # Model FOIA Request, News Media
 
-Use when: filing any new request as Atlas Gate Publishing. Keep one subject per letter so no voluminous label can stick (see 04-writing-requests). Send from newsroom@atlasgatepublishing.com, replies to foia@atlasgatepublishing.com.
+Use when: filing any new request as Atlas Gate Publishing. Keep one subject per letter so no voluminous label can stick. Send from newsroom@atlasgatepublishing.com, replies to foia@atlasgatepublishing.com.
 
 ---
 
