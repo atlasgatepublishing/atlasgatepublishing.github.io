@@ -1,0 +1,7 @@
+CAPTURE 06 - TransparencyUSA contributor record for Mary Barry (Illinois)
+URLs:
+https://www.transparencyusa.org/il/candidate/john-mcward/contributors?cycle=2017-to-now
+https://www.transparencyusa.org/il/contributor/546358?cycle=2017-to-now
+Content: On John McWard's contributor list (cycle selector 2017-to-now), "Mary Barry - INDIVIDUAL - $200.00." Her contributor overview page shows exactly one candidate/committee: John McWard / Friends of John Mcward, total $200.00. The contributions sub-page states individual transaction detail "will be made available in the future" (no dates on TransparencyUSA; the date, 6/18/2026, comes from the ISBE D-2 in Capture 05).
+Meaning: across the 2017-to-now Illinois state/local data TransparencyUSA aggregates, the only itemized giving under this contributor identity is the single $200 to McWard's committee. No other Illinois committee giving surfaced.
+Fetched via browser.open, Dec 12, 2026.

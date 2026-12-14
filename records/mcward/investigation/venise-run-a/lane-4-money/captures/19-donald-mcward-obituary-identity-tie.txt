@@ -1,0 +1,8 @@
+CAPTURE 19 - Identity tie for the Donald/Shirley cluster: Donald C. McWard obituary
+Sources:
+(a) Legacy.com, Donald McWard obituary, Sutton Memorial Home, Taylorville, published April 12, 2024: https://www.legacy.com/us/obituaries/name/donald-mcward-obituary?id=54865735
+(b) Calvert Memorial / Sutton, Shirley Marie McWard obituary (1926-2019): https://calvertmemorial.com/obituaries/shirley-mcward
+Pulled: December 12, 2026
+As read (a): "Donald C. McWard, 95, of Owaneco, passed away at St. John's Hospital in Springfield on April 10, 2024." Born November 18, 1928. "Donald married Shirley Bates on June 7, 1959, and they began farming in the Owaneco area in 1963. He was particularly proud to be the fourth generation of his family to farm in Christian County and of the family's sesquicentennial farm." Survivors include "his children, Marie (Patrick Kapustka), Cheryl, Dean (Venise Devore), and Christine (Jaime Alban); grandchildren Alex, Kevin and Claire Kapustka, Jacob McWard, and Sophia and Sam Alban."
+As read (b): Shirley Marie Bates McWard, 92, of Owaneco, died July 26, 2019; married Donald McWard June 7, 1959; survivors include "Dean (Venise DeVore)" among her children and Jacob McWard among grandchildren; she was a member of the Christian County Lady Landowners.
+IDENTITY RULING (lane): on these two records, the Donald C. McWard and Shirley McWard of the EWG Owaneco cluster and the ICC Ameren case are Dean McWard's parents, and Dean's wife is Venise (DeVore) McWard. That tie is certified on the obituaries' own words. No record read in this lane states any relationship between this family and John H. McWard, and none is stated in LANE-4.md.

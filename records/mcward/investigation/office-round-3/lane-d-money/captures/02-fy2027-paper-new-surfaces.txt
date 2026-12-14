@@ -1,0 +1,25 @@
+CAPTURE 02, Lane R3-D, searched 2026-12-13. NEW surfaces for FY2027 paper, Item 1.
+
+A. County board meeting calendar for FY2026 (county site, search result, christiancountyil.gov PDF "County-Board-Meeting-dates-FY-2026.pdf"):
+Regular board meetings, third Tuesday, 6:00 p.m., Christian County Courthouse 2nd floor, including "Tuesday, November 17, 2026" and "Tuesday, December 15, 2026."
+URL: https://www.christiancountyil.gov/wp-content/uploads/County-Board-Meeting-dates-FY-2026.pdf
+
+B. November 2026 committee notices, republished by Breeze-Courier (Facebook, posted 2026-11-05 and 2026-11-10, search-indexed image text):
+- Nov 10, 2026 Executive/Personnel/Liquor/Legislative notice: items include "Appellate Prosecutor Resolution" and "Non-Bargaining Salaries."
+- Nov 12, 2026 Audit, Finance and Purchasing Committee notice (Chair Venise McWard): 23 items including "appellate prosecutor fund," "FY 2026 and FY 2027 budget discussions and approvals," and tax year 2027 levy ordinances.
+URLs: https://www.facebook.com/BreezeNews/posts/pfbid02sUof2s1ss1eRHkn78fmg85airEGGzgSwcxXaNDJyAgzwR75ESMRUvCmeF3H1hd9Fl and https://www.facebook.com/BreezeNews/posts/pfbid0jvL8b28cmTE6TK92UkyzmQphGQZbmXsSGFDtpj2ujByvYhCtAUnpxaS387EYFZJ6l
+
+C. November 17, 2026 full board agenda, republished by Breeze-Courier (posted 2026-11-13): committee reports, then New Business including "FY2026-2027 budget approvals" and tax year 2027 ordinances; adjournment until December 15, 2026. Agenda only, no outcome, no figures, no Dept 006 lines.
+URL: https://www.facebook.com/BreezeNews/posts/pfbid0yStzxh4qhGuErSkmdRtgsfMeyU5F5BZYf4rmHP11gB4XbdpvbXp3hEYSpSLaVWnul
+
+D. December 15, 2026 full board agenda, republished by Breeze-Courier (posted 2026-12-10): 25 items including approval of prior meeting minutes (summarized in the search index as from November and December 7, 2026 meetings), approval of claims for December 2026, and public defender authorizations "through November 30, 2026." No FY2027 budget book, ordinance number, or Dept 006 line appears in it.
+URL: https://www.facebook.com/BreezeNews/posts/pfbid03knbPeKqVwunq3bW3bxBj6cL7sNtNkrwowbnAEenggoaHWLURa3Cj1Xqq7nuCUD8l
+
+E. NEGATIVES on new surfaces, all run 2026-12-13:
+- Search "Christian County Illinois FY2027 budget adopted November 2026 tentative budget": no Christian County, Illinois FY2027 budget document returned. Top county hits were Clay County, Illinois's FY2027 page and Christian County, Missouri material (excluded, different state).
+- Search for the line numbers "510134" / "510135" with Christian County budget 2027: no Christian County, Illinois document returned at all.
+- Search "WCIA Christian County board November 2026 budget Taylorville": no WCIA budget story returned; only the Breeze notices above and a Muck Rack Breeze item (Kiwanis, Nov 24, 2026, already held at search-summary weight in Round 2).
+- County site search for 2026 County Board minutes, November-December: no November 17, 2026 or December 2026 proceedings PDF surfaced; the newest full proceedings text surfaced is January 20, 2026 (christiancountyil.gov PDF, approving Dec 16 and Dec 26, 2025 minutes).
+- The Breeze tentative-budget item remains the Oct 22, 2026 post (posted after the Tuesday, October 20, 2026 board meeting): caption quote, "Christian County Board approved 2027 insurance rates, filed its tentative budget and clarified how the 708 Mental Health Board funds" [are handled]. No budget figures in the post. URL: https://www.facebook.com/BreezeNews/posts/pfbid03p9KY5eSfdB7WTv1RN371t1YouvfYPjubCMygJJcZA33qdBUgo1G1J2hv6d8X7ugl
+
+Conclusion carried to LANE-D.md: as of tonight, no tentative budget document, no adopted FY2027 budget book, and no Dept 006 lines 510134/510135 for FY2027 have surfaced on any surface run in Round 2 or Round 3. Agendas prove the budget was teed up for approval on Nov 12 and Nov 17, 2026; no published paper reached shows the vote or the lines.

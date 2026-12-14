@@ -1,0 +1,14 @@
+CAPTURE C01 - retrieved 2026-12-12 (America/Chicago) / 2026-12-13 UTC via browser.open
+URL: https://icc.illinois.gov/downloads/public/edocket/384820.PDF
+Source: Illinois Commerce Commission e-docket, hosting Fourth District Appellate Court judgment
+
+Text as fetched:
+"BE IT REMEMBERED, that on the 16th day of July, 2014, the final judgment of said Appellate Court was entered"
+General No: 4-14-0359
+ICC No. 12-0598
+Petitioners: MOULTRIE COUNTY PROPERTY OWNERS et al.
+Respondents include: THE ILLINOIS COMMERCE COMMISSION; AMEREN TRANSMISSION COMPANY OF ILLINOIS; ... CHRISTIAN COUNTY PROPERTY OWNERS & TENANT FARMERS; THE CHANNON FAMILY TRUST; MARK LASH; DEAN L. McWARD; DONALD C. McWARD; SHIRLEY McWARD; EDWARD CORLEY; EDWARD CORLEY TRUST; ERIC & JULIA SPRAGUE; ... GRAIN BELT EXPRESS CLEAN LINE, LLC; ...
+"It is the decision of this Court that the appeal be and the same is hereby DISMISSED."
+Certified 20th day of August, 2014, Clerk, Appellate Court for the Fourth Judicial District.
+
+Note: Grain Belt Express Clean Line, LLC appears as ONE respondent in the caption. It is NOT the petitioner / applicant in ICC 12-0598.

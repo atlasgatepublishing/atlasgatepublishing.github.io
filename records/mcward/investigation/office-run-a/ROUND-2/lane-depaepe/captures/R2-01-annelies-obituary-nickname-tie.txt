@@ -1,0 +1,6 @@
+CAPTURE R2-01, Round 2 Lane DePaepe, captured 2026-12-12 (browser.open, page 6675133187176602751)
+Source: Annelies DePaepe obituary (1943-2019), Calvert Memorial / McClure Funeral Home, Taylorville
+URL: https://calvertmemorial.com/obituaries/annelies-depaepe
+Verbatim: "She married Louis A. DePaepe Jr. on January 23, 1965 in Pana, Illinois. He preceded her in death on April 29, 1988."
+Verbatim: "She is survived by her children: Louis A. \"Skip\" DePaepe (Sheila) of Taylorville, and Simone M. Barry of London, England; grandchildren: Louis P. DePaepe, Meredith G. DePaepe, and Jude Elsmore"
+This is the nickname tie: the Taylorville Louis A. DePaepe whose wife is Sheila is called "Skip" in his own mother's published obituary.

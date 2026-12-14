@@ -1,0 +1,10 @@
+CAPTURE 08 - Illinois Comptroller, Salary Database, Employee History
+Source URL: https://illinoiscomptroller.gov/financial-reports-data/data-sets-portals/salary-database/employee-history?Issue_Year=2026&EmpId=a5R57Tn0XbAVGL4E57lm5g%3D%3D&Agency=&Last_Name=DEVORE MCWARD&First_Name=VENISE&Position=
+Pulled: December 12, 2026
+Text as read:
+"Records found: 3. Below is the salary history of the employee that you requested."
+Name: DEVORE MCWARD, VENISE. Agency: DEPARTMENT OF INNOVATION AND TECHNOLOGY.
+Row 1: DoIT | INFORMATION SYSTEMS ANALYST I | Last Paid 12/10/2026 | Issue Year 2026 | Rate of Pay $10,600 | YTD Gross $119,800
+Row 2: DoIT | INFORMATION SYSTEMS ANALYST I | Last Paid 12/23/2025 | Issue Year 2025 | Rate of Pay $10,300 | YTD Gross $120,600
+Row 3: DoIT | INFORMATION SYSTEMS ANALYST I | Last Paid 12/23/2024 | Issue Year 2024 | Rate of Pay $9,900 | YTD Gross $115,900
+Lane notes: "Rate of Pay" is as labeled by the Comptroller; the page does not state the pay period on the text read. The history returned only these three issue years. No earlier-year rows were returned by this page.

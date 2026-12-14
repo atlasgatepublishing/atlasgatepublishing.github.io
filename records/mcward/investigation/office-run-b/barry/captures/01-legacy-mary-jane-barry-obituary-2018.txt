@@ -1,0 +1,15 @@
+CAPTURE 01
+URL: https://www.legacy.com/us/obituaries/legacyremembers/mary-barry-obituary?id=19588487
+Fetched: 2026-12-12 (browser.open, page crawled 2026-12-13 05:18 UTC in tool output)
+Source: Legacy Remembers, published May 17-20, 2018, McClure Funeral Home, Taylorville
+
+TEXT (relevant, verbatim from fetch):
+"Mary Jane Barry 1929 - 2018
+Taylorville, IL—Mary Jane Barry, 88, of Taylorville died at 11:17a.m. on Wednesday, May 16, 2018 at St. John's Hospital in Springfield. She was born on September 4, 1929 in Pawnee, Illinois, the daughter of Mary E. (Fitzsimmons) Minder and William Springer Minder.
+She married William L. Barry on October 27, 1962 in Pawnee, and he preceded her in death on November 12, 2007.
+She retired from working first at St. Mary's School and then at the Christian County Medical Clinic. Mrs. Barry was a member of St. Mary's Catholic Church in Taylorville and the Catholic Daughters of America.
+She is survived by her son: Michael Barry (Jennifer) of Nashville, Tennessee; daughter: Mary Rita Barry of Taylorville; sister: Anne Minder; brothers: John Minder and William Minder; and many nieces and nephews.
+She was preceded in death by her parents, husband, brothers: Joseph Minder and James Minder, and sister: Barbara Adcock.
+Funeral mass May 22, 2018 at St. Mary's Catholic Church in Taylorville, Monsignor David Lantz officiating. Burial Oak Hill Cemetery. McClure Funeral Home, 302 W Poplar St., Taylorville, IL 62568."
+
+IDENTITY USE: This is the family-paper tie. It names a Mary Rita Barry, of Taylorville, as daughter of Mary Jane (Minder) Barry and William L. Barry. It places a Mary Rita Barry in Taylorville in May 2018, five years before the Aug 2023 hire. It does NOT state her occupation.

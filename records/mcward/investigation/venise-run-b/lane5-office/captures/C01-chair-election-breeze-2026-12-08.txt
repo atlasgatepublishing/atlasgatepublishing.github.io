@@ -1,0 +1,10 @@
+CAPTURE C01, taken 2026-12-12 by Lane 5 (Run B) via web search result text.
+Source: Breeze Courier, Facebook post 2026-12-08 and Instagram post 2026-12-08.
+URLs (verbatim from search results):
+https://www.facebook.com/BreezeNews/posts/pfbid0TUPuTWQdtGiGcUSqD5NnkdHDpxutNTXu6Cvz6QMwXZq6Ap2rg5yCJk6Cysr2YvvCl
+https://www.instagram.com/p/DgsEdTUMBUh/
+Caption quote, both posts: "Venise McWard was elected Christian County Board chair in a 10-6 vote over outgoing chairman Bryan Sharp,"
+Breeze Courier print front page, Wednesday December 9, 2026 edition (per Breeze Facebook carousel post 2026-12-09): headline "McWard defeats Bryan Sharp in board chair vote."
+Article page located: https://www.breezecourier.com/local-news/venise-mcward-defeats-bryan-sharp-in-contested-christian-county-board-chair-vote-20de4273
+Article body fetch returned 403 access denied on 2026-12-12. Body NOT read. Grade: Reported, not Documented.
+Note: Breeze Instagram roundup reel 2026-12-09 spells the opponent "Brian Sharp" in its summary; the caption and headline spelling is Bryan Sharp.

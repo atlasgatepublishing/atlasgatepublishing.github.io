@@ -1,0 +1,11 @@
+CAPTURE C06 - Run B Lane 3 (Staff), captured 2026-12-12
+Source: Phillip Tullis obituary, Calvert Memorial (also carried by Breeze Courier / Echovita)
+URL: https://calvertmemorial.com/obituaries/phillip-tullis
+Mirror read this run: https://www.echovita.com/us/obituaries/il/taylorville/phillip-tullis-18879431
+
+Text: Philip Henderson Tullis passed away November 12, 2024, at Taylorville, age 84.
+Survivors include: "children Sheila (Skip) DePaepe - Taylorville, Rhonda (Sue Jones) Tullis - Chicago, and Brad (Trina) Tullis - Owaneco; grandchildren, Louis (Emily Durbin) DePaepe - Taylorville, ... Meredith DePaepe - Taylorville..."
+
+IDENTITY NOTE (controlling for this lane): In this obituary's own pattern, the parenthetical after each child's name is that child's spouse: Rhonda (Sue Jones), Brad (Trina). Read the same way, "Sheila (Skip) DePaepe" gives a Taylorville man(?) known as Skip, married/partnered to Sheila DePaepe, nee Tullis. The obituary gives Skip no surname of his own in the parenthetical, no full first name, no occupation, and no employer.
+This is NOT a record tie to Assistant State's Attorney Skip DePaepe. Nickname plus town plus the DePaepe surname in the same household is exactly the kind of near-match the lane was ordered not to join. The ASA's identity is NOT stated from this record. See LANE-STAFF.md, DePaepe section.
+No home addresses from people-search aggregators that also surfaced for the DePaepe/Tullis family are recorded anywhere in this lane.

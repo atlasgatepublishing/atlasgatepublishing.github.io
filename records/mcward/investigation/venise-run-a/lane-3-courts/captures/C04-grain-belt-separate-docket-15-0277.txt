@@ -1,0 +1,10 @@
+CAPTURE C04
+Sources:
+- https://icc.illinois.gov/docket/P2015-0277/documents/227753/files/401995.pdf (Grain Belt Express Clean Line LLC application, Attachment 13, April 10, 2015, landowner list)
+- https://www.icc.illinois.gov/docket/P2015-0277/documents/233864/files/412980.pdf (Supplemental Attachment 4, July 31, 2015, landowner objections)
+Pulled: 2026-12-12 (via search-result capture)
+
+Key points captured:
+- The Illinois Grain Belt Express certificate proceeding is ICC Docket P2015-0277 (filed 2015), distinct from P2012-0598.
+- In the 2015 landowner-objection attachment, the Christian County McWard named is "Richard A. McWard" (Tax IDs 04-23-19-400-001-00, 04-23-19-200-003-00, Christian County, Tile 22), objecting that a proposed route goes through his property. Dean L. McWard is not named in the excerpts captured from P2015-0277.
+- A separate search, "\"Grain Belt Express\" \"Dean McWard\"", returned no Dean McWard hit in any Grain Belt docket surface.

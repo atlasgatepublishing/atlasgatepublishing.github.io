@@ -1,0 +1,8 @@
+CAPTURE R2-06, captured 2026-12-12 (browser.open lawyers.com page 2000875855392535082; searches 6479686304743317157, 2449647994978721445, 5554321076256267941)
+- Lawyers.com / Martindale profile: "Louis A. Depaepe, Member at DePaepe Law Office, 222 W. Market St., Taylorville, IL 62568-2233"; profile URL slug: louis-arthur-depaepe-968008-a. Rating line 4.4/5 (1 review). No admission year or discipline line on the fetched page.
+- Manta (aggregator, Reported): "Louis A Depaepe Pc Attorney", 222 West Market Street, Taylorville, established/incorporated in Illinois 2011, staff of approximately 1.
+- LawyersCompass Taylorville list carries three related listings at the same address/phone (217) 824-2104: "Depaepe Davison", "Depaepe Law Office", "Depaepe Louis A PC", all 222 West Market Street.
+- Robert E. Davison biography (prabook, Reported): member of DePaepe & Davison, Professional Corporation, Taylorville, specializing in appeals.
+- Abraham Lincoln Association, Journal vol. 40 no. 1 (2019), 2018 members, LAWYER category: "Louis DePaepe, Taylorville, IL" (dupspc.silverchair.com PDF).
+- Breeze-Courier news pages Nov 2025 (search-indexed): UWCC meeting Nov 3, 2025 photo caption names "Louis DePaepe, Shelia DePaepe" together in Taylorville.
+- GoFundMe (search-indexed, Reported): "Jessica Tyson Ragan Memorial Fund", funds "will be distributed thru Louis DePaepe, the family's lawyer."

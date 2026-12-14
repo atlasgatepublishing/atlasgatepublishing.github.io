@@ -1,0 +1,7 @@
+CAPTURE R2-05, captured 2026-12-12 via browser.search (sessions 1587777534283570853, 5426243594605059749, 5228076538277289637, 8333287546434576037)
+All at Reported weight (aggregators republishing FEC / ISBE data; underlying filings not separately opened):
+FEC-derived (CampaignMoney / City-Data, employer "DePaepe & Davison / Attorney", ZIP 62568), all to Democratic Party of Illinois:
+$450 on 11/01/2000; $300 on 05/07/2001; $1,000 on 06/08/2004; $300 on 10/22/2013; $300 on 11/16/2015; $300 on 10/09/2016.
+ISBE-derived (Illinois Sunshine, Reform for Illinois summary of ISBE data): DePaepe Law Office, $1,350 total to Citizens to Elect Michelle Coady, latest date Sep 30, 2010. URL: https://illinoissunshine.org/committees/citizens-to-elect-michelle-coady-22659/ (committee page opened this run; donor line is in the search-indexed version)
+TransparencyUSA (ISBE-derived): Louis A DePaepe, $1,000, listed as a top contributor to Mike McHaney (committee "Mchaney 2022" shown). URL: https://www.transparencyusa.org/il/candidate/mike-mchaney?cycle=2017-to-now
+No DePaepe contribution to Friends of John McWard, no DePaepe candidacy, and no DePaepe committee officer role found in the new surfaces named in the lane file.

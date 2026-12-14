@@ -1,0 +1,15 @@
+CAPTURE C02
+Source: https://syfert.com/illinois/cases/36-n-e-3d-1019/adams-county-property-owners-and-tenant-farmers-v-the-illinois-commerce?jur=illinois&first=36-n-e-3d-1019&slug=adams-county-property-owners-and-tenant-farmers-v-the-illinois-commerce&as_of=2016
+Pulled: 2026-12-12
+Type: Published opinion text (court's own copy, per site note, extracted from PDF posted at state.il.us)
+
+Caption: Adams County Property Owners and Tenant Farmers v. Illinois Commerce Commission et al., 2015 IL App (4th) 130907, 36 N.E.3d 1019. Filed July 20, 2015. Nos. 4-13-0907, 4-13-0917, 4-14-0218, 4-14-0249 consolidated. Direct administrative review of ICC No. 12-0598. Justice Harris delivered judgment; Turner and Holder White concurred.
+
+Dean in caption: In Nos. 4-14-0218 and 4-14-0249 only, respondents include "DEAN L. McWARD; DONALD C. McWARD; SHIRLEY McWARD; EDWARD CORLEY TRUST; and ERIC SPRAGUE, and LAURA SPRAGUE" following "PIATT, DOUGLAS, MOULTRIE, AND CHRISTIAN COUNTY PROPERTY OWNERS; MARK LASH". Dean is NOT in the 4-13-0907 / 4-13-0917 respondent lists as extracted.
+
+Para. 1 summary: Four consolidated appeals, direct review of ICC order authorizing Ameren Transmission Company of Illinois (ATXI) to construct a high voltage transmission line and related facilities, designating routes/locations. Petitioners are property-owner groups. "We affirm."
+Para. 4: ATXI petition filed Nov. 7, 2012, expedited procedure, 8-406.1; plan designated the Illinois Rivers Project; 375 miles, Missouri to Indiana borders.
+Para. 5: Notices to approx. 8,436 potentially affected landowners; numerous intervenors.
+Para. 6: ICC order Aug. 20, 2013, 135 pages; certificate granted for approved routes/substations; some routes and substation locations declined.
+Conclusion paras. 101-103: "For the reasons stated, we affirm the Commission's judgment." "Affirmed."
+Compensation: No compensation amount for Dean L. McWard, or for any individual respondent, is stated anywhere in the opinion text read (paras. 1-103). The opinion decides route, notice/due process, expedited procedure, least-cost and substation issues only.

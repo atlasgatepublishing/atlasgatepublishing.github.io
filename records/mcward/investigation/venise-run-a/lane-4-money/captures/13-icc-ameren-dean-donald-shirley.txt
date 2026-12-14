@@ -1,0 +1,9 @@
+CAPTURE 13 - Illinois Commerce Commission, Ameren Transmission (ATXI) case, ICC Docket 12-0598: Dean L. McWard, Donald C. McWard, and Shirley McWard as landowner parties
+Sources:
+(a) Appellate Court mandate, Fourth District, filed July 16, 2014 (General No. 4-14-0359): https://icc.illinois.gov/downloads/public/edocket/384820.PDF
+(b) ICC Notice of Commission Action, April 3, 2014: https://icc.illinois.gov/docket/P2012-0598/documents/212183/files/374097.pdf
+(c) Adams County Property Owners v. ICC, 2015 IL App (4th) 130907 (case text as indexed): https://syfert.com/illinois/cases/36-n-e-3d-1019/adams-county-property-owners-and-tenant-farmers-v-the-illinois-commerce
+Pulled: December 12, 2026
+As read (a): the caption of the Christian County property owners group lists "DEAN L. McWARD; DONALD C. McWARD; SHIRLEY McWARD" among the respondents in the consolidated review of ICC No. 12-0598, the case authorizing Ameren Transmission Company of Illinois to build a high voltage transmission line.
+As read (b): "Intervenors William Garrett, Patricia Garrett, Jamie Garrett, Donald C. McWard and Shirley McWard's Application for Rehearing, filed on March 24, 2014" was DENIED by the Commission in conference on April 2, 2014. A May 2, 2014 ICC letter (https://icc.illinois.gov/downloads/public/edocket/377025.PDF) records a Notice of Appeal filed April 28, 2014 "on behalf Donald C. McWard & Shirley McWard from the Decision of the Commission entered on April 2, 2014."
+Lane notes: these records place Dean L. McWard (full middle initial as printed), Donald C. McWard, and Shirley McWard in a transmission-line case as Christian County property owners, in 2014. They are landowner-party records, not payment records: no easement amount, settlement, or payment to any of them appears in the documents read. Venise McWard does not appear in the ICC documents read in this lane.

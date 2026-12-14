@@ -1,0 +1,408 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+    <head><title>
+	Error Display
+</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Page-Enter" content="blendTrans(Duration=0)" /><meta http-equiv="Page-Exit" content="blendTrans(Duration=0)" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="-1" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes" />
+
+        
+        
+        
+        
+        <!-- COMMENT OUT TO DISABLE MOBILE -->
+        
+
+        <!-- ### F A V I C O N   S T U F F -->
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" /><meta name="msapplication-TileColor" content="#2d89ef" /><meta name="theme-color" content="#ffffff" />
+
+        <!-- ### J Q U E R Y -->
+        <script type="text/javascript" language="javascript" src="/Scripts/jquery/jquery-4.0.0.min.js"></script>
+        <meta name="ROBOTS" content="NONE, NOARCHIVE" /><link rel="stylesheet" type="text/css" href="https://www.elections.il.gov/CSS/Fonts.css?refresh=25" /><link rel="stylesheet" type="text/css" href="https://www.elections.il.gov/CSS/Colors.css?refresh=25" /><link rel="stylesheet" type="text/css" href="https://www.elections.il.gov/CSS/Default.css?refresh=25" /><link rel="stylesheet" type="text/css" media="print" href="https://www.elections.il.gov/CSS/print.css?refresh=25" /><link rel="stylesheet" type="text/css" media="print" href="https://www.elections.il.gov/CSS/tabstyleprint.css?refresh=25" /><link href="/WebResource.axd?d=DSgCKnaJlQjfnXvLWZApACsCJhm7T1QWgKYQmpdExZHjmP90Tr3M1RVqewPNe0hrJzXSzLmLTxn92EhS1-kMuxS7zyJwsxtJDcAeCKO7N_YF1C3bfelLEidT00d-_cj8eltX8Q2&amp;t=639264668334041906" type="text/css" rel="stylesheet" /><link href="/WebResource.axd?d=hcXDZhXiidgsQUtEo5iT37pH9m_g-kughUrOrTn58FB3NzMq5IgzzKPygoomQm6PePxM1X8zQnGKM86YfTdxFfimRkU_i6RqFxW2sIPL3G38HrjuDxqhQAN3KNn4qPKivdmCrwR-HHTp6967hoJlg4UYUZE1&amp;t=639264668334041906" type="text/css" rel="stylesheet" /></head>
+
+    <body>
+
+        <form method="post" action="../ErrorDisplay.aspx?FiledDocID=QWaJY5ZunyY5VTlZiXasKA%3d%3d&amp;DocType=EYXeAD6k%2f0I%3d" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="MenuTabContainer_ClientState" id="MenuTabContainer_ClientState" value="{&quot;ActiveTabIndex&quot;:0,&quot;TabEnabledState&quot;:[true,true,true,true,true,true,true],&quot;TabWasLoadedOnceState&quot;:[false,false,false,false,false,false,false]}" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZN7L_AMWiq8d8SQxUG-4xCNZgiRYKSRt45lVeVNyI8s9-byhhA2&amp;t=639248178531562163" type="text/javascript"></script>
+
+
+<script src="../Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<script src="../Scripts/WebForms/MsAjax/MicrosoftAjaxWebForms.js" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=eE6V8nDbUVn0gtG6hKNX_DEDu3sk1hVN0exGZHX2nVEydPcEuxFjXrHwKhjtEgnrIypDlb33-UZMBFq4KI-Sbeu2JWMkr-BuV3ei55Sr0aCbIF2F0&amp;t=7d5986a" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=mcAASOSteirJeuV-3by3UQkZnH4mZiaMR16QqHc5gRV4ooU-Viy_91svB6zq11GaiEzQy6xTnP8Tw4-KzTLSxBO8uO01&amp;t=7d5986a" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=jwf4VSQi7LeShc44FJ-gAXEQKkDDHs6FlEwGamixx7nNN-nMGkyQQkGBE8DFdccC0sBAoQDM9I2H0rc4A8JcT241SR3sK0DiVikp6zRXmv6NtAU40&amp;t=7d5986a" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=HEFpVKbnoeQjkjHkFKu3MHbrgoCA879G9IBzcbHUgZmixBMzLbIonX4_r3_96X2bOlbqwctnhjrvtkw61A_fSzxfdK4irBS0gga74px6HlW6cGxK0&amp;t=7d5986a" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=ItGmCSWFnDZZrlIg2XvePwDzpxgQqYUsriuLuRs6qFPpLhA7O6Ag-Q3P8Rlm9oFCx_av1cUSzQ20zCWJMBVyAv2tlag1&amp;t=7d5986a" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=hOeJu0xhC-uW6Gf8ooKdXg0c7B1GgVk5RWnIP1QOERsJjb3KcTEuWrIYTU9X_Rvv-v47a0I0EVKwnBXg1qjYiS1tdnIMzlalMqlxzWgdDxkRjcyj0&amp;t=7d5986a" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="AF7C8DE7" />
+</div>
+
+            <a href="#content" rel="noopener noreferrer" class="skipnavigation">
+                Skip to Content
+            </a>
+
+            <div id="divDEBUG" style="position: absolute; top: 65px; left: 90px; width: 44%; padding: 0px; margin: 0px; vertical-align: top; z-index: 9999;"></div>
+
+            <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$StylinScriptManager', 'form1', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+
+            <div class="body-container">
+
+                <div id="divDebugDimensions" class="script-container" style="visibility: hidden;">
+                    <div>Width: <span id="scrWidth"></span></div>
+                    <div>Height: <span id="scrHeight"></span></div>
+                    <div>
+                        System Name:<br />
+                        <span id="lblSystemName">PSV-SBEWEB2</span>
+                    </div>
+                    <div>
+                        User Agent:<br />
+                        <span id="lblUserAgent"></span>
+                    </div>
+                </div>
+
+                <header>
+
+                    <div class="site-header">
+
+                        <button id="hamburger-menu" class="hamburger-menu hamburger-menu-open" type="button" aria-label="Menu"></button>
+
+                        <div class="site-header-right">
+
+                            <!-- @@@  M E N U   T O P -->
+                            <div class="site-header-right-title">
+
+                                <div class="title-text">
+                                    <a href="/Default.aspx" rel="noopener noreferrer">Illinois State Board of Elections
+                                    </a>
+                                </div>
+
+                                <!-- @@@  M E N U   S E A R C H -->
+                                <div id="pnlSiteSearchContainer" class="site-header-right-search-container">
+	
+
+                                    <span id="lblServerNumber">P2</span>
+
+                                    <div class="header-buttons">
+                                        <a href="/Default.aspx" rel="noopener noreferrer">Home</a>
+                                        <a id="hypPublicationsHeader" rel="noopener noreferrer" href="/Main/Publications.aspx">Publications</a>
+                                        <a id="hypFeedbackHeader" rel="noopener noreferrer" href="/Main/Feedback.aspx">Feedback</a>                
+                                    </div>
+
+                                    
+
+                                
+</div>
+
+                            </div>
+
+                            <!-- @@@  M E N U   M O B I L E -->
+                            
+
+                            <!-- @@@  M E N U   N A V I G A T I O N -->
+                            <nav class="site-header-right-menu site-header-right-menu-close">
+
+                                <!-- 10/19/2022 - JW - This is the new menu. -->
+                                <div class="main-menu-container">
+                                    <span id="lblNewMenu"><a href='/InformationForVoters.aspx?MID=I0cuvBFuZRw%3d' rel='noopener noreferrer'>Information For Voters</a><a href='/CampaignDisclosure.aspx?MID=rfZ%2buidMSDY%3d' rel='noopener noreferrer'>Campaign Disclosure</a><a href='/VotingSystems.aspx?MID=RDsPmNG6UtQ%3d' rel='noopener noreferrer'>Voting Systems</a><a href='/RunningForOffice.aspx?MID=rOlNCTNZd9A%3d' rel='noopener noreferrer'>Running for Office</a><a href='/CandidateFilingAndResults.aspx?MID=kvB0px3%2bckA%3d' rel='noopener noreferrer'>Candidate Filing and Results</a><a href='/BEREP.aspx?MID=5kJmo5Vlmig%3d' rel='noopener noreferrer'>Business Registration</a><a href='/PressRoom.aspx?MID=7gaOXOhipwU%3d' rel='noopener noreferrer'>Press Room</a><a href='/Forms.aspx?MID=F1cqdrOu5Po%3d' rel='noopener noreferrer'>Forms</a><a href='/AboutTheBoard.aspx?MID=cmHrvo7CZrE%3d' rel='noopener noreferrer'>About The Board</a></span>
+                                </div>
+
+                                
+
+                                <!-- ### B E G I N N I N G   O F   O L D   M E N U -->
+                                <div id="MenuTabContainer" class="HoverMenuPanelHeader hide" style="width:100%;visibility:hidden;">
+	<div id="MenuTabContainer_header" class="ajax__tab_header">
+		<span id="MenuTabContainer_MenuTabPanel0_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel0" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel0_MenuTabPanelHeader0">Tab0</div>
+                                        </span></a></span></span></span><span id="MenuTabContainer_MenuTabPanel1_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel1" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel1_MenuTabPanelHeader1">Tab1</div>
+                                        </span></a></span></span></span><span id="MenuTabContainer_MenuTabPanel2_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel2" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel2_MenuTabPanelHeader2">Tab2</div>
+                                        </span></a></span></span></span><span id="MenuTabContainer_MenuTabPanel3_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel3" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel3_MenuTabPanelHeader3">Tab3</div>
+                                        </span></a></span></span></span><span id="MenuTabContainer_MenuTabPanel4_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel4" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel4_MenuTabPanelHeader4">Tab4</div>
+                                        </span></a></span></span></span><span id="MenuTabContainer_MenuTabPanel5_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel5" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel5_MenuTabPanelHeader5">Tab5</div>
+                                        </span></a></span></span></span><span id="MenuTabContainer_MenuTabPanel6_tab" class="ajax__tab"><span class="ajax__tab_outer"><span class="ajax__tab_inner"><a class="ajax__tab_tab" id="__tab_MenuTabContainer_MenuTabPanel6" href="#" style="text-decoration:none;"><span>
+                                            <div id="MenuTabContainer_MenuTabPanel6_MenuTabPanelHeader6">Tab6</div>
+                                        </span></a></span></span></span>
+	</div><div id="MenuTabContainer_body" class="ajax__tab_body" style="display:block;">
+		<div id="MenuTabContainer_MenuTabPanel0" class="ajax__tab_panel">
+
+		</div><div id="MenuTabContainer_MenuTabPanel1" class="ajax__tab_panel" style="display:none;visibility:hidden;">
+
+		</div><div id="MenuTabContainer_MenuTabPanel2" class="ajax__tab_panel" style="display:none;visibility:hidden;">
+
+		</div><div id="MenuTabContainer_MenuTabPanel3" class="ajax__tab_panel" style="display:none;visibility:hidden;">
+
+		</div><div id="MenuTabContainer_MenuTabPanel4" class="ajax__tab_panel" style="display:none;visibility:hidden;">
+
+		</div><div id="MenuTabContainer_MenuTabPanel5" class="ajax__tab_panel" style="display:none;visibility:hidden;">
+
+		</div><div id="MenuTabContainer_MenuTabPanel6" class="ajax__tab_panel" style="display:none;visibility:hidden;">
+
+		</div>
+	</div>
+</div>
+                                <!-- ### E N D   O F   O L D   M E N U -->
+
+                            </nav>
+
+                        </div>
+
+                    </div>
+
+                </header>
+
+                
+
+                <!-- ### MAINTENANCE MESSAGE -->
+                
+
+                <!-- ###  C O N T E N T -->
+                <a id="content" tabindex="-1"></a>
+                <main class="content-container">
+                    
+
+    <br />
+
+    <div style="width: 100%; text-align: center">
+
+        <div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left">
+
+            <hr style="width: 100%"/>
+
+            <br />
+
+            <span id="ContentPlaceHolder1_lblErrorMsg" class="BaseText">An error has occurred.</span>
+
+            <br />
+            <br />
+            
+            The State Board of Elections has been automatically notified of this error. If you are in need of additional assistance please contact us at: 
+            
+            <br />
+            <br />
+
+            Phone: (217)782-4141 
+            
+            <br />
+            
+            E-Mail: <a id="ContentPlaceHolder1_HyperLink1" rel="noopener noreferrer" href="/cdn-cgi/l/email-protection#c4b3a1a6a9a5b7b0a1b684a1a8a1a7b0adabaab7eaada8eaa3abb2"><span class="__cf_email__" data-cfemail="96e1f3f4fbf7e5e2f3e4d6f3faf3f5e2fff9f8e5b8fffab8f1f9e0">[email&#160;protected]</span></a>
+            
+            <br />
+            <br />
+
+            <hr style="width: 100%"/>
+
+        </div>
+
+    </div>
+
+
+                </main>
+
+                <!-- ###  F O O T E R -->
+                <footer id="divMasterPageFooter" class="footer">
+
+                    <div class="footer-container">
+
+                        <!-- ### L E F T -->
+                        <div class="footer-column">
+
+                            <div class="footer-address">
+
+                                <div class="footer-content">
+                                    <p>Springfield Office</p>
+
+                                    <div>
+                                        2329 S. MacArthur Blvd.
+                                                <br />
+                                        Springfield, IL 62704
+                                                <br />
+                                        Phone: 217-782-4141
+                                                <br />
+                                        Fax: 217-782-5959
+                                                <br />
+                                        TTY: 800-964-3013
+                                    </div>
+                                </div>
+
+                                <div class="footer-content">
+                                    <p>Chicago Office</p>
+
+                                    <div>
+                                        69 W. Washington Suite LL08
+                                                <br />
+                                        Chicago, IL 60602
+                                                <br />
+                                        Phone: 312-814-6440
+                                                <br />
+                                        Fax: 312-814-6485
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ### C E N T E R -->
+                        <div class="footer-column">
+
+                            <div class="footer-content">
+
+                                <p>External Links</p>
+
+                                <nav>
+
+                                    <a id="hypIllinoisAmberAlert" rel="noopener noreferrer" href="http://www.amberillinois.org/" target="_blank">Illinois Amber Alert</a>
+                                        <br />
+                                    <a id="hypNationalCenterForMissingAndExploitedChildren" rel="noopener noreferrer" href="http://www.missingkids.org/home" target="_blank">National Center for Missing and Exploited Children</a>
+                                        <br />
+                                    <a id="hypIllinoisElectionStatutes" rel="noopener noreferrer" href="https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ChapterID=3&amp;ActID=170" target="_blank">Illinois Election Statutes</a>
+                                        <br />
+                                    <a id="hypFederalElectionCommission" rel="noopener noreferrer" href="https://www.fec.gov/" target="_blank">Federal Election Commission</a>
+                                        <br />
+                                    <a id="hypStateOfIllinoisHomepage" rel="noopener noreferrer" href="https://www2.illinois.gov/" target="_blank">State of Illinois Homepage</a>
+                                        <br />
+                                    <a id="hypElectionAssistanceCommission" rel="noopener noreferrer" href="https://www.eac.gov/" target="_blank">Election Assistance Commission</a>
+
+                                </nav>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ### R I G H T -->
+                        <div class="footer-column">
+
+                            <div class="footer-content">
+
+                                <nav>                            
+
+                                    <a id="hypContactUsFooter" rel="noopener noreferrer" href="/Main/ContactUs.aspx">Contact Us</a>
+
+                                    <br />
+                                
+                                    <a id="hypEmploymentOpportunitiesFooter" rel="noopener noreferrer" href="/AboutTheBoard/EmploymentOpportunities.aspx">Employment Opportunities</a>
+
+                                    <br />
+
+                                   <a id="hypFeedbackFooter" rel="noopener noreferrer" href="/Main/Feedback.aspx">Feedback</a>
+
+                                    <br />
+                               
+                                    <a id="hypPublicationsFooter" rel="noopener noreferrer" href="/Main/Publications.aspx">Publications</a>
+
+                                    <br />
+
+                                    <a id="hypGlossaryFooter" rel="noopener noreferrer" href="/Main/Glossary.aspx">Glossary</a>
+
+                                    <br />
+
+                                    <a id="hypFAQFooter" rel="noopener noreferrer" href="/Main/FAQ.aspx">Frequently Asked Questions</a>
+
+                                </nav>
+
+                                <nav class="footer-social">
+                                    <a id="hypFacebook" rel="noopener noreferrer" href="https://facebook.com/illinoissbe" target="_blank"><img src="/Images/Redesign/Social Media/social-facebook.png" alt="Facebook" /></a>
+                                        &nbsp;
+                                    <a id="hypTwitter" rel="noopener noreferrer" href="https://twitter.com/illinoissbe" target="_blank"><img src="/Images/Redesign/Social Media/social-twitter.png" alt="Twitter" /></a>
+                                        &nbsp;
+                                    <a id="hypYoutube" rel="noopener noreferrer" href="https://www.youtube.com/channel/UCtUHF1XFzIvPGmMOp0ohOCQ" target="_blank"><img src="/Images/Redesign/Social Media/social-youtube.png" alt="YouTube" /></a>
+                                </nav>
+
+                            </div>
+
+                        </div>
+
+                    </div> <!-- // F O O T E R - C O N T A I N E R -->
+                    
+
+                </footer> <!-- // F O O T E R -->
+                
+
+            </div> <!-- // B O D Y   C O N T A I N E R -->
+
+        
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript">
+//<![CDATA[
+var SBEIsMobileDevice = false;
+var SBEIsRobot = false;
+var SBEIsDEBUGMobile = false;
+function IsMobileUserAgent() {
+    var mobileWidth = 600;
+    var blnIsMobileUserAgent = SBEIsMobileDevice;
+    if ((!(SBEIsMobileDevice)) && (window.innerWidth != undefined)) {
+        blnIsMobileUserAgent = (window.innerWidth <= mobileWidth);
+    };
+    return blnIsMobileUserAgent;
+};Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel0"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel0"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel1"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel1"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel2"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel2"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel3"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel3"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel4"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel4"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel5"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel5"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabPanel, {"headerTab":$get("__tab_MenuTabContainer_MenuTabPanel6"),"ownerID":"MenuTabContainer","wasLoadedOnce":false}, null, {"owner":"MenuTabContainer"}, $get("MenuTabContainer_MenuTabPanel6"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.TabContainer, {"activeTabIndex":0,"clientStateField":$get("MenuTabContainer_ClientState"),"onDemand":false,"tabStripPlacement":0,"useVerticalStripPlacement":false}, null, null, $get("MenuTabContainer"));
+});
+//]]>
+</script>
+</form>
+
+        <script type="text/javascript" src="/Scripts/MasterPage.js" defer></script>
+
+    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63396fc1935a372',t:'MTc5NjE0MzgxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63396fc1935a372',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</html>

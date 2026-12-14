@@ -1,0 +1,10 @@
+CAPTURE C5, Lane 1, Run B. Pulled 2026-12-12.
+Sources:
+(a) Breeze-Courier, "County voters will go to the polls next week", Mar. 26, 2025, opened in full.
+URL: https://www.breezecourier.com/2025/03/26/county-voters-will-go-to-the-polls-next-week/
+Text: For the Apr. 1, 2025 consolidated election, May Township trustee race (four seats, five candidates): Democrat Linda Curtin and Republicans Kevin Peabody, Bob Yard, "Venise Devore McWard" and Shelly Curtin.
+(b) Breeze-Courier Facebook post, posted 2026-12-08 (search-result capture; post itself not opened in the live browser, which this lane may not use).
+URL: https://www.facebook.com/BreezeNews/posts/pfbid0TUPuTWQdtGiGcUSqD5NnkdHDpxutNTXu6Cvz6QMwXZq6Ap2rg5yCJk6Cysr2YvvCl
+Caption quote in search result: "Venise McWard was elected Christian County Board chair in a 10-6 vote over outgoing chairman Bryan Sharp,".
+(c) U of I Extension Unit 18 council minutes, Oct. 24, 2024 (search-result capture): attendance list includes "Venise McWard" at the Christian County office, Taylorville.
+URL: https://extension.illinois.edu/sites/default/files/cjmmextensioncouncilminutes10.24.24-draft.pdf

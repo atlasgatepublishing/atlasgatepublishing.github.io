@@ -1,0 +1,10 @@
+CAPTURE 15 - Friends of John McWard, ISBE campaign filings read for Venise/Dean donor traces
+Sources (Illinois State Board of Elections, Campaign Disclosure viewer):
+(a) D-2 Quarterly Report, reporting period 4/1/2026 thru 6/30/2026, filed 7/14/2026: https://elections.il.gov/CampaignDisclosure/CDPDFViewer.aspx?FiledDocID=kEANfcC28k3o%2f4IQuqkKHQ%3d%3d&DocType=EYXeAD6k%2f0I%3d
+(b) D-2 Quarterly Report, 4/1/2025 thru 6/30/2025, filed 7/14/2025: https://elections.il.gov/CampaignDisclosure/CDPDFViewer.aspx?FiledDocID=zSabhth9TBtoBLS7ZUIg4A%3d%3d&DocType=EYXeAD6k%2f0I%3d
+(c) D-2 Quarterly Report, 10/1/2025 thru 12/31/2025, filed 1/12/2026: https://elections.il.gov/CampaignDisclosure/CDPDFViewer.aspx?FiledDocID=dTfwxEtwK0e7cn9oMzMiMA%3d%3d&DocType=EYXeAD6k%2f0I%3d
+Pulled: December 12, 2026
+Committee identification as printed: "Friends of John McWard, 107 S. Washington St., Taylorville, IL 62568," Identification No. Candidate 37473. Reports signed by Matthew Havey, 848 S. Glenwood, Springfield, IL 62704.
+Q2 2026 report (a): Total receipts $8,374.40 (itemized individual contributions $6,974.55; not itemized $1,303.80; transfers in not itemized $96.05); total expenditures $5,674.07, including Lake Shore Golf Course on the Transparency USA summary (Capture 16). Schedule A itemized donors as read: Barry, Mary ($200.00, 6/18/2026); Craggs, Maxx ($481.45); Dickey, Chase ($385.10); Geobel, Mark ($400.00); Murray, Joe ($400.00); Peters, Austin; Puccetti, Mark; Sassatelli, Samuel. No donor named Venise McWard, Venise DeVore-McWard, or Dean McWard appears in the Schedule A text read.
+2025 reports (b) and (c): $0.00 receipts and $0.00 expenditures in both quarters read; closing cash $13.42.
+LIMIT (from the prior Q lane, restated): the committee's 2022 reports and its Q3 2023 report were filed on paper; the Board's online viewer generates summary pages only for paper filings, so donor names inside the paper schedules are not in any public online view. A Venise or Dean contribution inside a paper-era schedule cannot be ruled out from online records.

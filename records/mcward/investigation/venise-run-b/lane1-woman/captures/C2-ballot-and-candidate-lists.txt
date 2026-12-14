@@ -1,0 +1,10 @@
+CAPTURE C2, Lane 1, Run B. Pulled 2026-12-12.
+Sources:
+(a) Christian County specimen ballot, General Election Nov. 6, 2018.
+URL: https://christiancountyil.com/wp-content/uploads/2018-11-06-General-Election-Specimen-Ballot-Publication.pdf
+Text: For Members of the County Board, District One (vote for not more than two): "VENISE DEVORE McWARD REPUBLICAN", listed with Seth McMillan (R) and Glen F. Goodrich Jr. (R); Linda K. Curtin (D) also on that panel in the ballot layout.
+(b) Christian County candidate list, March 19, 2024 Primary.
+URL: https://www.christiancountyil.gov/wp-content/uploads/Candidate-List-03-19-2024-1.pdf
+Text: County Board District 1, "Venise DeVore McWard - R".
+(c) Republican specimen ballot, June 28, 2022 primary (christiancountyil.com): "VENISE DEVORE McWARD" listed for Precinct Committeeperson, Prairieton.
+URL: https://christiancountyil.com/wp-content/uploads/2022-jun-28-il-christian-Republican-Publication.pdf

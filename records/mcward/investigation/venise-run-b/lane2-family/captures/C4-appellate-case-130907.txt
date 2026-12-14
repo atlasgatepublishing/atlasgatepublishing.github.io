@@ -1,0 +1,11 @@
+CAPTURE C4, Lane 2, Run B. Pulled 2026-12-12 (fetch 2026-12-13 UTC), opened in full (first 164 of 749 lines read).
+Source: Adams County Property Owners and Tenant Farmers v. Illinois Commerce Commission, 2015 IL App (4th) 130907, 36 N.E.3d 1019, via Go Syfert (court's own copy, extracted from the PDF posted at state.il.us).
+URL: https://syfert.com/illinois/cases/36-n-e-3d-1019/adams-county-property-owners-and-tenant-farmers-v-the-illinois-commerce?jur=illinois&first=36-n-e-3d-1019&slug=adams-county-property-owners-and-tenant-farmers-v-the-illinois-commerce&as_of=2016
+Key text:
+Filed July 20, 2015. Consolidated Nos. 4-13-0907, 4-13-0917, 4-14-0218, 4-14-0249. "Direct Administrative Review of Illinois Commerce Commission No. 12-0598".
+Para. 1: the appeals review a Commission order "which authorized Ameren Transmission Company of Illinois (ATXI) to construct a high voltage transmission line" across several Illinois counties.
+Para. 4: ATXI filed Nov. 7, 2012 under the expedited procedure, 220 ILCS 5/8-406.1; the plan "was designated the Illinois Rivers Project", 375 miles, Missouri to Indiana borders.
+In the captions of Nos. 4-14-0218 and 4-14-0249, the respondents include: "DEAN L. McWARD; DONALD C. McWARD; SHIRLEY McWARD; EDWARD CORLEY TRUST; and ERIC SPRAGUE, and LAURA SPRAGUE". Clean Line Energy Partners, LLC also appears in the long respondent caption as a party, but the opinion's own description of the underlying project is the Ameren Illinois Rivers Project, not a Clean Line / Grain Belt Express project.
+Outcome stated at Para. 1-2 summary: "We affirm."
+Also captured in search: an ICC e-docket appellate filing (PDF) showing a July 16, 2014 appellate judgment in a related McWard-captioned appeal (General No. 4-14-0359) dismissing that appeal; not opened in full in this lane.
+URL: https://icc.illinois.gov/downloads/public/edocket/384820.PDF

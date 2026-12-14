@@ -1,0 +1,8 @@
+CAPTURE 05 - Barry contribution to her elected boss's committee, $200, June 18, 2026
+Source: Illinois State Board of Elections, Campaign Disclosure, D-2 Quarterly Report, Friends of John McWard (Candidate ID 37473), reporting period 4/1/2026 thru 6/30/2026, filed 7/14/2026 3:33:59 PM, signed Matthew Havey.
+URL: https://elections.il.gov/CampaignDisclosure/CDPDFViewer.aspx?FiledDocID=kEANfcC28k3o%2f4IQuqkKHQ%3d%3d&DocType=EYXeAD6k%2f0I%3d
+Schedule A, Part 1, Itemized Receipts, first entry:
+"Barry, Mary [street address on file in the filing] Taylorville, IL 62568 - 6/18/2026 - $200.00 - aggregate $200.00"
+(Street address is in the public filing at the URL above; it is not reproduced in this lane's report text.)
+Context in the same filing: Schedule B shows the committee's 6/19/2026 golf outing expenditure at Lake Shore Golf Course ($4,364.87). The Barry receipt is dated the day before the outing. The filing does not state what the $200 bought.
+Fetched in full via browser.open, Dec 12, 2026.

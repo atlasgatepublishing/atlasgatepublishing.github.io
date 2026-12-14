@@ -1,0 +1,54 @@
+      02-17-26-100-002-01          Page 1 of 1              Req By: COADY                 06/03/24 11:48:36     Christian Appraisal Plus (tm
+
+
+
+
+                                                        PALMER                    IL 62556
+ BLDG #    1                               Site Address: 000798 N    725 EAST                  RD
+ Style/Stories   2.0         2 Story
+ Class of Const. 018         01.8
+ Building Use    0100        Single Fami
+ Exterior Wall 1 100         Frame
+ Exterior Wall 2 000         N/A
+ Basement        01          Typical
+ Garage/Cpt/Pav 06           Det Frame
+ Finished Attic 00           N/A
+ Porches         EFP         Enc Fr Prch                                                                 Effective Area                 1,170
+ Deck/Balc/Stoop 02          Deck
+ AirConditioning 01          Combined Du
+ Fireplace       00          N/A
+ Extra Fireplace 00          N/A
+ Fixtures        0005        05 Fixtures
+ Room Count      00
+ Bedroom Count   00
+ Actual Year Blt 1920                                                                                    BOOK    PAGE    DATE QS    SALE PRICE
+ Eff. Year Built 1945
+ Normal Depr Tbl AV          AVERAGE
+ Functional Obs.     000
+ Economic Obs.       000                                                                                 PERMIT NO      TYPE DATE       AMOUNT
+ Observed Cond.      000                                                                                 8516            NC 1091        15,000
+ Obs. Cond. Code
+ Manufactured Hm 0000
+ Comm First Flr                                                                                          Appraiser KZ
+ Comm Upper Flr                                                                                          Appr Date 05/20/24
+ Comm Wall Ratio 000         N/A                                                                         Use Code   0010 Rural Non-Farm
+                                           AREA   FLAT    EFF% E/AREA     ACT% A/AREA     EA/AA HEATED   NBHD      2.00 KING,BEARCREEK,GR
+                                                                                                                         L216 M216 B216
+                                           BSMT     812    1.00     812    1.00     812      812
+                                           LIV      812    1.00     812    1.00     812      812     812
+                                           CRWL     448    0.00       0    1.00     448        0
+                                           CONE     448    0.80     358    1.00     448      358     448
+                                           DECK     160    0.60      96    1.00     160       96
+        History Values                     EFP       80    1.75     140    1.00      80      140
+ Tax Year Total Appraised Value            GARD     528    1.18     623    1.00     528      623
+     99           55,380
+     95           50,210
+
+
+
+
+  LAND LUSE DESC              ZONING        UNITS TP              ---------------- ADJUSTMENT CODES -----------------
+     1 0110 RURAL NON-FARM                   1.00 A
+     2 0110 RURAL NON-FARM                   1.72 A
+A      2.72
+

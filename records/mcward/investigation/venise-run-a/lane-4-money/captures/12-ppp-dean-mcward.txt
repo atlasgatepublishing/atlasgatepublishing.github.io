@@ -1,0 +1,10 @@
+CAPTURE 12 - SBA Paycheck Protection Program loan, Dean McWard (republished SBA loan-level data)
+Source URL: https://americanfactbook.org/ppp-loans/borrower/dean-mcward-3a35fb11c201784c
+Underlying source named on the page: U.S. Small Business Administration, PPP FOIA loan-level data, retrieved September 25, 2026 by the compiling site.
+Pulled: December 12, 2026
+Text as read:
+"Dean McWard: $31,182 in PPP loans (2021)"
+Each loan table: Approved on March 4, 2021 | Amount $31,182 | Status: Paid in Full.
+Summary panel: "1, Loan, 1 second draw., $31,326, Forgiven. The forgiveness amounts SBA records, as of September 30, 2024."
+Ranking panel: amount approved $31,182; project county Christian, IL (the county SBA printed on the borrower's first loan).
+Lane notes: the page is a republication of SBA data, not the SBA file itself. It does not print the borrower's business name, address, or lender on the text read. The approved amount ($31,182), the forgiveness figure ($31,326), and the status (Paid in Full) are three different SBA fields and are reported here as printed, not reconciled.

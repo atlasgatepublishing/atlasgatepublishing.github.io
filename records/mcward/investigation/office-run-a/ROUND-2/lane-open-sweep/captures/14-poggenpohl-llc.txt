@@ -1,0 +1,16 @@
+CAPTURE 14
+Source A: Montgomery County Board minutes, October 14, 2025
+URL: https://montgomerycountyil.gov/wp-content/uploads/CBMinutes10-14-25.pdf
+Text: motion carried "to transfer parcel 06-18-100-018 in Raymond Township to Poggenpohl LLC."
+
+Source B: business registry aggregator snapshot (newbizbot.ai), snapshot dated June 23, 2026
+- POGGENPOHL, L.L.C., Raymond, IL
+- Incorporated / registered in Illinois December 15, 1997
+- Managers: Bruce W. Poggenpohl and Russell D. Poggenpohl
+- SBA PPP first draw $120,575 approved April 15, 2020 (forgiven $121,553)
+- NAICS 238110; address 302 E. Sparks, Raymond, IL
+
+Source C: other published paper
+- Poggenpohl LLC appears as a long-standing concrete / ready-mix business: Pana council annexation and special-use records (2019), Taylorville concrete bids (Feb 27, 2025), Christian County tax list parcel 11-25-15-410-001-00 in Pana Township.
+
+Join test: no record read ties Wes Poggenpohl, the former Christian County State's Attorney, to this LLC. The entity was registered in 1997, decades before his tenure, and its named managers are two other men. Result: the tax-sale transfer item is KILLED as a Wes Poggenpohl tie at the weights above. Document weight on the managers would require the Secretary of State entity search, which is form-gated (queued, not run).

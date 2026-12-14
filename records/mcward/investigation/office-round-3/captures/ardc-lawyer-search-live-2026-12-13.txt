@@ -1,0 +1,11 @@
+CAPTURE: ARDC Lawyer Search, read live from iardc.org December 13, 2026 (browser pass; no PDFs could be captured, contents read directly from the record pages and reported verbatim by the browser agent).
+
+- Mary Rita Barry: registered address Christian County State's Attorney Office, 101 S Main Street, Taylorville; phone (312) 404-0240; email mary.barry@christiancountysa.com; admitted November 10, 1994; Active; malpractice insurance maintained; Public Record of Discipline: None. (Confirms the held ARDC PDF's fields, including the (312) Chicago-area phone, which is her CURRENT registered phone at the Taylorville office.)
+- Louis Arthur DePaepe: full licensed name confirms the ARTHUR expansion; De Paepe Law Office, 222 W Market St, Taylorville; admitted November 7, 1991; Active; discipline: None. Upgrades the name from UNVERIFIED-FROM-FILE to documented at ARDC weight. SETTLES the Round 2 open item on DePaepe (middle name expansion and 1991 admission).
+- Michael Marcus Havera: ILSAAP, 725 South Second Street, Springfield; admitted May 5, 2005; Active; discipline: None. SETTLES the Q-O12 remainder: the middle initial M stands for MARCUS (Rounds 1-2: not found).
+- Nichole Kroncke: ILSAAP Springfield; admitted November 6, 1997; Active; discipline: None.
+- John Hudson McWard: admitted November 9, 2017; discipline entry: In re McWard, 2020PR00008, suspension effective 02/11/2021, end 05/12/2021. ARDC case summary states he was an ASA when he provided incomplete or false information to a judge to set a lower bond and made false statements to supervisors. (Consistent with captures/ardc-mcward-2020PR00008.txt.)
+
+Q-O15 UPGRADE: Rounds 1-2 could not reach the ARDC individual listings for Havera and Kroncke and expressly did not state a clearance. The listings are now read: Public Record of Discipline: None for both. The negative is now stated at ARDC weight.
+
+JUDICI WARNING, carried from the same pass: the Judici side FAILED SITE-SIDE (search returning empty results proven by controls; History pages rendering scrambled). The 2019CF342 and 2024CF174 Filings tabs and the remaining county sweep are NOT done and must NOT be treated as negatives. They re-run when Judici recovers; the task continues on the device browser.

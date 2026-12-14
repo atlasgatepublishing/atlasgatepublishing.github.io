@@ -1,0 +1,10 @@
+CAPTURE 03 - EWG Farm Subsidy Database, Dean Mcward, by year
+Source URL: https://farm.ewg.org/persondetail.php?custnumber=A03164303
+Pulled: December 12, 2026
+Text as read:
+"Dean Mcward received payments totaling $1,633,556 from 1995 through 2025"
+Totals by category: Conservation $26,523; Disaster $0; Commodity $1,607,033; Total $1,633,556.
+By year: 1995 $16,032; 1996 $10,665; 1997 $20,032; 1998 $50,433; 1999 $105,468; 2000 $100,124; 2001 $107,002; 2002 $33,928; 2003 $50,607; 2004 $93,515; 2005 $103,623; 2006 $83,469; 2007 $30,235; 2008 $30,222; 2009 $29,622; 2010 $36,909; 2011 $34,787; 2012 $36,327; 2013 $33,596; 2014 $0; 2015 $0; 2016 $97,182; 2017 $56,674; 2018 $3,995; 2019 $216,090; 2020 $143,411; 2021 $38,042; 2022 $1,733; 2023 $1,733; 2024 $1,733; 2025 $66,368.
+Counties: Christian County, Illinois $1,633,556.00. No other county.
+Prior-lane figure for 1995-2024 was $1,567,188; $1,567,188 + 2025 $66,368 = $1,633,556. Reconciles.
+ZIP-code list (62568) ranks Dean Mcward 10th of 1,627 recipients at $1,633,555.87 (source: https://farm.ewg.org/addrsearch.php?z=1&zip=62568&page=0).

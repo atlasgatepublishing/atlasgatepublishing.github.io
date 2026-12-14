@@ -1,0 +1,9 @@
+CAPTURE 03
+URL: https://www.christiancountyil.gov/wp-content/uploads/October-15-2024-County-Board-1.pdf
+Fetched: 2026-12-12 (browser.open; county PDF)
+Source: Proceedings of the Christian County Board, Oct 15, 2024, attested Jodie L. Badman, County Clerk
+
+TEXT (verbatim):
+"Chairman Sharp made a special presentation to Assistant State's Attorney, Mary Barry. The Board presented her with a nameplate in honor of her dedication to helping the Board."
+
+IDENTITY USE: Credit-side record. Same meeting also renewed the State's Attorneys Appellate Prosecutor contract (R2024 SA 027).

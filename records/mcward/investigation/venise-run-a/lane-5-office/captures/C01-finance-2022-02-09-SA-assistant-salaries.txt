@@ -1,0 +1,13 @@
+CAPTURE C01
+Source: Christian County, Audit/Finance/Purchasing/Budget Committee minutes, compiled 2022 minutes PDF
+URL: https://www.christiancountyil.gov/wp-content/uploads/2022-Audit-Finance-Minutes.pdf
+Pulled: 2026-12-12 (America/Chicago), via browser text fetch of the county PDF.
+
+Meeting: February 9, 2022. Present: Venise McWard, Chairman, Ken Franklin, Linda Curtin, Vicki McMahon. Absent: Tim Carlson.
+
+Verbatim excerpt, heading "ASSISTANT STATES ATTORNEY SALARY(S)":
+"States Attorney Poggenpohl would like discretion to modify the salary paid to his Assistant 1 (currently vacant) and Assistant 2 States Attorney positions. He is not asking for additional money as he will stay within the total amount budgeted. ... The budgeted current salary for Assistant 1 is $76,000 and $55,000 for Assistant 2."
+"States Attorney Poggenpohl advised if specific numbers are needed he would recommend $60,000 for an entry Assistant and $71,000 for his 1st Assistant."
+"Motion by Venise McWard and seconded by Vicki McMahon to recommend to the full Board to modify the salary for States Attorney 1st Assistant to $71,000 and States Attorney 2nd Assistant to $60,000. Roll call vote polled all ayes. Motion carried."
+
+Note on identity of officeholder at this date: the State's Attorney presenting was Wes Poggenpohl, not John H. McWard. This action touches the State's Attorney's office budget under its prior holder.

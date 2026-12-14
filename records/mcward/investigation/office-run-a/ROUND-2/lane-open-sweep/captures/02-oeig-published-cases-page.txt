@@ -1,0 +1,12 @@
+CAPTURE 02
+Source: Office of Executive Inspector General, Published OEIG Cases (founded investigative reports database)
+URL: https://oeig.illinois.gov/investigations/published-oeig-cases.html
+Read: 2026-12-13 (crawl stamp 2026-12-13 05:35 UTC)
+
+What the page establishes:
+- The OEIG publishes founded summary reports only as released through the Executive Ethics Commission process; the page explains the EEC decides which founded summary reports become public.
+- The database table of published cases does not render in text fetch.
+- A find for "Elward" across the fetched page returned no match.
+- No report naming William Elward surfaced on this page or in any web search run in this lane.
+
+Weight: the OEIG report itself was not obtained. See capture 03 for what is public instead.

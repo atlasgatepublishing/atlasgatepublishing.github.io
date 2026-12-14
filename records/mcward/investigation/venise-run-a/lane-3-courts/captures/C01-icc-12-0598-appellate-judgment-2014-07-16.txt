@@ -1,0 +1,12 @@
+CAPTURE C01
+Source: https://icc.illinois.gov/downloads/public/edocket/384820.PDF
+Pulled: 2026-12-12 (America/Chicago)
+Type: Illinois Appellate Court, Fourth District, certified final order, ICC No. 12-0598, General No. 4-14-0359
+
+Key text captured:
+- Judgment entered July 16, 2014; certified August 20, 2014.
+- Petitioners: Moultrie County Property Owners et al.
+- Respondents list includes: "CHRISTIAN COUNTY PROPERTY OWNERS & TENANT FARMERS; THE CHANNON FAMILY TRUST; MARK LASH; DEAN L. McWARD; DONALD C. McWARD; SHIRLEY McWARD; EDWARD CORLEY; EDWARD CORLEY TRUST; ERIC & JULIA SPRAGUE" and, separately in the respondent list, "GRAIN BELT EXPRESS CLEAN LINE, LLC" as one respondent among many.
+- Lead respondent utility: AMEREN TRANSMISSION COMPANY OF ILLINOIS.
+- Disposition line: "It is the decision of this Court that the appeal be and the same is hereby DISMISSED."
+Note: This document is NOT a Grain Belt Express certificate case caption. Grain Belt Express Clean Line, LLC appears only as a named respondent/intervenor party in the Ameren docket.

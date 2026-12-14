@@ -1,0 +1,15 @@
+CAPTURE C03 - Run B Lane 3 (Staff), captured 2026-12-12
+Source: GovSalaries (secondary salary aggregator republishing public records; NOT a primary county or Comptroller record - Reported weight only)
+URLs:
+- List: https://govsalaries.com/salaries/IL/christian-county?year=2025
+- Louis Depaepe A: https://govsalaries.com/depaepe-louis-a-211506414
+- Mary Barry R: https://govsalaries.com/barry-mary-r-211506408
+- Mary Rhodes E (2025): https://govsalaries.com/rhodes-mary-e-211506453
+- Mary Rhodes E (2023): https://govsalaries.com/rhodes-mary-e-171711957
+
+Readings:
+- Christian County 2025 list (138 employees): names present include John McWard H, Mary Barry R, Louis Depaepe A, Mary Rhodes E. No "Skip" DePaepe entry; no separate DePaepe entry of any other first name.
+- Louis Depaepe A: employed Christian County 2023 to 2025; 2025 annual salary $73,846; up $19,327 from 2024 (35.5%); up $40,893 since 2023 (124.1%), implying about $32,953 in 2023 on the aggregator's own arithmetic. Job title listed N/A.
+- Mary Barry R: employed Christian County 2023 to 2025; 2025 annual salary $91,288; up $61,892 since 2023 (210.6%), implying about $29,396 in 2023. Job title N/A.
+- Mary Rhodes E: employed Christian County 2015 to 2025; 2023 reported pay $49,880; 2025 reported pay $49,047; 2019 $43,759 and 2017 $42,880 per the aggregator's cross-linked records. Job title N/A in every year.
+Caveat: aggregator gives no department, no title, and no pay-period detail. It cannot by itself assign any person to the State's Attorney's office or to a budget line. Used here only as a corroborating public salary surface, with that limit stated.

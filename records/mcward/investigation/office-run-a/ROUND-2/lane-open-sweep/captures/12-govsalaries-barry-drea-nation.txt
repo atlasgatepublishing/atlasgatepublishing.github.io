@@ -1,0 +1,10 @@
+CAPTURE 12
+Source: GovSalaries profile pages (aggregator republishing public payroll records)
+URLs: https://govsalaries.com/barry-mary-r-171711993 ; https://govsalaries.com/salaries/IL/christian-county
+Read: 2026-12-12 / 2026-12-13
+
+- Mary Barry R, Christian County: 2023 total pay $29,396, job title listed as N/A. Employment shown 2023 to 2025.
+- "Cynthia Drea A" appears as a Christian County employee in 2023, and in Christian County co-worker lists across 2015 to 2023. Title listed as N/A.
+- "Erica Nation" appears as a Christian County employee in 2023 and 2025 listings. Title listed as N/A.
+
+Weight: Reported (aggregator). GovSalaries carries no job titles for these employees, so it supports presence and pay years only. It does not by itself title Cynthia Drea as Victim Witness Coordinator or Secretary, and it does not explain the rate or line behind the Barry 2023 figure.

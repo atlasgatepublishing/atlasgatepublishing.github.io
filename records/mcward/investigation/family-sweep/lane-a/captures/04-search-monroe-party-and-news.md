@@ -1,0 +1,4 @@
+Source URL: search log (browser.search), Dec 12, 2026
+Captured: December 12, 2026 (Lane A sweep, text fetch / web search)
+
+Queries run: '"Monroe McWard" lawsuit arrested charged'; '"Monroe McWard" plaintiff defendant sued'; '"Monroe McWard" discipline ARDC suspended'; '"McWard v." Monroe Illinois'; '"Monroe D. McWard" case'. Every hit naming Monroe McWard showed him as COUNSEL for someone else (Anderson dog-fighting case SJ-R Feb 2026; Crawford, McDonough County Oct 2026; Freligh WCIA; Terry plea SJ-R; Sellers WSJD; Yeager LaSalle County), or as the already-held Panhandle defendant. No hit showed Monroe D. McWard arrested, charged, or sued as a party in any other case. The 'McWard v.' hits were E. R. McWard, Christian County Collector, 1944/1946 tax cases (People ex rel. McWard v. Wabash R.R., 395 Ill. 243; 388 Ill. 312/325), an earlier-generation namesake, UNJOINED, and a Louisiana McWard v. Independent Fire Ins. Co., UNJOINED.

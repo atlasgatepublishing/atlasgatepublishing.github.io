@@ -1,0 +1,10 @@
+# C08 Christian County Board pay, from county minutes books on christiancountyil.gov, captured 2026-12-12
+Source 1: May 26, 2026 County Board proceedings, https://www.christiancountyil.gov/wp-content/uploads/May-26-2026-County-Board.pdf
+Per Diem Report May 2026: Venise McWard, Salary $100.00, Rate $25.00, # of Meetings 3, This Month $175.00.
+Per Diem Report April 2026 (in same minutes): Venise McWard $100.00 / $25.00 / 2 meetings / $150.00.
+Structure visible across all members: $100 base + $25 per meeting. Chairman Bryan Sharp is listed separately at $769.24 (a different, salaried rate; not Venise's).
+Source 2: March 18, 2026 proceedings, https://www.christiancountyil.gov/wp-content/uploads/March-18-2026-County-Board.pdf
+Discussion of Ordinance O2026 CB 003: current pay stated in the meeting by Ashley Walter[s] as "Base pay is $100 with $25 per diem for every committee meeting or special meeting the member attends. Some members attend three extra committee meetings per month." Board salary was "reduced in half, from $200 to $100, in 2019" per the discussion.
+O2026 CB 003 as amended and approved (11 ayes, 4 nays): flat $300 per month with no per diem. Venise McWard argued $350 was too much and proposed $300. The Feb 11, 2026 Audit/Finance minutes show the referral was for terms beginning December 1, 2026; the March minutes say the increase "would only be applicable to those members who are elected in November 2026" was discussed in committee. Do not present $300/month as her current pay; current documented pay is the $100 + $25 structure above.
+Other months seen in search extracts only (not opened as full PDFs in this lane, grade Reported): Jan 2026 minutes, Feb 2026 minutes, Dec 2025 minutes each carry a per diem table with Venise at $100 / $25. December 2025 extract: 2 meetings, $50 in the per-diem column as extracted (table layout differs; do not quote the December total without opening the PDF).
+May Township Trustee pay: not found in any surface searched in this lane. Named gap.

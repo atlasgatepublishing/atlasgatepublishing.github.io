@@ -1,0 +1,8 @@
+CAPTURE: ARDC Lawyer Search printable details, John Hudson McWard, fetched 2026-12-13 from iardc.org (URL: https://www.iardc.org/Lawyer/PrintableDetails/c9dac140-ab64-eb11-b810-000d3a9f4eeb?includeFormerNames=False)
+
+In re McWard, John Hudson, 2020PR00008
+Disposition: Suspension for a specified period
+Effective Date of Disposition: 02/11/2021
+End Date of Disposition: 05/12/2021
+Case Summary: "Mr. McWard, who was licensed in 2017, was suspended for 90 days. While acting as an Assistant State's Attorney, he provided incomplete or false information to a judge in order to cause the judge to set a lower bond amount for an individual under arrest. He also made false statements to his supervisors regarding his involvement in the matter and his telephone conversation with the judge. The suspension is effective on February 11, 2021."
+ARDC definition carried on the page: "The lawyer is not authorized to practice law during the period of the suspension."

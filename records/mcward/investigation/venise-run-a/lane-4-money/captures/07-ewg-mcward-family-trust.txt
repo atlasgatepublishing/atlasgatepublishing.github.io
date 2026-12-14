@@ -1,0 +1,9 @@
+CAPTURE 07 - EWG, Mcward Family Trust
+Source URL: https://farm.ewg.org/persondetail.php?custnumber=E22042095
+Pulled: December 12, 2026
+Text as read: "Mcward Family Trust received payments totaling $16,844 from 1995 through 2025"
+By year: all years $0 except 2022 $3,448 (conservation); 2023 $3,448 (conservation); 2024 $3,448 (conservation); 2025 $6,500 (commodity).
+Category totals: Conservation $10,344; Commodity $6,500; Total $16,844.
+Counties: Christian County, Illinois $16,844.00 only.
+RECONCILIATION NOTE: an earlier cached version of this page (1995-2024) read $10,344 total, which is exactly the conservation subtotal. The fresh page adds the 2025 commodity payment of $6,500. Same series, extended.
+IDENTITY NOTE: EWG places this trust at the Owaneco address cluster shared with Dean McWard's 1996-2005 USDA address (Capture 05). No record read in this lane states who the trust's trustees or beneficiaries are. UNJOINED to any named person beyond that address placement.

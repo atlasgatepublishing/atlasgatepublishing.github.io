@@ -1,0 +1,8 @@
+CAPTURE 04
+Subject: Wayback Machine, christiancountysa.com (cross-check gap 16)
+Log of attempts:
+- Round 1 (Run A): CDX route attempt failed with HTTP 403. Never retried in Round 1.
+- Round 2 (this lane, 2026-12-13): CDX route attempted again via text fetch. Failed again with HTTP 403.
+
+Result: no snapshot listing and no staff page capture was obtained on either attempt.
+Status: route left as a named wall. The settling route is a live-browser session against web.archive.org (CDX search and snapshot retrieval), which this desk lane cannot run.

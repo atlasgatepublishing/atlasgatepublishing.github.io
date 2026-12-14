@@ -1,0 +1,7 @@
+SOURCES:
+The brief itself: https://michellawyers.com/wp-content/uploads/2025/06/2025-06-13-Amicus-Brief-of-IL-States-Attorneys-ISO-Plaintiffs-Appellees.pdf
+News coverage: Illinois Business Journal, June 16, 2025 (ibjonline.com); WHPO radio carried the same story.
+CAPTURED: December 11, 2026
+CAPTURE HELD: the brief itself, saved as the document, docs/12b-barnett-amicus-brief-2025-06-13.pdf (28 pages, 447,362 bytes). The Illinois Business Journal article page grab attempted December 11, 2026 did not contain his name (wrong or changed slug) and was not retained; the brief itself is the stronger primary capture and supersedes the news item.
+WHAT IT IS: Brief of amici curiae Illinois State's Attorneys, Case Nos. 24-3060 to 24-3063, United States Court of Appeals for the Seventh Circuit, Barnett v. Raoul, filed June 13, 2025.
+FINDING: the signature block lists "John H. McWard, State's Attorney of Christian County" among the 35 filing State's Attorneys (Christian is one of the 35 counties named on the cover).

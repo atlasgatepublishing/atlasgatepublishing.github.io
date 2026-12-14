@@ -1,0 +1,9 @@
+CAPTURE 13 - Salary-line context for the First vs Second Assistant question (does NOT name Barry's line)
+Source A: Executive/Personnel/Liquor Committee minutes, October 8, 2024
+URL: https://www.christiancountyil.gov/wp-content/uploads/Executive-Personnel-Committee-10-8-24.pdf
+Text: Barry present and advising (Client Advocate reimbursement agreement). Salary recommendations forwarded to Finance include: "State's Attorney - Second Assistant - Salary Adjustment - $100,000.00."
+Source B: Executive/Personnel/Liquor Committee minutes, October 14, 2025
+URL: https://www.christiancountyil.gov/wp-content/uploads/Executive-Personnel-Committee-10-14-25.pdf
+Text: "State's Attorney John McWard addressed the Executive Committee, requesting an increase to the First Assistant State's Attorney budget line to support the hiring of a new Assistant State's Attorney." Motion referred to Audit/Finance "to approve increasing the First State's Attorney salary line item to $180,000."
+Reading: in Oct 2025 the First Assistant line was being raised to fund a NEW hire, while Barry was already the office's serving ASA. That is consistent with Barry sitting on the Second Assistant line, but no record fetched states her line or title. Labeled inference only.
+Fetched via browser.search, Dec 12, 2026.

@@ -1,0 +1,11 @@
+CAPTURE R2-02 - TAYLORVILLE DAILY NEWS (HART MEDIA), "FOR THE RECORD" COURT LISTINGS, JULY 2 TO AUGUST 21, 2026
+Read in full December 12, 2026. Source: https://taylorvilledailynews.linkedupradio.com/for-the-record (page crawl dated 2026-08-30). NEW surface: not run in round 1. This is the open-access local court-call listing for Christian County in the switch window; it covers hearing days July 2, 6, 7, 9, 10, 20, 27, 28, 30, 31 and August 3, 4, 6, 7, 10, 11, 13, 17, 18, 21, 2026.
+
+The ONLY Retzloff entry on the page (verified by in-page find for "Retzloff": one match):
+Under "The following court cases were heard in Christian County Court on 08/07/2026":
+"Robert W. Retzloff - Charged with 8 counts of child porn reproduction. A status hearing is set for 09/17/2026."
+
+In-page find for "Kroncke" on the full page: NO match.
+In-page find for "Havera" on the full page: NO match.
+
+That August 7, 2026 listing is three weeks after Kroncke's July 17, 2026 appearance on the held Judici history, and the local court column still names no prosecutor for the case, no substitution, and no succession. The column's format names defendants and dispositions only.

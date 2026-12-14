@@ -1,0 +1,8 @@
+CAPTURE 01 - ILSAAP Personnel List 08/01/2026
+Source: https://dashboard.ilsaap.org/images/Directories/newpersonnellist150.pdf
+Fetched via browser.open 2026-12-12 (crawl 2026-12-13 UTC in tool output).
+Key lines read in full:
+Director: Patrick J. Delfino. Chief Deputy Director: David J. Robinson.
+Special Prosecution Unit names include: Jonathan Barnard (Cont.), Tom Brown (Cont.), Phillip Butler, Charles Colburn, Derek Dion, William Elward (Cont.), Matthew Goetten, Michael Havera, Justin Hood, Nichole Kroncke, Kate Kurtz, Lorinda Lamken, Kristen Miller, Jennifer Mudge, Kathleen Nolan, Ed Parkinson (Cont.), David Rands, Brooke Shupe, Brian J. Towne, Crystal Uhe, Charles Zalar (Cont.).
+Fifth District Office (Mt. Vernon): Deputy Director Patrick D. Daly; staff attorneys Tambra Cain, Jennifer Camden, Hiram Fenjac, Luis Hizo Quiel, Trent Marshall, Max Miller, Valerie Ozment O'Brien, Becky Ray, Sharon Shanahan.
+Fourth District: Deputy Director David J. Robinson.

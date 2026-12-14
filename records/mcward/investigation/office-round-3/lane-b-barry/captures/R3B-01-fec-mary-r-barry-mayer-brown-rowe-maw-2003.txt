@@ -1,0 +1,10 @@
+CAPTURE R3B-01 - NEW FEC-DERIVED RECORD, ROUND 3 (not in Round 1 or Round 2 paper)
+Source: CampaignMoney.com republication of FEC individual contribution data, Chicago IL 60622 page, 2004 cycle.
+URL: https://www.campaignmoney.com/political/contributions/illinois_chicago_60622.asp?cycle=04
+Opened in full via browser.open, Dec 13, 2026. The Barry line is at page line 55 of the fetched text:
+"| BARRY, MARY R | MAYER BROWN ROWE & MAW | $625 | 11/17/2003 | P | HYNES FOR SENATE - Democrat |"
+Weight and limits:
+- This is a SECOND Mayer Brown contribution record, and the first to carry a middle initial: "MARY R".
+- Employer is printed in the firm's post-merger name: Mayer, Brown & Platt merged with Rowe & Maw (2002) and traded as Mayer Brown Rowe & Maw until 2007. The firm-name form is therefore era-correct for a Nov 17, 2003 gift, and consistent with the same donor as the May 16, 2002 "MAYER BROWN AND PLATT" Durbin gift (Round 1 capture 12) at the same ZIP, 60622.
+- The middle initial R is consistent with Mary Rita Barry (admitted Nov 10, 1994). It is NOT her full middle name, and this record alone does not join the lead: no Taylorville tie, no address beyond ZIP 60622, no occupation field printed on this republication.
+- Status effect: the lead is STRENGTHENED (two gifts, 2002 and 2003, same ZIP, same firm across its name change, second gift carrying initial R) but remains UNJOINED under the lane rule (identity only on a record tie).

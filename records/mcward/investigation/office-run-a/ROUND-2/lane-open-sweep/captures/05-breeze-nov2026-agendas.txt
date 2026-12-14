@@ -1,0 +1,10 @@
+CAPTURE 05
+Source: Breeze-Courier Facebook posts republishing official Christian County meeting notices and agendas
+Read: 2026-12-12 / 2026-12-13 (search-indexed post text)
+
+November 2026 items found:
+- Nov 10, 2026 Executive/Personnel/Liquor/Legislative Committee notice lists "Appellate Prosecutor Resolution" as an agenda item.
+- Nov 12, 2026 Audit/Finance/Purchasing Committee notice lists "appellate prosecutor fund" among resolutions/contracts, plus FY2026 and FY2027 budget approvals.
+- Nov 17, 2026 full board agenda (posted Nov 13, 2026) includes FY2026-2027 budget approvals and adjournment until December 15, 2026.
+
+What was NOT found on any surface run (county minutes index, Breeze-Courier coverage, FY27 budget paper): the published proceedings or minutes of the Nov 17, 2026 board meeting itself. Adoption of the FY27 Appellate Prosecutor resolution is therefore not documented by anything in this capture; only the committee teeing-up the week before is.

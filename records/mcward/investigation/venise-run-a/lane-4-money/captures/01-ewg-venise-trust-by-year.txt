@@ -1,0 +1,10 @@
+CAPTURE 01 - EWG Farm Subsidy Database, Venise M Mcward Revocable Trust, by year
+Source URL: https://farm.ewg.org/persondetail.php?custnumber=B05588199
+Pulled: December 12, 2026 (page crawl 2026-12-13 05:14 UTC)
+Text as read:
+"Venise M Mcward Revocable Trust received payments totaling $16,543 from 1995 through 2025"
+All payments are Commodity Subsidies; Conservation $0; Disaster $0.
+Non-zero years: 2010 $1,684; 2011 $1,684; 2013 $785; 2016 $311; 2017 $1,176; 2018 $1,175; 2019 $2,753; 2020 $4,166; 2021 $771; 2023 $401; 2025 $1,637. All other years 1995-2025 $0 (including 2022 $0 and 2024 $0).
+Total $16,543.
+Counties where payments were made: Christian County, Illinois $16,543.00. No other county listed. No Fayette County amount.
+NOTE ON PRIOR FIGURE: earlier lanes recorded $14,906 for 1995-2024. The fresh 1995-2025 page reads $16,543 total. The 2025 payment alone is $1,637, and $14,906 + $1,637 = $16,543. The two figures reconcile as the same series extended by one year.
