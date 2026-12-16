@@ -1,0 +1,19 @@
+EVIDENCE CAPTURE, Lane F. Fetched December 16, 2026.
+SUBJECT: Hyatt Regency Conroe Hotel and Convention Center, Conroe, Texas - Garfield-developed, Garfield-asset-managed, bonds in default 2026.
+
+SOURCE 1: S&P Global Ratings, "Research Update: Conroe Local Government Corp. Subordinate Bond Rating Lowered To 'CCC-', Senior Bond Rating Affirmed; Outlook Negative," October 14, 2025 (official rating document, posted on the City of Conroe's own disclosure site, cms3.revize.com):
+- "Garfield Public/Private LLC is the project developer, and its fully owned subsidiary is the asset manager."
+- "The project's construction started in October 2021, and it reached substantial completion on April 19, 2023. The hotel has been open to the public since May 2023."
+- "The project has been draining its liquidity to pay second-lien debt service since the hotel opened in 2023."
+- "Absent any material future improvement of the hotel's operational and financial performance resulting in it outperforming our base case, we anticipate a default on the subordinate debt in April 2026."
+- Series 2021A first-lien $28.715M (rated 'B'); 2021B second-lien $27.16M (lowered to 'CCC-' from 'CCC'); 2021C third-lien $21.215M backed by city sales tax, unrated. Recovery rating on the subordinate debt '6', "indicating negligible (0%-10%) recovery in the event of a payment default on senior debt."
+
+SOURCE 2: Garfield Public/Private, firm project page (garfieldpublicprivate.com, "Conroe Hotel & Convention Center"): "Garfield was developer and is asset manager of this 210,000-sq. ft., 250-room, 7-story, full-service hotel and convention center in Grand Central Park in Conroe, Texas." "The Hotel is owned by the Conroe Local Government Corporation (LGC) and is operated by Hyatt under a qualified management agreement... The property opened in May 2023." Funding listed: "$48.2 million in publicly sold first- and second-lien tax-exempt hotel revenue bonds that are non-recourse to City, $20.7 million in tax-exempt [third-lien bonds] secured by a third lien and a City annual appropriation shortfall guarantee, and $30 million in net proceeds from City-issued Certificates [of Obligation]."
+
+SOURCE 3: Houston Chronicle reporting carried by Hotel Online (December 2026) and Hotelier Times (from the December 10, 2026 CLGC council packet):
+- "S&P Global Ratings lowered the second-lien hotel revenue bonds to a D rating on April 1, 2026, after a missed interest payment of $294,835.11."
+- "Walter Peseski, senior vice president with Garfield Asset Management, presented the $12.5 million budget Hyatt requested. It projects the city will be $2 million short of making $4.37 million in debt payments in 2027."
+- City CFO Ariel Gibbs: the city "may have to" default again on its second lien; "But that puts us in a default position." (Dec. 10, 2026: CLGC approved a FY2027 budget with only $2,305,856 available against $4,372,475 of bond payments due.)
+- "The debt on the $108 million hotel has grown to more than $160 million." Construction cost rose through seven GMP increases from $98 million to $108.57 million (City of Conroe figures, Community Impact, May 2023).
+- JLL's October 2025 valuation: net value approximately $22.5 million to $23.8 million (against the $108 million cost).
+- Hotelier Times, from the Dec. 10 packet: "Management fees take $707,649, and Garfield's asset management fee is $110,784." REVPAR International's January 2026 revision cut projected net operating income from $7.095M to $2.209M for fiscal 2026 (original model vs revision).

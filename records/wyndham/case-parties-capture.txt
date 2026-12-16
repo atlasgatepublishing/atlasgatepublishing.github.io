@@ -1,0 +1,34 @@
+CAPTURE: Troubled Company Reporter (bankrupt.com, TCR_Public free archive) and PACERMonitor public case page, read December 16, 2026.
+
+1) TCR, Monday, March 23, 2026, Vol. 30, No. 82: "TOWER CAPITAL: Case Summary & Seven Unsecured Creditors"
+URL: https://bankrupt.com/TCR_Public/260323.mbx
+Verbatim substance:
+"Debtor: Tower Capital Group, LP / Wyndham City Centre / 128 Westcourt Ln / San Antonio, TX 78257-1271"
+"Business Description: Tower Capital Group, LP is a San Antonio, Texas-based limited partnership that owns the Wyndham Springfield City Centre hotel in Springfield, Illinois, a 30-story, 369-room property with 27 apartment units, more than 50,000 square feet of meeting space, a commercial kitchen and restaurant, a Starbucks, parking facilities and retail space. The company generates income through hotel operations, a Wyndham Hotels & Resorts franchise affiliation and ancillary leases, including retail and telecommunications space, though operations have been temporarily suspended due to property damage."
+"Chapter 11 Petition Date: March 18, 2026"
+"Court: United States Bankruptcy Court, Western District of Texas"
+"Case No.: 26-50689"
+"Judge: Hon. Craig A Gargotta"  [NOTE: conflicts with the current docket header and court calendar, which assign the case to Judge Aubrey L. Thomas, suffix -alt. The petition PDF's own header reads "26-50689-cag". The case appears to have been reassigned from Gargotta to Thomas; no transfer order is in the held record.]
+"Debtor's Counsel: Dean Greer, Esq., WEST & WEST ATTORNEYS AT LAW, P.C., 2929 Mossrock Suite 204, San Antonio TX 78230, Tel: (210) 342-7100, Email: dean@dwgreerlaw.com"
+"Total Assets: $8,078,199"
+"Total Liabilities: $7,678,340"
+"Ali Rajabi signed the petition in his capacity as manager of Tower GP, LLC."
+"A full-text copy of the petition, which includes a list of the Debtor's seven unsecured creditors, is available for free on PacerMonitor at: https://www.pacermonitor.com/view/OMKD3FI/Tower_Capital_Group_LP__txwbke-26-50689__0001.0.pdf?mcid=tGE4TAMA"
+[The free PACERMonitor PDF obtained from that link (saved as petition-dkt1.pdf) contains only pages 1-4 of the 48-page docket #1: the Official Form 201 petition itself. The creditor list and schedules (pages 5-48) are behind PACERMonitor's paywall.]
+
+2) TCR, Monday, April 6, 2026, Vol. 30, No. 96: headline "TOWER CAPITAL: Hires West & West Attorneys as Legal Counsel" (counsel employment; matches docket #6 application and #8 order entered 4/20/2026).
+
+3) TCR, Monday, August 3, 2026, Vol. 30, No. 215: "TOWER CAPITAL: Hilco Launches Sale of Former Wyndham City Centre"
+URL: https://www.bankrupt.com/TCR_Public/260803.mbx
+The item republishes Hilco's July 30, 2026 press release (the same release held in Lane A evidence) and adds: "Honorable Bankruptcy Judge Craig A. Gargotta handles the case." It does NOT state who engaged Hilco, and no TCR item found in the free archive covers a Hilco employment application, bid procedures, or a sale motion.
+
+4) PACERMonitor public case page (read December 16, 2026; page crawled December 10, 2026):
+URL: https://www.pacermonitor.com/public/case/63650323/Tower_Capital_Group,_LP
+Parties with counsel of record:
+- Creditor DSI Holdings Corporation, represented by Michael G. Colvard, Martin & Drought, P.C., 112 East Pecan Street Suite 1616, San Antonio, TX 78205
+- Creditor Knight Restoration, LLC, 5151 San Felipe Street Suite 800, Houston, TX 77056, represented by Michael P. Ridulfo, Kane Russell Coleman Logan
+- Creditor United States Of America (SBA), represented by Steven B. Bass, U.S. Attorney's Office (appearance by Jeffrey Arnold per docket #50, 11/13/2026)
+- Creditor Wallis Bank, represented by Robert L. Barrows, Langley & Banack, Inc., 745 E. Mulberry, Suite 700, San Antonio, TX 78212
+- Interested Party Hilco Real Estate, LLC, 5 Revere Drive, Suite 320, Northbrook, IL 60062 (listed as INTERESTED PARTY, not as a court-employed professional)
+- U.S. Trustee: United States Trustee - SA12, represented by Jessica Lanoue Hanzlik
+Case data: Type Corporation; # of Creditors 1-49; Est. Assets $1,000,001 to $10 million; Est. Liabilities $1,000,001 to $10 million; Nature of Business: Single Asset Real Estate; Nature of Debts: Primarily Business.

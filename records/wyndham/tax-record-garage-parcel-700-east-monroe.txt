@@ -1,0 +1,37 @@
+# Capture: Sangamon County Property Tax System, garage parcel 14-34.4-132-013
+# Source: tax.co.sangamon.il.us (Sangamon CountyWeb), read December 16, 2026.
+# URLs:
+#  Parcel summary:  https://tax.co.sangamon.il.us/SangamonCountyWeb/app/displayParcelSummary.action?parcelNumber=14344132013
+#  Assessment history: https://tax.co.sangamon.il.us/SangamonCountyWeb/app/displayAssessmentHistory.action?parcelNumber=14344132013&pendingDocumentNumber=
+
+## Parcel summary, "Current Assessment 2026 Payable 2027"
+Name & Mailing Address: TOWER CAPITAL GROUP LP, % AL RAJABI, 128 WESTCOURT LN, SAN ANTONIO, TX 78257-1271
+Class: 60 IMPROVED COMMERCIAL. Status: Active. Tax Code: 098
+Property Address: 700 E MONROE ST, SPRINGFIELD, IL 62701
+Legal Description: PARKING GARAGE ON LOTS 5-8 BLK 24 OLD TOWN PLAT
+Exemptions: * None *
+Assessment values (Board of Review Equalized): Non-Farm Land 1; Non-Farm Building 241376; TOTAL 241377
+
+## Current Billing Details 2025 Payable 2026
+Assessment Year 2025-2026. Fair Market Value 724131. Assessed Value 225123. Township Multiplier 1.0722. Equalized Value 241377. Value After Exemptions 241377.
+Tax Rate 8.0964%. Tax Extended 19542.86. Tax Billed 19542.86. Payments -0.00. Tax Due 19542.86.
+1st Installment 9771.43, due Fri Jun 05 2026. 2nd Installment 9771.43, due Fri Sep 04 2026. "No payments are currently scheduled."
+Payment History: one line only, 04/22/2026, 19542.86, Transaction Type "Current / 2025 / Billed Amt" (the billing entry, not a payment).
+
+## Assessment history (Total Value by tax year, all Status Active, Tax Code 098, Class 60 IMPROVED COMMERCIAL)
+2025: 241377
+2024: 225123
+2023: 205629
+2022: 195057
+2021: 24997
+2020: 188035
+2019: 49999
+2018: 210947
+2017: 208219
+2016: 205182
+2015: 202729
+2014-2011: 201420 each year
+(The 2019 and 2021 dips to 49999 and 24997 are as the county record prints them; no explanation appears on the page.)
+
+## Most Recent Sale entry on the parcel summary
+Sale Year 2026, Sale Date 09/15/2026, Sale Amount 0 (the same lis pendens event, Recorder Doc 2026R19172, recorded 10/07/2026, "Multiple Parcels Y" per the hotel parcel's sales detail).

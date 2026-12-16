@@ -1,0 +1,55 @@
+Legislation|Name|Firm|Representation|Position|Committee|ScheduledDateTime
+HB4496|Aaron Gurnsey|Central Illinois Building and Construction Trades Council|Central Illinois Building and Construction Trades Council|Proponent|Executive|2026-12-01 14:00
+HB4496|Jessica Basham|Basham Government Solutions, LLC|City of Springfield|Proponent|Executive|2026-12-01 14:00
+HB4496|Misty Buscher|City of Springfield|City of Springfield|Proponent|Executive|2026-12-01 14:00
+HB4496|Rick Terven|Illinois Pipe Trades Association|Illinois Pipe Trades Association|Proponent|Executive|2026-12-01 14:00
+HB4496|Sean Stott|Laborers' Midwest Region||Proponent|Executive|2026-12-01 14:00
+HB4496|Tim Drea|Illinois AFL-CIO|Illinois AFL-CIO|Proponent|Executive|2026-12-01 14:00
+HB4496|Aaron Gurnsey|Central Illinois Building and Construction Trades Council|Central Illinois Building and Construction Trades Council|Proponent|Executive|2026-05-31 18:00
+HB4496|Abby Powell|Mid Illinois medical district commission|Mid Illinois medical district commission|Proponent|Executive|2026-05-31 18:00
+HB4496|Brad Schaive|Central Illinois building and trades||Proponent|Executive|2026-05-31 18:00
+HB4496|Brian McFadden|Sangamon County|Sangamon County|Proponent|Executive|2026-05-31 18:00
+HB4496|Jessica Basham|Basham Government Solutions|City of Springfield|Proponent|Executive|2026-05-31 18:00
+HB4496|Joshua Prasun|Decatur Building and Construction Trades Council|Decatur Building and Construction Trades council|Proponent|Executive|2026-05-31 18:00
+HB4496|Mike Murphy|The Greater Springfield Chamber of Commerce|The Greater Springfield Chamber of Commerce|Proponent|Executive|2026-05-31 18:00
+HB4496|Misty Buscher|City of Springfield|City of Springfield|Proponent|Executive|2026-05-31 18:00
+HB4496|Rick Terven|Illinois Pipe Trades Association|Illinois Pipe Trades Association|Proponent|Executive|2026-05-31 18:00
+HB4496|Ryan McCrady|Springfield Sangamon Growth Alliance|Springfield Sangamon Growth Alliance|Proponent|Executive|2026-05-31 18:00
+HB4496|Scott Hohimer|Plumbers and Steamfitters Local 137||Proponent|Executive|2026-05-31 18:00
+HB4496|Sean Stott|LiUNA Midwest Region||Proponent|Executive|2026-05-31 18:00
+HB4496|William Allison|Illinois Pipe Trades Association|Illinois Pipe Trades Association|Proponent|Executive|2026-05-31 18:00
+HB4496|Anna Phillips|Aimbridge Hospitality|Aimbridge Hospitality - Starwood Capital Group|Opponent|Executive|2026-12-01 14:00
+HB4496|Brian Schutz|Ehrhardt/Legacy Hospitality||Opponent|Executive|2026-12-01 14:00
+HB4496|Caitlin Rydinsky|Aimbridge Hospitality||Opponent|Executive|2026-12-01 14:00
+HB4496|Caitlin Rydinsky|Aimbridge Hospitality|Courtyard by Marriott|Opponent|Executive|2026-12-01 14:00
+HB4496|Christi Rios|President Abraham Lincoln Hotel||Opponent|Executive|2026-12-01 14:00
+HB4496|Darin Dame|SpringHill Suites & Fairfield Inn||Opponent|Executive|2026-12-01 14:00
+HB4496|Jaqala Grant|Fairfield Inn & Suites Southwest||Opponent|Executive|2026-12-01 14:00
+HB4496|Jeffrey Perkins|President Abraham Lincoln Springfield a Doubletree by Hilton||Opponent|Executive|2026-12-01 14:00
+HB4496|Jennifer Fuiten|Northfield Inn and Suites||Opponent|Executive|2026-12-01 14:00
+HB4496|Jose Villatoro|Home2 Suites by Hilton Springfield||Opponent|Executive|2026-12-01 14:00
+HB4496|Julia Cox|SpringHill Suite & Fairfield by Marriott In & Suites||Opponent|Executive|2026-12-01 14:00
+HB4496|Julia Cox|Springhill Suites & Fairfield by Marriott Inn & Suites||Opponent|Executive|2026-12-01 14:00
+HB4496|Keenan Irish|Illinois Hotel & Lodging Association|Illinois Hotel & Lodging Association|Opponent|Executive|2026-12-01 14:00
+HB4496|Kelly Furman|Country Inn and Suites||Opponent|Executive|2026-12-01 14:00
+HB4496|Kevin Beatty|Courtyard by Marriott|Courtyard by Marriott|Opponent|Executive|2026-12-01 14:00
+HB4496|Kristina McConnell|Aimbridge Hospitality|Aimbridge Hospitality|Opponent|Executive|2026-12-01 14:00
+HB4496|Larry Grant|Ramada||Opponent|Executive|2026-12-01 14:00
+HB4496|Leigh Lacy|Staybridge Suites||Opponent|Executive|2026-12-01 14:00
+HB4496|LuAnna Ford|Fairfield Inn & Suites||Opponent|Executive|2026-12-01 14:00
+HB4496|Malinda Montz|President Abraham Lincoln Springfield a DoubleTree by Hilton|Self|Opponent|Executive|2026-12-01 14:00
+HB4496|Nathan Biermann|Courtyard by marriott||Opponent|Executive|2026-12-01 14:00
+HB4496|Sarah Dame|NA||Opponent|Executive|2026-12-01 14:00
+HB4496|Shannon Austin|Springhill suites||Opponent|Executive|2026-12-01 14:00
+HB4496|SHLA|SHLA||Opponent|Executive|2026-12-01 14:00
+HB4496|STACEY A Law|Personal||Opponent|Executive|2026-12-01 14:00
+HB4496|Todd Reisch|Aimbridge Hospitality|Aimbridge Hospitality - Starwood Capital Group|Opponent|Executive|2026-12-01 14:00
+HB4496|Zach Thornton|Crowne Plaza Springfield||Opponent|Executive|2026-12-01 14:00
+HB4496|Erin Jones|62703||Opponent|Executive|2026-05-31 18:00
+HB4496|Keenan Irish|Illinois Hotel & Lodging Association|Illinois Hotel & Lodging Association|Opponent|Executive|2026-05-31 18:00
+HB4496|Ken Pacha|NA||Opponent|Executive|2026-05-31 18:00
+HB4496|Kristin Barnett|Self|Board of Education|Opponent|Executive|2026-05-31 18:00
+HB4496|Lori L McKiernan|self|self|Opponent|Executive|2026-05-31 18:00
+HB4496|Nicole Brechbuhl|Self|Self|Opponent|Executive|2026-05-31 18:00
+HB4496|Tim Butler|Illinois Railroad Association|Illinois Railroad Association|Opponent|Executive|2026-05-31 18:00
+HB4496|Tricia Duckworth|NA||Opponent|Executive|2026-05-31 18:00
