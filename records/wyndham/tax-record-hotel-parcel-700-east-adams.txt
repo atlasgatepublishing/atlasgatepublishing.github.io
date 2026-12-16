@@ -1,0 +1,47 @@
+# Capture: Sangamon County Property Tax System, hotel parcel 14-34.0-132-011
+# Source: tax.co.sangamon.il.us (Sangamon CountyWeb), read December 16, 2026.
+# URLs:
+#  Parcel summary:  https://tax.co.sangamon.il.us/SangamonCountyWeb/app/displayParcelSummary.action?parcelNumber=14340132011
+#  Assessment history: https://tax.co.sangamon.il.us/SangamonCountyWeb/app/displayAssessmentHistory.action?parcelNumber=14340132011&pendingDocumentNumber=
+#  2025 historical assessment: https://tax.co.sangamon.il.us/SangamonCountyWeb/app/displayHistoricalAssessment.action?parcelNumber=14340132011&taxYear=2025
+#  Sales detail (lis pendens): https://tax.co.sangamon.il.us/SangamonCountyWeb/app/displaySaleDetail.action?parcelNumber=14340132011&saleNumber=10
+
+## Parcel summary, "Current Assessment 2026 Payable 2027"
+Name & Mailing Address: TOWER CAPITAL GROUP LP, % AL RAJABI, 128 WESTCOURT LN, SAN ANTONIO, TX 78257-1271
+Class: 60 IMPROVED COMMERCIAL. Status: Active. Tax Code: 098
+Property Address: 700 E ADAMS ST, SPRINGFIELD, IL 62701
+Legal Description: L1-4 B 24 OLD TOWN PLAT SPFLD.
+Exemptions: * None *
+Assessment values (Board of Review Equalized): Non-Farm Land 416872; Non-Farm Building 787077; TOTAL 1203949
+
+## Current Billing Details 2025 Payable 2026
+Assessment Year 2025-2026. Fair Market Value 3611847. Assessed Value 1122878. Township Multiplier 1.0722. Equalized Value 1203949. Value After Exemptions 1203949.
+Tax Rate 8.0964%. Tax Extended 97476.54. Tax Billed 97476.54. Payments -0.00. Tax Due 97476.54.
+1st Installment 48738.27, due Fri Jun 05 2026. 2nd Installment 48738.27, due Fri Sep 04 2026. "No payments are currently scheduled."
+Payment History: one line only, 04/22/2026, 97476.54, Transaction Type "Current / 2025 / Billed Amt" (the billing entry, not a payment).
+
+## Assessment history (Total Value by tax year, all Status Active, Tax Code 098, Class 60 IMPROVED COMMERCIAL)
+2025: 1203949
+2024: 1122878
+2023: 1022039
+2022: 969492
+2021: 933191
+2020: 934593
+2019: 1133306
+2018: 3638078
+2017: 3826762
+2016: 3770952
+2015: 3725869
+2014-2011: 3701807 each year
+2010: 3666245
+2009: 3614200
+
+## Most Recent Sale entry on the parcel summary
+Sale Year 2026, Sale Date 09/15/2026, Sale Amount 0, Class 60 IMPROVED COMMERCIAL, Township CAPITAL.
+Sales Detail page for that entry: Sale Amount 0; Assessed Value When Sold 1203949; Multiple Parcels Y; State Qualified N;
+Recorder Doc Nbr 2026R19172; Recorded Date 10/07/2026; Recorder Document Type: LIS PENDING.
+(That is: the "sale" row is the assessor's record of the lis pendens filing, document 2026R19172, not a conveyance.)
+
+## Cross-checks held elsewhere
+- Illinois Department of Revenue PTAX-203 dataset (data.illinois.gov): the 2019 transfer of this property, $7,400,000, document 2019R16490, recorded August 12, 2019, 3 parcels, seller LB-UBS 2007-C2 East Adams Street LLC, marked a bank REO sale.
+- Hilco offering brochure (sale document, Revere/Hilco PDF): "Tax ID# 14-34.0-132-011", "Taxes (2025) $108,541", "Year Built 1972 (Renov. 2015)", land 1.15 AC, zoning S-3. The brochure's $108,541 tax figure matches neither the hotel parcel's billed $97,476.54 nor the two parcels' combined billed $117,019.40; unexplained on the held record.

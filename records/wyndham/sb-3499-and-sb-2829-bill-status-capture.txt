@@ -1,0 +1,26 @@
+CAPTURE: SB 3499 and SB 2829 bill status, official ILGA (my.ilga.gov), fetched December 16, 2026.
+
+SB 3499 - CAPITAL AREA TOURISM ACT (LegID 166500)
+URL: https://my.ilga.gov/Legislation/BillStatus?DocTypeID=SB&DocNum=3499&GAID=18&SessionID=114&LegID=166500
+Last Action: 5/22/2026 - Senate: Rule 3-9(a) / Re-referred to Assignments
+Actions, complete:
+2/05/2026 Filed with Secretary by Sen. Doris Turner; First Reading; Referred to Assignments
+2/17/2026 Assigned to Revenue
+3/13/2026 Rule 2-10 Committee Deadline Established As April 24, 2026
+4/24/2026 Rule 2-10 Committee/3rd Reading Deadline Established As May 15, 2026
+5/15/2026 Rule 2-10 Committee/3rd Reading Deadline Established As May 22, 2026
+5/22/2026 Rule 3-9(a) / Re-referred to Assignments
+No committee hearing vote, no second reading, no floor vote appears. LegiScan labels it "Introduced - Dead."
+Synopsis as introduced (official, partial): "Creates the Capital Area Tourism Authority Act. Establishes the Capital Area Tourism Authority as a political subdivision and unit of local government..." Per the summary carried into this lane, the introduced text also conditioned the Authority's economic development powers on the Sangamon County Board imposing the Counties Code hotel tax on hotel operators within a STAR bond district in the Authority's territory and dedicating that revenue, plus local sales tax receipts within the district, to STAR bond project costs. The full introduced text was not re-read line by line in this lane; treat that design detail as carried from the brief, not independently re-verified here.
+
+SB 2829 - MID-ILLINOIS MEDICAL DISTRICT (LegID 165027), Turner's companion vehicle
+Last Action: 6/01/2026 - Senate: Rule 3-9(a) / Re-referred to Assignments
+Actions, key:
+1/13/2026 Filed with Secretary by Sen. Doris Turner; First Reading; Referred to Assignments
+2/03/2026 Assigned to Local Government
+3/11/2026 Senate Committee Amendments No. 1 and No. 2 Adopted (SCA1 replaces everything and creates the Capital City Downtown Medical District Act); Do Pass as Amended Local Government; 010-000-000
+3/11/2026 Senate Committee Amendment No. 3 Postponed - Local Government (later Rule 3-9(a))
+5/26/2026 Senate Floor Amendment No. 4 Filed with Secretary by Sen. Doris Turner
+5/27/2026 Senate Floor Amendment No. 4 Assignments Refers to Executive; Recommend Do Adopt Executive; 008-004-000; Added as Chief Co-Sponsor Sen. Mattie Hunter
+6/01/2026 Rule 3-9(a) / Re-referred to Assignments
+Note: the 008-004-000 Executive recommendation on SB 2829 SFA4 (May 27) is the identical split the same committee gave HB 4496 SAM2 four days later. SFA4's text was not read in this lane; do not state its contents.

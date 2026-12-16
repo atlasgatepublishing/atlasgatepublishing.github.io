@@ -1,0 +1,39 @@
+# Captures: the rooftop lease offering, the apartments, the building's condition, and its hotel history
+# Read December 16, 2026. Press items are captured for what they are: reporting, graded in the lane file.
+# Nothing here was sent anywhere; no one was contacted.
+
+## 1. Cell At Auction listing, rooftop easement (read December 16, 2026)
+Lot Number 091526. Auction date September 15, 2026. Status shown: UNDER CONTRACT.
+The offering is an easement of seven (7) rooftop site leases at the tower.
+Tenants listed: ARCH Wireless (USA Mobility); Cleartalk / CLEAR Mobile Communications; EOS dba Rise Broadband (EOSINC2); FBI 1; NAMSI (NAMSI1); Sangamon Co; Wireless USA.
+Current monthly rent $12,150.59. Current annual rent $145,800.
+Listing language: "This easement may be sold separately or as part of the offering with the building and real estate in its entirety."
+The listing references a "026 Site Lease rent roll"; the individual leases, their terms, and their expiration dates were NOT obtained. Who receives the rent if the county buys only "the real estate" is not stated in any held document.
+
+## 2. Hilco Real Estate sale release and brochure (sale documents)
+Hilco release (July 30, 2026, hilcoglobal.com): "The former Wyndham City Centre is a towering, full-service hotel located in the heart of downtown Springfield, Illinois. The property is improved with a prominent 31-story hotel tower totaling 374,200± SF... Originally constructed in 1972, the hotel features 369 guestrooms and 27 apartments, an extensive amenity package including a restaurant, lounge, café, indoor pool, fitness center and business center, as well as adjacent structured parking. A rooftop communications lease generates monthly revenue of $12,000+, available separately from the real estate."
+Sale "subject to approval by Order of the U.S. Bankruptcy Court for the Western District of Texas (San Antonio), Case No. 5:26-bk-50689, In re: Tower Capital Group, LP, with bids due on September 15 by 5:00 p.m. (CT)."
+Hilco brochure (Revere platform PDF): room mix "369 Rooms/27 Apts."; "Five-story parking deck (three floors owned by the city)"; "Starbucks franchise included, subject to the building reopening & Starbucks' approval"; "Property currently not operating"; a Virtual Data Room "has been assembled and contains important due diligence documents on the property" (access by registration; not entered).
+
+## 3. The apartments in the 2022 City record and reporting of it
+Illinois Times, June 2022 (reporting the Planning and Zoning Commission hearing on Docket 2022-034): "For years, the hotel has rented about 25 units in the hotel as apartments. Those units would be rehabbed along with the rest of the approximately 400 units, Mitchell said." (David Mitchell, GoodHomes.)
+Illinois Times, August 2022: "The hotel currently rents 27 units as apartments."
+No document in the held record or found in this lane's searches states whether any apartment tenant remained in residence at the March 2025 closure, names any tenant, or states what happens to residents on a sale or demolition. The bankruptcy petition and schedules (which would list unexpired leases) were not obtained; route in the lane file.
+
+## 4. Condition and occupancy after closure (SJ-R, October 15, 2026, from Springfield Police reports the paper obtained by FOIA)
+"The Wyndham at City Center sits abandoned, but not empty." "According to Springfield Police reports obtained through a Freedom of Information Act by The State Journal-Register, yes." (People are inside.)
+"From Jan. 1 to Sept. 28 of this year, 98 calls were made to the Springfield Police Department to the hotel."
+"On May 18, officers with the department conducted a sweep of the Wyndham due to information received indicating unhoused individuals had been using the abandoned space for shelter throughout the winter into the summer."
+"The Sangamon County Health Department conducted an inspection on May 12, documenting the extent of mold inside the hotel and the two former business locations of Starbucks and The Grille at City Centre."
+"Heavy water damage has dripped down over 20 floors of the Wyndham..." "The entire building is observed compromised."
+"On March 27, 2025, fire officials responded to a fire alarm at the Wyndham City Centre."
+One arrest at the property since March 2025 (May 2025, criminal damage, forcing the northern door, $3,000 damage).
+The Health Department inspection report itself and the police reports are records the SJ-R holds via FOIA; Atlas Gate Publishing does not hold them.
+
+## 5. Closure and the Fire Department placard (Springfield Business Journal / Illinois Times, Spring 2025)
+SBJ: "The Wyndham Springfield City Centre closed on March 27 after being damaged by internal flooding." "The 370-room, 30-story hotel at 700 E. Adams St. in downtown Springfield was damaged by internal flooding on March 27 and has been closed since then."
+Illinois Times, quoting the Springfield Fire Department statement: "After further SFD inspection and investigation by the State Fire Marshal, the Springfield Fire Department Fire Safety Division placarded the hotel property for not meeting life safety code standards due to nonworking elevators and out-of-service fire alarm and sprinkler systems."
+The placard order itself is a City record; it is not in the held Springfield examination folders (searched December 16, 2026; the folders' Wyndham material is the 2022 dockets, the 2023-086 packet, and budget/CAFR volumes).
+
+## 6. Hotel history (press, consistent across outlets; BACKGROUND)
+Opened as the Forum 30 (Forum 30 Plaza Hotel) in 1973 (Wikipedia and several outlets say opened 1974; the Hilco brochure says constructed 1972). Renamed Hilton Towers in 1980, later the Springfield Hilton, then Hilton Springfield (1998). "It left Hilton on December 31, 2015 and became the Wyndham Springfield City Centre." The 2015 Hilton-to-Wyndham brand change violated the owners' mortgage terms and set off the foreclosure fight; U.S. Bank took ownership in September 2018; Tower Capital Group purchased the hotel for $7.4 million in 2019 (Recorder documents, per the SJ-R; the county PTAX-203 record in the county capture file agrees: $7,400,000, doc 2019R16490, recorded August 12, 2019, seller LB-UBS 2007-C2 East Adams Street LLC, bank REO sale). Tower Capital planned a Marriott conversion that the pandemic stopped. Closed March 27, 2025 (flooding) and never reopened.

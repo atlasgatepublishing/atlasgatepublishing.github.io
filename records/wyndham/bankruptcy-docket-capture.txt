@@ -1,0 +1,41 @@
+CAPTURE: bkalerts.com case page for 5:26-bk-50689, read December 16, 2026 (page crawled same day).
+URL: https://www.bkalerts.com/recent-bankruptcy-cases/texas-western-bankruptcy-court/5:26-bk-50689/bankruptcy-case-tower-capital-group-lp
+bkalerts mirrors the PACER docket. This page shows the case header and the LATEST docket entries only (entries 45-52 plus hearing notices); entries 3-44 are not displayed on the free page.
+
+CASE HEADER (as mirrored):
+U.S. Bankruptcy Court, Western District of Texas (San Antonio)
+Bankruptcy Petition #: 26-50689-alt
+Assigned to: Bankruptcy Judge Aubrey L. Thomas
+Chapter 11, Voluntary, Asset
+Date filed: 03/18/2026
+341 meeting: 04/16/2026
+Deadline for filing claims: 07/15/2026
+Debtor: Tower Capital Group, LP, 128 Westcourt Lane, San Antonio, TX 78257-1271, BEXAR-TX, Tax ID / EIN: 84-2233989, dba Wyndham City Centre
+Debtor's counsel: Dean William Greer, Dean W. Greer, 2929 Mossrock, Suite 204, San Antonio, TX 78230-5141, (210) 342-7100, dean@dwgreerlaw.com
+Last Filing: 12/15/2026
+
+LATEST DOCKET ENTRIES (verbatim from the mirror):
+12/15/2026 | 52 | Chapter 11 Monthly Operating Report for the Month Ending: 11/30/2026 filed by Dean William Greer for Debtor Tower Capital Group, LP. (Greer, Dean)
+12/14/2026 | (no #) | STATUS Hearing RESET ... Status Hearing Set For 2/1/2027 at 10:00 AM at SA Courtroom 3 or https://www.zoomgov.com/my/thomas.txwb via Zoom Meeting ID: 160 8446 6872 ***RESET STATUS HRG IN OPEN COURT ON 12/14/26*** (Flores, Roxanne)
+11/30/2026 | (no #) | Hearing RESET ... Status Hearing Set For 12/14/2026 at 10:00 AM ... ***RESET IN OPEN COURT ON 11/30/26*** (Flores, Roxanne)
+11/18/2026 | 51 | Chapter 11 Monthly Operating Report for the Month Ending: 10/31/2026 filed by Dean William Greer for Debtor Tower Capital Group, LP. (Greer, Dean)
+11/13/2026 | 50 | Notice of Appearance and Request for Service of Notice filed by Jeffrey Arnold for Creditor United States Of America (SBA). (Arnold, Jeffrey)
+11/10/2026 | (no #) | STATUS Hearing to Consider and Act Upon the Following ... Status Hearing Set For 11/30/2026 ... ***DISCLOSURE STATEMENT HEARING VACATED AND SETTING STATUS HRG*** (Flores, Roxanne)
+11/09/2026 | 49 | Certificate of Service filed by Dean William Greer for Debtor Tower Capital Group, LP. (Related Document(s): 46 Order Vacating Continued Hearing On First Amended Disclosure Statement ... 45 Order Regarding ... 41 First Amended Disclosure Statement filed by Dean William Greer for Debtor Tower Capital Group, LP. (Attachments: # 1 Exhibit A) ... 25 Disclosure Statement filed by Dean William Greer for Debtor Tower Capital Group, LP (Attachments: # 1 Exhibit A)) (Order entered on 11/6/2026)
+11/08/2026 | 48 | BNC Certificate of Mailing (Related Document(s): 46 Order Vacating Continued Hearing On First Amended Disclosure Statement and Setting Status Hearing ...) Notice Date 11/08/2026. (Admin.)
+11/08/2026 | 47 | BNC Certificate of Mailing (Related Document(s): 45 Order Regarding (related document(s): 41 First Amended Disclosure Statement ...)) Notice Date 11/08/2026. (Admin.)
+11/06/2026 | 46 | Order Vacating Continued Hearing On First Amended Disclosure Statement and Setting Status Hearing (related document(s): 45 Order Regarding (related document(s): 41 First Amended Disclosure Statement ...)) (Order entered on 11/6/2026) (Paez, Daniel)
+
+WHAT THIS ESTABLISHES: through the last filing on the docket (12/15/2026, entry 52), there is NO sale motion, NO notice of sale or sale hearing, NO bid-procedures motion or order, and NO sale order. The December 14, 2026 proceeding was a status hearing, reset in open court to February 1, 2027. The plan track stalled in November: the disclosure statement hearing was vacated (orders 45 and 46, entered 11/6/2026).
+
+EARLIER ENTRIES VISIBLE ON OTHER FREE MIRRORS (same docket):
+#1 03/18/2026 Voluntary Petition (Non-Individual) With Schedules, With Statement of Financial Affairs, With Attorney Disclosure of Compensation (bkalerts; BankruptcyObserver; court calendar)
+#2 03/18/2026 Declaration for Electronic Filing (Restricted Document) (BankruptcyObserver)
+#6 Application to Employ Counsel for the Debtor, Dean W. Greer (21 day objection language), attachments: proposed order, service list (UniCourt mirror of entry #10 text)
+#8 Order Authorizing Employment of (Dean W. Greer) West & West Attorneys at Law, P.C. as Counsel for Debtor, entered 04/20/2026 (UniCourt)
+#9 04/21/2026 Chapter 11 Monthly Operating Report for the Month Ending 03/31/2026 (UniCourt)
+#10 04/22/2026 BNC Certificate of Mailing re #8 (UniCourt)
+#25 Disclosure Statement (Attachments: # 1 Exhibit A) (per bkalerts entry 49's related-document chain)
+#41 First Amended Disclosure Statement (Attachments: # 1 Exhibit A) (per bkalerts entries 46-49)
+#45 Order Regarding the First Amended Disclosure Statement, entered 11/6/2026 (per bkalerts)
+#46 Order Vacating Continued Hearing On First Amended Disclosure Statement and Setting Status Hearing, entered 11/6/2026 (bkalerts)

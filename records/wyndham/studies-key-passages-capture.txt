@@ -1,0 +1,23 @@
+EVIDENCE CAPTURE, Lane C, Wyndham/CATA deep dive
+Fetched December 16, 2026 (America/Chicago) via page text fetch from the document links posted on the Sangamon County BOS Center expansion page (ArticleID=933).
+
+STUDY 1: "Feasibility Study of an Expanded/Improved BOS Center in Springfield Illinois," Conventions, Sports & Leisure International (CSL), April 23, 2024 (county documentid=2952). Addressed to Mr. Brian McFadden, County Administrator, Sangamon County.
+
+Key text:
+"Conventions, Sports & Leisure International (CSL) was retained by Sangamon County (County) and the Springfield Metropolitan Exposition and Auditorium Authority (SMEAA) to conduct a Feasibility Study of a potential expanded/improved Bank of Springfield Center (BOS Center) in Springfield, Illinois."
+Scenario 2 (Plus New HQ Hotel): "Assumes the addition of a new 300-key full-service headquarters hotel, structured under a public/private partnership (P3), that is situated at the expansion site or adjacent to it and physically-connected to the expanded BOS Center. One logical option to explore further would involve the demolition of the current Wyndham property and development of a new hotel at the site (via partnering with the existing property owner or sale of the property to SMEAA, the County or the City and subsequent partnership with a third-party hotel developer)."
+Table note: "Under Scenario 2, it has been assumed that a new state-of-the-industry full-service hotel would replace the existing Wyndam [sic] property."
+Expansion site discussion: "An alternate scenario for a new headquarters hotel could involve the development of a new, modern, full-service headquarters hotel at the current site of the Wyndham Hotel, ideally also connected via enclosed skybridge to the expanded facility product developed on Parcel 1."
+Cost/benefit: BOS Center expansion "Assumed Development Costs" $92,950,000 under both scenarios (construction estimates, one-time).
+Hotel appendix: "A midpoint projection (assuming a valuation with a cap rate of 8.50 percent and development costs of $118.3 million) results in an estimated $36.7 million feasibility gap for the potential new Hotel in downtown Springfield (not including site acquisition costs). The analysis suggests that the likely range of incentives required of a public sector partner to attract a private partner could fall between $30 million and $43 million (not including site acquisition), depending on ultimate development costs and cap rates."
+Cost basis caveat: "At this point, the figures do not include any costs related to site acquisition, infrastructure improvements or public sector incentives required for a new supporting hotel development."
+The CSL report contains no demolition cost estimate for the Wyndham; the word "demolition" appears only in the Scenario 2 option quoted above.
+
+STUDY 2: CBRE Valuation & Advisory Services, "Market Study, Proposed Springfield Conference Hotel, Convention Center Plaza #1, Springfield, Illinois 62701," CBRE File No. CB26US039870-1, dated July 13, 2026 (county documentid=2950; the file carries draft watermarking).
+"CLIENT: Garfield Public/Private LLC." Letter addressed to Steve Galbreath, Chief Development Officer, Garfield Public/Private LLC, Dallas, Texas.
+"CBRE Hotels was retained by Garfield Public/Private LLC (client and intended user) to perform a study of the potential market demand for a proposed hotel... to be located at Convention Center Plaza #1 in Springfield, Sangamon County, Illinois."
+Subject: "a five to six-story, 250-room full service hotel located adjacent to the BOS Center," assumed opening January 1, 2029.
+On the Wyndham: "Based on CBRE's fieldwork, the conclusions from the CSL report involving the need for a BOS center expansion and a new hotel are still supported. Furthermore, additional market changes, including the closing of the Wyndham hotel in Downtown support the need for new facilities in Springfield."
+The CBRE study contains no demolition estimate and no Wyndham acquisition or reuse analysis; its subject is the new-build hotel on the plaza site.
+
+NOTE: The county page also links a one-page "CBRE-Study-Summary-of-Findings" (documentid=2948). A fetch of that file on December 16, 2026 returned no readable text; its contents are not relied on here.

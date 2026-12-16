@@ -1,0 +1,14 @@
+EVIDENCE CAPTURE, Lane 4, Van Meter open check
+Source: Sangamon County official website, County Board news
+URL: https://sangamonil.gov/departments/a-c/county-board/news?ArtMID=8871&ArticleID=973
+Fetched: December 15, 2026 (America/Chicago) via page text fetch. Key text reproduced below from the fetched page.
+
+"Sangamon County Announces Plans to Acquire Former Wyndham Hotel"
+"Published Monday, December 14, 2026"
+"Sangamon County announced its plans to acquire the former Wyndham Springfield City Centre hotel in downtown Springfield for $4.5 million through a competitive auction as part of the ongoing bankruptcy proceedings."
+"Under the proposal, Sangamon County would acquire the property and subsequently transfer ownership to the Capital Area Tourism Authority (CATA) once the authority is established. CATA would reimburse the county for the acquisition and use bond proceeds to address the property."
+"The former hotel has been closed since March 2025 following significant water damage."
+"Studies completed and publicly released as part of the planning process for the BOS Center expansion and new headquarters hotel have reinforced these concerns and identified demolition of the existing building and clearing the property as the best path forward. Once established, CATA would commission an additional study to evaluate the property and determine the most appropriate course of action."
+Quote attributed to Sangamon County Board Chairman Andy Van Meter: "Given the condition of the building and its location in the heart of downtown Springfield, we cannot afford to leave the future of this property to chance," ... "After months of monitoring the auction process and consulting with experts, we believe the $4.5 million purchase price is a responsible investment when weighed against the potential long-term costs of allowing the property to continue to deteriorate."
+"The proposed acquisition comes after the Illinois General Assembly gave final approval to House Bill 4496 on December 3, the final day of veto session. The legislation, which is awaiting Governor JB Pritzker's signature, establishes CATA..."
+"The proposed purchase will be considered by the Sangamon County Board at a special meeting on Wednesday, December 16, at 5:30 p.m."

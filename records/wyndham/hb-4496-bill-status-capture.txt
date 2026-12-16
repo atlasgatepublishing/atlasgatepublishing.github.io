@@ -1,0 +1,25 @@
+CAPTURE: HB 4496 bill status, official ILGA (my.ilga.gov), fetched in full December 16, 2026 (page crawl stamp 2026-12-16 17:10 UTC).
+URL: https://my.ilga.gov/Legislation/BillStatus?DocTypeID=HB&DocNum=4496&GAID=18&SessionID=114&LegID=165270
+Title: PROCUREMENT-STATE LABS. Last Action: 12/03/2026 - House: Passed Both Houses. No "Sent to the Governor" action and no Public Act number appears.
+
+KEY ACTIONS (verbatim from the status):
+1/20/2026 House Filed with the Clerk by Rep. Jay Hoffman; First Reading; Referred to Rules Committee
+2/25/2026 House Do Pass / Short Debate State Government Administration Committee; 009-000-000
+4/14/2026 House Third Reading - Short Debate - Passed 110-000-000 (as the labs bill, with House Floor Amendment No. 2)
+4/15/2026 Senate Chief Senate Sponsor Sen. Cristina Castro
+4/28/2026 Senate Assigned to Executive
+5/13/2026 Senate Alternate Chief Sponsor Changed to Sen. Don Harmon; Senate Committee Amendment No. 1 filed by Sen. Don Harmon (later tabled 5/31)
+5/30/2026 Senate Re-referred to Assignments; Approved for Consideration; Second Reading; Placed on Calendar Order of 3rd Reading May 31, 2026
+5/31/2026 Senate Senate Floor Amendment No. 2 Filed with Secretary by Sen. Doris Turner; Assignments Refers to Executive; Recommend Do Adopt Executive; 008-004-000
+5/31/2026 Senate Senate Floor Amendment No. 3 Filed with Secretary by Sen. Doris Turner; Be Approved for Consideration Assignments
+5/31/2026 Senate Alternate Chief Sponsor Changed to Sen. Doris Turner
+5/31/2026 House Added Chief Co-Sponsor Rep. Michael J. Coffey, Jr.
+5/31/2026 Senate Floor Amendments No. 2 and No. 3 Adopted; Third Reading - Passed; 038-019-000
+6/01/2026 House Added Chief Co-Sponsor Rep. Wayne A. Rosenthal; Motion Filed to Suspend House Rule(s) for Immediate Consideration Rep. Maurice A. West, II; Motion Prevailed 074-039-000
+7/01/2026 House Rule 19(b) / Re-referred to Rules Committee (concurrence motions sat until veto session)
+12/01/2026 House Rules referred both concurrence motions to Executive; Approved for Consideration Rules Committee; 003-002-000; Executive recommends concurrence in SAM2 and SAM3, each 011-000-000; Added Chief Co-Sponsors Rep. Ann M. Williams and Rep. Sue Scherer
+12/02/2026 House Added Co-Sponsor Rep. Emanuel "Chris" Welch
+12/03/2026 House Senate Floor Amendment No. 2 House Concurs 092-012-000; Senate Floor Amendment No. 3 House Concurs 092-012-000; Passed Both Houses; Added Co-Sponsor Rep. Camille Y. Lilly
+
+SAM2 synopsis (official): "Replaces everything after the enacting clause. Creates the Capital Area Tourism Authority Act... Creates the Capital City Downtown Medical District Act... Effective immediately."
+SAM3 synopsis (official): CATA projects "are considered STAR bond projects for the purpose of calculating the limitation on the number of STAR bond projects"; conforming changes, "local sales tax contribution" to "local sales tax increment".
