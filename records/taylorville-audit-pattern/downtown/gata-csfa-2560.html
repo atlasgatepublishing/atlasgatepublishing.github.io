@@ -1,0 +1,390 @@
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>
+	CSFA | GATA | Illinois.gov
+</title><link href="Common.css" rel="stylesheet" />
+
+    <style>
+        .banner { background-color:#c8dcff; padding:5px; border-radius:4px; font-weight:bold; }
+
+
+        .tblList { border-collapse:collapse; width:100%; }
+        .tblList th { border-bottom:solid 1px #102952; padding:4px; padding-right:10px; background-color:#c8dcff; text-align:left; white-space:nowrap; width:1px; vertical-align:top; }
+        .tblList td { border-bottom:solid 1px #102952; padding:4px; }
+
+        .datahead { font-weight:bold; margin-top:15px; margin-bottom:5px; }
+        .data { margin-bottom:20px; border-bottom:solid 1px #c8dcff; padding-bottom:20px; }
+
+        .gms { display:inline-block; background-color:#a4ffd1; font-size:70%; border-radius:5px; padding:0px 3px 2px 2px; border:solid 1px green; }
+    </style>
+
+    <script>
+        window.onload = function () {
+            parent.postMessage(document.body.scrollHeight, "*");
+            if (self == top) { document.body.style.padding = "10px" }
+        }
+    </script>
+</head>
+<body>
+    <form method="post" action="./Program.aspx?csfa=2560" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="2153A54A" />
+    <div>
+
+
+        <div class="bc np">
+            <a href="Default.aspx">CSFA Home</a> /
+            <span id="spanFromProgramList">
+                <a href="AgencyList.aspx" id="lnk_AgencyList">Agency List</a> /
+                <a href="ProgramList.aspx?Agency=420" id="lnk_ProgramList">Program List</a> /
+            </span>
+
+            
+            Program
+
+        </div>
+
+
+        
+        
+        <div id="divFound">
+
+            <div style="padding:5px 0px 25px 5px;">
+                <div id="div_Program_Name" style="font-size:150%">Rebuild Downtowns &amp; Main Streets Capital Grant</div>
+                <div id="div_Popular_Name">Rebuild Downtowns &amp; Main Streets</div>
+                <div id="div_CSFA">CSFA Number: 420-00-2560</div>
+            </div>
+
+
+            <div class="banner">STATE AGENCY INFORMATION</div>
+
+            <div class="datahead">Agency Name</div>
+            <div id="div_Agency" class="data">Department Of Commerce And Economic Opportunity (420)</div>
+
+            
+
+            <div class="datahead">Agency Contact</div>
+            <div id="div_Agency_Contact" class="data">John O'Conner<div> 217-993-2275</div><div><a href='mailto:john.oconner@illinois.gov'>john.oconner@illinois.gov</a></div></div>
+
+
+            <div class="banner">PROGRAM INFORMATION</div>
+
+            <div id="view_Short_Desc">
+                <div class="datahead">Short Description</div>
+                <div id="div_Short_Desc" class="data">The Rebuild Downtowns & Main Streets Capital Grant Program (“Rebuild Downtowns & Main Streets”) will provide grants of up to $3 million to support improvements and encourage investment in commercial corridors and downtowns that have experienced disinvestment, particularly in communities hardest-hit by COVID-19.</div>
+            </div>
+
+            <div id="view_Fed_Authorization">
+                <div class="datahead">Federal Authorization</div>
+                <div id="div_Fed_Authorization" class="data">N/A</div>
+            </div>
+
+            <div id="view_IL_Statute_Authorization">
+                <div class="datahead">Illinois Statue Authorization</div>
+                <div id="div_IL_Statute_Authorization" class="data">Fiscal Year 2020 appropriation bill (Public Act 101-0029) enacted by the Illinois General Assembly</div>
+            </div>
+
+            <div id="view_IL_Rules_Authorization">
+                <div class="datahead">Illinois Administrative Rules Authorization</div>
+                <div id="div_IL_Rules_Authorization" class="data">N/A</div>
+            </div>
+
+            <div id="view_Objective">
+                <div class="datahead">Objective</div>
+                <div id="div_Objective" class="data">The intent of this program is to facilitate capital projects that make economically challenged downtown areas and commercial corridors more attractive for private investment, generate short-term and long-term employment opportunities, and improve quality of life in the community through high-quality infrastructure and amenities.</div>
+            </div>
+
+            <div id="view_Prime_Recipient">
+                <div class="datahead">Prime Recipient</div>
+                <div id="div_Prime_Recipient" class="data">Yes</div>
+            </div>
+
+            <div id="view_Program_Terms">
+                <div class="datahead">UGA Program Terms</div>
+                <div id="div_Program_Terms" class="data">Information about the Program Specific Terms and requirements can be found within the Notice of Funding Opportunity.</div>
+            </div>
+
+            <div id="view_Eligible_Applicants">
+                <div class="datahead">Eligible Applicants</div>
+                <div id="div_Eligible_Applicants" class="data">Government Organizations; Education Organizations; Public Housing Organizations; Nonprofit Organizations; For-Profit Organizations; Small Businesses; </div>
+            </div>
+
+            <div id="view_Applicant_Eligibility">
+                <div class="datahead">Applicant Eligibility</div>
+                <div id="div_Applicant_Eligibility" class="data">Eligible applicants include units of local government, non-profit organizations, and private businesses.
+Projects must meet bondable requirements set forth in 30 ILCS 425 Build Illinois Bond Act, as summarized below.
+Allowable expenses include but are not limited to:
+-       architectural planning and engineering design;
+-       site selection;
+-       land and building acquisition;
+-       demolition (in preparation for additional work);
+-       site preparation and improvement;
+-       utility work;
+-       new construction of buildings and structures;
+-       reconstruction or improvement of existing buildings or structure;
+-       original furnishings and durable equipment;
+-       replacement of currently utilized assets by a better asset;
+-       expansion of existing buildings or facilities.
+Unallowable expenses include but are not limited to:
+-       Operational and administrative expenses;
+-       Lease payments for rental of equipment or facilities;
+-       Costs of staff or resident labor and material;
+-       Expenditures to acquire or construct temporary facilities;
+-       Purchase of automobiles, trucks, farm equipment, boats or rolling stock;
+-       Livestock or laboratory animals;
+-       Unpredictable or unusual legal expenses;
+-       Costs for archaeological digs, research or exploration</div>
+            </div>
+
+            <div id="view_Beneficiary_Eligibility">
+                <div class="datahead">Beneficiary Eligibility</div>
+                <div id="div_Beneficiary_Eligibility" class="data">N/A</div>
+            </div>
+
+            <div id="view_Types_Assistance">
+                <div class="datahead">Types of Assistance</div>
+                <div id="div_Types_Assistance" class="data">Project Grants</div>
+            </div>
+
+            <div id="view_Subject_Area">
+                <div class="datahead">Subject / Service Area</div>
+                <div id="div_Subject_Area" class="data">Economic Development</div>
+            </div>
+
+            <div id="view_Credentials_Documentation">
+                <div class="datahead">Credentials / Documentation</div>
+                <div id="div_Credentials_Documentation" class="data">N/A</div>
+            </div>
+
+            <div id="view_Preapplication_Coordination">
+                <div class="datahead">Preapplication Coordination</div>
+                <div id="div_Preapplication_Coordination" class="data">A standard application package must be submitted and reviewed by the Department.  Each package should contain the following items:
+
+1. Uniform Grant Application 
+2. Uniform Capital Budget 
+3. Conflict of Interest Disclosure 
+4. Mandatory Disclosures
+5. Project Narrative
+
+Grant proposals will be reviewed on a competitive basis. Each proposal will be scored on a 100-
+point scale. DCEO shall consider the following criteria when evaluating the application submittal:
+• Need:  Up to 25 points will be awarded to the applicant that can demonstrate the need for capital investment in the project’s commercial corridor or downtown area.
+• Capacity:  Up to 35 points will be awarded to the applicant which demonstrates the ability to successfully complete the proposed capital improvement project.
+• Quality:  Up to 40 points will be awarded to the applicant that the demonstrates the value of the proposed project to businesses and residents in the community and clearly and appropriately addresses questions and considerations posed by this notice of funding opportunity.</div>
+            </div>
+
+            <div id="view_Application_Procedures">
+                <div class="datahead">Application Procedures</div>
+                <div id="div_Application_Procedures" class="data">Application materials must be submitted to the Department via electronic form at: https://app.smartsheet.com/b/form/5e7936176fb040c8b89e04f9704551bf. The Department is under no obligation to review applications that do not comply with the above requirements.</div>
+            </div>
+
+            <div id="view_Criteria_Selecting_Proposals">
+                <div class="datahead">Criteria Selecting Proposals</div>
+                <div id="div_Criteria_Selecting_Proposals" class="data">DCEO may take into account the geographic distribution of projects and eligibility under each of the respective funding sources for this NOFO, in addition to grantee score, when making award determinations.</div>
+            </div>
+
+            <div id="view_Award_Procedures">
+                <div class="datahead">Award Procedures</div>
+                <div id="div_Award_Procedures" class="data">Merit-based Review.  Disbursements via working capital advance (if needed) & reimbursement per submitted financial reports approved</div>
+            </div>
+
+            <div id="view_Deadlines">
+                <div class="datahead">Deadlines</div>
+                <div id="div_Deadlines" class="data">11:59 pm 1-10-2022</div>
+            </div>
+
+            <div id="view_Range_Times">
+                <div class="datahead">Range of Approval or Disapproval Time</div>
+                <div id="div_Range_Times" class="data">The Department anticipates sending Notices of State Award by approximately three months after the application deadline, but reserves the right to issue a reduced award, or not to issue any award. The date of any actual award will depend upon multiple factors including specifics of the review necessary based on the details of the funded projects.</div>
+            </div>
+
+            <div id="view_Appeals">
+                <div class="datahead">Appeals</div>
+                <div id="div_Appeals" class="data">N/A</div>
+            </div>
+
+            <div id="view_Renewals">
+                <div class="datahead">Renewals</div>
+                <div id="div_Renewals" class="data">Yes</div>
+            </div>
+
+            <div id="view_Formula_Matching">
+                <div class="datahead">Formula Matching Requirements</div>
+                <div id="div_Formula_Matching" class="data">Eligible applicants, except for units of local government, must commit to providing a 50% match to be considered for this grant opportunity.  This match can come from the applicant’s own resources, other private funds, or through grants from foundations or units of government (excluding the State of Illinois).  Units of government are not required to provide matching funds but including matching funds may improve the chances of receiving an award.</div>
+            </div>
+
+            <div id="view_Uses_Restrictions">
+                <div class="datahead">Uses and Restrictions</div>
+                <div id="div_Uses_Restrictions" class="data">Projects must be located in a commercial corridor or downtown area with multiple public-facing commercial establishments. Eligible projects include -- but are not limited to -- new construction or rehabilitation of the following:
+• Roads, parking, sidewalks, and bike paths
+• Public spaces, such as parks and plazas, including lighting and landscaping
+• Sustainable investment or modernization of structures in disrepair
+• Mixed-use development or transit-oriented development that includes affordable housing</div>
+            </div>
+
+            <div id="view_Reports">
+                <div class="datahead">Reports</div>
+                <div id="div_Reports" class="data">Successful grantees will be required to submit Periodic Performance Reports (PPRs) and Periodic Financial Reports (PFRs) electronically to their assigned grant manager on at least a quarterly basis.  Grantees will also be subject to monitoring and audit requirements.
+
+Grantees must comply with all applicable Illinois statutes and administrative requirements, including those related to COVID-19 mitigation efforts.</div>
+            </div>
+
+            <div id="view_Audits">
+                <div class="datahead">Audits</div>
+                <div id="div_Audits" class="data">N/A</div>
+            </div>
+
+            <div id="view_Records">
+                <div class="datahead">Records</div>
+                <div id="div_Records" class="data">standard 3-yr records retention policy as referenced in the executed Grant Agreements.</div>
+            </div>
+
+            <div id="view_Account_Identification">
+                <div class="datahead">Account Identification</div>
+                <div id="div_Account_Identification" class="data">Various</div>
+            </div>
+
+            <div id="view_Obligations">
+                <div class="datahead">Obligations</div>
+                <div id="div_Obligations" class="data">50000000</div>
+            </div>
+
+            <div id="view_Financial_Assistance">
+                <div class="datahead">Range and Average of Financial Assistance</div>
+                <div id="div_Financial_Assistance" class="data">250,000 - 3,000,000</div>
+            </div>
+
+            <div id="view_Program_Accomplishments">
+                <div class="datahead">Program Accomplishments</div>
+                <div id="div_Program_Accomplishments" class="data">N/A</div>
+            </div>
+
+            <div id="view_Regulations_Guidelines_Literature">
+                <div class="datahead">Regulations, Guidelines, and Literature</div>
+                <div id="div_Regulations_Guidelines_Literature" class="data">Federal Guidance of 2 CFR 200; the Illinois Grant Accountability and Transparency Act (30 ILCS 708); the Illinois Administrative Rules for the State Administration of the Grant Accountability and Transparency Act (44 Ill. Adm. Code, Subtitle F, Chapter 1, Part 7000).</div>
+            </div>
+
+            <div id="view_Assistance_Location">
+                <div class="datahead">Regional or Local Assistance Location</div>
+                <div id="div_Assistance_Location" class="data">Statewide</div>
+            </div>
+
+            <div id="view_Headquarters_Office">
+                <div class="datahead">Headquarters Office</div>
+                <div id="div_Headquarters_Office" class="data">500 East Monroe, Springfield IL 62701</div>
+            </div>
+
+            <div id="view_Program_Website">
+                <div class="datahead">Program Website</div>
+                <div id="div_Program_Website" class="data">https://www2.illinois.gov/dceo/AboutDCEO/GrantOpportunities/Pages/2560-2019.aspx</div>
+            </div>
+
+            <div id="view_Related_Programs">
+                <div class="datahead">Related Programs</div>
+                <div id="div_Related_Programs" class="data">420-27-2729</div>
+            </div>
+
+            <div id="view_Example_Projects">
+                <div class="datahead">Example Projects</div>
+                <div id="div_Example_Projects" class="data">N/A</div>
+            </div>
+
+            <div id="view_Published_Date">
+                <div class="datahead">Published Date</div>
+                <div id="div_Published_Date" class="data">9/10/2021</div>
+            </div>
+
+
+            <!------------------------->
+            <!-- EXCEPTIONS 4/2/2026 -->
+            <!------------------------->
+            <div id="view_Exceptions">
+                <div class="datahead">GATA Exceptions</div>
+                <div id="div_Exceptions" class="data">Financial Reporting; Uniform Agreement; Other; </div>
+            </div>
+
+
+
+
+            <!------------------------->
+            <!-- FUNDING INFORMATION -->
+            <!------------------------->
+
+            <div class="banner">FUNDING INFORMATION</div>
+
+            <div id="view_Funding_By_FY">
+                <div class="datahead">Funding By Fiscal Year</div>
+                <div id="div_Funding_By_FY" class="data">FY 2021 : $3,000,000<br />FY 2024 : $20,000,000<br /></div>
+            </div>
+
+            <div class="datahead">Federal Funding</div>
+            <div id="div_Federal_Funding" class="data"><a href='https://sam.gov/fal/d16b9dd6861140ffaf12b7e780eedfea/view' target='_blank'>21.027 - CORONAVIRUS STATE AND LOCAL FISCAL RECOVERY FUNDS</a><br /></div>
+
+
+            <div class="datahead">Notice of Funding Opportunities</div>
+            <style>
+                #tbl_NOFOs { margin-top:15px; }
+                #tbl_NOFOs th { border:solid 1px #c8dcff; padding:3px 5px 3px 5px; }
+                #tbl_NOFOs td { border:solid 1px #c8dcff; padding:3px 5px 3px 5px; vertical-align:top; white-space:nowrap; }
+                #tbl_NOFOs td:nth-child(2) { white-space:normal; }
+            </style>
+            <div id="div_Funding_Opportunities" class="data">
+                <table id="tbl_NOFOs" style="margin-top:0;">
+	<tbody>
+		<tr>
+			<td style="border:0;padding:0;">None</td>
+		</tr>
+	</tbody>
+</table>
+            </div>
+
+
+
+            <!----------------------->
+            <!-- TOP ACTIVE AWARDS -->
+            <!----------------------->
+
+            <div id="div_Top_Awards" class="banner">TOP 5 ACTIVE AWARDS</div>
+
+            <style>
+                #tbl_Awards { margin-top:15px; }
+                #tbl_Awards th { border:solid 1px #c8dcff; padding:3px 5px 3px 5px; }
+                #tbl_Awards td { border:solid 1px #c8dcff; text-align:center; padding:3px 5px 3px 5px; vertical-align:top; }
+                #tbl_Awards td:nth-child(2) { white-space:normal; }
+            </style>
+            <div id="div_Awards" class="data">
+                <table id="tbl_Awards">
+	<thead>
+		<tr>
+			<th>Agency ID</th><th>Grantee Name</th><th>Comptroller Name</th><th>Start Date</th><th>End Date</th><th>Amount</th>
+		</tr>
+	</thead><tbody>
+		<tr>
+			<td style="text-align:left;">21-821004</td><td style="text-align:left;">City of Taylorville</td><td style="text-align:left;">CITY OF TAYLORVILLE             </td><td>07/01/2023</td><td>06/30/2027</td><td>3,000,000</td>
+		</tr><tr>
+			<td style="text-align:left;">21-821005</td><td style="text-align:left;">Village of Davis Junction</td><td style="text-align:left;">VILLAGE OF DAVIS JUNCTION       </td><td>07/01/2023</td><td>06/30/2027</td><td>3,000,000</td>
+		</tr><tr>
+			<td style="text-align:left;">21-821009</td><td style="text-align:left;">City of Aurora</td><td style="text-align:left;">CITY OF AURORA                  </td><td>03/01/2024</td><td>02/29/2028</td><td>3,000,000</td>
+		</tr><tr>
+			<td style="text-align:left;">21-821011</td><td style="text-align:left;">City of Ottawa</td><td style="text-align:left;">CITY OF OTTAWA                  </td><td>01/01/2024</td><td>12/31/2027</td><td>3,000,000</td>
+		</tr><tr>
+			<td style="text-align:left;">21-822011</td><td style="text-align:left;">Village of Bradley</td><td style="text-align:left;">VILLAGE OF BRADLEY              </td><td>01/01/2023</td><td>12/31/2026</td><td>3,000,000</td>
+		</tr>
+	</tbody>
+</table>
+                <div id="div_Awards_All" style="margin-top:5px; padding-left:5px;">
+                    <a href="AwardList.aspx?CSFA=2560" id="lnk_All_Awards">View All Awards</a>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+    </form>
+</body>
+</html>
