@@ -152,4 +152,28 @@
       <news:title>Thirteen Years Later, Norma Lipskis Still Needs Help</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-16-wyndham-hotel-bid.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-16</news:publication_date>
+      <news:title>Sangamon County Votes Tonight on a $4.5 Million Hotel Bid It Already Made</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-17-lipskis-follow-up.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-17</news:publication_date>
+      <news:title>Thirteen Years Later, Rochester's Records Show Nothing in Norma Lipskis's Case Ever Went to a Lab</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-17-taylorville-audit.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-17</news:publication_date>
+      <news:title>Taylorville's Own Auditors Keep Finding the Same Broken Controls. The Council Keeps Voting to Spend.</news:title>
+    </news:news>
+  </url>
 </urlset>

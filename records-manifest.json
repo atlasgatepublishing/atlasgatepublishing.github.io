@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Seeded December 9, 2026 from records.html and the story page records sections. Captions and list items are the site's own words, carried verbatim. See records-pipeline.md for how a new record is filed. On December 12, 2026 the library was reorganized story by story and audited for completeness, and the stories and elements in this file were re-seeded from the live records.html so this manifest matches the published page. The records array still describes the pre migration assets/records filing set.",
+ "note": "Seeded December 9, 2026 from records.html and the story page records sections. Captions and list items are the site's own words, carried verbatim. See records-pipeline.md for how a new record is filed. On December 12, 2026 the library was reorganized story by story and audited for completeness, and the stories and elements in this file were re-seeded from the live records.html on December 12, 2026; the file has not been updated since, and the published page has changed since then. The records array still describes the pre migration assets/records filing set.",
  "stories": [
   {
    "page": null,
