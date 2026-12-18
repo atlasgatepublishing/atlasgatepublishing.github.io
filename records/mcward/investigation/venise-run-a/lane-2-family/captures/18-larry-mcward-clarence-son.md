@@ -1,9 +1,0 @@
-# Capture 18: Lawrence "Larry" James McWard, Donald's brother, Clarence's son
-Date pulled: December 12, 2026
-Sources:
-A. Donald C. McWard obituary (capture 02): names "Larry McWard (Connie) of Morrisonville" as Donald's brother, and Donald as a son of Clarence and Velma (Klingler) McWard.
-B. Breeze-Courier obituary for Lawrence "Larry" James McWard, posted on the paper's Facebook page March 12, 2026 (search-result summary text; the underlying event postdates this lane's December 12, 2026 pull date in the search index's own dating, which is internally inconsistent, so this item is graded Reported and flagged): born July 12, 1944; died March 10, 2026, at Taylorville Care Center; son of Clarence A. and Velma E. McWard; wife Connie Sue (Braye) McWard, met at First Baptist Church of Morrisonville in 1966; bachelor's Southern Illinois University Carbondale, master's SIU Edwardsville, doctorate The Ohio State University; college professor, last at Western Illinois University; graveside service March 21, 2026, Morrisonville Cemetery, Perfetti-Assalley Funeral Home.
-URL: https://www.facebook.com/BreezeNews/posts/pfbid0nHgxJbntixZKW5AEGB6D7JCxJmh9fDv7MshuU9oYRPCC3CvSY5hSrifCttvHmSeql
-
-Use in this lane: Larry's existence and parentage are Documented by capture 02 (Donald's obituary, 2024). Item B is used only for his career outline, at Reported weight, with the dating flag above. The full funeral-home obituary text was not pulled in this lane; named as a follow-up capture for the register.
-Also from capture 02, Donald's other siblings: brother Lyle McWard of Decatur (living, 2024); sisters Juanita Harvey, Irma Bryan, Betty Jo Ward (all deceased before April 2024); infant brother Harold (deceased). No public paper for Lyle, Juanita, Irma, or Betty Jo was pulled in this lane; their names come from Donald's obituary only.

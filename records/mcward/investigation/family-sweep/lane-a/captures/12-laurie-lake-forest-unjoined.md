@@ -1,4 +1,0 @@
-Source URL: https://lakeforestresort.com///media/pdf/Board of Directors Meeting Minutes 12.2.23.pdf (and related minutes 2018-2024 in search results)
-Captured: December 12, 2026 (Lane A sweep, text fetch / web search)
-
-UNJOINED. Lake Forest Resort & Club Condominium Association (Eagle River, Wisconsin area) board minutes 2018-2024 repeatedly name a Laurie McWard as a board member, Vice President (reelected Dec 2, 2023), and Personnel and Policy chair. No address, occupation, spouse, or Illinois link appears in the minutes read. Nothing in those records matches the documented anchors for Laurie (McKinzie) McWard of Rochester/Springfield (retired Rochester assistant superintendent, UIS adjunct) beyond the name. NOT certified as the same person; recorded only so a later lane does not merge them without a joining record.

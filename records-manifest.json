@@ -273,7 +273,20 @@
     },
     {
      "list": [
-      "<li>The Springfield Sangamon Growth Alliance&#x27;s Form 990 filings, listing Andy Van Meter as a director, unpaid: <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2018.html\">tax year 2018</a>, <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2020.html\">tax year 2020</a>, <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2021.html\">tax year 2021</a>, and <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2023.html\">tax year 2023</a> (web pages), with the <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-propublica-data.json\">ProPublica data file for the Alliance&#x27;s Form 990 filings</a> (data file).</li>"
+      "<li>The Springfield Sangamon Growth Alliance&#x27;s Form 990 filings, listing Andy Van Meter as a director, unpaid: <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2018.html\">tax year 2018</a>, <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2020.html\">tax year 2020</a>, <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2021.html\">tax year 2021</a>, <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2022.html\">tax year 2022</a>, and <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-ty2023.html\">tax year 2023</a> (web pages), with the <a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-form-990-propublica-data.json\">ProPublica data file for the Alliance&#x27;s Form 990 filings</a> (data file).</li>"
+     ],
+     "before": "\n"
+    },
+    {
+     "html": "<p><strong>The supporting documents</strong></p>",
+     "before": "\n"
+    },
+    {
+     "list": [
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/alliance-media-kit-2019-11.pdf\">The Springfield Sangamon Growth Alliance media kit and business overview, revised November 2019</a> (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/sangamon-county-board-minutes-2025-11-10.pdf\">The adopted minutes of the Sangamon County Board meeting of November 10, 2025</a> (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/swift-current-cba-release-2025-07-29.pdf\">The Springfield Sangamon Growth Alliance&#x27;s July 29, 2025 release announcing its 20-year community benefit agreement with Swift Current Energy</a> (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-she-asked-to-be-heard/records/foundation-1189-d2-q1-2026.pdf\">Form D-2 quarterly report for the first quarter of 2026, committee 1189, Report of Campaign Contributions and Expenditures</a> (PDF).</li>"
      ],
      "before": "\n"
     },
@@ -341,8 +354,21 @@
     {
      "before": "\n",
      "list": [
-      "<li>The Springfield Sangamon Growth Alliance&#x27;s Form 990 filings, listing Andy Van Meter as a director, unpaid: <a href=\"assets/records/alliance-form-990-ty2018.html\">tax year 2018</a>, <a href=\"assets/records/alliance-form-990-ty2020.html\">tax year 2020</a>, <a href=\"assets/records/alliance-form-990-ty2021.html\">tax year 2021</a>, and <a href=\"assets/records/alliance-form-990-ty2023.html\">tax year 2023</a> (web pages), with the <a href=\"assets/records/alliance-form-990-propublica-data.json\">ProPublica data file for the Alliance&#x27;s Form 990 filings</a> (data file).</li>"
+      "<li>The Springfield Sangamon Growth Alliance&#x27;s Form 990 filings, listing Andy Van Meter as a director, unpaid: <a href=\"assets/records/alliance-form-990-ty2018.html\">tax year 2018</a>, <a href=\"assets/records/alliance-form-990-ty2020.html\">tax year 2020</a>, <a href=\"assets/records/alliance-form-990-ty2021.html\">tax year 2021</a>, <a href=\"assets/records/alliance-form-990-ty2022.html\">tax year 2022</a>, and <a href=\"assets/records/alliance-form-990-ty2023.html\">tax year 2023</a> (web pages), with the <a href=\"assets/records/alliance-form-990-propublica-data.json\">ProPublica data file for the Alliance&#x27;s Form 990 filings</a> (data file).</li>"
      ]
+    },
+    {
+     "html": "<p><strong>The supporting documents</strong></p>",
+     "before": "\n"
+    },
+    {
+     "list": [
+      "<li><a href=\"assets/records/alliance-media-kit-2019-11.pdf\">The Springfield Sangamon Growth Alliance media kit and business overview, revised November 2019</a> (PDF).</li>",
+      "<li><a href=\"assets/records/sangamon-county-board-minutes-2025-11-10.pdf\">The adopted minutes of the Sangamon County Board meeting of November 10, 2025</a> (PDF).</li>",
+      "<li><a href=\"assets/records/swift-current-cba-release-2025-07-29.pdf\">The Springfield Sangamon Growth Alliance&#x27;s July 29, 2025 release announcing its 20-year community benefit agreement with Swift Current Energy</a> (PDF).</li>",
+      "<li><a href=\"assets/records/foundation-1189-d2-q1-2026.pdf\">Form D-2 quarterly report for the first quarter of 2026, committee 1189, Report of Campaign Contributions and Expenditures</a> (PDF).</li>"
+     ],
+     "before": "\n"
     },
     {
      "before": "\n\n",
@@ -847,10 +873,10 @@
      "list": [
       "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-r008167-extension-letter-2026-11-17.pdf\">The extension letter for request R008167</a>, November 17, 2026, FOIA Officer Abby Hamelin, Sheriff&#x27;s Office (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-r008167-release-letter-2026-11-24.pdf\">The release letter for request R008167</a>, November 24, 2026, Sheriff&#x27;s Office (PDF).</li>",
-      "<li>The two staffing plans: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-staffing-plan-new.xlsx\">the plan named NEW</a> and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-staffing-plan-old.xlsx\">the plan named Old</a> (spreadsheets) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
-      "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-payroll-export.xlsx\">The payroll export</a>, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
-      "<li>The three job descriptions: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-job-description-practitioner.docx\">Practitioner</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-job-description-health-services-administrator.docx\">Health Services Administrator</a>, and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-job-description-medical-records-clerk.docx\">Medical Records Clerk</a> (Word documents) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
-      "<li>The four monthly quality logs: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>"
+      "<li>The two staffing plans: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-staffing-plan-new.xlsx\">the plan named NEW</a> and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-staffing-plan-old.xlsx\">the plan named Old</a> (spreadsheets) (the R008167 copy; Care Unaccounted For posted summary images of the two plans, not the spreadsheets).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-payroll-export.xlsx\">The payroll export</a>, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; the same payroll file is also posted with Care Unaccounted For as the R008161 production copy).</li>",
+      "<li>The three job descriptions: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-job-description-practitioner.docx\">Practitioner</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-job-description-health-services-administrator.docx\">Health Services Administrator</a>, and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-job-description-medical-records-clerk.docx\">Medical Records Clerk</a> (Word documents) (the R008167 copy; not posted with Care Unaccounted For).</li>",
+      "<li>The four monthly quality logs: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; the same logs are also posted with Care Unaccounted For).</li>"
      ],
      "before": "\n"
     },
@@ -888,7 +914,7 @@
     },
     {
      "list": [
-      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-doj-quarterly-report-q4-2025.docx\">fourth quarter 2025 report</a> and the <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-doj-quarterly-report-q2-2026.docx\">second quarter 2026 report</a> (Word documents).</li>"
+      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-doj-quarterly-report-q4-2025.docx\">report headed &#x27;Quarterly Report, April 10, 2025,&#x27; covering the first quarter of the agreement year</a> and the <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-doj-quarterly-report-q2-2026.docx\">report headed &#x27;February 2026&#x27;</a> (Word documents).</li>"
      ],
      "before": "\n"
     },
@@ -900,7 +926,6 @@
      "list": [
       "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-r008293-response-letter-2026-12-02.pdf\">The response letter for request R008293</a>, December 2, 2026, FOIA Officer Abby Hamelin (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-r008293-fy2024-payees-ledger.pdf\">The fiscal 2024 Prisoner Welfare Fund payees ledger</a>, 37 pages, totaling $777,734.10 (PDF).</li>",
-      "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-r008293-trustee-porter-reimbursements-redacted.pdf\">The trustee and porter reimbursement file</a>, 44 pages (PDF). Posted as a redacted copy prepared by Atlas Gate Publishing: the resident name in the page 1 memo and the resident name and resident number columns on the printout pages are blacked out, as the note above this list states.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-r008293-homewav-rate-sheet-2026-04-07.pdf\">The HomeWAV rate sheet</a>, per HomeWAV on April 7, 2026 (PDF).</li>"
      ],
      "before": "\n"
@@ -940,10 +965,10 @@
      "list": [
       "<li><a href=\"assets/records/sangamon-followup-r008167-extension-letter-2026-11-17.pdf\">The extension letter for request R008167</a>, November 17, 2026, FOIA Officer Abby Hamelin, Sheriff&#x27;s Office (PDF).</li>",
       "<li><a href=\"assets/records/sangamon-followup-r008167-release-letter-2026-11-24.pdf\">The release letter for request R008167</a>, November 24, 2026, Sheriff&#x27;s Office (PDF).</li>",
-      "<li>The two staffing plans: <a href=\"assets/records/sangamon-followup-staffing-plan-new.xlsx\">the plan named NEW</a> and <a href=\"assets/records/sangamon-followup-staffing-plan-old.xlsx\">the plan named Old</a> (spreadsheets) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
-      "<li><a href=\"assets/records/sangamon-followup-payroll-export.xlsx\">The payroll export</a>, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
-      "<li>The three job descriptions: <a href=\"assets/records/sangamon-followup-job-description-practitioner.docx\">Practitioner</a>, <a href=\"assets/records/sangamon-followup-job-description-health-services-administrator.docx\">Health Services Administrator</a>, and <a href=\"assets/records/sangamon-followup-job-description-medical-records-clerk.docx\">Medical Records Clerk</a> (Word documents) (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>",
-      "<li>The four monthly quality logs: <a href=\"assets/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"assets/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>"
+      "<li>The two staffing plans: <a href=\"assets/records/sangamon-followup-staffing-plan-new.xlsx\">the plan named NEW</a> and <a href=\"assets/records/sangamon-followup-staffing-plan-old.xlsx\">the plan named Old</a> (spreadsheets) (the R008167 copy; Care Unaccounted For posted summary images of the two plans, not the spreadsheets).</li>",
+      "<li><a href=\"assets/records/sangamon-followup-payroll-export.xlsx\">The payroll export</a>, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; the same payroll file is also posted with Care Unaccounted For as the R008161 production copy).</li>",
+      "<li>The three job descriptions: <a href=\"assets/records/sangamon-followup-job-description-practitioner.docx\">Practitioner</a>, <a href=\"assets/records/sangamon-followup-job-description-health-services-administrator.docx\">Health Services Administrator</a>, and <a href=\"assets/records/sangamon-followup-job-description-medical-records-clerk.docx\">Medical Records Clerk</a> (Word documents) (the R008167 copy; not posted with Care Unaccounted For).</li>",
+      "<li>The four monthly quality logs: <a href=\"assets/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"assets/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"assets/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; the same logs are also posted with Care Unaccounted For).</li>"
      ]
     },
     {
@@ -980,7 +1005,7 @@
     {
      "before": "\n",
      "list": [
-      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"assets/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q4-2025.docx\">fourth quarter 2025 report</a> and the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q2-2026.docx\">second quarter 2026 report</a> (Word documents).</li>"
+      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"assets/records/sangamon-followup-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q4-2025.docx\">report headed &#x27;Quarterly Report, April 10, 2025,&#x27; covering the first quarter of the agreement year</a> and the <a href=\"assets/records/sangamon-followup-doj-quarterly-report-q2-2026.docx\">report headed &#x27;February 2026&#x27;</a> (Word documents).</li>"
      ]
     },
     {
@@ -992,7 +1017,6 @@
      "list": [
       "<li><a href=\"assets/records/sangamon-followup-r008293-response-letter-2026-12-02.pdf\">The response letter for request R008293</a>, December 2, 2026, FOIA Officer Abby Hamelin (PDF).</li>",
       "<li><a href=\"assets/records/sangamon-followup-r008293-fy2024-payees-ledger.pdf\">The fiscal 2024 Prisoner Welfare Fund payees ledger</a>, 37 pages, totaling $777,734.10 (PDF).</li>",
-      "<li><a href=\"assets/records/sangamon-followup-r008293-trustee-porter-reimbursements-redacted.pdf\">The trustee and porter reimbursement file</a>, 44 pages (PDF). Posted as a redacted copy prepared by Atlas Gate Publishing: the resident name in the page 1 memo and the resident name and resident number columns on the printout pages are blacked out, as the note above this list states.</li>",
       "<li><a href=\"assets/records/sangamon-followup-r008293-homewav-rate-sheet-2026-04-07.pdf\">The HomeWAV rate sheet</a>, per HomeWAV on April 7, 2026 (PDF).</li>"
      ]
     },
@@ -1065,7 +1089,7 @@
     },
     {
      "list": [
-      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-quarterly-report-q4-2025.docx\">fourth quarter 2025 report</a> (Word document), and the <a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-quarterly-report-q2-2026.docx\">second quarter 2026 report</a> (Word document). Each one names Lt. Mike Harth as assigned to investigate ADA, Title VI, and Safe Streets Act complaints, reports no complaints, and says the office is still looking for the necessary training for him.</li>",
+      "<li>The Sheriff&#x27;s Office quarterly report to the Justice Department dated <a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-quarterly-report-2025-07-01.pdf\">July 1, 2025</a> (PDF), the <a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-quarterly-report-q4-2025.docx\">report headed &#x27;Quarterly Report, April 10, 2025,&#x27; covering the first quarter of the agreement year</a> (Word document), and the <a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-quarterly-report-q2-2026.docx\">report headed &#x27;February 2026&#x27;</a> (Word document). Each one names Lt. Mike Harth as assigned to investigate ADA, Title VI, and Safe Streets Act complaints, reports no complaints, and says the office is still looking for the necessary training for him.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-signed-sealed-never-delivered/records/sangamon-doj-r008182-reply-2026-11-30.md\">The Sheriff&#x27;s Office reply to request R008182</a>, November 30, 2026: responsive records located (email export). The three reports above were produced in the same batch; the tie between them and this request is by subject and date, as the story states.</li>"
      ],
      "before": "\n"
@@ -1158,6 +1182,7 @@
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-homewav-rate-sheet-2026-04-07.pdf\">HomeWAV rate sheet</a>, as given by the vendor on April 7, 2026 (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008293-response-2026-12-02.pdf\">Sheriff's Office response to request R008293-120226</a>, December 2, 2026 (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008161-item1-answers.png\">The Sheriff's Office item 1 answers</a>: deaths 0, suicides 0, suicide attempts 3, self harm 14, suicide watch and mental health crisis incidents answered DO NOT TRACK (image, request R008161).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008166-release-letter-page-1.png\">The R008166 release letter, page 1</a>: the request as quoted by the Sheriff's Office and the start of item 1, total grievances filed by month, November 9 to 30, 2025: 94, and December 2025: 167 (image).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008166-not-tracked.png\">The R008166 release letter, page 2</a>: health care grievance categories, outcomes, and the grievance log each answered NOT TRACKED (image).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008161-item3-referrals.png\">The Sheriff's Office item 3 answer on psychiatric referrals</a>, in full (image, request R008161).</li>",
       "<li>The two staffing plans, by position summaries: <a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-staffing-plan-first-summary.png\">the first plan</a> and <a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-staffing-plan-second-summary.png\">the second plan</a>, each showing the qualified mental health professional row at zero (images, request R008161).</li>",
@@ -1172,6 +1197,7 @@
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008161-item-11-answer.docx\">The Sheriff's Office item 11 answer on request R008161, November 24, 2026: records on the decision to procure TK Health answered NOT CURRENTLY CHANGING PROVIDERS, Sheriff's Office production</a> (Word document).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008161-item-7-commissary-order-form-price-list.pdf\">The commissary order form and price list produced on request R008161 item 7, December 4, 2025, Sheriff's Office production</a> (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008161-item-8-homewav-pricing-email-2026-11-19.pdf\">The HomeWAV pricing email produced on request R008161 item 8, Jim DiCenso of HomeWAV to Vincent Frisina, November 19, 2026, giving the 2025 and 2026 voice, video, messaging, and tablet rates, Sheriff's Office production</a> (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008161-payroll-export.xlsx\">The payroll time report produced on request R008161</a>, 4,012 punch level rows, USA Medical &amp; Psychological Staffing (spreadsheet); the same file is posted with Asked Directly as the R008167 copy.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-custody-manual-chapter-08-013-use-of-force.doc\">Custody Manual Chapter 08-013, Use of Force, 2016, Sheriff's Office production of November 24, 2026</a> (Word document).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-custody-manual-chapter-09-001-administrative-segregation.doc\">Custody Manual Chapter 09-001, Administrative Segregation and Protective Custody, 2019, Sheriff's Office production of November 24, 2026</a> (Word document).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-custody-manual-chapter-13-005-inmate-grievance-procedure.doc\">Custody Manual Chapter 13-005, Inmate Grievance Procedure, Sheriff's Office production of November 24, 2026</a> (Word document).</li>",
@@ -1186,8 +1212,9 @@
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008165-jail-medical-invoice-report-fy2025.xlsx\">The jail medical and mental health invoice report for fiscal 2025, 37 invoices totaling $1,836,784.84, Sheriff's Office production on request R008165, November 24, 2026</a> (spreadsheet).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008165-jail-medical-invoice-report-fy2026.xlsx\">The jail medical and mental health invoice report for fiscal 2026, 25 invoices totaling $1,957,665.86, Sheriff's Office production on request R008165, November 24, 2026</a> (spreadsheet).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008165-full-release-letter-2026-11-24.pdf\">The full release letter for request R008165, November 24, 2026, Sheriff's Office, quoting the request in full</a> (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-r008164-answer-2026-11-24.md\">The Sheriff's Office answer on request R008164</a>, November 24, 2026, FOIA Officer Abby Hamelin: substance abuse programming answered as AA, NA, and Al-Anon style meetings with no current attendees; mental health grievance counts, segregation counts for mental health flagged detainees, and force counts by Taser and OC spray each answered do not track (email export).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-treasurer-aiello-response-2026-12-03.md\">Treasurer Joe Aiello's answer, December 3, 2026: Funds AF575 and AF576 are not held in separate bank accounts but in one pooled cash account, Sangamon County Treasurer's Office</a> (email export).</li>",
-      "<li>The four monthly quality logs: <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"https://atlasgatepublishing.github.io/story-asked-directly/records/sangamon-followup-cqi-log-2026-10.doc\">October 2026</a> (the R008167 copy; identical to the copy posted with Care Unaccounted For).</li>"
+      "<li>The four monthly quality logs: <a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-cqi-log-2026-07.doc\">July 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-cqi-log-2026-08.pdf\">August 2026</a>, <a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-cqi-log-2026-09.pdf\">September 2026</a>, and <a href=\"https://atlasgatepublishing.github.io/story-care-unaccounted-for/records/sangamon-cqi-log-2026-10.doc\">October 2026</a> (produced on request R008167; the same logs are also posted with Asked Directly, the Sheriff's Office Sent the Same Records Again).</li>"
      ],
      "before": "\n"
     }
@@ -1210,6 +1237,7 @@
       "<li><a href=\"assets/records/sangamon-homewav-rate-sheet-2026-04-07.pdf\">HomeWAV rate sheet</a>, as given by the vendor on April 7, 2026 (PDF).</li>",
       "<li><a href=\"assets/records/sangamon-r008293-response-2026-12-02.pdf\">Sheriff's Office response to request R008293-120226</a>, December 2, 2026 (PDF).</li>",
       "<li><a href=\"assets/records/sangamon-r008161-item1-answers.png\">The Sheriff's Office item 1 answers</a>: deaths 0, suicides 0, suicide attempts 3, self harm 14, suicide watch and mental health crisis incidents answered DO NOT TRACK (image, request R008161).</li>",
+      "<li><a href=\"assets/records/sangamon-r008166-release-letter-page-1.png\">The R008166 release letter, page 1</a>: the request as quoted by the Sheriff's Office and the start of item 1, total grievances filed by month, November 9 to 30, 2025: 94, and December 2025: 167 (image).</li>",
       "<li><a href=\"assets/records/sangamon-r008166-not-tracked.png\">The R008166 release letter, page 2</a>: health care grievance categories, outcomes, and the grievance log each answered NOT TRACKED (image).</li>",
       "<li><a href=\"assets/records/sangamon-r008161-item3-referrals.png\">The Sheriff's Office item 3 answer on psychiatric referrals</a>, in full (image, request R008161).</li>",
       "<li>The two staffing plans, by position summaries: <a href=\"assets/records/sangamon-staffing-plan-first-summary.png\">the first plan</a> and <a href=\"assets/records/sangamon-staffing-plan-second-summary.png\">the second plan</a>, each showing the qualified mental health professional row at zero (images, request R008161).</li>",
@@ -1299,7 +1327,14 @@
       "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/atlas-gate-publication-record-exhibit.pdf\">Exhibit: the Atlas Gate Publishing publication record</a>, December 2, 2026, the dated list of this outlet's published stories filed with the response (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/atlas-gate-pac-request-for-review-2026-12-02.pdf\">Request for Review to the Public Access Counselor, Illinois Attorney General</a>, filed by Atlas Gate Publishing on December 2, 2026 (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/atlas-gate-response-to-december-2-letters-2026-12-02.pdf\">Atlas Gate Publishing's response to the December 2 designation letters</a>, December 2, 2026 (PDF).</li>",
-      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/page-monetization-dashboard-2026-12-02.pdf\">Screenshots of the Page's monetization dashboard</a>, December 2, 2026, filed with the Request for Review, showing no program activated and nothing earned (PDF).</li>"
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/page-monetization-dashboard-2026-12-02.pdf\">Screenshots of the Page's monetization dashboard</a>, December 2, 2026, filed with the Request for Review, showing no program activated and nothing earned (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/pac-56925-2019-04-02.pdf\">Public Access Counselor determination letter, 2019 PAC 56925</a>, issued April 2, 2019, the opinion the City's designation letters cite with the year printed as 2029 (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/ilga-5-ilcs-140-2.html\">The text of 5 ILCS 140/2</a>, the definitions section of the Illinois Freedom of Information Act, as published by the Illinois General Assembly (web page).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/pac-opinion-23-008-2023-pac-76033.pdf\">Binding Public Access Opinion 23-008</a> (Request for Review 2023 PAC 76033), issued May 26, 2023 (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/pac-opinion-17-014-2017-pac-49554.pdf\">Binding Public Access Opinion 17-014</a> (Request for Review 2017 PAC 49554), issued December 20, 2017 (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/pac-85334-determination-letter-2025-03-03.pdf\">Public Access Counselor determination letter, 2025 PAC 85334</a>, issued March 3, 2025, the informal determination the City's letters cite for the voluminous request procedure (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/springfield-47517-response-2026-07-31.pdf\">City of Springfield response to FOIA request 47517</a>, July 31, 2026, signed by FOIA Officer Joanna Judge, certifying that no authorizing documents exist (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-taylorville-foia/records/springfield-47517-response-2026-08-04.pdf\">City of Springfield response to FOIA request 47517</a>, August 4, 2026, signed by Riley Hinds, certifying that no authorizing documents exist (PDF).</li>"
      ],
      "before": "\n"
     }
@@ -1328,7 +1363,10 @@
       "<li>Reply from Chief Wheeler, November 22, 2026, 8:19 PM, as published December 1: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-1-page-1.png\">page 1</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-1-page-2.png\">page 2</a> (images).</li>",
       "<li>Reply from Chief Wheeler, November 22, 2026, 10:02 PM, as published December 1: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-2-page-1.png\">page 1</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-2-page-2.png\">page 2</a> (images).</li>",
       "<li>Reply from Chief Wheeler, November 25, 2026, 7:31 PM, as published December 1: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-3-page-1.png\">page 1</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-3-page-2.png\">page 2</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-3-page-3.png\">page 3</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-3-page-4.png\">page 4</a> (images).</li>",
-      "<li>Dispatch Call Log for the night of the arrest, attached to the chief's November 25 email: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/dispatch-log-page-1-redacted.png\">page 1</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/dispatch-log-page-2.png\">page 2</a> and <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/dispatch-log-page-3-redacted.png\">page 3</a> (images; pages 1 and 3 are redacted copies prepared from the department's release. On page 1, an unrelated person's name and license plate number in the radio log were blacked out before posting. On page 3, home addresses are covered).</li>"
+      "<li>Dispatch Call Log for the night of the arrest, attached to the chief's November 25 email: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/dispatch-log-page-1-redacted.png\">page 1</a>, <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/dispatch-log-page-2.png\">page 2</a> and <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/dispatch-log-page-3-redacted.png\">page 3</a> (images; pages 1 and 3 are redacted copies prepared from the department's release. On page 1, an unrelated person's name and license plate number in the radio log were blacked out before posting. On page 3, home addresses are covered).</li>",
+      "<li>Original email file for Chief Wheeler's November 22, 2026, 8:19 PM reply: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-1-2026-11-22.eml\">wheeler-email-1-2026-11-22.eml</a> (email original, .eml), the underlying original of the two published pages above; its quoted thread includes Atlas Gate Publishing's November 22, 2026 questions message.</li>",
+      "<li>Original email file for Chief Wheeler's November 22, 2026, 10:02 PM reply: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-2-2026-11-22.eml\">wheeler-email-2-2026-11-22.eml</a> (email original, .eml), the underlying original of the two published pages above.</li>",
+      "<li>Original email file for Chief Wheeler's November 25, 2026, 7:31 PM reply: <a href=\"https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-3-2026-11-25.eml\">wheeler-email-3-2026-11-25.eml</a> (email original, .eml), the underlying original of the four published pages above.</li>"
      ],
      "before": "\n"
     }
@@ -1383,6 +1421,7 @@
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-spd-response-letter.pdf\">Springfield Police Department response letter to FOIA 49378</a>, November 18, 2026 (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-spd-response-letter.png\">Springfield Police Department response letter, opening page</a>, as published with the original story (image).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-tracking-sheet-1.png\">Department tracking sheet, page 1</a> and <a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-tracking-sheet-2.png\">page 2</a> (images), from the department's own ShotSpotter tracking records produced under FOIA 49378.</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-tracking-sheets-scan-2026-11-23.pdf\">Incident Tracking System sheets for 2025 and 2026, as scanned and produced by the City of Springfield under FOIA 49378 on November 23, 2026</a> (PDF, 2 pages), the scanned original of the two tracking sheets above.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-ground-truth.png\">Ground Truth report page</a> (image), from the outcome reports the department began keeping in the summer of 2026.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-ward-map.png\">Ward map prepared by Atlas Gate Publishing</a> (image), matching the 1,993 alerts in the police file to the official city ward map.</li>",
       "<li>The alert file itself, 1,993 alerts from January 2024 to November 2026, produced under FOIA 49378. Held without a file link: the file carries a street address for every alert, and this outlet publishes the counts, not an address list.</li>",
@@ -1391,7 +1430,7 @@
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-ward-summary.csv\">Ward by ward alert counts</a> (CSV) and <a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-ward-demographics.csv\">ward demographics from the city's published ward data</a> (CSV), the counts behind the ward figures in the post, compiled by Atlas Gate Publishing from the police file.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-ward-map-streets.png\">Ward map with street detail</a> (image), the companion to the ward map above.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-invoice-followup-letter-2026-11-23.md\">Letter to FOIA Officer Dustin Ray</a>, November 23, 2026, asking again for the renewal invoices and payment records (email export).</li>",
-      "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-flex-service-agreement.pdf\">ShotSpotter Flex Service Agreement for Springfield, with Amendment One, produced by the City of Springfield under FOIA 49378 on November 23, 2026</a> (PDF).</li>",
+      "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-flex-service-agreement.pdf\">Amendment One to the ShotSpotter Flex Services Agreement, dated December 31, 2019, signed December 21, 2020, produced by the City of Springfield under FOIA 49378 on November 23, 2026</a> (PDF, 3 pages). The posted file is the amendment only; it does not contain the base agreement.</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-ordinance-174-05-20.pdf\">Ordinance 174-05-20, City of Springfield, the ordinance behind the ShotSpotter agreement, produced under FOIA 49378 on November 23, 2026</a> (PDF).</li>",
       "<li><a href=\"https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-production-email-2026-11-23.md\">City of Springfield production email for FOIA 49378, City Clerk's Office, November 23, 2026, the message that delivered the contract file and the tracking sheets</a> (email export).</li>"
      ],
@@ -1418,9 +1457,7 @@
     },
     {
      "list": [
-      "<li>Dismissal of Christian County Case 2025CF205, October 20, 2026: the State's motion to dismiss both counts, granted by the court, dismissed without prejudice. Court record, listed here without a file link.</li>",
       "<li>Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-01.png\">page 1</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-02.png\">page 2</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-03.png\">page 3</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-04.png\">page 4</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-05.png\">page 5</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-06.png\">page 6</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-07.png\">page 7</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-08.png\">page 8</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-09.png\">page 9</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-10.png\">page 10</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-11.png\">page 11</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-12.png\">page 12</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-13.png\">page 13</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-14.png\">page 14</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-15.png\">page 15</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-16.png\">page 16</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-17.png\">page 17</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-18.png\">page 18</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-19.png\">page 19</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-20.png\">page 20</a>, <a href=\"https://atlasgatepublishing.github.io/story-case-dismissed/records/case-file-25t-7234-page-21.png\">page 21</a>. The witness statements quoted in the original post are pages 19 and 20, and the vehicle tow report is page 21.</li>",
-      "<li>Body camera and dash camera footage of the arrest, released by the Taylorville Police Department under FOIA and reviewed for the original post. Listed here without a file link.</li>",
       "<li>The Taylorville police chief's three emails of November 22 and November 25, 2026, published in full on December 1, 2026. See <a href=\"story-2026-12-01-chief-emails.html\">The Chief's Emails, Published in Full</a>, where the eight published pages are linked as record images.</li>"
      ],
      "before": "\n"
@@ -1430,9 +1467,7 @@
     {
      "before": "",
      "list": [
-      "<li>Dismissal of Christian County Case 2025CF205, October 20, 2026: the State's motion to dismiss both counts, granted by the court, dismissed without prejudice. Court record, listed here without a file link.</li>",
       "<li>Taylorville Police case file, Report 25T-7234, produced to Atlas Gate Publishing under the Illinois Freedom of Information Act, in the redacted copy released by the department, all 21 pages: <a href=\"assets/records/case-file-25t-7234-page-01.png\">page 1</a>, <a href=\"assets/records/case-file-25t-7234-page-02.png\">page 2</a>, <a href=\"assets/records/case-file-25t-7234-page-03.png\">page 3</a>, <a href=\"assets/records/case-file-25t-7234-page-04.png\">page 4</a>, <a href=\"assets/records/case-file-25t-7234-page-05.png\">page 5</a>, <a href=\"assets/records/case-file-25t-7234-page-06.png\">page 6</a>, <a href=\"assets/records/case-file-25t-7234-page-07.png\">page 7</a>, <a href=\"assets/records/case-file-25t-7234-page-08.png\">page 8</a>, <a href=\"assets/records/case-file-25t-7234-page-09.png\">page 9</a>, <a href=\"assets/records/case-file-25t-7234-page-10.png\">page 10</a>, <a href=\"assets/records/case-file-25t-7234-page-11.png\">page 11</a>, <a href=\"assets/records/case-file-25t-7234-page-12.png\">page 12</a>, <a href=\"assets/records/case-file-25t-7234-page-13.png\">page 13</a>, <a href=\"assets/records/case-file-25t-7234-page-14.png\">page 14</a>, <a href=\"assets/records/case-file-25t-7234-page-15.png\">page 15</a>, <a href=\"assets/records/case-file-25t-7234-page-16.png\">page 16</a>, <a href=\"assets/records/case-file-25t-7234-page-17.png\">page 17</a>, <a href=\"assets/records/case-file-25t-7234-page-18.png\">page 18</a>, <a href=\"assets/records/case-file-25t-7234-page-19.png\">page 19</a>, <a href=\"assets/records/case-file-25t-7234-page-20.png\">page 20</a>, <a href=\"assets/records/case-file-25t-7234-page-21.png\">page 21</a>. The witness statements quoted in the original post are pages 19 and 20, and the vehicle tow report is page 21.</li>",
-      "<li>Body camera and dash camera footage of the arrest, released by the Taylorville Police Department under FOIA and reviewed for the original post. Listed here without a file link.</li>",
       "<li>The Taylorville police chief's three emails of November 22 and November 25, 2026, published in full on December 1, 2026. See <a href=\"story-2026-12-01-chief-emails.html\">The Chief's Emails, Published in Full</a>, where the eight published pages are linked as record images.</li>"
      ]
     }
@@ -1623,7 +1658,7 @@
   },
   {
    "file": "assets/records/sangamon-followup-payroll-export.xlsx",
-   "caption": "The payroll export, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; identical to the copy posted with Care Unaccounted For).",
+   "caption": "The payroll export, 4,012 punch level rows, November 1, 2025 to November 26, 2026 (spreadsheet) (the R008167 copy; the same payroll file is also posted with Care Unaccounted For as the R008161 production copy).",
    "issuer": "Sangamon County Sheriff's Office",
    "date": "2025-11-01",
    "agency": "Sangamon County Sheriff's Office",
@@ -1871,7 +1906,7 @@
   },
   {
    "file": "assets/records/sangamon-followup-doj-quarterly-report-q4-2025.docx",
-   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the report headed 'Quarterly Report, April 10, 2025' (first quarter of the agreement year)",
    "issuer": "Sangamon County Sheriff's Office",
    "date": "2025-07-01",
    "agency": "Sangamon County Sheriff's Office",
@@ -1879,7 +1914,7 @@
   },
   {
    "file": "assets/records/sangamon-followup-doj-quarterly-report-q2-2026.docx",
-   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report and the second quarter 2026 report",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the report headed 'Quarterly Report, April 10, 2025' (first quarter of the agreement year) and the report headed 'February 2026'",
    "issuer": "Sangamon County Sheriff's Office",
    "date": "2025-07-01",
    "agency": "Sangamon County Sheriff's Office",
@@ -1898,14 +1933,6 @@
    "caption": "The fiscal 2024 Prisoner Welfare Fund payees ledger, 37 pages, totaling $777,734.10 (PDF).",
    "issuer": "Sangamon County Sheriff's Office",
    "date": "FY2024",
-   "agency": "Sangamon County Sheriff's Office",
-   "story": "story-2026-12-07-asked-directly.html"
-  },
-  {
-   "file": "assets/records/sangamon-followup-r008293-trustee-porter-reimbursements-redacted.pdf",
-   "caption": "The trustee and porter reimbursement file, 44 pages (PDF). Posted as a redacted copy prepared by Atlas Gate Publishing: the resident name in the page 1 memo and the resident name and resident number columns on the printout pages are blacked out, as the note above this list states.",
-   "issuer": "Sangamon County Sheriff's Office",
-   "date": null,
    "agency": "Sangamon County Sheriff's Office",
    "story": "story-2026-12-07-asked-directly.html"
   },
@@ -2063,7 +2090,7 @@
   },
   {
    "file": "assets/records/sangamon-doj-quarterly-report-q4-2025.docx",
-   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the report headed 'Quarterly Report, April 10, 2025' (first quarter of the agreement year)",
    "issuer": "Sangamon County Sheriff's Office",
    "date": "2025-07-01",
    "agency": "Sangamon County Sheriff's Office",
@@ -2071,7 +2098,7 @@
   },
   {
    "file": "assets/records/sangamon-doj-quarterly-report-q2-2026.docx",
-   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the fourth quarter 2025 report (Word document), and the second quarter 2026 report",
+   "caption": "The Sheriff's Office quarterly report to the Justice Department dated July 1, 2025 (PDF), the report headed 'Quarterly Report, April 10, 2025' (first quarter of the agreement year) (Word document), and the report headed 'February 2026'",
    "issuer": "Sangamon County Sheriff's Office",
    "date": "2025-07-01",
    "agency": "Sangamon County Sheriff's Office",
@@ -3495,6 +3522,134 @@
    "issuer": "ProPublica Nonprofit Explorer",
    "date": "2026-12-09",
    "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-cqi-log-2026-07.doc",
+   "caption": "The four monthly quality logs: July 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-07",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-cqi-log-2026-08.pdf",
+   "caption": "The four monthly quality logs: July 2026, August 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-08",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-cqi-log-2026-09.pdf",
+   "caption": "The four monthly quality logs: July 2026, August 2026, September 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-09",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-cqi-log-2026-10.doc",
+   "caption": "The four monthly quality logs: July 2026, August 2026, September 2026, and October 2026",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-10",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008166-release-letter-page-1.png",
+   "caption": "The R008166 release letter, page 1: the request as quoted by the Sheriff's Office and the start of item 1, total grievances filed by month, November 9 to 30, 2025: 94, and December 2025: 167 (image).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008164-answer-2026-11-24.md",
+   "caption": "The Sheriff's Office answer on request R008164, November 24, 2026, FOIA Officer Abby Hamelin: substance abuse programming answered as AA, NA, and Al-Anon style meetings with no current attendees; mental health grievance counts, segregation counts for mental health flagged detainees, and force counts by Taser and OC spray each answered do not track (email export).",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": "2026-11-24",
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "assets/records/sangamon-r008161-payroll-export.xlsx",
+   "caption": "The payroll time report produced on request R008161, 4,012 punch level rows, USA Medical & Psychological Staffing (spreadsheet); the same file is posted with Asked Directly as the R008167 copy.",
+   "issuer": "Sangamon County Sheriff's Office",
+   "date": null,
+   "agency": "Sangamon County Sheriff's Office",
+   "story": "story-2026-12-03-care-unaccounted-for.html"
+  },
+  {
+   "file": "https://atlasgatepublishing.github.io/story-shotspotter/records/shotspotter-49378-tracking-sheets-scan-2026-11-23.pdf",
+   "caption": "Incident Tracking System sheets for 2025 and 2026, produced under FOIA 49378",
+   "date": "2026-11-23",
+   "issuer": "City of Springfield / Springfield Police Department",
+   "agency": "City of Springfield",
+   "story": "story-2026-11-23-shotspotter.html"
+  },
+  {
+   "file": "https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-1-2026-11-22.eml",
+   "caption": "Original email file for Chief Wheeler's November 22, 2026, 8:19 PM reply",
+   "date": "2026-11-22",
+   "issuer": "Taylorville Police Department, Chief Dwayne Wheeler",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-2-2026-11-22.eml",
+   "caption": "Original email file for Chief Wheeler's November 22, 2026, 10:02 PM reply",
+   "date": "2026-11-22",
+   "issuer": "Taylorville Police Department, Chief Dwayne Wheeler",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "https://atlasgatepublishing.github.io/story-chief-emails/records/wheeler-email-3-2026-11-25.eml",
+   "caption": "Original email file for Chief Wheeler's November 25, 2026, 7:31 PM reply",
+   "date": "2026-11-25",
+   "issuer": "Taylorville Police Department, Chief Dwayne Wheeler",
+   "agency": "Taylorville Police Department",
+   "story": "story-2026-12-01-chief-emails.html"
+  },
+  {
+   "file": "assets/records/alliance-form-990-ty2022.html",
+   "caption": "The Springfield Sangamon Growth Alliance's Form 990 for tax year 2022, as rendered from the IRS e-file record (web page).",
+   "issuer": "Springfield Sangamon Growth Alliance, Form 990, IRS e-file record rendered by Instrumentl",
+   "date": "2022",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/alliance-media-kit-2019-11.pdf",
+   "caption": "The Springfield Sangamon Growth Alliance media kit and business overview, revised November 2019 (PDF).",
+   "issuer": "Springfield Sangamon Growth Alliance",
+   "date": "2019-11",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/sangamon-county-board-minutes-2025-11-10.pdf",
+   "caption": "The adopted minutes of the Sangamon County Board meeting of November 10, 2025 (PDF).",
+   "issuer": "Sangamon County Board",
+   "date": "2025-11-10",
+   "agency": "Sangamon County Board",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/swift-current-cba-release-2025-07-29.pdf",
+   "caption": "The Springfield Sangamon Growth Alliance's July 29, 2025 release announcing its 20-year community benefit agreement with Swift Current Energy (PDF).",
+   "issuer": "Springfield Sangamon Growth Alliance",
+   "date": "2025-07-29",
+   "agency": "Springfield Sangamon Growth Alliance",
+   "story": "story-2026-12-09-she-asked-to-be-heard.html"
+  },
+  {
+   "file": "assets/records/foundation-1189-d2-q1-2026.pdf",
+   "caption": "Form D-2 quarterly report for the first quarter of 2026, committee 1189, Report of Campaign Contributions and Expenditures (PDF).",
+   "issuer": "Foundation, committee 1189, Illinois State Board of Elections filing",
+   "date": "2026-Q1",
+   "agency": "Illinois State Board of Elections",
    "story": "story-2026-12-09-she-asked-to-be-heard.html"
   }
  ]
