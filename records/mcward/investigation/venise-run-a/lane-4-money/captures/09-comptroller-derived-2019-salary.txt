@@ -1,6 +1,0 @@
-CAPTURE 09 - Comptroller-derived salary item, 2019 (secondary republication)
-Source URL: https://kankakeetimes.com/organization/illinois-department-of-human-services (organization page carrying the item in its news list)
-Pulled: December 12, 2026 (search-index read; the item itself was not opened as a standalone page)
-Headline as indexed: "Venise McWard Devore earns $97,900 working for the Illinois Department of Human Services during 2019"
-Body line as indexed: "Venise McWard Devore was ranked in the 89th percentile among public employees in Illinois in terms of pay in 2019, according to data gathered by the Illinois Comptroller Office."
-Lane notes: This is a Comptroller-derived figure republished by a local-news data site, not a Comptroller page read directly. It places her 2019 state pay at $97,900 and her 2019 agency at the Department of Human Services, while her SEIs and the Comptroller's own 2024-2026 history place her at the Department of Innovation and Technology as an Information Systems Analyst I. The agency change (DHS in 2019, DoIT by 2024) is stated here as a record difference, not explained.

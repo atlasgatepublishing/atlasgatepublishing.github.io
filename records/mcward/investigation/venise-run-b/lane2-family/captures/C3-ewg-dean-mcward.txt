@@ -1,8 +1,0 @@
-CAPTURE C3, Lane 2, Run B. Pulled 2026-12-12 (fetch 2026-12-13 UTC), opened in full.
-Source: EWG Farm Subsidy Database, USDA subsidy information for Dean Mcward, address summary.
-URL: https://farm.ewg.org/persondetail.php?custnumber=A03164303&summlevel=address
-Key text:
-"This recipient received $1,633,556 in farm subsidies directly from USDA."
-Dean Mcward, Taylorville, IL 62568, years 2006-2025. Other recipients at this address: "Venise M Mcward Revocable Trust - $16,543; Jacob A Mcward - $294; Venise Mcward - $16,543".
-Dean Mcward, Owaneco, IL 62555, years 1996-2005. Other recipients at this address: Donald C Mcward and Shirley M Mcward Rev Trust $427,027; Mcward Family Trust $16,844; Cheryl Mcward $2,364; Donald C Mcward $427,027; Shirley Mcward $221,164.
-A second EWG view of the same recipient (search-result capture, detail by year through 2024) totals $1,567,188 for 1995-2024, all in Christian County, Illinois. The two totals differ because the windows differ (2025 added in the first view).

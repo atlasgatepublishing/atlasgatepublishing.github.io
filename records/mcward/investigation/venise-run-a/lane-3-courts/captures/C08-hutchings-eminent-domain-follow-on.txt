@@ -1,9 +1,0 @@
-CAPTURE C08
-Source: https://law.co/app/cases/12542584/ameren-transmission-company-of-illinois-appellant-v-richard-l-hutchings-et-al-ap (Ameren Transmission Co. of Illinois v. Hutchings, 2018 IL 122973 summary/text)
-Pulled: 2026-12-12 (via search-result capture)
-
-Key points:
-- Follow-on to ICC 12-0598: in early 2016 ATXI obtained ICC authority to obtain easements by eminent domain, then filed 35 eminent domain complaints against Edgar County landowners (the Hutchings group).
-- Edgar County circuit court dismissed all complaints Sept. 25, 2017, holding 8-406.1 unconstitutional; Illinois Supreme Court reversed and remanded (judgment Oct. 18, 2018).
-- The 2015 opinion (2015 IL App (4th) 130907) is cited at para. 8 of Hutchings for affirming the ICC certificate.
-- Dean L. McWard is not a named landowner in Hutchings in the text captured. This capture establishes the eminent-domain posture of the Illinois Rivers Project generally; it does NOT establish that any eminent domain complaint was filed against Dean, Donald, or Shirley McWard, and it states no compensation for them.

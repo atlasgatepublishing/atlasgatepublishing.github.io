@@ -1,9 +1,0 @@
-CAPTURE C03 - retrieved 2026-12-12 via browser.open
-URL: https://calvertmemorial.com/obituaries/donald-mcward
-Source: Sutton Memorial Home via Calvert Memorial
-
-"Donald C. McWard, 95, of Owaneco, passed away at St. John's Hospital in Springfield on April 10, 2024"
-"Donald married Shirley Bates on June 7, 1959, and they began farming in the Owaneco area in 1963."
-"He is survived by his children, Marie (Patrick Kapustka), Cheryl, Dean (Venise Devore), and Christine (Jaime Alban); grandchildren Alex, Kevin and Claire Kapustka, Jacob McWard, and Sophia and Sam Alban"
-
-This is the identity tie used in Lane 3: Dean, son of Donald C. McWard, is listed with spouse Venise Devore. It ties the Dean L. McWard in the Christian County / Owaneco farm context to Venise, but the appellate captions themselves give no address, birth date, or spouse, so the join is contextual (same Christian County property-owner group, same parents Donald C. and Shirley in same caption), graded as Documented for the family tie in the obituary and as a strong contextual join, not a caption-internal identifier, for the court listing.

@@ -1,9 +1,0 @@
-CAPTURE 20 - Fayette County: the held record, restated without new searching
-Sources (held records, read December 12, 2026):
-(a) SEI inventory: ~/workspace/taylorville-deep-dive/crumb-dig-2026-12-03/m3-statements-inventory.md
-(b) Fayette parcel check, December 4, 2026: ~/workspace/taylorville-full-sweep-2026-12-04/round3/Q-mcward-money/fayette-parcel-check-2026-12-04.md
-Contents:
-1. SEI line (Documented on the form): Venise Devore-McWard, statement filed January 29, 2026, Question 1 lists "Real estate Christian County" and "Real estate Fayette County."
-2. ITAS check (December 4, 2026, parent browser run, Fayette County ITAS Web Portal, https://il1193.cichosting.com/atasportal/parcelSearch.aspx): owner searches for "Venise McWard" and "Venise M. McWard Revocable Trust" returned "No properties were returned in the current search" for tax year 2025; the same names plus "Venise" alone returned no properties for tax year 2024. Control: "McWard" alone for 2025 returned one parcel for a different owner, "MCWARD CINDY," parcel 10-30-18-720-025, a mineral parcel, confirming the search functioned. Cindy McWard is a different named person; UNJOINED.
-3. EWG (fresh, this lane, Capture 01): the Venise trust's $16,543 is attributed entirely to Christian County; no Fayette County payment appears in her trust record, Dean's record, the Donald/Shirley trust record, or the McWard Family Trust record.
-PROVISIONAL: a browser run closing the Fayette Sidwell GIS viewer and the DeVore / DeVore-McWard name-variant searches was in flight on December 12, 2026 and had not landed when this lane closed. This lane did not redo those searches. Every Fayette conclusion in LANE-4.md is provisional and waits on that run.

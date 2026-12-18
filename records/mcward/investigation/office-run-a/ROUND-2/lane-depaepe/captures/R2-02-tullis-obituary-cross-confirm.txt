@@ -1,5 +1,0 @@
-CAPTURE R2-02, captured 2026-12-12 via browser.search (sessions 7575506339138330277, 8594650662268984997)
-Source: Phillip Tullis obituary, Nov 12, 2024, Calvert Memorial / Breeze-Courier / Echovita
-URLs: https://calvertmemorial.com/obituaries/phillip-tullis ; https://www.breezecourier.com/2024/11/15/philip-henderson-tullis-june-28-1940-november-12-2024/
-Verbatim: children "Sheila (Skip) DePaepe - Taylorville"; grandchildren "Louis (Emily Durbin) DePaepe - Taylorville, ... Meredith DePaepe - Taylorville"
-Cross-confirmation from the wife's family side: Sheila's spouse is Skip; their children are Louis P. (Emily Durbin) and Meredith, the same grandchildren named in R2-01. Run B capture C06 in the base record is the same obituary; Run B read the parenthetical as giving Skip no surname. Round 2 note: read together with R2-01, the two obituaries name the same couple from opposite families.
