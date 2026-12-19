@@ -43,7 +43,10 @@
  * by the client for the browser session). When a line carries a
  * recipient code, the line's "tag" field holds "rc=<code>"; on
  * view lines the landing tags are appended after it. Event types
- * also include "copy" (text copied from a story or records page;
+ * also include "replay" (a batched session replay: scroll
+ * samples, pointer positions, taps and pauses as one compact JSON
+ * string; never keystrokes or form content, and never sent from
+ * pages that carry a personal form) and "copy" (text copied from a story or records page;
  * detail is the first 120 characters of the copied text) and
  * "print" (the reader started to print; detail empty). A "click"
  * detail is classed "record" when its target is a record file:
@@ -125,7 +128,8 @@ const MAX_LGS = 120;
 const MAX_SC = 24;
 const MAX_CN = 12;
 const MAX_COPY = 120;
-const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play", "signup", "copy", "print"]);
+const MAX_REPLAY = 6000;
+const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play", "signup", "copy", "print", "replay"]);
 const BUILD_KINDS = new Set(["foia-build", "pac-build", "oma-build", "download", "denial-read"]);
 const SIGNUP_KINDS = new Set(["buttondown", "mailerlite"]);
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
@@ -274,6 +278,17 @@ function detailFor(ev, raw) {
       .pop()
       .replace(/[^A-Za-z0-9._-]/g, "")
       .slice(0, 120);
+  }
+  if (ev === "replay") {
+    // A replay batch is a compact JSON string built by the client
+    // script: {s: session id, n: batch number, h: document height,
+    // w: viewport width, e: [[ms, kind, ...], ...]} with kinds "s"
+    // (scroll sample), "m" (pointer position), "c" (tap or click)
+    // and "v" (visibility). It never carries keystrokes or form
+    // content. Anything that is not a JSON object string is dropped
+    // to empty, and the batch is capped at MAX_REPLAY characters.
+    const cleaned = String(raw || "").replace(/[\u0000-\u001f\u007f]/g, " ");
+    return cleaned.trim().indexOf("{") === 0 ? cleaned.slice(0, MAX_REPLAY) : "";
   }
   if (ev === "copy") {
     return String(raw || "")
