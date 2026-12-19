@@ -1,0 +1,60 @@
+# Negative Searches: Wheeler Good Story
+
+Two searches run on December 19, 2026, to document the two claims in the draft that rest on something not happening: that the 708 Board money trail was never reported before, and that the May 2022 ARPA item never came back before the County Board. Both searches are recorded here with the queries and files used, so the negative rests on a record and not on memory.
+
+## Search 1: Prior reporting of the November 12, 2025 708 Board vote
+
+What the draft says: the November 2025 $15,000 gift, the $45,000 total, and what the February 2026 money was for "have never been reported anywhere."
+
+Method: web search (browser.search), six queries, run December 19, 2026.
+
+Queries run:
+
+1. "Safe Passage" Taylorville "708" $15,000
+2. Christian County 708 Board Safe Passage funding November 2025
+3. Taylorville police Safe Passage mental health board grant
+4. "Safe Passage" Taylorville "708 Board" Christian County funding
+5. "Safe Passage" Taylorville "$45,000" OR "gas cards" Wheeler
+6. Breeze-Courier Taylorville "708" board Safe Passage Wheeler donation
+
+What came back:
+
+- Query 1 returned the December 11, 2026 WAND story carried by Capitol City Now (reporter Carlee Bronkema), "Safe Passage graduate credits Taylorville police program for sobriety," and its reprints (Hyperlocal Loop, Rewind 93.5, 101.1 The Outlaw). That story is about the program and the 1,600 people through it. It says nothing about the 708 Board, the November vote, or any county money.
+- Query 2 returned Christian County, Kentucky highway records, a Christian County, Missouri commission packet, a Montgomery County board document, and the Christian County, Illinois County Board minutes of November 19, 2025 themselves (the county's own posted record, not news coverage). Nothing reporting the 708 vote.
+- Query 3 returned the same December 2026 WAND story, a WCIA profile of Chief Wheeler, an Illinois grant listing, and nonprofit directory pages. One older item surfaced in a reporter's article index: a WAND piece, "Taylorville Safe Passage graduates 950 from recovery program," program coverage from when the count was 950. No funding from the 708 Board in any of it. The same query also surfaced a Breeze-Courier program explainer, "Safe Passage Program Is A Way Out of Addiction in Taylorville." Program coverage, no 708 money.
+- Query 4 returned Illinois Pollution Control Board documents and unrelated "safe passage" uses (a DeKalb domestic violence shelter and others). Nothing on Taylorville.
+- Query 5 returned Illinois campaign finance printouts and nonprofit listings. Nothing on the 708 votes, the $45,000, or gas cards.
+- Query 6 returned school board bulletins from the 1990s, a Taylorville business directory, and a 2026 county board candidate's Facebook ads (one of them arguing about the 708 Board's history, none of them about Safe Passage funding). Nothing reporting the votes.
+
+Known item, not counted as prior reporting: the Taylorville Police Department's own Facebook post of February 11, 2026 thanked the 708 Board for the $30,000. That is the department announcing the second gift itself. It is not news reporting, it does not mention the November $15,000, the $45,000 total, or the February earmarks (transportation, gas cards, housing), and the draft already credits it in the sentence right before the claim.
+
+Result: No news report of the November 12, 2025 $15,000 vote, of the $45,000 combined total, or of the February earmarks was found in any of the six searches. Every Safe Passage story the searches surfaced is program coverage (the December 2026 WAND story and its reprints, the WCIA profile, the older WAND and Breeze-Courier program pieces). None of them mentions the 708 Board giving the program money. The negative stands on these six recorded searches, run December 19, 2026.
+
+## Search 2: Did Ordinance O2022CB019 ever come back in 2023 or 2024?
+
+What the draft says: after the full Board recorded "No action taken" on May 17, 2022, the Safe Passage ARPA item "never came back."
+
+Method: text search of the held Christian County paper, December 19, 2026. The county documents sit in `~/workspace/christian-county-examination-2026-12-15/`, in `files-mirror/` (the PDFs) and `texts-mirror/` (their text extractions). The separate `~/workspace/christian-county-mirror-load/` folder holds only the mirror upload tooling (state.json, upload.log, scripts), no documents. The searches ran on the text extractions of the six held 2023 and 2024 board and committee minutes files:
+
+1. `texts-mirror/browser-download-20261216T050304.285739576Z-303-2023-County-Board-Minutes.txt` (292,144 bytes, 4,266 lines)
+2. `texts-mirror/browser-download-20261216T050237.679379701Z-300-2024-County-Board-Minutes.txt` (249,101 bytes, 3,782 lines)
+3. `texts-mirror/browser-download-20261216T050645.977131679Z-331-2023-Executive-Minutes.txt` (89,101 bytes)
+4. `texts-mirror/browser-download-20261216T050729.307576383Z-337-2023-Audit-Finance-Minutes.txt` (80,321 bytes)
+5. `texts-mirror/browser-download-20261216T050604.378986802Z-326-2023-Highway-Building-Minutes.txt` (119,166 bytes)
+6. `texts-mirror/browser-download-20261216T050716.093080801Z-335-CONDENSED-MINUTES-2024-UPDATED.txt` (57,274 bytes)
+
+Six files, 887,107 bytes of text in total. The extractions are real text, not empty shells: the 2023 board minutes open with the January 17, 2023 proceedings and the 2024 minutes with January 16, 2024. (The 2022 board minutes, by contrast, had an empty text layer and needed OCR; that is not the case for 2023 or 2024.)
+
+Search strings: "Safe Passage", "Safe Passages", "passage" on its own, "O2022CB019" and its spaced form "O2022 CB 019", "Wheeler", and "ARPA" / "American Rescue" for context.
+
+Results:
+
+- "Safe Passage": zero hits in all six files. "Passage" in any form: zero hits.
+- "O2022CB019" / "O2022 CB 019": zero hits in all six files.
+- "Wheeler": zero hits in all six files.
+- "ARPA" / "American Rescue": 174 hits across the six files (48 in the 2023 board minutes, 14 in the 2024 board minutes, 28 in the 2023 Executive minutes, 38 in the 2023 Audit-Finance minutes, 30 in the 2023 Highway-Building minutes, 16 in the 2024 condensed minutes). Every one is about something else: Meals on Wheels, an Animal Control gate, the run of 2023 ARPA ordinances, an Assumption capital request, jail renovation interest, a probation funding request, courthouse HVAC and window work. None touches Safe Passage or Chief Wheeler.
+- The board did reach back to 2022 ARPA ordinances three times in these two years, and none of the three was 019. In 2023 the minutes rescind O2022 CB 037 and amend O2022 CB 036 and O2022 CB 005. In December 2024, Ordinance O2024 CB 028 swept the leftover ARPA money out of O2022 CB 020 ($17,106.84 remaining), O2022 CB 021 ($11,204.25), and O2022 CB 024 ($395,362.94) into the General Fund. O2022 CB 019 is not on that list, which fits it never having been funded: there was nothing left in it to sweep.
+
+What is not held: there is no separate 2024 Executive Committee minutes file and no separate 2024 Audit-Finance minutes file in the held paper. The county's 2024 committee coverage in our files is the single condensed set, file 6 above. If a full, uncondensed 2024 committee minute book exists, we do not hold it, and this search does not cover it. The 2023 and 2024 full board minutes, the 2023 Executive, Audit-Finance, and Highway-Building minutes, and the 2024 condensed committee minutes are held and were searched in full.
+
+Result: In the held 2023 and 2024 county paper, the Safe Passage ARPA item never came back. No mention of Safe Passage, of Ordinance O2022CB019, or of Chief Wheeler appears anywhere in the six files searched.
