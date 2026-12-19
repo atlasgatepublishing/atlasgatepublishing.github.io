@@ -10,7 +10,10 @@
  * ("play", with the audio file name). A click on the submit button
  * of an email signup block sends one more ("signup", with the
  * service name, "buttondown" or "mailerlite", taken from the
- * block's data-ag-signup attribute).
+ * block's data-ag-signup attribute). On story and records pages,
+ * copying text sends one more ("copy", with the start of the
+ * copied text), and starting to print the page sends one more
+ * ("print").
  *
  * Every beacon carries a persistent anonymous visitor ID in "v".
  * The ID is a random string kept in the reader's own browser, in
@@ -23,6 +26,28 @@
  * and utm_campaign values, when present). The "leave" beacon also
  * carries "f" (1 when the reader reached the end of the page during
  * this read, 0 otherwise).
+ *
+ * Every beacon also carries "fp", a device fingerprint: a hash,
+ * made here in the browser, of what the browser freely reports
+ * about the device (a small canvas drawing, the graphics renderer
+ * string, the screen size, the timezone, the language, the
+ * platform, and the processor count). The visitor ID above is
+ * random and is not derived from this fingerprint; the fingerprint
+ * is a second, separate signal that lets the outlet recognise the
+ * same device even when the stored ID has been cleared. Every
+ * beacon also carries the browser's own timezone name in "tz", its
+ * language in "lg", its full language list in "lgs", the screen
+ * size in "sc", and the network kind the browser reports in "cn",
+ * when the browser offers them. No location permission is ever
+ * asked for; nothing here requests the reader's position.
+ *
+ * A link the outlet sends to one person can carry a recipient code
+ * (a "?r=" value in the address, or a "#rc=" value after the page
+ * name). When a page is opened with such a code, the code is kept
+ * in the browser's session storage and sent as "rc" on every beacon
+ * for the rest of that browser session, so the outlet can tell the
+ * link it sent was opened. The server side keeps the code in the
+ * log line's "tag" field.
  *
  * The server side function adds the time and the network address the
  * visit came from and keeps a private log for the outlet. This
@@ -114,6 +139,210 @@
   writeLocal(visitorId);
   writeCookie(visitorId);
 
+  /* A small string hash (cyrb53), used only for the fingerprint
+   * below. Run twice with different seeds and joined, so the
+   * fingerprint is long enough that two different devices are
+   * unlikely to share one. */
+  function hash53(str, seed) {
+    var h1 = 0xdeadbeef ^ seed;
+    var h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 =
+      Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+      Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 =
+      Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+      Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+  }
+
+  /* The device fingerprint. Built once per page load from what the
+   * browser freely reports: a canvas drawing (fonts and rendering
+   * differ by device), the WebGL renderer and vendor strings, the
+   * screen and window sizes, the timezone, the language, the
+   * platform, the processor count, and the touch point count. The
+   * parts are joined and hashed; only the hash ever leaves the
+   * browser. Any part the browser will not give is simply left
+   * out. */
+  function buildFingerprint() {
+    var parts = [];
+    try {
+      var canvas = document.createElement("canvas");
+      canvas.width = 280;
+      canvas.height = 60;
+      var ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "#f60";
+        ctx.fillRect(120, 1, 62, 20);
+        ctx.fillStyle = "#069";
+        ctx.font = "11pt 'Times New Roman', serif";
+        ctx.fillText("Atlas Gate Publishing", 2, 15);
+        ctx.fillStyle = "rgba(102, 204, 0, 0.7)";
+        ctx.font = "18pt Arial, sans-serif";
+        ctx.fillText("Atlas Gate Publishing", 4, 35);
+        parts.push(canvas.toDataURL());
+      }
+    } catch (e) {
+      /* Canvas may be blocked; the other parts still serve. */
+    }
+    try {
+      var glCanvas = document.createElement("canvas");
+      var gl =
+        glCanvas.getContext("webgl") ||
+        glCanvas.getContext("experimental-webgl");
+      if (gl) {
+        var dbg = gl.getExtension("WEBGL_debug_renderer_info");
+        if (dbg) {
+          parts.push(String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || ""));
+          parts.push(
+            String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "")
+          );
+        } else {
+          parts.push(String(gl.getParameter(gl.VENDOR) || ""));
+          parts.push(String(gl.getParameter(gl.RENDERER) || ""));
+        }
+        parts.push(String(gl.getParameter(gl.VERSION) || ""));
+      }
+    } catch (e) {
+      /* WebGL may be unavailable; the other parts still serve. */
+    }
+    try {
+      if (window.screen) {
+        parts.push(
+          [
+            window.screen.width,
+            window.screen.height,
+            window.screen.availWidth,
+            window.screen.availHeight,
+            window.screen.colorDepth,
+            window.devicePixelRatio || 1,
+          ].join("x")
+        );
+      }
+    } catch (e) {
+      /* Screen details may be unavailable. */
+    }
+    try {
+      parts.push(String(new Date().getTimezoneOffset()));
+      if (window.Intl && Intl.DateTimeFormat) {
+        parts.push(
+          String(Intl.DateTimeFormat().resolvedOptions().timeZone || "")
+        );
+      }
+    } catch (e) {
+      /* Timezone details may be unavailable. */
+    }
+    try {
+      parts.push(String(navigator.language || ""));
+      parts.push(String((navigator.languages || []).join(",")));
+      parts.push(String(navigator.platform || ""));
+      parts.push(String(navigator.hardwareConcurrency || ""));
+      parts.push(String(navigator.maxTouchPoints || 0));
+      if (typeof navigator.deviceMemory === "number") {
+        parts.push(String(navigator.deviceMemory));
+      }
+    } catch (e) {
+      /* Navigator details may be unavailable. */
+    }
+    return hash53(parts.join("|"), 7) + hash53(parts.join("|"), 131);
+  }
+
+  var fingerprint = "";
+  try {
+    fingerprint = buildFingerprint();
+  } catch (e) {
+    fingerprint = "";
+  }
+
+  /* What the browser freely reports about itself, sent on every
+   * beacon: its timezone name, its language and language list, the
+   * screen size, and the network kind (such as "4g") where the
+   * browser offers one. No position is ever requested. */
+  var browserFacts = { tz: "", lg: "", lgs: "", sc: "", cn: "" };
+  try {
+    if (window.Intl && Intl.DateTimeFormat) {
+      browserFacts.tz = String(
+        Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+      );
+    }
+  } catch (e) {
+    /* Left empty. */
+  }
+  try {
+    browserFacts.lg = String(navigator.language || "");
+    browserFacts.lgs = String((navigator.languages || []).join(","));
+  } catch (e) {
+    /* Left empty. */
+  }
+  try {
+    if (window.screen) {
+      browserFacts.sc = window.screen.width + "x" + window.screen.height;
+    }
+  } catch (e) {
+    /* Left empty. */
+  }
+  try {
+    if (navigator.connection && navigator.connection.effectiveType) {
+      browserFacts.cn = String(navigator.connection.effectiveType);
+    }
+  } catch (e) {
+    /* Left empty. */
+  }
+
+  /* The recipient code. A link the outlet sends to one person can
+   * carry the code as "?r=" in the address or "#rc=" after the
+   * page name. When one is found it is kept in session storage, so
+   * every page opened in the same browser session carries it, and
+   * it is sent as "rc" on every beacon. Only letters, numbers,
+   * dashes, and underscores are kept, up to 60 characters. */
+  var RC_KEY = "ag_rc";
+
+  function cleanCode(raw) {
+    return String(raw || "")
+      .replace(/[^A-Za-z0-9_-]/g, "")
+      .slice(0, 60);
+  }
+
+  function readRecipientCode() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var code = cleanCode(params.get("r") || "");
+      if (!code && window.location.hash) {
+        var match = /[#&]rc=([^&]+)/.exec(window.location.hash);
+        if (match) {
+          try {
+            code = cleanCode(decodeURIComponent(match[1]));
+          } catch (e) {
+            code = cleanCode(match[1]);
+          }
+        }
+      }
+      if (code) {
+        try {
+          window.sessionStorage.setItem(RC_KEY, code);
+        } catch (e) {
+          /* Session storage may be unavailable; this page still
+           * carries the code. */
+        }
+        return code;
+      }
+      try {
+        return cleanCode(window.sessionStorage.getItem(RC_KEY) || "");
+      } catch (e) {
+        return "";
+      }
+    } catch (e) {
+      return "";
+    }
+  }
+
+  var recipientCode = readRecipientCode();
+
   /* The landing tags on the address the reader arrived with. Only
    * the fbclid value and the utm_source, utm_medium, and
    * utm_campaign values are taken, joined as name=value pairs. */
@@ -135,6 +364,13 @@
   function send(obj) {
     try {
       obj.v = visitorId;
+      if (fingerprint) obj.fp = fingerprint;
+      if (recipientCode) obj.rc = recipientCode;
+      if (browserFacts.tz) obj.tz = browserFacts.tz;
+      if (browserFacts.lg) obj.lg = browserFacts.lg;
+      if (browserFacts.lgs) obj.lgs = browserFacts.lgs;
+      if (browserFacts.sc) obj.sc = browserFacts.sc;
+      if (browserFacts.cn) obj.cn = browserFacts.cn;
       var payload = JSON.stringify(obj);
       var sent = false;
       if (navigator.sendBeacon) {
@@ -259,6 +495,42 @@
     },
     true
   );
+
+  /* Copies, on story and records pages only. When the reader
+   * copies, one beacon goes out with the first 120 characters of
+   * what was copied, so the outlet can see which passages travel.
+   * The copy itself is never touched or blocked. */
+  function isStoryOrRecordsPage() {
+    return (
+      page.indexOf("/records/") === 0 ||
+      /^\/(story-[^/]*|records|records-tracker|norma-lipskis-story)\.html$/.test(
+        page
+      )
+    );
+  }
+  document.addEventListener("copy", function () {
+    try {
+      if (!isStoryOrRecordsPage()) return;
+      var text = "";
+      if (window.getSelection) {
+        var selection = window.getSelection();
+        if (selection) text = selection.toString() || "";
+      }
+      send({ p: page, ev: "copy", d: text.slice(0, 120) });
+    } catch (e) {
+      /* A failed beacon must never affect the page. */
+    }
+  });
+
+  /* Printing. When the reader starts to print the page, one
+   * beacon goes out. Nothing here changes the print itself. */
+  window.addEventListener("beforeprint", function () {
+    try {
+      send({ p: page, ev: "print" });
+    } catch (e) {
+      /* A failed beacon must never affect the page. */
+    }
+  });
 
   /* Reading depth. Each mark is reported once, the first time the
    * reader passes it. Scroll checks are throttled through
