@@ -176,4 +176,12 @@
       <news:title>Taylorville's Own Auditors Keep Finding the Same Broken Controls. The Council Keeps Voting to Spend.</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-19-wheeler-safe-passage.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-19</news:publication_date>
+      <news:title>The Chief Who Drives People to Treatment</news:title>
+    </news:news>
+  </url>
 </urlset>
