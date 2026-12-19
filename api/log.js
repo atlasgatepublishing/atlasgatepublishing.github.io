@@ -78,24 +78,24 @@
  * GitHub Contents API: read the current file to get its sha, then
  * write back the old content plus the new line.
  *
- * Every line is written to two sinks: the daily file at the
- * repository root, and a second copy of that file under "backup/"
- * in the same repository, so one bad write or one unreadable file
- * can never blind the watches that read the log. (A second
- * repository cannot be created or reached with the logging token,
- * which is scoped to this one repository; the backup copy
- * therefore lives inside it.) When the LOG_GH_REPO_BACKUP
- * environment variable names another repository ("owner/repo"),
- * the line is also written there on a best effort basis, which
- * takes effect if the token is ever granted access to it. Each
- * sink is tried on its own: one sink failing never blocks the
- * other, and no sink failure changes the response.
+ * Every line is written to two sinks in two separate private
+ * repositories: the daily file at the root of the primary
+ * repository, and the same daily file, under the same name, at
+ * the root of the backup repository
+ * "atlasgatepublishing/atlasgate-visit-log-backup", so one bad
+ * write, one unreadable file, or the loss of a whole repository
+ * can never blind the watches that read the log. The
+ * LOG_GH_REPO_BACKUP environment variable ("owner/repo")
+ * overrides which repository is the backup sink. Each sink is
+ * tried on its own: one sink failing never blocks the other, and
+ * no sink failure changes the response.
  *
  * The GitHub token comes from the LOG_GH_TOKEN environment variable,
  * set in the Vercel project settings. It must be a fine grained
  * personal access token with Contents read and write permission on
- * that one private repository only, and nothing else. Without the
- * token the function answers 503 and logs nothing.
+ * the two private visit log repositories only (the primary and its
+ * backup), and nothing else. Without the token the function answers
+ * 503 and logs nothing.
  *
  * Only hits whose Origin or Referer host is atlasgatepublishing.com
  * or www.atlasgatepublishing.com are accepted. All other hits are
@@ -112,6 +112,7 @@
 
 const API_BASE = "https://api.github.com/repos/";
 const DEFAULT_REPO = "atlasgatepublishing/atlasgate-visit-log";
+const DEFAULT_BACKUP_REPO = "atlasgatepublishing/atlasgate-visit-log-backup";
 const ALLOWED_HOSTS = new Set([
   "atlasgatepublishing.com",
   "www.atlasgatepublishing.com",
@@ -422,14 +423,13 @@ async function appendLine(token, repo, fileName, line) {
 
 async function appendToSinks(token, fileName, line) {
   const repo = process.env.LOG_GH_REPO || DEFAULT_REPO;
+  const backupEnv = process.env.LOG_GH_REPO_BACKUP;
+  const backupRepo =
+    backupEnv && backupEnv.indexOf("/") > 0 ? backupEnv : DEFAULT_BACKUP_REPO;
   const sinks = [
     { repo: repo, file: fileName },
-    { repo: repo, file: "backup/" + fileName },
+    { repo: backupRepo, file: fileName },
   ];
-  const extra = process.env.LOG_GH_REPO_BACKUP;
-  if (extra && extra.indexOf("/") > 0) {
-    sinks.push({ repo: extra, file: fileName });
-  }
   await Promise.allSettled(
     sinks.map((sink) => appendLine(token, sink.repo, sink.file, line))
   );
