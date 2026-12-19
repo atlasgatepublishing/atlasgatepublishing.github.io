@@ -40,9 +40,10 @@
  * Only file addresses on atlasgatepublishing.com,
  * www.atlasgatepublishing.com, or atlasgatepublishing.github.io
  * are accepted. Anything else, and any address under
- * /records/mcward/ (a set the outlet has taken down), is answered
- * 404 after the attempt is logged, so a taken down file stays down
- * through the wrapper as well.
+ * /records/mcward/ other than the released discipline case set
+ * under /records/mcward/ardc-discipline-case/ (a set the outlet
+ * has taken down), is answered 404 after the attempt is logged,
+ * so a taken down file stays down through the wrapper as well.
  *
  * The GitHub token comes from the LOG_GH_TOKEN environment
  * variable, as in api/log.js. Without it, nothing is logged and
@@ -62,6 +63,7 @@ const ALLOWED_HOSTS = new Set([
   "atlasgatepublishing.github.io",
 ]);
 const DOWN_PREFIXES = ["/records/mcward/"];
+const UP_PREFIXES = ["/records/mcward/ardc-discipline-case/"];
 const MAX_TARGET = 2000;
 const MAX_VID = 64;
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
@@ -113,6 +115,9 @@ function targetFromRequest(req) {
 
 function isDown(target) {
   const path = target.pathname;
+  for (let i = 0; i < UP_PREFIXES.length; i++) {
+    if (path.indexOf(UP_PREFIXES[i]) >= 0) return false;
+  }
   for (let i = 0; i < DOWN_PREFIXES.length; i++) {
     if (path.indexOf(DOWN_PREFIXES[i]) >= 0) return true;
   }
