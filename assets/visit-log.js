@@ -13,7 +13,12 @@
  * block's data-ag-signup attribute). On story and records pages,
  * copying text sends one more ("copy", with the start of the
  * copied text), and starting to print the page sends one more
- * ("print").
+ * ("print"). On pages that carry no personal form, a session
+ * replay module at the end of this script also records the shape
+ * of the read (scroll samples, pointer positions, taps, pauses)
+ * and sends it in batches as "replay" beacons; it never records
+ * keystrokes or form content, and it stays off entirely on pages
+ * with personal forms such as the tips and ask pages.
  *
  * Every beacon carries a persistent anonymous visitor ID in "v".
  * The ID is a random string kept in the reader's own browser, in
@@ -604,4 +609,244 @@
   });
   window.addEventListener("pagehide", sendLeave);
   window.addEventListener("beforeunload", sendLeave);
+
+  /* Session replay. On pages that carry no personal form, this
+   * records the shape of the read itself: samples of the scroll
+   * position, pointer movements (throttled), taps and clicks with
+   * their position on the page, and pauses (the gaps between
+   * samples), batched every few seconds and sent as "replay"
+   * beacons. Each batch carries a per page load session ID in "s",
+   * a batch number in "n", the document height in "h" and the
+   * viewport width in "w", and the samples in "e": each sample is
+   * [milliseconds since page load, kind, ...] where kind "s" is a
+   * scroll sample (with the depth percent), "m" a pointer position,
+   * "c" a tap or click, and "v" a visibility change (1 shown,
+   * 0 hidden). Positions are in thousandths of the page width and
+   * of the full document height.
+   *
+   * Hard limits, by design: no keystrokes are ever recorded; no
+   * form content of any kind is recorded; a pointer event that
+   * lands on a form field is never recorded; and recording is off
+   * entirely on any page that carries a personal form: the tips
+   * page, the contact page, and the ask page by address, and any
+   * other page where a field that takes personal text (a text,
+   * email, telephone, file, date, or similar input, a select, or
+   * a textarea) appears outside the email signup blocks. The
+   * signup blocks are recognised by their data-ag-signup
+   * attribute, by a signup form action (buttondown or mailerlite),
+   * or by a "signup" class, and fields inside them never disable
+   * recording and are never themselves recorded. */
+  (function initReplay() {
+    try {
+      var HARD_OFF = {
+        "/tips.html": 1,
+        "/contact.html": 1,
+        "/ask.html": 1,
+      };
+      if (HARD_OFF[page]) return;
+
+      function insideSignup(el) {
+        var node = el;
+        while (node && node !== document) {
+          if (node.getAttribute) {
+            if (node.getAttribute("data-ag-signup")) return true;
+            if (node.tagName && node.tagName.toLowerCase() === "form") {
+              var action = node.getAttribute("action") || "";
+              var cls = node.getAttribute("class") || "";
+              if (
+                /buttondown|mailerlite/i.test(action) ||
+                /signup/.test(cls)
+              ) {
+                return true;
+              }
+            }
+          }
+          node = node.parentNode;
+        }
+        return false;
+      }
+
+      var personalFieldTypes = {
+        text: 1, email: 1, tel: 1, password: 1, search: 1,
+        number: 1, date: 1, file: 1, url: 1,
+      };
+      var fields = document.querySelectorAll("input, textarea, select");
+      for (var i = 0; i < fields.length; i++) {
+        var field = fields[i];
+        var ftag = field.tagName.toLowerCase();
+        var ftype = (field.getAttribute("type") || "text").toLowerCase();
+        var personal =
+          ftag === "textarea" ||
+          ftag === "select" ||
+          (ftag === "input" && personalFieldTypes[ftype]);
+        if (personal && !insideSignup(field)) {
+          /* A personal form lives on this page: no recording. */
+          return;
+        }
+      }
+
+      var sid = randomId();
+      var seq = 0;
+      var batches = 0;
+      var MAX_BATCHES = 90;
+      var buffer = [];
+
+      function nowMs() {
+        return new Date().getTime() - started;
+      }
+      function docHeight() {
+        var doc = document.documentElement;
+        return Math.max(
+          doc ? doc.scrollHeight || 0 : 0,
+          document.body ? document.body.scrollHeight || 0 : 0,
+          1
+        );
+      }
+      function depthPct() {
+        var doc = document.documentElement;
+        var viewHeight = window.innerHeight || (doc && doc.clientHeight) || 0;
+        var full = docHeight();
+        if (full <= viewHeight || viewHeight === 0) return 100;
+        var scrolled =
+          (window.pageYOffset || (doc && doc.scrollTop) || 0) + viewHeight;
+        var pct = Math.floor((scrolled / full) * 100);
+        return pct > 100 ? 100 : pct;
+      }
+      function posX(clientX) {
+        var w = window.innerWidth || 1;
+        var v = Math.round((clientX / w) * 1000);
+        return v < 0 ? 0 : v > 1000 ? 1000 : v;
+      }
+      function posY(clientY) {
+        var doc = document.documentElement;
+        var top = window.pageYOffset || (doc && doc.scrollTop) || 0;
+        var v = Math.round(((clientY + top) / docHeight()) * 1000);
+        return v < 0 ? 0 : v > 1000 ? 1000 : v;
+      }
+      function isFieldTarget(event) {
+        var node = event.target;
+        while (node && node !== document) {
+          if (node.tagName) {
+            var t = node.tagName.toLowerCase();
+            if (t === "input" || t === "textarea" || t === "select") {
+              return true;
+            }
+            if (node.isContentEditable) return true;
+          }
+          node = node.parentNode;
+        }
+        return false;
+      }
+
+      function flush() {
+        if (!buffer.length || batches >= MAX_BATCHES) {
+          buffer = [];
+          return;
+        }
+        var batch = {
+          s: sid,
+          n: seq,
+          h: docHeight(),
+          w: window.innerWidth || 0,
+          e: buffer,
+        };
+        buffer = [];
+        seq += 1;
+        batches += 1;
+        send({ p: page, ev: "replay", d: JSON.stringify(batch) });
+      }
+      function push(sample) {
+        buffer.push(sample);
+        if (buffer.length >= 60) flush();
+      }
+
+      /* Scroll samples: kept when the depth moved at least two
+       * points or half a second passed since the last sample. */
+      var lastScrollAt = 0;
+      var lastPct = -1;
+      var scrollTicking = false;
+      function sampleScroll() {
+        scrollTicking = false;
+        var pct = depthPct();
+        var t = nowMs();
+        if (
+          pct !== lastPct &&
+          (Math.abs(pct - lastPct) >= 2 || t - lastScrollAt >= 500)
+        ) {
+          lastPct = pct;
+          lastScrollAt = t;
+          push([t, "s", pct]);
+        }
+      }
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            if (window.requestAnimationFrame) {
+              window.requestAnimationFrame(sampleScroll);
+            } else {
+              sampleScroll();
+            }
+          }
+        },
+        { passive: true }
+      );
+      push([nowMs(), "s", depthPct()]);
+      lastPct = depthPct();
+      lastScrollAt = nowMs();
+
+      /* Pointer movement, coalesced: the latest position is kept
+       * and sampled on a timer, never more than five a second. */
+      var lastMove = null;
+      document.addEventListener(
+        "pointermove",
+        function (event) {
+          try {
+            if (isFieldTarget(event)) return;
+            lastMove = [posX(event.clientX), posY(event.clientY)];
+          } catch (e) {
+            /* Recording must never affect the page. */
+          }
+        },
+        { passive: true }
+      );
+      window.setInterval(function () {
+        if (lastMove) {
+          push([nowMs(), "m", lastMove[0], lastMove[1]]);
+          lastMove = null;
+        }
+      }, 200);
+
+      /* Taps and clicks, with their position on the page. */
+      document.addEventListener(
+        "pointerdown",
+        function (event) {
+          try {
+            if (isFieldTarget(event)) return;
+            push([nowMs(), "c", posX(event.clientX), posY(event.clientY)]);
+          } catch (e) {
+            /* Recording must never affect the page. */
+          }
+        },
+        { passive: true, capture: true }
+      );
+
+      /* Visibility: a hidden tab is a pause in the read. */
+      document.addEventListener("visibilitychange", function () {
+        try {
+          push([nowMs(), "v", document.visibilityState === "hidden" ? 0 : 1]);
+          if (document.visibilityState === "hidden") flush();
+        } catch (e) {
+          /* Recording must never affect the page. */
+        }
+      });
+      window.addEventListener("pagehide", flush);
+
+      /* The regular batch rhythm. */
+      window.setInterval(flush, 4000);
+    } catch (e) {
+      /* Replay is an addition; its failure changes nothing. */
+    }
+  })();
 })();
