@@ -1,8 +1,0 @@
-Parcel Search Results
-
-Owner Name        Parcel Number   Address          City          Action
-
-MCWARD JOHN H     23-15.0-176-004 401 WATER ST     ROCHESTER              Go
-
-PEDERSEN CHRIS P & 23-15.0-180-041 401 WATERWHEEL DR ROCHESTER            Go
-

@@ -1,8 +1,0 @@
-CAPTURE: Michael Havera's current pay and roster presence.
-Source 1: Illinois Comptroller, Employee Salaries database, search on HAVERA, MICHAEL, agency States Attorneys Appellate Prosecutor, position SPECIAL PROSECUTOR. Read December 11, 2026.
-Rows as returned:
-2024: year to date gross $181,700; rate of pay $15,500; last paid 12/13/2024.
-2025: year to date gross $190,600; rate of pay $16,300; last paid 12/15/2025.
-2026: year to date gross $192,000; rate of pay $17,200; last paid 11/30/2026.
-
-Source 2: Illinois State's Attorneys Appellate Prosecutor personnel lists, agency dashboard (dashboard.ilsaap.org), as read in this dive: Havera appears in the Special Prosecution Unit on the lists dated November 16, 2025, December 1, 2025, June 1, 2026, August 1, 2026, and September 16, 2026.

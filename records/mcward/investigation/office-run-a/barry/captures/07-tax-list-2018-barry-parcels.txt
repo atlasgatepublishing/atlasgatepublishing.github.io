@@ -1,9 +1,0 @@
-CAPTURE 07 - "BARRY MARY R" on two Taylorville Township parcels, 2018 assessment publication
-Source: Christian County "NOTICE TO TAXPAYERS - 2018 Real Estate Publication List for Taylorville Township" (valuation date January 1, 2018), christiancountyil.com
-URL: https://christiancountyil.com/wp-content/uploads/17-Taylorville-1.pdf
-Lines:
-"17-13-04-200-003-00  BARRY MARY R  28,192"
-"17-13-04-200-003-01  BARRY MARY R  51,848"
-(Columns: Parcel Number / Owner Name / Total Assessed.)
-Fetched in full via browser.open, Dec 12, 2026.
-Identity note: the list gives surname, first name, middle initial R only. Joined to Mary Rita Barry on: exact first name + middle initial R, Taylorville Township, and the independent 2018 Taylorville residence for "Mary Rita Barry" in Capture 08. The tax list alone does not spell "Rita."

@@ -1,9 +1,0 @@
-CAPTURE R2-09 - COMPANION ITEM: KRONCKE'S WILLIAMSON APPOINTMENT PAPER (AUGUST 6, 2026)
-Run December 12, 2026. NEW queries:
-1. "\"Nichole Kroncke\" Williamson Christian County August 2026 special assistant"
-2. "ilsaap.org press release Retzloff OR Christian County special prosecutor 2026" (Williamson terms included)
-
-HELD BASE (round 1, not re-run as new): the held Judici history for Williamson, 2026CF174, shows the State's motion August 5, 2026, an order August 6, 2026, and Kroncke's own filing August 7, 2026 titled "Appointment of Special Assistant State's Attorney and Entry of Appearance." That docket entry is the appointment paper's existence and title; its order text was not read in round 1.
-
-RESULT OF ROUND 2: No surface reachable on this pass carries the August 6, 2026 order's text, a summary of it, or any second source for it. The Williamson queries returned only ILSAAP rosters and unrelated Macon County material. No news item, agency release, county minute, or court-column entry in the window mentions her Williamson appointment at all. Her August 11 and August 17, 2026 Williamson autopsy hearings are covered in the Taylorville Daily News court listings (capture R2-02) with no prosecutor named for either side.
-WEIGHT AFTER ROUND 2: unchanged from round 1. The appointment rests on the held Judici history entry alone (docket weight). Nothing at better than round-1 weight is reachable from a desk on the surfaces run. The settling record is the same one as for Retzloff: the order text itself, in the Judici Filings tab for 2026CF174 or the clerk's file.

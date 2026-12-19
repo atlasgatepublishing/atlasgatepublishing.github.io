@@ -1,9 +1,0 @@
-CAPTURE 06 - Round 2, Lane Money-Gap, captured 2026-12-12
-Source: GovSalaries, Christian County employer pages
-URLs: https://govsalaries.com/salaries/IL/christian-county?year=2025 and https://govsalaries.com/barry-mary-r-171711993
-
-Findings:
-1. The latest Christian County year published on GovSalaries as of December 12, 2026 is 2025 (138 employees; highest salary $195,838; average $43,043; median $38,882). No 2026 Christian County data is published: the year=2026 employer page returns no published listing (fetch failed, no page). So there is NO GovSalaries 2026 figure that can test the $120,000 / $80,000 / $180,000 / $200,000 figures.
-2. The 2025 employee index lists, with job title "N/A" for every employee: John McWard H, Mary Barry R, Louis Depaepe A, Mary Rhodes E, among others. No titles are carried for anyone, so GovSalaries cannot assign any person to the First or Second Assistant line in any year it publishes.
-3. The individual page for Mary Barry R carries key data for 2023 only in the fetched text: total pay $29,396 (2023), employed at Christian County 2023 to 2025. No 2024 or 2025 amount and no rate is shown on the fetched page.
-Weight: aggregator surface, Reported weight. It neither confirms nor contradicts any of the four figures in the gap question.

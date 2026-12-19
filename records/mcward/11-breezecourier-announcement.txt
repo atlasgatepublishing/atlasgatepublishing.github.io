@@ -1,4 +1,0 @@
-SOURCE: https://www.breezecourier.com/2022/01/25/john-mcward-running-for-christian-co-states-attorney/
-CAPTURED: December 11, 2026
-CAPTURE HELD: whole page grab saved as pagegrabs/11-breezecourier-announcement-2022-01-25.html (394,889 bytes, HTTP 200).
-LIMIT: the headline and date (January 25, 2022, "John McWard running for Christian Co. State's Attorney") were retrieved; the article body did not render in the text fetch. The grab file holds the raw page for later rendering.

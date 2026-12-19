@@ -1,8 +1,0 @@
-CAPTURE C06 - page text as read 2026-12-12 (browser text fetch; direct curl returned a 403 block page, discarded)
-Source: https://www.breezecourier.com/2025/03/26/county-voters-will-go-to-the-polls-next-week/
-Publisher: The Breeze-Courier, "County voters will go to the polls next week," March 26, 2025, previewing the April 1, 2025 consolidated election.
-
-Relevant passage, verbatim:
-"Five trustee candidates seek the four seats available in May Township. They are Democrat Linda Curtin and Republicans Kevin Peabody, Bob Yard, Venise Devore McWard and Shelly Curtin."
-
-The article also notes the Breeze-Courier reached out to candidates in selected races for information about themselves and their candidacies, with results at a linked page. No biographical passage for Venise Devore McWard appears in this article itself.

@@ -1,7 +1,0 @@
-CAPTURE 04 - IPM Newsroom / Invisible Institute / Illinois Times, Grayson-Adkins investigation, Sept 5, 2024
-Source: https://ipmnewsroom.org/sean-grayson-sonya-massey-kincaid-arrest-evidence-illinois/
-Fetched via browser.open 2026-12-12; Poggenpohl passages located with browser.find.
-Short excerpts only:
-- Sept 1, 2022, five days before trial, then-State's Attorney Wes Poggenpohl filed a motion asking for more time, quoting his filing that Kincaid Chief DJ Mathon on Aug 31, 2022 had just located an audio-video interview of the defendant.
-- Poggenpohl inherited the case from Michael Havera, who resigned Dec 2021 for ILSAAP's Special Prosecution Unit.
-- "Shortly thereafter, Poggenpohl lost his election bid, and said in an interview that he wasn't sure if he ever watched the video before turning the case over to the new Christian County State's Attorney, John McWard." He said the video surfaced after he asked Mathon to confirm all evidence had been turned over (per held Lane 4 summary of same reporting).

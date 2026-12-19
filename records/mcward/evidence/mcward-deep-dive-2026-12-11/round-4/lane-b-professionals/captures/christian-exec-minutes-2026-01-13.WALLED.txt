@@ -1,1 +1,0 @@
-WALLED: direct download of https://www.christiancountyil.gov/wp-content/uploads/Executive-Personnel-Committee-1-13-26.pdf returned the Cloudflare "Just a moment" check page on December 11, 2026, not the document. The minutes text is documented through the search index copy of the same URL. A live browser pass is the pickup route.

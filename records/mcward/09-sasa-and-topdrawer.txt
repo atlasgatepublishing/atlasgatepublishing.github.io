@@ -1,6 +1,0 @@
-SOURCES:
-https://www.sasasoccer.org/news_article/show/50582-where-are-they-now- (Springfield Area Soccer Association, "Where are they now")
-http://topdrawersoccer.com:8080/college-soccer/college-player-profile/john-mcward/cpid-23842/tab-statistics (TopDrawerSoccer player profile)
-CAPTURED: December 11, 2026
-CAPTURE STATUS: SASA page held as whole page grab, pagegrabs/09-sasa-where-are-they-now.html (HTTP 200, contains his name). The TopDrawerSoccer page could not be grabbed (server returned error 522 on December 11, 2026); only a search index extract of it is held, so the TopDrawer item is flagged NOT HELD AS A FULL CAPTURE in LANE-3.md.
-FINDINGS: SASA lists John McWard among its alumni who went on to North Central College playing soccer; his college bio (capture 04) names his club team as SASA United. TopDrawerSoccer profile (search extract only): Goalkeeper, North Central College, CCIW, hometown Springfield, IL.

@@ -1,7 +1,0 @@
-SOURCES:
-https://www.ihsa.org/archive/sob/2007-08/1box3.htm (Class A state final, October 26, 2007, Rochester 4, Teutopolis 0)
-https://www.ihsa.org/archive/sob/2008-09/1box3.htm (Class 1A state final, November 1, 2008, Waterloo Gibault 1, Rochester 0)
-CAPTURED: December 11, 2026
-CAPTURE HELD: whole page grabs saved as pagegrabs/07-ihsa-2007-final-box.html and pagegrabs/08-ihsa-2008-final-box.html (both HTTP 200, each containing his name twice), plus this extract.
-WHAT IT IS: Official IHSA state final box scores for Rochester High School.
-FINDINGS: 2007 final: McWard, number 00, played 10:27 in goal in the 4 to 0 win. 2008 final: McWard, number 0, made 6 saves in the 1 to 0 loss.

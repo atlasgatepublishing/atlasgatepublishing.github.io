@@ -1,8 +1,0 @@
-CAPTURE: Christian County Board proceedings, October 21, 2025 (full board), Audit, Finance & Purchasing report section.
-Source URL: https://www.christiancountyil.gov/wp-content/uploads/October-21-2025-County-Board.pdf
-Captured: December 11, 2026, via the search engine crawler copy of the county's posted PDF (the county site refuses direct downloads to this lane's tools with a Cloudflare check; text below is the proceedings' own text as indexed).
-
-Verbatim passage:
-"Next item was the adjustment of the Assistant State's Attorney line item. Venise McWard made a motion to approve the adjustment of the State's Attorney Budget line item "SalaryFist Assistant" to $180,000, which line item is to be allocated to (x) a parttime Assistant State's Attorney position to be paid at a rate of $120,000/year for hours worked during the Fiscal Year and (ii) a new fulltime Assistant State's Attorney position to be paid $80,000 for the Fiscal Year, Clint Epley second. No discussion. A roll call vote polled the following: Jean Vandenbergh, Mark Wolfe, Timothy Carlson, Linda Curtin, Clint Epley, Clint Gabriel, Ray Koonce, Miranda McKown, Venise McWard, Marsha Miles, David Puccetti, Bryan Sharp and Mike Specha, with ayes, (13) ayes (0) nays. Motion carried."
-
-Also at the same meeting, on the nonbargaining salaries referral: "An increase was requested for the Assistant State's Attorney salary line item." Motion to approve the nonbargaining salaries as presented including all updates carried 13 to 0.

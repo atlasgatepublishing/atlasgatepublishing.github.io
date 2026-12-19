@@ -1,9 +1,0 @@
-CAPTURE C07 - page text as read 2026-12-12 (browser text fetch of the county PDF; direct curl returned a bot-check page, discarded)
-Source: https://www.christiancountyil.gov/wp-content/uploads/Candidate-List-03-19-2024-1.pdf
-Publisher: Christian County Clerk, "CANDIDATE LIST FOR MARCH 19, 2024 PRIMARY ELECTION"
-
-Relevant passage:
-COUNTY BOARD DISTRICT 1, 4 YEAR TERM:
-Glen F. Goodrich, Jr. - R
-Venise DeVore McWard - R
-Clint E. Gabriel - R

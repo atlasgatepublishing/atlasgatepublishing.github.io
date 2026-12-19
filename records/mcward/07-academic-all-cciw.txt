@@ -1,7 +1,0 @@
-SOURCES:
-https://northcentralcardinals.com/sports/2012/12/7/GEN_1207120234.aspx?id=877 (2012-13 Fall Academic All-CCIW)
-https://northcentralcardinals.com/sports/2014/1/3/GEN_0103142258.aspx?id=938 (2013-14 Fall Academic All-CCIW)
-CAPTURED: December 11, 2026
-CAPTURE HELD: whole page grabs saved as pagegrabs/07c-academic-all-cciw-2012-13.html and pagegrabs/07b-academic-all-cciw-2013-14.html (both HTTP 200, each containing his name), plus this extract.
-WHAT IT IS: The college's Academic All-CCIW selection lists.
-ENTRIES: 2012-13 list: John McWard, Jr., Springfield, Ill./Rochester, men's soccer. 2013-14 list: John McWard, Sr., Springfield, Ill./Rochester, men's soccer. His player bio (capture 04) also records Academic All-CCIW in 2011.

@@ -1,9 +1,0 @@
-ROUND 3 LANE C CAPTURE 01. Kroncke Christian County appearance rebuild, new searches run December 13, 2026 (America/Chicago), browser.search/browser.open only.
-
-SEARCHES (new seeds, not Round 1-2 reruns):
-1. "Nichole Kroncke Christian County special prosecutor Taylorville case" - results: ILSAAP roster/personnel lists, Macon-era federal opinions (Burger/Sloan), FY24 report. No new Christian County case item.
-2. "Kroncke Taylorville OR Pana OR Christian County prosecutor 2024 2025 2026" - only Christian County SPU hit: WCIA Rost item (result 0) and its Internewscast mirror. All other hits are Shelby County SA-era items (2020-2022, pre-SPU) or the roster visualisation.
-3. "Kroncke Illinois appellate prosecutor Christian County Rost Freligh Williamson" - Rost WCIA only; FY24 annual report (county-level SAFE-T counts only, no case assignments); Comptroller salary lines.
-4. "Kroncke Justia Illinois People v attorney" - only pre-SPU Macon item: People v. Richardson, 2021 IL App (4th) 200011-U (Macon County No. 17CF1643, CourtListener PDF), Kroncke appearing as Macon County prosecutor at trial level. No Christian County appellate opinion naming her as SPU counsel surfaced.
-
-CONCLUSION OF CAPTURE: on the new surfaces, Kroncke's Christian County SPU footprint in coverage is exactly Rost (assist credit), plus the docket-only cases Freligh, Retzloff, Williamson from the held Judici record. No fifth Christian County case surfaced.

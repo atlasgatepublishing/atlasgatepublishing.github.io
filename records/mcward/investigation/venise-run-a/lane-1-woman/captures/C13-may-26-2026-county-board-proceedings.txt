@@ -1,8 +1,0 @@
-CAPTURE C13 - page text excerpts as read 2026-12-12 (browser text fetch of the county PDF; direct curl returned a bot-check page, discarded)
-Source: https://www.christiancountyil.gov/wp-content/uploads/May-26-2026-County-Board.pdf
-Publisher: Christian County Board Proceedings, meeting of May 26, 2026, Pillars Event Center, Taylorville. Attest: Jodie L. Badman, County Clerk.
-
-Relevant passages:
-- Roll call shows Venise McWard present.
-- "Venise McWard, Committee Chair, highlighted the meeting of the Audit/Finance/Purchasing/Budge Committee" (May 13, 2026). She moved approval of the claims presented for May 2026, the IMRF Accelerated Payment for Scott Woods ($29,415.51), and the Hauberk Restoration bid ($10,281.19) for the Investigator's Office remodel.
-- PER DIEM REPORT - MAY 2026 (columns: Member | Salary Rate This Month | # of Meetings | Board [rate] | Extension): the report carries a separate Extension column, i.e. board members are paid a per-meeting Extension rate in addition to board pay. Search-result text of the same document reads: "Venise McWard $100.00 | $25.00 | 3 $175.00" for May 2026 and "Venise McWard $100.00 | $25.00 | 2 $150.00" for April 2026.

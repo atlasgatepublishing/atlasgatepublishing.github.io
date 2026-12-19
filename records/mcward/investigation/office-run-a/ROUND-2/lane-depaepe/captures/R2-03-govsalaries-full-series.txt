@@ -1,5 +1,0 @@
-CAPTURE R2-03, captured 2026-12-12 (browser.open page 1071639161505013272; search 2682496141735517861)
-Source: GovSalaries (aggregator, Reported weight)
-URL: https://govsalaries.com/depaepe-louis-a-211506414
-Verbatim: "Louis Depaepe A in 2025 was employed at Christian County and had an annual salary of $73,846"; "Public records show Louis Depaepe A working for Christian County from 2023 to 2025"; increase $19,327 from 2024 to 2025 (35.5%), implying $54,519 in 2024; increase $40,893 since 2023 (124.1%), implying $32,953 in 2023. Job title N/A.
-Christian County lists for 2024 and 2025 (search results) each carry the single entry "Louis Depaepe A". No "Skip DePaepe" payroll entry found in GovSalaries in this run or Run B; no Louis P. DePaepe Christian County entry found.

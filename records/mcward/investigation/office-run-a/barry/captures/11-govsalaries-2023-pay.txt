@@ -1,6 +1,0 @@
-CAPTURE 11 - County payroll aggregator: partial-year 2023 pay
-Source: GovSalaries, "Mary Barry R" profile (aggregates public payroll records; secondary source, not the county ledger)
-URL: https://govsalaries.com/barry-mary-r-171711993
-Content: "Mary Barry R in 2023 was employed at Christian County and had a reported pay of $29,396, according to public records." Key data table: Year 2023; Full Name "Mary Barry R"; Job Title N/A; Employer Christian County; Total Pay $29,396. Page text also states public records show her working for Christian County "from 2023 to 2025" (search snippet said 2023 to 2024; only the 2023 row is displayed on the fetched page).
-Use: corroborates a mid/late-2023 start (partial-year pay). Does NOT establish her title or which budget line pays her. $29,396 over an early-August-to-year-end span annualizes well below both published assistant salary lines; the gap is flagged as a question in the lane report, not a conclusion (payroll cutoffs and pay-plan inclusions are unknown).
-Fetched via browser.open, Dec 12, 2026.
