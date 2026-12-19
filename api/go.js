@@ -24,17 +24,18 @@
  * with an empty vid. When the browser carries an ag_fp cookie
  * (the device fingerprint cookie), its value is logged as "fp".
  *
- * Every line is written to two sinks, the same two api/log.js
- * uses: the daily file YYYY-MM-DD.jsonl at the root of the
- * private atlasgate-visit-log repository, and a second copy of
- * that file under backup/ in the same repository, so one bad
- * write or one unreadable file can never blind the watches. When
- * the LOG_GH_REPO_BACKUP environment variable names another
- * repository ("owner/repo"), the line is also written there on a
- * best effort basis; that only takes effect once the logging
- * token is granted access to that repository. Each sink is tried
- * on its own: one sink failing never blocks the other, and no
- * logging failure ever blocks or changes the redirect.
+ * Every line is written to two sinks in two separate private
+ * repositories, the same two api/log.js uses: the daily file
+ * YYYY-MM-DD.jsonl at the root of the private atlasgate-visit-log
+ * repository, and the same daily file, under the same name, at
+ * the root of the backup repository
+ * atlasgate-visit-log-backup, so one bad write, one unreadable
+ * file, or the loss of a whole repository can never blind the
+ * watches. The LOG_GH_REPO_BACKUP environment variable
+ * ("owner/repo") overrides which repository is the backup sink.
+ * Each sink is tried on its own: one sink failing never blocks
+ * the other, and no logging failure ever blocks or changes the
+ * redirect.
  *
  * Only file addresses on atlasgatepublishing.com,
  * www.atlasgatepublishing.com, or atlasgatepublishing.github.io
@@ -54,6 +55,7 @@
 
 const API_BASE = "https://api.github.com/repos/";
 const DEFAULT_REPO = "atlasgatepublishing/atlasgate-visit-log";
+const DEFAULT_BACKUP_REPO = "atlasgatepublishing/atlasgate-visit-log-backup";
 const ALLOWED_HOSTS = new Set([
   "atlasgatepublishing.com",
   "www.atlasgatepublishing.com",
@@ -185,14 +187,13 @@ async function appendLine(token, repo, fileName, line) {
 
 async function appendToSinks(token, fileName, line) {
   const repo = process.env.LOG_GH_REPO || DEFAULT_REPO;
+  const backupEnv = process.env.LOG_GH_REPO_BACKUP;
+  const backupRepo =
+    backupEnv && backupEnv.indexOf("/") > 0 ? backupEnv : DEFAULT_BACKUP_REPO;
   const sinks = [
     { repo: repo, file: fileName },
-    { repo: repo, file: "backup/" + fileName },
+    { repo: backupRepo, file: fileName },
   ];
-  const extra = process.env.LOG_GH_REPO_BACKUP;
-  if (extra && extra.indexOf("/") > 0) {
-    sinks.push({ repo: extra, file: fileName });
-  }
   await Promise.allSettled(
     sinks.map((sink) => appendLine(token, sink.repo, sink.file, line))
   );
