@@ -29,6 +29,26 @@
  * carries "f" (1 when the reader reached the end of the page during
  * that read, 0 otherwise).
  *
+ * Every beacon also carries "fp" (a device fingerprint hash the
+ * client script builds from what the browser freely reports about
+ * the device; the random visitor ID is not derived from it), "tz"
+ * (the browser's timezone name), "lg" (the browser's language),
+ * "lgs" (the browser's full language list), "sc" (the screen size,
+ * as "widthxheight"), and "cn" (the network kind the browser
+ * reports, such as "4g"), each kept on the log line under the same
+ * name when present. No position is ever requested or carried.
+ *
+ * A beacon can also carry "rc", a recipient code from a link the
+ * outlet sent to one person ("?r=" or "#rc=" in the address, kept
+ * by the client for the browser session). When a line carries a
+ * recipient code, the line's "tag" field holds "rc=<code>"; on
+ * view lines the landing tags are appended after it. Event types
+ * also include "copy" (text copied from a story or records page;
+ * detail is the first 120 characters of the copied text) and
+ * "print" (the reader started to print; detail empty). A "click"
+ * detail is classed "record" when its target is a record file:
+ * a path under "/records/" or "/assets/records/", or any ".pdf".
+ *
  * This function adds the visitor's network address (IP address,
  * taken from the x-forwarded-for header), the user agent, the
  * referring page, and a timestamp, then appends one JSON line to a
@@ -84,7 +104,15 @@ const MAX_PAGE = 300;
 const MAX_DETAIL = 500;
 const MAX_VID = 64;
 const MAX_TAG = 200;
-const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play", "signup"]);
+const MAX_FP = 64;
+const MAX_RC = 60;
+const MAX_TZ = 64;
+const MAX_LG = 16;
+const MAX_LGS = 120;
+const MAX_SC = 24;
+const MAX_CN = 12;
+const MAX_COPY = 120;
+const EVENT_TYPES = new Set(["view", "click", "scroll", "leave", "build", "play", "signup", "copy", "print"]);
 const BUILD_KINDS = new Set(["foia-build", "pac-build", "oma-build", "download", "denial-read"]);
 const SIGNUP_KINDS = new Set(["buttondown", "mailerlite"]);
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
@@ -116,7 +144,10 @@ function readRawBody(req) {
 }
 
 async function payloadFromRequest(req) {
-  const out = { p: "", ev: "", d: "", v: "", r: "", t: "", f: "" };
+  const out = {
+    p: "", ev: "", d: "", v: "", r: "", t: "", f: "",
+    fp: "", rc: "", tz: "", lg: "", lgs: "", sc: "", cn: "",
+  };
   const take = (src) => {
     if (!src) return;
     if (typeof src.p === "string" && !out.p) out.p = src.p;
@@ -132,6 +163,13 @@ async function payloadFromRequest(req) {
     if ((typeof src.f === "string" || typeof src.f === "number") && out.f === "") {
       out.f = String(src.f);
     }
+    if (typeof src.fp === "string" && !out.fp) out.fp = src.fp;
+    if (typeof src.rc === "string" && !out.rc) out.rc = src.rc;
+    if (typeof src.tz === "string" && !out.tz) out.tz = src.tz;
+    if (typeof src.lg === "string" && !out.lg) out.lg = src.lg;
+    if (typeof src.lgs === "string" && !out.lgs) out.lgs = src.lgs;
+    if (typeof src.sc === "string" && !out.sc) out.sc = src.sc;
+    if (typeof src.cn === "string" && !out.cn) out.cn = src.cn;
   };
   const takeParams = (params) => {
     take({
@@ -142,6 +180,13 @@ async function payloadFromRequest(req) {
       r: params.get("r"),
       t: params.get("t"),
       f: params.get("f"),
+      fp: params.get("fp"),
+      rc: params.get("rc"),
+      tz: params.get("tz"),
+      lg: params.get("lg"),
+      lgs: params.get("lgs"),
+      sc: params.get("sc"),
+      cn: params.get("cn"),
     });
   };
   take(req.query);
@@ -178,7 +223,11 @@ function clickKind(href) {
     return "page";
   }
   const path = parsed.pathname.toLowerCase();
-  if (path.indexOf("/assets/records/") >= 0 || path.endsWith(".pdf")) {
+  if (
+    path.indexOf("/records/") >= 0 ||
+    path.indexOf("/assets/records/") >= 0 ||
+    path.endsWith(".pdf")
+  ) {
     return "record";
   }
   if (!ALLOWED_HOSTS.has(parsed.hostname.toLowerCase())) {
@@ -213,6 +262,11 @@ function detailFor(ev, raw) {
       .replace(/[^A-Za-z0-9._-]/g, "")
       .slice(0, 120);
   }
+  if (ev === "copy") {
+    return String(raw || "")
+      .replace(/[\u0000-\u001f\u007f]/g, " ")
+      .slice(0, MAX_COPY);
+  }
   return "";
 }
 
@@ -226,6 +280,32 @@ function sanitizeTag(raw) {
   return String(raw || "")
     .replace(/[\u0000-\u001f\u007f]/g, " ")
     .slice(0, MAX_TAG);
+}
+
+function sanitizeCode(raw, max) {
+  return String(raw || "")
+    .replace(/[^A-Za-z0-9_-]/g, "")
+    .slice(0, max);
+}
+
+function sanitizeShort(raw, max) {
+  return String(raw || "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+function sanitizeScreen(raw) {
+  return String(raw || "")
+    .replace(/[^0-9x]/g, "")
+    .slice(0, MAX_SC);
+}
+
+function sanitizeConn(raw) {
+  return String(raw || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]/g, "")
+    .slice(0, MAX_CN);
 }
 
 function coerce01(raw) {
@@ -350,9 +430,40 @@ async function handler(req, res) {
       d: detailFor(ev, payload.d),
       vid: sanitizeVid(payload.v),
     };
+    const fp = sanitizeCode(payload.fp, MAX_FP);
+    if (fp) {
+      entry.fp = fp;
+    }
+    const tz = sanitizeShort(payload.tz, MAX_TZ);
+    if (tz) {
+      entry.tz = tz;
+    }
+    const lg = sanitizeShort(payload.lg, MAX_LG);
+    if (lg) {
+      entry.lg = lg;
+    }
+    const lgs = sanitizeShort(payload.lgs, MAX_LGS);
+    if (lgs) {
+      entry.lgs = lgs;
+    }
+    const sc = sanitizeScreen(payload.sc);
+    if (sc) {
+      entry.sc = sc;
+    }
+    const cn = sanitizeConn(payload.cn);
+    if (cn) {
+      entry.cn = cn;
+    }
+    const rc = sanitizeCode(payload.rc, MAX_RC);
+    const rcTag = rc ? "rc=" + rc : "";
     if (ev === "view") {
       entry.ret = coerce01(payload.r);
-      entry.tag = sanitizeTag(payload.t);
+      const landing = sanitizeTag(payload.t);
+      entry.tag = rcTag
+        ? (landing ? rcTag + "," + landing : rcTag).slice(0, MAX_TAG)
+        : landing;
+    } else if (rcTag) {
+      entry.tag = rcTag;
     }
     if (ev === "leave") {
       entry.fin = coerce01(payload.f);
