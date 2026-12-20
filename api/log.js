@@ -399,6 +399,10 @@ function shardPathFor(isoTs) {
   return "parts/" + date + "/" + compact + "-" + randomUUID() + ".jsonl";
 }
 
+function sleepMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function writeShard(token, repo, shardPath, isoTs, line) {
   const headers = {
     Authorization: "Bearer " + token,
@@ -406,24 +410,52 @@ async function writeShard(token, repo, shardPath, isoTs, line) {
     "Content-Type": "application/json",
     "User-Agent": "atlasgate-visit-log",
   };
+  const content = Buffer.from(line + "\n", "utf8").toString("base64");
   let path = shardPath;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const putRes = await fetch(API_BASE + repo + "/contents/" + path, {
-      method: "PUT",
-      headers: headers,
-      body: JSON.stringify({
-        message: "visit log shard " + path,
-        content: Buffer.from(line + "\n", "utf8").toString("base64"),
-      }),
-    });
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (attempt > 0) {
+      const backoff = Math.min(200 * Math.pow(2, attempt), 2500);
+      await sleepMs(backoff + Math.floor(Math.random() * 150));
+    }
+    let putRes;
+    try {
+      putRes = await fetch(API_BASE + repo + "/contents/" + path, {
+        method: "PUT",
+        headers: headers,
+        body: JSON.stringify({
+          message: "visit log shard " + path,
+          content: content,
+        }),
+      });
+    } catch (e) {
+      lastStatus = -1;
+      continue;
+    }
     if (putRes.status === 200 || putRes.status === 201) return;
+    lastStatus = putRes.status;
     if (putRes.status === 422) {
+      // "Already exists." On a retry, the earlier attempt of this
+      // same write is what landed, so the line is in. On a first
+      // attempt it is a name collision, so take a fresh name.
+      if (attempt > 0) return;
       path = shardPathFor(isoTs);
+      continue;
+    }
+    if (
+      putRes.status === 409 ||
+      putRes.status === 403 ||
+      putRes.status === 429 ||
+      putRes.status >= 500
+    ) {
+      // Concurrent creates on one branch contend over the branch
+      // ref, and GitHub also applies transient write limits; both
+      // clear in well under a second, so back off and try again.
       continue;
     }
     throw new Error("GitHub write failed with status " + putRes.status);
   }
-  throw new Error("GitHub write kept colliding");
+  throw new Error("GitHub write did not land, last status " + lastStatus);
 }
 
 async function appendToSinks(token, isoTs, line) {
