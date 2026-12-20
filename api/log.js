@@ -413,10 +413,14 @@ async function writeShard(token, repo, shardPath, isoTs, line) {
   const content = Buffer.from(line + "\n", "utf8").toString("base64");
   let path = shardPath;
   let lastStatus = 0;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 6; attempt++) {
     if (attempt > 0) {
-      const backoff = Math.min(200 * Math.pow(2, attempt), 2500);
-      await sleepMs(backoff + Math.floor(Math.random() * 150));
+      // Decorrelated backoff: GitHub serializes contents writes
+      // per branch and answers contenders with a 409 naming the
+      // moved head, so simultaneous writers must spread their
+      // retries over seconds, not milliseconds, to drain.
+      const backoff = Math.min(300 * Math.pow(2, attempt), 3000);
+      await sleepMs(Math.floor(backoff * (0.5 + Math.random())));
     }
     let putRes;
     try {
