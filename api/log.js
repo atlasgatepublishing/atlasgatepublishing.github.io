@@ -71,24 +71,33 @@
  * are cached per address for the life of the function instance,
  * and any lookup failure simply leaves the fields off the line.
  *
- * Where the data goes: the daily files live in a PRIVATE GitHub
- * repository named "atlasgate-visit-log", owned by "atlasgatepublishing".
- * The repository can be changed with the LOG_GH_REPO environment
- * variable (format "owner/repo"). Lines are appended through the
- * GitHub Contents API: read the current file to get its sha, then
- * write back the old content plus the new line.
+ * Where the data goes: a PRIVATE GitHub repository named
+ * "atlasgate-visit-log", owned by "atlasgatepublishing". The
+ * repository can be changed with the LOG_GH_REPO environment
+ * variable (format "owner/repo"). Each line is written as its
+ * own new file, a shard, under parts/YYYY-MM-DD/ in the
+ * repository, named from the line's timestamp plus a random
+ * UUID, created through the GitHub Contents API. No existing
+ * file is ever read, updated, or rewritten by this function:
+ * the earlier design appended by reading the whole day file
+ * and writing it back, and concurrent writes raced and erased
+ * each other (on December 19, 2026 the day file shrank from
+ * 892 events to 283). A shard create cannot collide with or
+ * erase another write. The day's log is the union of the day's
+ * shards plus any legacy day file at the repository root from
+ * before the shard design; the local mirror assembles that
+ * union into the day file the watches read.
  *
  * Every line is written to two sinks in two separate private
- * repositories: the daily file at the root of the primary
- * repository, and the same daily file, under the same name, at
- * the root of the backup repository
- * "atlasgatepublishing/atlasgate-visit-log-backup", so one bad
- * write, one unreadable file, or the loss of a whole repository
- * can never blind the watches that read the log. The
- * LOG_GH_REPO_BACKUP environment variable ("owner/repo")
- * overrides which repository is the backup sink. Each sink is
- * tried on its own: one sink failing never blocks the other, and
- * no sink failure changes the response.
+ * repositories: a shard under parts/YYYY-MM-DD/ in the primary
+ * repository, and a shard under the same name in the backup
+ * repository "atlasgatepublishing/atlasgate-visit-log-backup",
+ * so one bad write, one unreadable file, or the loss of a
+ * whole repository can never blind the watches that read the
+ * log. The LOG_GH_REPO_BACKUP environment variable
+ * ("owner/repo") overrides which repository is the backup
+ * sink. Each sink is tried on its own: one sink failing never
+ * blocks the other, and no sink failure changes the response.
  *
  * The GitHub token comes from the LOG_GH_TOKEN environment variable,
  * set in the Vercel project settings. It must be a fine grained
@@ -382,57 +391,51 @@ async function lookupOrg(ip) {
   return result;
 }
 
-async function appendLine(token, repo, fileName, line) {
-  const url = API_BASE + repo + "/contents/" + fileName;
+const { randomUUID } = require("node:crypto");
+
+function shardPathFor(isoTs) {
+  const date = isoTs.slice(0, 10);
+  const compact = isoTs.replace(/[-:.]/g, "");
+  return "parts/" + date + "/" + compact + "-" + randomUUID() + ".jsonl";
+}
+
+async function writeShard(token, repo, shardPath, isoTs, line) {
   const headers = {
     Authorization: "Bearer " + token,
     Accept: "application/vnd.github+json",
+    "Content-Type": "application/json",
     "User-Agent": "atlasgate-visit-log",
   };
+  let path = shardPath;
   for (let attempt = 0; attempt < 2; attempt++) {
-    let existing = "";
-    let sha;
-    const getRes = await fetch(url, { headers });
-    if (getRes.status === 200) {
-      const data = await getRes.json();
-      sha = data.sha;
-      if (data.content) {
-        existing = Buffer.from(data.content, "base64").toString("utf8");
-      }
-    } else if (getRes.status !== 404) {
-      throw new Error("GitHub read failed with status " + getRes.status);
-    }
-    const joined =
-      existing + (existing && !existing.endsWith("\n") ? "\n" : "") + line + "\n";
-    const putBody = {
-      message: "visit log " + fileName,
-      content: Buffer.from(joined, "utf8").toString("base64"),
-    };
-    if (sha) putBody.sha = sha;
-    const putRes = await fetch(url, {
+    const putRes = await fetch(API_BASE + repo + "/contents/" + path, {
       method: "PUT",
-      headers: Object.assign({ "Content-Type": "application/json" }, headers),
-      body: JSON.stringify(putBody),
+      headers: headers,
+      body: JSON.stringify({
+        message: "visit log shard " + path,
+        content: Buffer.from(line + "\n", "utf8").toString("base64"),
+      }),
     });
     if (putRes.status === 200 || putRes.status === 201) return;
-    if (putRes.status === 409 || putRes.status === 422) continue;
+    if (putRes.status === 422) {
+      path = shardPathFor(isoTs);
+      continue;
+    }
     throw new Error("GitHub write failed with status " + putRes.status);
   }
-  throw new Error("GitHub write kept conflicting");
+  throw new Error("GitHub write kept colliding");
 }
 
-async function appendToSinks(token, fileName, line) {
+async function appendToSinks(token, isoTs, line) {
   const repo = process.env.LOG_GH_REPO || DEFAULT_REPO;
   const backupEnv = process.env.LOG_GH_REPO_BACKUP;
   const backupRepo =
     backupEnv && backupEnv.indexOf("/") > 0 ? backupEnv : DEFAULT_BACKUP_REPO;
-  const sinks = [
-    { repo: repo, file: fileName },
-    { repo: backupRepo, file: fileName },
-  ];
-  await Promise.allSettled(
-    sinks.map((sink) => appendLine(token, sink.repo, sink.file, line))
-  );
+  const shardPath = shardPathFor(isoTs);
+  await Promise.allSettled([
+    writeShard(token, repo, shardPath, isoTs, line),
+    writeShard(token, backupRepo, shardPath, isoTs, line),
+  ]);
 }
 
 async function handler(req, res) {
@@ -528,8 +531,7 @@ async function handler(req, res) {
         if (looked.geo) entry.geo = looked.geo;
       }
     }
-    const fileName = now.toISOString().slice(0, 10) + ".jsonl";
-    await appendToSinks(token, fileName, JSON.stringify(entry));
+    await appendToSinks(token, entry.ts, JSON.stringify(entry));
   } catch (e) {
     /* Logging must never break the response. */
   }
