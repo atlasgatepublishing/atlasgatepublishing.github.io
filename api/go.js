@@ -15,11 +15,15 @@
  * PDF downloads are answered differently (added December 19,
  * 2026): instead of redirecting, the function fetches the file,
  * stamps the outgoing copy with a unique per download code, and
- * serves the stamped bytes itself. The code is invisible. It sits
- * in the PDF metadata (a custom Info key, AGPDownloadCode) and in
- * an invisible text layer marker on the first page (text rendering
- * mode 3), so it survives the file being downloaded, emailed, and
- * re-uploaded. The original file in the website repository is
+ * serves the stamped bytes itself. The code is invisible. It
+ * sits in the PDF metadata (a custom Info key, AGPDownloadCode,
+ * with the original Info entries carried forward; when the
+ * original Info cannot be read in plain objects, an XMP metadata
+ * stream on the catalog instead, leaving the original Info in
+ * force) and, when the first page can be reached in plain
+ * objects, in an invisible text layer marker on that page (text
+ * rendering mode 3), so it survives the file being downloaded,
+ * emailed, and re-uploaded. The original file in the website repository is
  * never modified; the stamp is an incremental update appended to
  * the fetched bytes in memory, and the original bytes are a strict
  * prefix of the bytes served. One registry entry per download is
