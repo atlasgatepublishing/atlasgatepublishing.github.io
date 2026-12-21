@@ -73,8 +73,9 @@
  * www.atlasgatepublishing.com, or atlasgatepublishing.github.io
  * are accepted. Anything else, and any address under
  * /records/mcward/ other than the released sets under
- * /records/mcward/ardc-discipline-case/ and
- * /records/mcward/story-one/, is answered 404 after the attempt
+ * /records/mcward/ardc-discipline-case/,
+ * /records/mcward/story-one/, and
+ * /records/mcward/story-two/, is answered 404 after the attempt
  * is logged,
  * so a taken down file stays down through the wrapper as well.
  *
@@ -100,7 +101,7 @@ const ALLOWED_HOSTS = new Set([
   "atlasgatepublishing.github.io",
 ]);
 const DOWN_PREFIXES = ["/records/mcward/"];
-const UP_PREFIXES = ["/records/mcward/ardc-discipline-case/", "/records/mcward/story-one/"];
+const UP_PREFIXES = ["/records/mcward/ardc-discipline-case/", "/records/mcward/story-one/", "/records/mcward/story-two/"];
 const MAX_TARGET = 2000;
 const MAX_VID = 64;
 const BOT_MARKERS = /bot|spider|crawler|curl|headless|python/i;
