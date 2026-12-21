@@ -1,0 +1,8 @@
+TEXT CAPTURE (page fetched via browser text fetch, Dec 14, 2026)
+Source: WCIA, "Midterm Election Results November 8th 2022 - Local County Races"
+URL: https://www.wcia.com/november-8th-2022-election-local-results/
+(Direct curl of this page returned a bot-check page; this capture is the page text as fetched by the browser tool, crawl dated 2026-12-01.)
+
+Christian County State's Attorney - 100% reporting
+John McWard, Republican - 7,218 votes - 58.20%
+Wesley Poggenpohl, Democrat - 5,183 votes - 41.80%
