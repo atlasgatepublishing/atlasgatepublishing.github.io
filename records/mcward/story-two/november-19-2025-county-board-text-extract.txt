@@ -1,0 +1,20 @@
+LOWER-GRADE EXTRACT - NOT THE FILE AS SERVED
+Source: https://www.christiancountyil.gov/wp-content/uploads/November-19-2025-County-Board.pdf
+Read through the search crawler's copy of the live PDF on December 20, 2026. The original PDF could not be downloaded from this position: the county site refuses direct fetches (Cloudflare 403), and the Wayback Machine's only capture of this file (2026-12-11) is itself a 403 challenge page. Key sections are transcribed verbatim below from the crawler's text; the full text was read at the source.
+
+PROCEEDINGS OF THE COUNTY BOARD, Christian County, Illinois, held at the Christian County Courthouse in Taylorville, Illinois on November 19, 2025. Attest: Jodie L. Badman, County Clerk. Chairman Bryan Sharp called the meeting to order at 6:00 p.m.
+
+APPROVE COUNTY BOARD MINUTES (proves three earlier meetings whose own minutes files were not located in any public archive):
+- Minutes of the October 21, 2025 County Board meeting approved (motion Tim Carlson, second Mike Specha, 14 ayes).
+- Minutes of the September 18, 2025 Special County Board meeting approved (motion David Puccetti, second Mark Wolfe, 14 ayes).
+- Minutes of the October 24, 2025 Special County Board meeting approved (motion Tim Carlson, second Linda Curtin, 14 ayes).
+
+AUDIT, FINANCE & PURCHASING (Venise McWard reporting for the committee, which met November 12, 2025):
+- "McWard brought to the Board the need to approve the claims presented for November 2025. Venise McWard made a motion to approve the claims presented for November 2025, second by David Buckles." Carried 14-0.
+- Second set of FY2025 claims (November 24, 2025) approved on Venise McWard's motion, second Mike Specha, 14-0.
+- "McWard then brought the Appellate Resolution for the State's Attorneys Appellate Prosecutor's County Fund. Venise McWard made a motion to approve and authorize Chairman Sharp to sign the Resolution R2025 SA 23 to renew the contract for $18,000.00 between Christian County and the State's Attorneys Appellate Prosecutor Program, Ken Franklin second." Carried 14-0.
+- "McWard then brought the approval of amendments listed in Attachment A, for the FY26 Budget. Venise McWard made a motion to approve an amendment to the FY2026 Budget to reflect the changes set forth in Attachment A relating to the expenditures under Fund 038-Zoning-Conditional Use, Mike Specha second." Carried 14-0.
+- "McWard presented the approval of ordinance O2025 CB 015 Annual Budget and Appropriation 2025-2026. Venise McWard made a motion to approve the 2025-2026 Annual Budget and the Appropriation Ordinance 2025 CB 015, Mike Specha second." Carried 14-0.
+- Levy Ordinance for Tax Year 2026, Ordinance O2025 CB 016, approved on Venise McWard's motion, 14-0.
+
+Adjournment: the Board adjourned until the next meeting scheduled for Tuesday, December 16, 2025 (proves a December 16, 2025 meeting was set; its minutes were not located in any public archive).
