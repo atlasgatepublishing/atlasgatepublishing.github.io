@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://www.atlasgatepublishing.com/story-2026-12-20-rock-island-911.html</loc>
+    <news:news>
+      <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-20</news:publication_date>
+      <news:title>The Board Voted to Sue: How Rock Island County's 911 System Reached the Breaking Point</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://www.atlasgatepublishing.com/story-2026-12-19-wheeler-safe-passage.html</loc>
     <news:news>
       <news:publication><news:name>Atlas Gate Publishing</news:name><news:language>en</news:language></news:publication>
