@@ -14,7 +14,7 @@ What GoatCounter shows the outlet, on its dashboard: page views per page, so eac
 
 ## Weather widget on the home page
 
-Added December 2, 2026, at Terry's direction: a Springfield, Illinois weather box in the home page side rail, just under the Latest headlines. The provider is weatherwidget.io, whose free widget needs no account, no API key, and no signup. The box loads its script from weatherwidget.io and links to the Springfield forecast at forecast7.com, in United States units. It appears on the home page only, and it is the site's second external element after GoatCounter.
+Added December 2, 2026, at the outlet's direction: a Springfield, Illinois weather box in the home page side rail, just under the Latest headlines. The provider is weatherwidget.io, whose free widget needs no account, no API key, and no signup. The box loads its script from weatherwidget.io and links to the Springfield forecast at forecast7.com, in United States units. It appears on the home page only, and it is the site's second external element after GoatCounter.
 
 ## What the site contains
 
@@ -55,7 +55,7 @@ Verification run after the expansion: original post sections match their sources
 
 ## The exhaustive records pass (December 2, 2026)
 
-Per Terry's direction, the records sections were made exhaustive: everything the outlet holds that supports a published story was added, as files in `assets/records/` with honest captions (what it is, who issued it, its date), except items held back under the guardrails listed at the end of this section.
+Per the outlet's direction, the records sections were made exhaustive: everything the outlet holds that supports a published story was added, as files in `assets/records/` with honest captions (what it is, who issued it, its date), except items held back under the guardrails listed at the end of this section.
 
 Added, by story:
 
@@ -72,7 +72,7 @@ Added, by story:
 Held back under the guardrails, and why:
 
 - The combined case file PDF in the workspace (`25T-7234_FULL_CASE_FOLDER_Redacted.pdf`): despite its filename, its page 10 is NOT redacted. A complete home street address, city, and ZIP for Monroe are fully readable in it. It was not posted and must never be posted as it stands. The site uses the verified redacted page images instead. This mislabeled file is a hazard worth fixing in the workspace.
-- Dispatch Call Log page 1: posted as a redacted copy (dispatch-log-page-1-redacted.png) on Terry's December 2, 2026 direction. An unrelated person's name and a license plate number in the radio log were blacked out before posting; the December 1 page caption says so plainly.
+- Dispatch Call Log page 1: posted as a redacted copy (dispatch-log-page-1-redacted.png) on the outlet's December 2, 2026 direction. An unrelated person's name and a license plate number in the radio log were blacked out before posting; the December 1 page caption says so plainly.
 - The ShotSpotter alert spreadsheet and the derived alerts by ward file: each carries a street address for every one of the 1,993 alerts. The counts are published; the address list is not. Listed by description on the November 23 page.
 - The body camera and dash camera footage: the outlet's standing plan is to release the footage together with Monroe's own recording, as the December 1 post states. Not posted.
 - The filed PAC Request for Review letter: signed with a personal name, so it stays listed by name and date without a file link, as before.
@@ -120,7 +120,7 @@ This warning applies only when a domain is purchased, on either route. Domain re
 
 ## Editorial cleanup pass, December 2, 2026
 
-- December 2, 2026: an editorial cleanup pass ran at Terry's direction. The authored text across all 17 pages was rewritten in a plainer, human voice, the expanded story texts were rewritten as full narratives told from the held records (with documented open questions at the end where the record genuinely has a gap), the "Expanded website edition" boilerplate notes were replaced with short per page notes, and every story page was put in the same order of parts. The verbatim "original post, as published" sections, the December 2, 2026 letter text, and all records lists and captions were left untouched and were verified byte identical against a pre cleanup snapshot of the folder.
+- December 2, 2026: an editorial cleanup pass ran at the outlet's direction. The authored text across all 17 pages was rewritten in a plainer, human voice, the expanded story texts were rewritten as full narratives told from the held records (with documented open questions at the end where the record genuinely has a gap), the "Expanded website edition" boilerplate notes were replaced with short per page notes, and every story page was put in the same order of parts. The verbatim "original post, as published" sections, the December 2, 2026 letter text, and all records lists and captions were left untouched and were verified byte identical against a pre cleanup snapshot of the folder.
 
 ## GoatCounter (2026-12-02)
 Account registered 2026-12-02 under atlasgatepublishing@gmail.com. Site code: atlasgatepublishing. Dashboard: https://atlasgatepublishing.goatcounter.com/ . Counting endpoint: https://atlasgatepublishing.goatcounter.com/count , live in all 17 pages; the PLACEHOLDER is gone. The setting "Allow adding visitor counts on your website" is ON. Every page footer carries a public total visits counter (path TOTAL). GoatCounter caches public counts for up to four hours, so the displayed number steps up in batches rather than ticking live. A verification email from GoatCounter sits in the atlasgatepublishing@gmail.com inbox; the account and counter work without it.

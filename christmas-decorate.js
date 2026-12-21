@@ -1,5 +1,5 @@
 /* Atlas Gate Publishing: Christmas divider inserter (pass two).
-   Terry's word was decorations ALL OVER, not a border. The stylesheet
+   The word was decorations ALL OVER, not a border. The stylesheet
    dresses the fixed furniture; this script walks the page and slips a
    garland-and-lights divider in between the major blocks, so lights and
    garland recur down the full length of long pages instead of sitting

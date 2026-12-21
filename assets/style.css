@@ -746,7 +746,7 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
   cursor: pointer;
 }
 
-/* No ring around the play button (Terry, Dec 7, 2026): the blue focus
+/* No ring around the play button (Dec 7, 2026): the blue focus
    outline does not draw on listen buttons. */
 .listenbar button:focus-visible {
   outline: none;
@@ -779,7 +779,7 @@ footer.site-footer .base:last-child { padding-bottom: 24px; }
   white-space: nowrap;
 }
 
-/* Simple bars on the main screen cards (Terry, Dec 6, 2026): no pill,
+/* Simple bars on the main screen cards (Dec 6, 2026): no pill,
    no circle, no words. A bare play symbol on its own, with the card
    picture underneath it. Tapping it again stops the short version. */
 

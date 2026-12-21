@@ -32,7 +32,7 @@
  * GitHub repository named "atlasgate-tips", owned by
  * "atlasgatepublishing". That repository holds tips only. Tips
  * originally shared the visit log repository; they were moved to
- * their own repository by Terry's decision on December 8, 2026.
+ * their own repository by the outlet's decision on December 8, 2026.
  * The repository is fixed in the code below and is never taken
  * from an environment variable, so a configuration mistake cannot
  * route a tip anywhere else. An attached file is stored at

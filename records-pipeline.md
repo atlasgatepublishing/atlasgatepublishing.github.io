@@ -28,7 +28,7 @@ source; the pages are what it prints.
    Records pipeline run the generator and commit the result.
 5. Push the regenerated pages the usual way, with the manifest.
 
-## Standing rule: the library carries every record obtained for a published story (Terry, December 9, 2026)
+## Standing rule: the library carries every record obtained for a published story (December 9, 2026)
 
 The Records Library carries ALL records obtained for every story
 Atlas Gate Publishing publishes, whether or not the story page links
@@ -45,7 +45,7 @@ December 9, 2026, which removed 63 entries that were not individually
 referenced on their story pages; all 63 were restored the same
 night.)
 
-Exception, December 11, 2026 (Terry's decision): the Norma J. Lipskis
+Exception, December 11, 2026 (the outlet's decision): the Norma J. Lipskis
 case records are carried in the library as a records collection with
 no published story. The collection lives in its own public repository
 (the repurposed atlasgatepublishing/trace-public) and the library
