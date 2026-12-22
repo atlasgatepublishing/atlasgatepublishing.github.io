@@ -188,8 +188,12 @@ function readRawBody(req) {
   });
 }
 
+/* One answering attempt, capped at 25 seconds so a stalled call
+   cannot hang the service. A 429 means the key is rate limited;
+   retrying other models on the same key only makes that worse, so
+   the caller stops there. */
 async function callGemini(key, prompt) {
-  let lastRes = null;
+  let last = null;
   for (const attempt of ATTEMPTS) {
     const generationConfig = {
       temperature: 0.2,
@@ -198,22 +202,32 @@ async function callGemini(key, prompt) {
     if (attempt.thinkingConfig) {
       generationConfig.thinkingConfig = attempt.thinkingConfig;
     }
-    const apiRes = await fetch(
-      apiUrl(attempt.model) + "?key=" + encodeURIComponent(key),
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig,
-        }),
-      }
-    );
-    if (apiRes.ok) return apiRes;
-    lastRes = apiRes;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    try {
+      const apiRes = await fetch(
+        apiUrl(attempt.model) + "?key=" + encodeURIComponent(key),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: SYSTEM }] },
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig,
+          }),
+          signal: controller.signal,
+        }
+      );
+      if (apiRes.ok) return { res: apiRes, status: 200 };
+      last = { res: apiRes, status: apiRes.status };
+      if (apiRes.status === 429) break;
+    } catch (e) {
+      last = { res: null, status: "timeout" };
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  return lastRes;
+  return last;
 }
 
 async function handler(req, res) {
@@ -280,13 +294,14 @@ async function handler(req, res) {
 
   let answer = "";
   try {
-    const apiRes = await callGemini(key, prompt);
-    if (!apiRes || !apiRes.ok) {
+    const outcome = await callGemini(key, prompt);
+    if (!outcome || !outcome.res || !outcome.res.ok) {
       return res.status(502).json({
         error: "The answering service returned an error. Please try again in a moment.",
+        detail: outcome ? String(outcome.status) : "no response",
       });
     }
-    const data = await apiRes.json();
+    const data = await outcome.res.json();
     const parts =
       data &&
       data.candidates &&
