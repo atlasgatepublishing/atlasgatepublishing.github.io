@@ -293,8 +293,10 @@ async function handler(req, res) {
     question;
 
   let answer = "";
+  let servedBy = "";
   try {
     const outcome = await callGemini(key, prompt);
+    if (outcome && outcome.servedBy) servedBy = outcome.servedBy;
     if (!outcome || !outcome.res || !outcome.res.ok) {
       return res.status(502).json({
         error: "The answering service returned an error. Please try again in a moment.",
@@ -331,7 +333,7 @@ async function handler(req, res) {
     }
   }
 
-  return res.status(200).json({ answer, sources, served_by: outcome.servedBy || "" });
+  return res.status(200).json({ answer, sources, served_by: servedBy });
 }
 
 module.exports = handler;
