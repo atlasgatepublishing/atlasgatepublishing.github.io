@@ -48,7 +48,7 @@
  * every request passes through untouched.
  */
 
-const SITE_DOWN = true;
+const SITE_DOWN = false;
 
 const OPEN_PATHS = new Set(["/outage.html", "/assets/visit-log.js", "/api/log"]);
 const FETCH_HEADER = "x-agp-outage-fetch";
