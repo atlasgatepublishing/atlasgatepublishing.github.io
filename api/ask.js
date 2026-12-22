@@ -197,7 +197,7 @@ async function callGemini(key, prompt) {
   for (const attempt of ATTEMPTS) {
     const generationConfig = {
       temperature: 0.2,
-      maxOutputTokens: 512,
+      maxOutputTokens: 1024,
     };
     if (attempt.thinkingConfig) {
       generationConfig.thinkingConfig = attempt.thinkingConfig;
@@ -218,7 +218,7 @@ async function callGemini(key, prompt) {
           signal: controller.signal,
         }
       );
-      if (apiRes.ok) return { res: apiRes, status: 200 };
+      if (apiRes.ok) return { res: apiRes, status: 200, servedBy: attempt.model };
       last = { res: apiRes, status: apiRes.status };
       if (apiRes.status === 429) break;
     } catch (e) {
@@ -331,7 +331,7 @@ async function handler(req, res) {
     }
   }
 
-  return res.status(200).json({ answer, sources });
+  return res.status(200).json({ answer, sources, served_by: outcome.servedBy || "" });
 }
 
 module.exports = handler;
