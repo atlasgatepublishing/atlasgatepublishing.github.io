@@ -54,9 +54,18 @@ const OPEN_PATHS = new Set(["/outage.html", "/assets/visit-log.js", "/api/log"])
 const FETCH_HEADER = "x-agp-outage-fetch";
 
 export default async function middleware(request) {
-  if (!SITE_DOWN) return;
-
   const url = new URL(request.url);
+
+  if (!SITE_DOWN) {
+    if (
+      url.pathname.startsWith("/records/mcward/") &&
+      !url.pathname.startsWith("/records/mcward/story-one/") &&
+      !url.pathname.startsWith("/records/mcward/story-two/")
+    ) {
+      return Response.redirect(new URL("/", url.origin), 302);
+    }
+    return;
+  }
   if (OPEN_PATHS.has(url.pathname)) return;
   if (request.headers.get(FETCH_HEADER) === "1") return;
 
