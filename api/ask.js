@@ -28,7 +28,7 @@
  *   outrank the excerpt that actually answered the question.
  * - Picks are spread across stories (at most two excerpts per story)
  *   and the prompt is capped near 9,000 characters instead of 24,000.
- * - Generation asks for a short answer (640 output tokens at most)
+ * - Generation asks for a short answer (512 output tokens at most)
  *   with model thinking switched off where the model accepts it; if
  *   the API rejects that setting the request is retried without it.
  */
@@ -54,11 +54,25 @@ if (corpus && Array.isArray(corpus.excerpts)) {
   }
 }
 
-const MODEL = "gemini-flash-latest";
-const API_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/" +
-  MODEL +
-  ":generateContent";
+/* Answering attempts, in order. The pinned Flash model with its
+   thinking switched off is the fast path: this service only ever
+   restates published excerpts, so hidden reasoning time is pure
+   delay. If that model or setting is refused, fall back to the
+   latest Flash with minimal thinking, then to a plain call. A
+   refused setting fails fast, so the fallbacks cost little. */
+const ATTEMPTS = [
+  { model: "gemini-2.5-flash", thinkingConfig: { thinkingBudget: 0 } },
+  { model: "gemini-flash-latest", thinkingConfig: { thinkingLevel: "minimal" } },
+  { model: "gemini-flash-latest", thinkingConfig: null },
+];
+
+function apiUrl(model) {
+  return (
+    "https://generativelanguage.googleapis.com/v1beta/models/" +
+    model +
+    ":generateContent"
+  );
+}
 const MAX_QUESTION = 500;
 const TOP_N = 4;
 const PER_STORY = 2;
@@ -174,24 +188,32 @@ function readRawBody(req) {
   });
 }
 
-async function callGemini(key, prompt, withThinkingOff) {
-  const generationConfig = {
-    temperature: 0.2,
-    maxOutputTokens: 640,
-  };
-  if (withThinkingOff) {
-    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+async function callGemini(key, prompt) {
+  let lastRes = null;
+  for (const attempt of ATTEMPTS) {
+    const generationConfig = {
+      temperature: 0.2,
+      maxOutputTokens: 512,
+    };
+    if (attempt.thinkingConfig) {
+      generationConfig.thinkingConfig = attempt.thinkingConfig;
+    }
+    const apiRes = await fetch(
+      apiUrl(attempt.model) + "?key=" + encodeURIComponent(key),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYSTEM }] },
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig,
+        }),
+      }
+    );
+    if (apiRes.ok) return apiRes;
+    lastRes = apiRes;
   }
-  const apiRes = await fetch(API_URL + "?key=" + encodeURIComponent(key), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM }] },
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig,
-    }),
-  });
-  return apiRes;
+  return lastRes;
 }
 
 async function handler(req, res) {
@@ -258,12 +280,8 @@ async function handler(req, res) {
 
   let answer = "";
   try {
-    let apiRes = await callGemini(key, prompt, true);
-    if (!apiRes.ok) {
-      /* The fast setting may not suit the current model; retry plain. */
-      apiRes = await callGemini(key, prompt, false);
-    }
-    if (!apiRes.ok) {
+    const apiRes = await callGemini(key, prompt);
+    if (!apiRes || !apiRes.ok) {
       return res.status(502).json({
         error: "The answering service returned an error. Please try again in a moment.",
       });
