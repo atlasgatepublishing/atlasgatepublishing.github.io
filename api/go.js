@@ -1177,6 +1177,7 @@ async function handler(req, res) {
       };
       if (fp) entry.fp = fp;
       if (down) entry.down = 1;
+      if (!vid) entry.gated = 1;
       if (BOT_MARKERS.test(userAgent)) entry.bot = 1;
       if (ip && !entry.bot) {
         const looked = await lookupOrg(ip);
@@ -1193,6 +1194,21 @@ async function handler(req, res) {
 
   if (down) {
     return res.status(404).end("Not found");
+  }
+
+  /* Visitor ID gate (added December 22, 2026): a request that has
+   * never loaded a page on the site carries no ag_vid cookie and
+   * so logs with an empty vid. Those requests get no file: the
+   * attempt is logged above (with gated: 1 on the log line) and
+   * the answer is a redirect to the homepage. Any page load sets
+   * the cookie, so a reader following a shared record link lands
+   * on the homepage once and every record link works after that. */
+  if (!vid) {
+    res.writeHead(302, {
+      Location: "/",
+      "Cache-Control": "no-store",
+    });
+    return res.end();
   }
 
   if (
