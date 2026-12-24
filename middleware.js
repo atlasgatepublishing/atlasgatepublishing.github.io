@@ -64,6 +64,12 @@ export default async function middleware(request) {
       return Response.redirect(new URL("/", url.origin), 302);
     }
     if (
+      url.pathname === "/story-2026-12-25-mcward-discipline-campaign.html" &&
+      Date.now() < Date.parse("2026-12-25T06:00:00Z")
+    ) {
+      return Response.redirect(new URL("/", url.origin), 302);
+    }
+    if (
       url.pathname.startsWith("/records/mcward/") &&
       !url.pathname.startsWith("/records/mcward/story-one/") &&
       !url.pathname.startsWith("/records/mcward/story-two/")
