@@ -1,0 +1,19 @@
+TEXT EXTRACT FROM BROWSER FETCH, 2026-12-19 (fetched Dec 19 2026 America/Chicago; crawl timestamp 2026-12-20 04:26 UTC)
+Screenshot capture attempted with work/capture.py on 2026-12-19 and failed (Akamai access block in headless chromium, no PNG produced). This extract follows the Lane B TEXT-EXTRACT precedent.
+Source URL: https://webapps1.chicago.gov/vcsearch/city/vendors/105458585E/payments
+Note: vendor ID 105458585E is the TriTech Software Systems vendor ID in the Chicago Data Portal Contracts record for contract 117722. This replaces the unconfirmed 94274654H page Lane B set aside.
+
+Vendor, Contract and Payment Search - Payment Details
+City of Chicago Vendor Payments
+Payment Details for Vendor
+"The paid amount to contractor/consultancy/vendor is current as of 5 days prior to this publication. Payments between years 1996 and 2002 have been rolled up and appear as 2002 and prior. If you have any questions as to the payment total, please direct all inquiries to the Department of Finance at 312.744.3233."
+Vendor address shown: 1000 BUSINESS CENTER DR, LAKE MARY FL 32746 (vendor name field blank in the fetched text, same display quirk Lane B saw; the address and contract number match the TriTech contract 117722 record).
+
+Rows (Contract column in the fetched table renders the contract number at the right of each row):
+- Standard PO/Release 24, Voucher Number PVCI26CI703212, Date of Payment 12/18/2026, Payment Amount $41,300.00, Contract 117722
+- Year total 2023: $3,393,173.88, Contract 117722
+- Year total 2022: $9,543,047.38, Contract 117722
+- Year total 2021: $9,053,037.29, Contract 117722
+- Year total 2020: $6,393,822.52, Contract 117722
+
+No 2024 or 2025 rows appear, which matches the OEMC budget hearing memo (58-06-CAD, Dec 5 2025) stating $0 paid in 2024 and $0 in 2025. The 12/18/2026 voucher is the first post-2023 payment record found for this contract in any City source checked.

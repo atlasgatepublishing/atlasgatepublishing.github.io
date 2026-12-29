@@ -1,0 +1,25 @@
+TEXT EXTRACT FROM BROWSER FETCH, 2026-12-19 (crawl timestamp 2026-12-20 04:26 UTC)
+Screenshot capture attempted with work/capture.py on 2026-12-19 and failed (Akamai access block in headless chromium, no PNG produced).
+Source URLs:
+- https://webapps1.chicago.gov/vcsearch/city/contracts/117722 (Contract Details)
+- https://webapps1.chicago.gov/vcsearch/city/vendors/105458585E/contracts (Contracts for Vendor)
+
+CONTRACT DETAILS PAGE, contract 117722:
+Agency: CITY
+Contract (PO) #: 117722
+Specification #: 280950
+Award date: 12/31/2019
+Original award amount: Up To $74,909,640.16
+Description: COMPUTER AIDED DISPATCH (CAD) SOFTWARE, HARDWARE AND IMPLEMENTATION AND MAINTENANCE SERVICES
+Buyer name: CLARK, LISA M
+Target market: No
+Original Department: OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS
+Original Contract row: Contract (PO) # 117722 (PDF icon linking to the City ECM document viewer, same document ID as the Data Portal contract_pdf field), Disclosure # 117722-D1, 117722-D2, 117722-D3, Award Date 12/31/2019, Start Date 12/31/2019, End Date 12/30/2032, Department OEMC, Original Award Amount Up To $74,909,640.16.
+No amendment, modification, or extension row is shown on the details page as fetched.
+
+VENDOR CONTRACTS PAGE, TRITECH SOFTWARE SYSTEMS (vendor ID 105458585E):
+1 record(s) found: Agency CITY, Contract (PO) # 117722, Specification # 280950, Award amount Up To $74,909,640.16, Award date 12/31/2019, Commodity or service COMPUTER AIDED DISPATCH (CAD) SOFTWARE, HARDWARE AND IMPLEMENTATION AND MAINTENANCE SERVICES, Department OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS, with a Details link to the contract details page above.
+
+Note on amounts: vcsearch states the award as $74,909,640.16. The Chicago Data Portal Contracts dataset states $74,909,640.20 for the same record. Four cent difference between the two City systems, noted, not resolved.
+
+ECM CONTRACT DOCUMENT: opening the contract PDF link from both pages on 2026-12-19 returned only a "Document Viewer / Processing..." page in the browser fetch, and an "Internal Server Error" page by curl in Lane B (held as contract_117722_ecm-link_ERROR-internal-server-error.html). The executed contract document itself was NOT obtained from either route.
