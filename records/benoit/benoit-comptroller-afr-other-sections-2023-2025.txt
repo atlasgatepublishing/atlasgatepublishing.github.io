@@ -1,0 +1,85 @@
+SOURCE: Illinois Comptroller, Local Government Warehouse, AFR
+Unit: Sangamon County, Code 083/000/00, FY end 11/30
+Sections other than Expenditures / Fund Listing, retrieved via
+browser.search indexing (browser.open failed, service error).
+All URLs are the warehouse processsearchresult(s) pages for
+Code=083/000/00 with the CFY and AFRDesiredData named.
+
+SECTIONS THE INTERFACE OFFERS (menu list shown on every page):
+Contact Information; FY End, Debt, TIF, Pension/Retirement;
+Population, EAV, and Employees; Component Units and Appropriations;
+Payments to Other Governments; Governmental Entities; Reporting;
+Assets; Revenues; Expenditures; Fund Balance;
+Fund Listing and Account Groups; Indebtedness
+
+INDEBTEDNESS 2024 (CFY=2024, AFRDesiredData=Indebtedness)
+Statement of Indebtedness (Governmental and Proprietary)
+400 General Obligation Bonds: Beginning 49,825,000 | Issued 0 |
+  Retired 1,425,000 (code 412) | End 48,400,000 (code 418)
+401 Revenue Bonds: 0 in all columns
+404 Other (Explain): Beginning 81,995,831 | Issued 7,514,027 |
+  Retired 0 | End 89,509,858
+405 Total Debt: Beginning 131,870,831 | Issued 7,514,027 |
+  Retired 1,475,000 | End 137,909,858
+No claims, judgments, or settlements debt line.
+
+FUND BALANCE 2025 (AFRDesiredData=Fund Balance)
+301t Excess of receipts/revenues over (under) expenditures/expenses:
+  General -4,048,605 | Special Revenue -7,825,351 |
+  Capital Project -588,698 | Debt Service 0 | Enterprise 0 |
+  Internal Service 0 | Fiduciary 0 | Component Units 841,524
+302t Operating transfers in: General 77,617 | Special Revenue 3,264,470
+303t Operating transfers out: General -3,264,470 | Special Revenue -77,617
+304t Bond proceeds: 0
+306t Net increase (decrease) in fund balance:
+  General -7,235,458 | Special Revenue -4,638,498 |
+  Capital Project -588,698 | Component Units 841,524
+307t Previous year fund balance: General 45,117,216 |
+  Special Revenue 72,842,085 | Capital Project 2,651,511 |
+  Component Units 12,254,180
+310t Current Year Ending Fund Balance: General 37,881,758 |
+  Special Revenue 68,203,587 | Capital Project 2,062,813 |
+  Component Units 13,095,704
+
+FUND BALANCE 2024: 310t General 45,117,216 | Special Revenue
+72,842,085 | Capital Project 2,651,511 | Component Units 11,993,513
+(matches the 2025 page's 307t previous-year row - internal check passes)
+
+ASSETS 2025: 101t Cash and Cash Equivalent Governmental 101,013,873;
+115t Receivables 71,344,587; 120t Total Assets 303,259,332;
+122t All Payables 12,115,935; 132t Deferred Revenues 5,983,040;
+129t Due Within One Year 12,845,311; 130t Due Beyond One Year
+118,009,508; 135t Total Liabilities 148,953,794;
+146t Total Net Position 129,297,342.
+No separate claims/judgments/self-insurance liability line in the
+indexed text.
+
+ASSETS 2024: 120t Total Assets Governmental 291,155,633;
+135t Total Liabilities 154,156,407; 122t All Payables 9,636,977.
+
+REVENUES 2025 (partial): 201t Property Tax General 25,853,209 |
+Special Revenue 11,880,132 | Capital Project 1,979,177;
+211t State Income Tax General 5,769,035; 212t State Sales Tax
+2,804,575; 213t State Motor Fuel Tax Special Revenue 5,509,313;
+215t Other State Sources General 21,946,024 | Special Revenue
+15,203,987 | Capital Project 10,844,376;
+233t Fines and Forfeitures General 6,364,199 | Special Revenue
+6,394,960 | Component Units 3,573,308.
+No settlements-related revenue line.
+
+PAYMENTS TO OTHER GOVERNMENTS 2025 (Step 7): Intergovernmental
+agreements $0; Federal government payroll taxes $7,559,909;
+All other intergovernmental payments $0.
+
+GOVERNMENTAL ENTITIES 2024 and 2025 (Step 9): Sangamon County Central
+Dispatch System - Jointly Governed Organization; Sangamon County
+Regional Office of Education - Jointly Governed Organization.
+
+COMPONENT UNITS AND APPROPRIATIONS 2025: Sangamon County appropriation
+$145,247,218; ETSB $7,537,428; Land of Lincoln Consortium $2,837,559;
+Regional Planning $1,853,828; Total Appropriations $157,476,033.
+2024: Sangamon County $146,995,172; Total $158,736,373.
+
+POPULATION/EAV/EMPLOYEES 2025: Population 194,345; EAV $5,887,958,144;
+Full time employees 748; Part time 149; Total salary $45,816,862.
+2024: EAV $5,434,500,839; Total salary $43,499,375.

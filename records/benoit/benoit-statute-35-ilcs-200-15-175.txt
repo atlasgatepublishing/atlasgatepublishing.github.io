@@ -1,0 +1,37 @@
+# 35 ILCS 200/15-175, subsections relied on in the Benoit story
+
+Pulled from the Illinois General Assembly site, ilga.gov, full text of 35 ILCS 200/15-175, on December 30, 2026, to test ASA Joel Benoit's December 30, 2026 letter citing this Section for the claim that his tenants claimed the homestead exemption on his two rental houses. Subsections (c), (e), (f), and (j) quoted verbatim below. Source: P.A. 102-895, eff. 5-23-22, as shown on the ilga.gov page.
+
+## (c), automatic in counties under 3,000,000
+
+"In counties with fewer than 3,000,000 inhabitants, if, based on the most recent assessment, the equalized assessed value of the homestead property for the current assessment year is greater than the equalized assessed value of the property for 1977, the owner of the property shall automatically receive the exemption granted under this Section in an amount equal to the increase over the 1977 assessment up to the maximum reduction set forth in this Section."
+
+## (e), leasehold exemption conditions the assessment officer may require
+
+"The chief county assessment officer may, when considering whether to grant a leasehold exemption under this Section, require the following conditions to be met:
+
+(1) that a notarized application for the exemption, signed by both the owner and the lessee of the property, must be submitted each year during the application period in effect for the county in which the property is located;
+
+(2) that a copy of the lease must be filed with the chief county assessment officer by the owner of the property at the time the notarized application is submitted;
+
+(3) that the lease must expressly state that the lessee is liable for the payment of property taxes; and
+
+(4) that the lease must include the following language in substantially the following form: 'Lessee shall be liable for the payment of real estate taxes with respect to the residence in accordance with the terms and conditions of Section 15-175 of the Property Tax Code (35 ILCS 200/15-175). The permanent real estate index number for the premises is (insert number), and, according to the most recent property tax bill, the current amount of real estate taxes associated with the premises is (insert amount) per year. The parties agree that the monthly rent set forth above shall be increased or decreased pro rata (effective January 1 of each calendar year) to reflect any increase or decrease in real estate taxes. Lessee shall be deemed to be satisfying Lessee's liability for the above mentioned real estate taxes with the monthly rent payments as set forth above (or increased or decreased as set forth herein).'
+
+In addition, if there is a change in lessee, or if the lessee vacates the property, then the chief county assessment officer may require the owner of the property to notify the chief county assessment officer of that change.
+
+This subsection (e) does not apply to leasehold interests in property owned by a municipality."
+
+## (f), the definition of homestead property
+
+"'Homestead property' under this Section includes residential property that is occupied by its owner or owners as his or their principal dwelling place, or that is a leasehold interest on which a single family residence is situated, which is occupied as a residence by a person who has an ownership interest therein, legal or equitable or as a lessee, and on which the person is liable for the payment of property taxes."
+
+## (j), sale of homestead property in counties under 3,000,000
+
+"In counties with fewer than 3,000,000 inhabitants, in the event of a sale of homestead property the homestead exemption shall remain in effect for the remainder of the assessment year of the sale. The assessor or chief county assessment officer may require the new owner of the property to apply for the homestead exemption for the following assessment year."
+
+## Notes against Benoit's letter
+
+- His letter cites Section 15-175 for the proposition that tenants claiming the exemption is "specifically allowed." The Section allows a leasehold exemption only where the occupying lessee is liable for the payment of property taxes (subsection (f)), and it lets the assessment officer require the annual notarized joint application, the filed lease, and the statutory tax liability language in the lease (subsection (e)). His letter mentions none of these conditions and produced no lease or application.
+- Subsection (d-1), the owner duty to notify the assessment officer that a property is not owner occupied, is by its own words limited to counties with 3,000,000 or more inhabitants. It does not apply in Sangamon County.
+- Companion reading: PENALTIES-NOTE-2026-12-28.md. The chargeback, penalty, interest, and lien machinery of 35 ILCS 200/9-275 is limited to counties of 3,000,000 or more. No downstate back billing mechanism was found in either governing statute; the county can remove the exemptions going forward.

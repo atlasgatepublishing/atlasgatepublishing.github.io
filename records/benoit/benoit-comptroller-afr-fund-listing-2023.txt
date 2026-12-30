@@ -1,0 +1,27 @@
+SOURCE: Illinois Comptroller, Local Government Warehouse, AFR
+Unit: Sangamon County, Code 083/000/00, FY end 11/30
+Section: Fund Listing and Account Groups (Step 8)
+CFY: 2023
+URL (verbatim from search result):
+https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/processsearchresults/?DisplayMode=GETAFR&AFRDesiredData=Fund Listing and Account Groups&Code=083/000/00&CFY=2023&Menu=Yes&PrintIt=No
+
+RETRIEVAL NOTE: browser.open failed (service error); text is from
+browser.search indexing of this page.
+
+PAGE TEXT (relevant lines):
+Sangamon County - Currently Viewing 2023
+STEP 8: FUND LISTING & ACCOUNT GROUPS
+"A. List all funds and how much was spent in FY 2023 for each fund.
+Also, indicate the Fund Type..."
+
+Fund Name | Expenditure | Fund Type | FY End
+County General Fund | $52,232,140 | General | 11/30
+Insurance Liability Fund | $2,373,881 | General | 11/30
+Storage Fund | $370,778 | (column as indexed)
+Total Expenditures | $127,546,019
+
+KEY LINE: "Insurance Liability Fund" - $2,373,881 - General fund type.
+This is a FUND TOTAL, not a settlements figure. It is the only
+liability/insurance-named line in the 2023 AFR sections retrieved.
+No settlements, judgments, claims, damages, or tort line appears in
+this section.

@@ -1,0 +1,42 @@
+SOURCE: Illinois Comptroller, Local Government Warehouse, Annual Financial Report (AFR)
+Unit: Sangamon County, Code 083/000/00, Fiscal year end 11/30
+Section: Expenditures (AFRDesiredData=Expenditures)
+CFY: 2023
+URL (verbatim from search result):
+https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/processsearchresult/?AFRDesiredData=Expenditures&Code=083/000/00&CFY=2023&Menu=Yes&PrintIt=No
+
+RETRIEVAL NOTE 2026-12-23: browser.open failed with a tool service error
+(browser-service exited code 1) on the warehouse URLs. Text below is the
+page text returned by browser.search indexing of this exact page
+(crawled 16 days before retrieval). No settlements/judgments line was in
+the indexed text.
+
+PAGE HEADER (as indexed):
+ProcessSearchResults - The Illinois Office of Comptroller
+Sangamon County
+Currently Viewing 2023
+Disbursements, Expenditures and Expenses
+Columns: Code | Enter all Amounts in Whole Numbers | General |
+Special Revenue | Capital Project | Debt Service | Enterprise |
+Internal Service | Fiduciary | Discretely Presented Component Units
+
+LINES RETURNED:
+251t  General Government          General 19,581,513 | Special Revenue 9,624,748 | Capital Project 0 | Debt Service 0 | Enterprise 0 | Internal Service 0 | Fiduciary 0 | Component Units 4,211,916
+251c  Central Administration      General 19,581,513 | Special Revenue 9,624,748 | Capital Project 0 | Debt Service 0 | Enterprise 0 | Internal Service 0 | Fiduciary 0 | Component Units 4,211,916
+      (251a Financial Administration and 251b General Administrative
+       Buildings were not in the indexed excerpt; the whole General
+       Government total for Sangamon in 2023 is carried as Central
+       Administration in the lines returned.)
+253t  Corrections                 0 in all columns shown
+254t  Judiciary and Legal         General 11,737,899 | Special Revenue 1,591,155 | Capital Project 0 | Debt Service 0 | Enterprise 0 | Internal Service 0 | Fiduciary 0 | Component Units 0
+270t  Total Expenditures/Expense  General 54,997,267 | Special Revenue 58,869,592 | Capital Project 8,735,585 | Debt Service 0 | Enterprise 0 | Internal Service 0 | Fiduciary 0 | Component Units 6,439,063
+
+Percentages table (as indexed): Judiciary and Legal 10.32%; Central Administration 25.89%
+
+SEARCH TERMS CHECKED IN THIS SECTION: settlements, judgments, claims,
+damages, tort, liability insurance
+FOUND: No line with any of those labels, and no code for them, in the
+2023 Expenditures section. The only legal-function line is
+254t Judiciary and Legal (above). Insurance/liability spending is NOT
+broken out in Expenditures; it appears only as a fund name in Fund
+Listing (see comptroller-afr-fund-listing-2023.txt).

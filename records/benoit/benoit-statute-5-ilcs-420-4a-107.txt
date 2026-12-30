@@ -1,0 +1,9 @@
+# 5 ILCS 420/4A-107, penalty for a false or incomplete Statement of Economic Interests
+
+Pulled from the Illinois General Assembly site, ilga.gov, on December 30, 2026, to close Flag 3 of CLAIM-SHEET-TRIPLE-CHECK.md and to check the Benoit story's penalty sentence word for word. First paragraph quoted verbatim:
+
+"Any person required to file a statement of economic interests under this Article who willfully files a false or incomplete statement shall be guilty of a Class A misdemeanor; provided, a filer's statement made in reasonable, good faith reliance on the guidance provided by the Secretary of State pursuant to Section 4A-102 or his or her ethics officer shall not constitute a willful false or incomplete statement."
+
+Source note on the ilga.gov page: P.A. 101-221, eff. 8-9-19; 102-664, eff. 1-1-22; 102-813, eff. 5-13-22.
+
+Note: the protection is reliance on the guidance of the Secretary of State or the filer's ethics officer. It is not a general professional advice protection. The story's sentence was tightened to track this text in the December 30, 2026 verification pass.

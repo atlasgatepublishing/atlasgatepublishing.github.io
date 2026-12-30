@@ -1,0 +1,32 @@
+SOURCE: Illinois Comptroller, Local Government Warehouse, AFR
+Unit: Sangamon County, Code 083/000/00, FY end 11/30
+Section: Fund Listing and Account Groups (Step 8)
+CFY: 2025
+URL (verbatim from search result):
+https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/processsearchresults/?DisplayMode=GETAFR&AFRDesiredData=Fund Listing and Account Groups&Code=083/000/00&CFY=2025&Menu=Yes&PrintIt=No
+
+RETRIEVAL NOTE: browser.open failed (service error); text is from
+browser.search indexing of this page.
+
+PAGE TEXT (relevant lines):
+Sangamon County - Currently Viewing 2025
+STEP 8: FUND LISTING & ACCOUNT GROUPS
+"A. List all funds and how much was spent in FY 2025 for each fund..."
+
+Fund Name | Expenditure | Fund Type | FY End
+American Rescue Plan Fund | $552,004 | Special Revenue | 11/30
+Bond Certificate | $1,173,633 | General | 11/30
+Bond Certificate Fund - 2021 | $13,093,844 | Capital Projects | 11/30
+County General Fund | $71,587,328 | General | 11/30
+County Health Fund | $6,434,185 | Special Revenue | 11/30
+Insurance Liability Fund | $12,120,345 | General | 11/30
+Vital Statistics Fund | $40,449 | Special Revenue | 11/30
+Total Expenditures | $157,239,208
+
+KEY LINE: "Insurance Liability Fund" - $12,120,345 - General fund type.
+FUND TOTAL only, not a settlements figure. It is $2,120,345 above the
+county settlements account figure supplied for comparison for FY2025
+($10,000,000.00, account 5546.050) - consistent with the fund also
+carrying other liability/insurance costs, but the AFR does not break
+the fund total down. No settlements, judgments, claims, damages, or
+tort line appears in this section.

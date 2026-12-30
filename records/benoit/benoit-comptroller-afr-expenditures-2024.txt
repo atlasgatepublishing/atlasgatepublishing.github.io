@@ -1,0 +1,37 @@
+SOURCE: Illinois Comptroller, Local Government Warehouse, AFR
+Unit: Sangamon County, Code 083/000/00, FY end 11/30
+Section: Expenditures (AFRDesiredData=Expenditures)
+CFY: 2024
+URL pattern (from indexed Sangamon pages for other sections/years;
+the 2024 Expenditures page itself was NOT returned in search indexing):
+https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/processsearchresult/?AFRDesiredData=Expenditures&Code=083/000/00&CFY=2024&Menu=Yes&PrintIt=No
+
+STATUS: PARTIAL / NOT DIRECTLY RETRIEVED
+browser.open failed with a service error, and browser.search indexing
+did not return the Sangamon 2024 Expenditures table itself, despite
+multiple targeted queries ("Total Expenditures/Expense" 270t,
+"Judiciary and Legal", "General Government" 251t). What was retrieved
+for 2024 from the warehouse is in the companion files:
+- Fund Listing 2024: Total Expenditures $130,345,876;
+  Insurance Liability Fund $2,085,455 (General)
+- Fund Balance 2024: 301t Excess ... General 6,548,327 |
+  Special Revenue -2,966,677 | Capital Project -5,307,129 |
+  Component Units -553,784; 310t Current Year Ending Fund Balance
+  General 45,117,216 | Special Revenue 72,842,085 |
+  Capital Project 2,651,511 | Component Units 11,993,513
+- Indebtedness 2024: see comptroller-afr-indebtedness-2024.txt
+- Revenues 2024 (partial): 201t Property Tax General 24,693,159 |
+  Special Revenue 13,143,708; 233t Fines and Forfeitures
+  General 6,047,081 | Special Revenue 6,032,466
+
+Third-party republication of the same Comptroller AFR data
+(CountyCommons / TownView, citing the Illinois Comptroller AFR,
+retrieved via search, NOT the warehouse page itself):
+- FY2024 total money out $125,951,627 / $126.0M (TownView, governmental
+  + enterprise scope, excludes fiduciary/component units)
+- General government $33.6M, 26.7% (WhoTaxesMe, same AFR basis)
+
+NO settlements, judgments, claims, damages, tort, or liability
+insurance line was found in any 2024 warehouse section retrieved.
+A live-browser check of the CFY=2024 Expenditures URL above is still
+needed to read its 251t/254t/270t rows directly.

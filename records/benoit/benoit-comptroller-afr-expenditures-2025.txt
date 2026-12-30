@@ -1,0 +1,39 @@
+SOURCE: Illinois Comptroller, Local Government Warehouse, AFR
+Unit: Sangamon County, Code 083/000/00, FY end 11/30
+Section: Expenditures (AFRDesiredData=Expenditures)
+CFY: 2025
+URL pattern (from indexed Sangamon pages for other sections/years;
+the 2025 Expenditures page itself was NOT returned in search indexing):
+processsearchresult/?AFRDesiredData=Expenditures&Code=083/000/00&CFY=2025
+
+STATUS: PARTIAL / NOT DIRECTLY RETRIEVED
+browser.open failed with a service error, and browser.search indexing
+did not return the Sangamon 2025 Expenditures table itself. What was
+retrieved for 2025 from the warehouse is in companion files:
+- Fund Listing 2025: Total Expenditures $157,239,208;
+  Insurance Liability Fund $12,120,345 (General);
+  County General Fund $71,587,328
+- Fund Balance 2025: 301t Excess ... General -4,048,605 |
+  Special Revenue -7,825,351 | Capital Project -588,698 |
+  Component Units 841,524; 310t Current Year Ending Fund Balance
+  General 37,881,758 | Special Revenue 68,203,587 |
+  Capital Project 2,062,813 | Component Units 13,095,704
+- Assets 2025: 120t Total Assets Governmental 303,259,332;
+  135t Total Liabilities Governmental 148,953,794;
+  122t All Payables 12,115,935 (no claims/judgments liability line
+  broken out in the indexed text)
+
+Third-party republication of the same Comptroller AFR data
+(CountyCommons, citing "Sangamon Annual Financial Report, expenditures,
+Illinois Comptroller", retrieved via search, NOT the warehouse page):
+FY2025, governmental + business funds, fiduciary/component/internal
+excluded, $139.1 million total, in 7 areas, including:
+- General Government $42.3 million, 30.4% - all of it shown as
+  Central Administration $42.3 million
+- Judiciary and Legal $14.2 million, 10.2%
+- Debt $3.4 million, 2.5% (from the 2025 summary search result)
+
+NO settlements, judgments, claims, damages, tort, or liability
+insurance line was found in any 2025 warehouse section retrieved.
+A live-browser check of the CFY=2025 Expenditures URL is still needed
+to read its 251t/254t/270t rows directly.
