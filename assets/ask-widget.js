@@ -1,7 +1,7 @@
 /* Ask the Records floating widget for Atlas Gate Publishing.
    Adds one fixed button and panel to any page that loads this file.
    Uses the same endpoint, payload, and response handling as ask.html:
-   POST /.netlify/functions/ask with JSON body { question: "..." },
+   POST https://ask.atlasgatepublishing.com/.netlify/functions/ask with JSON body { question: "..." },
    response { answer: string, sources: [{ url, title }] } or { error: string }.
 */
 (function () {
@@ -159,7 +159,7 @@
       status.textContent = "Searching the published records...";
       area.style.display = "none";
 
-      fetch("/.netlify/functions/ask", {
+      fetch("https://ask.atlasgatepublishing.com/.netlify/functions/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: question })

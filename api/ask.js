@@ -230,7 +230,28 @@ async function callGemini(key, prompt) {
   return last;
 }
 
+/* December 30, 2026: the site is moving to GitHub Pages while this
+   function stays on Vercel under ask.atlasgatepublishing.com, so the
+   widget now calls it across origins. CORS below admits the site's
+   own two origins only; every other origin gets no header and the
+   browser blocks the read. */
+const ALLOWED_ORIGINS = new Set([
+  "https://www.atlasgatepublishing.com",
+  "https://atlasgatepublishing.com",
+]);
+
 async function handler(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "86400");
+    return res.status(204).end();
+  }
   if (req.method !== "POST") {
     return res.status(405).json({ error: "This service takes POST requests only." });
   }

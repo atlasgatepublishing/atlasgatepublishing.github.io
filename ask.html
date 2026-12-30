@@ -194,7 +194,7 @@ header.masthead.agp-masthead .agp-tagline{margin:6px 0 0;font-family:Archivo,Ari
     status.textContent = "Searching the published records...";
     area.style.display = "none";
 
-    fetch("/.netlify/functions/ask", {
+    fetch("https://ask.atlasgatepublishing.com/.netlify/functions/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: question })
