@@ -1,0 +1,267 @@
+Delivered-To: atlasgatepublishing@gmail.com
+Received: by 2002:a2e:a90d:0:b0:3c0:3085:69d2 with SMTP id j13csp432897ljq; Tue, 22 Dec 2026 07:38:31 -0800 (PST)
+X-Forwarded-Encrypted: i=3; AL+hErHFee4BqauMUGttPMnwYiW6BWMVcBM9eC3yJuSpHauliDrVT58a6ei/uJgGGrcmAeiquCYWRHlGsMEflwl/9jNLJaKe@gmail.com
+X-Received: by 2002:a05:6214:860e:b0:924:9973:58ed with SMTP id 6a1803df08f44-9249fb1b260mr52214186d6.0.1797953911236; Tue, 22 Dec 2026 07:38:31 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797953911; cv=pass; d=google.com; s=arc-20260327; b=Ax/JvfmYEWVseY+M5ygOIMw1ju8kWtCW5kH8nJpBV6m9I7RIb2m/r2rW4iNqMcOOS0 udrFEQhRW40KaGgVuP6UpcLWXaxHvNwTjHnWT124+GGA1qIAhs9Y/pfBNDyIv1ZC4U4I U7RhkPakJOBjUPQmvViVm57LniIuV4NWQzL7GfJLTpsGE/EEKCUGx/clQR4VSZKrb4Fn QwAq/VeVqxyodeLUwK45rQiLQ25Duau3d4cDQHeOuVVUpoz7Q/YSqUDFwSh5Kxe60eSh DVSSFNpbjfQ5uVm2pjHp5vGY5JRHzFUmb6kVWfZT6c5xBrCTKnUOwjgMPhlCrFdoqS8U rm0g==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=mime-version:content-language:accept-language:in-reply-to :references:message-id:date:thread-index:thread-topic:subject:to :from:ironport-hdrordr:ironport-data:dkim-signature; bh=qx0QigDPc/FklrVmi6hD0Fp9DGuO2qB6+bduiB44fHI=; fh=yebKN3JghMB58yfMP7YOQHShhqTAEJhIyq6lc7fMUv8=; b=jqFc+HrP3LZNx9Fwd3ICw1K5obzpKyKMq/LKN+9dc7mVm4jiyJXm3PbtYj3d5mm2+L +jht2FTwNayIeUQpfJtOnKF+5GhrtxgnrBOmoinspOVT59vrT3XrCBoplJ/AGCicPyYK 6EJ/L0wOs1m+rxbtbsF0efy0w0xJtmRZuJduEYA0KuyicRLJpz/uxv/zZq/zdkASgMDO mtqeffkhE0dWbLqWAXEBCwmQ0HLhY0Q8ItDJNxDCjWfmidmnWL3EBu3xQR3Adi2+HWSY ZMdKqeDeKTbLQRN86HOCh3f9mmUwEX8mwhcBzOMc3W2qzX03Tsbclbohd2OZCIWFqP+F 0seg==; dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com; dkim=pass header.i=@illinois.gov header.s=C-2023-SMTP header.b=6hkBZmbH; arc=pass (i=1 spf=pass spfdomain=illinois.gov dkim=pass dkdomain=illinois.gov dmarc=pass fromdomain=illinois.gov); spf=pass (google.com: domain of srs0=pvga=kj=illinois.gov=igb.foia@eforward.registrar-servers.com designates 198.54.122.6 as permitted sender) smtp.mailfrom="SRS0=PVga=KJ=illinois.gov=IGB.FOIA@eforward.registrar-servers.com"; dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=illinois.gov
+Return-Path: <SRS0=PVga=KJ=illinois.gov=IGB.FOIA@eforward.registrar-servers.com>
+Received: from eforward1b-1.registrar-servers.com (eforward1b-1.registrar-servers.com. [198.54.122.6]) by mx.google.com with ESMTPS id 6a1803df08f44-92486409168si79703506d6.137.2026.12.22.07.38.30 for <atlasgatepublishing@gmail.com> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Tue, 22 Dec 2026 07:38:31 -0800 (PST)
+Received-SPF: pass (google.com: domain of srs0=pvga=kj=illinois.gov=igb.foia@eforward.registrar-servers.com designates 198.54.122.6 as permitted sender) client-ip=198.54.122.6;
+Authentication-Results: mx.google.com; dkim=pass header.i=@illinois.gov header.s=C-2023-SMTP header.b=6hkBZmbH; arc=pass (i=1 spf=pass spfdomain=illinois.gov dkim=pass dkdomain=illinois.gov dmarc=pass fromdomain=illinois.gov); spf=pass (google.com: domain of srs0=pvga=kj=illinois.gov=igb.foia@eforward.registrar-servers.com designates 198.54.122.6 as permitted sender) smtp.mailfrom="SRS0=PVga=KJ=illinois.gov=IGB.FOIA@eforward.registrar-servers.com"; dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=illinois.gov
+Received: from asp-relay.et.namecheap.tech (unknown [10.51.8.247]) (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768) (No client certificate requested) by eforward.registrar-servers.com (Postfix) with ESMTPS id 4jtzmj74lVz2mGkT for <newsroom@atlasgatepublishing.com>; Tue, 22 Dec 2026 15:38:29 +0000 (UTC)
+Authentication-Results: asp-relay.et.namecheap.tech; dkim=pass header.d=illinois.gov header.s=C-2023-SMTP header.b=6hkBZmbH; spf=pass (asp-relay.et.namecheap.tech: domain of IGB.FOIA@illinois.gov designates 216.124.52.100 as permitted sender) smtp.mailfrom=IGB.FOIA@illinois.gov; arc=pass ("microsoft.com:s=arcselector10001:i=1"); dmarc=pass (policy=quarantine) header.from=illinois.gov
+X-Original-To: <newsroom@atlasgatepublishing.com>
+Received: from smtpout01.illinois.gov (smtpout01.illinois.gov [216.124.52.100]) (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256) (No client certificate requested) by asp-relay.et.namecheap.tech (Postfix) with ESMTPS id 4jtzmg3qyGz5vN4 for <newsroom@atlasgatepublishing.com>; Tue, 22 Dec 2026 15:38:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=illinois.gov; i=@illinois.gov; q=dns/txt; s=C-2023-SMTP; t=1797953907; x=1829489907; h=from:to:subject:date:message-id:references:in-reply-to: mime-version; bh=qx0QigDPc/FklrVmi6hD0Fp9DGuO2qB6+bduiB44fHI=; b=6hkBZmbHKpWOcRts60n3ly8DXHC398mRpWpuI0QgohHpE+gtS+l+0vrk Q/RxSg8IhVpW8CcaHE1XrSKLenO3M5SsPXeKLhqtLemTqYHxzS6Rs0d++ MUDQMuYgz7TZzcoMPqBOa9oz5MjHnGw0y4LICuiPSrVWzQA3A+ycYKjN/ FgFOwxjnAi1EM+CvMKY7SRfQ6x4XEaHoyqIAAQBdCFf5ZyRzZFo92+0js blbuHznR3BCt9mXcs+6HUFQOvcpde6hwtSZE2GrN1gh3Uf2E5mZ1vPUQL g++A+u6hKZw7+IBvUkpIYOzFhEkRDgSZvqjhbheVP1xS4MrtkqgBsSwfY w==;
+X-CSE-ConnectionGUID: P8qq5iTOT820ExyC14B+/w==
+X-CSE-MsgGUID: DYuY/OSFSrWUVGi4V9ctMg==
+X-ThreatScanner-Verdict: Negative
+IronPort-Data: A9a23:pWdzyK67N+RUyPd5cNIwLgxRtFDHchMFZxGqfqrLsTDasI4TYw2z/ BJRPgvyOv+KY3yvO45G3L7GphgGv5Tdzt9hHFY5/CAzRXgS9ZKfX42Tc0yvbnieJMfJExM95 ptBZoGedpk+QnHWr07yarO58iIjia3YG+qkUYYoVswRqSpMEU/N3jozwbVRbvdUvOWF72ph2 T+Yi8zaMVCog2YtdGAM5Mpvwzs/4v+ismJIslJmO/wSsg+DzChKUMoUdK/sJHKmHIQOFbbjS r7Knezio22J9h52W96rm72iLRNXHueMYFTX1yYNM0TObniugwRrukpsHKNHNx4P49nwo+1M9 TltiXCRYQ4jYPPGk+4UWBMDQytwMaQX8u7OfiTl75GdlhbNfiuxn6w+XUo7A9YVq719aY1sG V30C9yvgjSr3b/eLGeTE7E07igbBJC1et5Z4jc/nWmx4c8OGfjrW7/N6cJTwAA+j8VPGee2T 8cCYFKDVjyZC/F0EglRUsNWcNuA3CGlLWQC8gjN/MLb3kCIpOBP+Om0WDbqUozSLSllth7wj n7L+W3/HiYbOLS3oRKZ8mihj/P4hijyXoQfDtWQrpaGV3XKmwT/oDVPPbeKiaHRZnyWArqzG GRNksYalpXewWTwJjXLs79Ul1bf1vIUc4I4/+TXc2hhwIKMi+qSLjBsojKs9LXKHSL5LNAn/ gbhoj/nOdBgmIXFUGvA94uzkWPoYQUFPERbOQVHChRQtrEPoKlr5v7OZu5DSJaP1ozeJGmom naNsTQ0gKgVgYgTzaKn8FvbgjWq4J/UUgoy4QaRVWWghu97TNL9IdXwth6BtK4Gctjxolqp5 RDon+C/w8pII7asvQSMROEMGrao/LCKNyO0bVtHQcFxr2z1qyfzFWxWyB1POXYuFf0qQiXWX XH8uF9vtZRPGXT/OMebZKr0UazG15PIE9n6TerTad9ma4R1fRSI9T1jfVOa22H2kEkqnuc0P pLzTCq3JXMTCKAi0zetW/oGirY5wSZnnDuKHsilkVKgzKaUY2OTRfEdKlySY+sl7aSC5gLI7 9JYMMjMwBJaOAHjXhTqHUcoBQhiBRAG6Vre9qS7qsbrztJaJVwc
+IronPort-HdrOrdr: A9a23:eSHBOqnJiA0lsrfid1dXsJ3/Vd/pDfPciWdD5ihNYBxZY6Wkfp +V8cjzhCWftN9OYhodcIi7SdC9qADnhOZICOgqTPyftWbdyQ6Vxe1Zg7cKhgeQfREWldQtn5 uIEZIObOEYZGIS5aqU3OD7KadG/DDtysCVbJLlvhVQpHZRGsJdBmlCazqzIwlbVQNGDZ02GN 6m4NZbpz2vQHITbs6qLHgIVerOqrTw5d/bSC9DIyRixBiFjDuu5rK/Ox+E3i0GWzcK7aY+/X PDmwnZ4Lzml/2g0BfT20La8pwTwbLau5R+Lf3JrvJQBiTniw6uaogkc7qevAotqOXqxEc2nM LKqxIAOd02z3/KZGm6rTbkxgGl+jcz7H3Jz0OenBLY0IDEbQN/L/AEqZNScxPf5UZllsp7yr h302WQsIcSJQ/cnQzmjuK4Fi1Cpw6Rmz4PgOQTh3tQXc81c7lKt7ES+0tTDdMpAD/60oY6C+ NjZfuspMq+MGnqLEwxjFMfheBEbU5DWitud3Jy+PB9nQIm20yRhHFov/D31k1wjq7VDaM0qd gse54Y6Y1mX4sYa7lwC/wGRtbyAmvRQQjUOGbXOlj/ErobUki93aIfzY9FkN1CQqZ4u6caid DEShdVpGQyc0XhBYmH24BK6AnERCG4US72ws9T6pBlsvmkLYCbeRGrWRQriY+tsv8fCsrUV7 K6P49XGebqKS/rFZxS1wPzVpFOIT0VUdETuNw8R1WSy/i7Y7HCp6jearLeNbDtGTErVif2BW YCRiH6IIFa4kWiShbD8W3ss1iEQD2CwXuxKtmpw8EDjIwWcoFcuAkcjlq0otuLISZPv6g/fE 50JqKiiaWmuGmw827H42J1fgNHCExY+q/tXhpx1H832m/PAMc+Uo+kCB9vNVO8V2FCZtKTFh JDrFJq/q/yJ4CMxDFKMaPVDl6n
+X-Talos-CUID: 9a23:gxdqZG5H2dyhetFu3NsszB4NA50kTlrhnC2IDl+pIj81Yv7SVgrF
+X-Talos-MUID: 9a23:v8AQFA+cf2rNTf1uejBsSaGQf+tZ/pXpL3sjqo85hverNHBOajyBqTviFw==
+X-IronPort-AV: E=Sophos;i="6.29,119,1794895200";  d="jpg'145?scan'145,208,217,145";a="608000818"
+Received: from mail-westus3azon11013066.outbound.protection.outlook.com (HELO PH0PR09CU001.outbound.protection.outlook.com) ([40.107.210.66]) by smtpout01.illinois.gov with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 22 Dec 2026 09:38:18 -0600
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none; b=NNwVu6Yr1ctHoBpBZiNpVmgWSU14tVRPMqYsGLEfVCoOdhlAfs27RVi8zT9TgDYvtopMnChRzJSeJxDY1JXlx3gAXusie8XvVGyXO37WBK0RwnIvpv5ZNqlN2kc5S/DgdLvbfdMURrNUEUzIPXH9T7If2CNWscxtHntFnTn7MjFvHqbJKpMFa3LQYcGioMKSc6b5bEl4TdSHMf1qxlOvWOh0c04EwI9WXcLxPqdWjIkfsC3Ei7axcn6RDjaslZvsWMxLyzTuyCUryfgHMq9kSp1soXMdxxF/MwWc1v8PLqewfbiYH4ejq83BFmOtfBYgmgmma95fcTMj1EL2o837Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=qx0QigDPc/FklrVmi6hD0Fp9DGuO2qB6+bduiB44fHI=; b=oooCMebFbzRlQilLK0kX/ZLzXoKDjZhYfoJdVggW15viV5s9cKyOagmrNBzevX9nbZuVPucD5Xhc12cIYQ9jEjnwvN7se5U07aOWUKCGWYNHwloq1mEPj7bXNYhLRpvI2FG7gfV0aTydtu9jRvJHsfTjtVTf1ify7J0Xzh1BNCReyPv0IMdwp0QVOH7k1/qTuF7Vu+xrj8hJrmqFwgmjW0T6eEGr/XqtWJvFq0DON4GNvKRPvhnSeFhYSmW3uXNVRJnMde9ITtH33+wGqza///K08HYuviTadzsOWknPrpwEk1enPlVxoLUKIEiIWjWv2c5YR+Q3Ml8LMdDFjxhk7g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass smtp.mailfrom=illinois.gov; dmarc=pass action=none header.from=illinois.gov; dkim=pass header.d=illinois.gov; arc=none
+Received: from FT1PR09MB12495.namprd09.prod.outlook.com (2603:10b6:170:5::21) by AT6PR09MB142992.namprd09.prod.outlook.com (2603:10b6:170:126::22) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec 2026 15:38:16 +0000
+Received: from FT1PR09MB12495.namprd09.prod.outlook.com ([fe80::992a:9727:6f6:3e83]) by FT1PR09MB12495.namprd09.prod.outlook.com ([fe80::992a:9727:6f6:3e83%5]) with mapi id 15.21.0709.015; Tue, 22 Dec 2026 15:38:15 +0000
+From: "IGB.FOIA" <IGB.FOIA@illinois.gov>
+To: Atlas Gate Publishing <newsroom@atlasgatepublishing.com>, "IGB.FOIA" <IGB.FOIA@illinois.gov>
+Subject: RE: [External] FOIA Request, El Amigo Inc. d/b/a 4 Amigos, licenses 240701339 and 220700766, Part 2 of 2
+Thread-Topic: [External] FOIA Request, El Amigo Inc. d/b/a 4 Amigos, licenses 240701339 and 220700766, Part 2 of 2
+Thread-Index: AQHdj/obiVAO3sZQsUKV1MFeTnym9bdpNPDg
+Date: Tue, 22 Dec 2026 15:38:15 +0000
+Message-ID: <FT1PR09MB12495B9B2303A7532F9A00B229F58A@FT1PR09MB12495.namprd09.prod.outlook.com>
+References: <CAPTKO_B78ohN0iGm=F1Ug-azajVKz34BDT_j6vViOTLzoSA2OQ@mail.gmail.com>
+In-Reply-To: <CAPTKO_B78ohN0iGm=F1Ug-azajVKz34BDT_j6vViOTLzoSA2OQ@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: FT1PR09MB12495:EE_|AT6PR09MB142992:EE_
+x-ms-office365-filtering-correlation-id: 4898ad31-44dd-4e0d-95f9-08df60419877
+x-ms-exchange-sharedmailbox-routingagent-processed: True
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|6049299003|366016|23010399003|22082099003|38070700021|261026121527099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261026140227099003|261022075727099003|261022113327099003|261022105027099003|261021135927099003|261021121427099003|261021123027099003|18002099003|261028144727099003|261102123227099003|6133799003|56012099006|4053099003|8096899003|3023799007;
+x-microsoft-antispam-message-info: JbkJWmwozV9TWvu+xJoaSd9ptamX8b8oVTA19VVGlAQDz72ARUDVKLbw8UCeYkXVQVHzG5DvtwRKNkI4d0l9uTZoSdej/HRJizZpWtqb1TXqJVTQSdUuuFPLXpKap1M3r1/2aeK9Nx9igpvfE9PWpWi++rAUKeVGNgIewkn0ycsCe/FSYPmykJzkC4KADVoWpdXbgqYyq8WHFKu4yAuEkA8XxLi4LQkceUoOx+TtVWbyfF+dzOg6JMyfRhpV4cyOraNIZVkJfgT+RO39or17juu5QEMlC3S84qMUK2bCEcD/+UGsVR9souRzPwoeeTSuMk7Q06YzNVWkqvwHkwYkgvcFc3f6c1K49fh0drm1WxEVpsteH6pxrzYA9inKe1NiLkzESKvMx+rmGLOhpBF33pFgsE+NLv5CyRo+PerPSFQQKW72NQDvQNu5GQ3q/VTV5pigkg5d87jAf74V7HeTO/TuFPEWswauYLwVehsUjSsg/PAqn60cqCIjnEiY9ztcgy5UytYWt6aj4lKh7lF9zMPQuU/8RXpfX35Ap4d3KQ1ZLqHMyxqoyEzQ/nGrjnKBq1zSX4BXRiVEgsMEt8ux/HMvA0Ra69mADd8uFTeWZ1vGsmealUYGQw3Erfs+l7jXMtqjE7seMQIUbCKUqLx8m2byWCBz/+AwmjqMboa5X8I1nviYmTVh7qZAkEHxCTG/h7SLTYVLd0+LkPA253+m3fidW2dDXVodjOFPm9XVWJk=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR09MB12495.namprd09.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(6049299003)(366016)(23010399003)(22082099003)(38070700021)(261026121527099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026140227099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021135927099003)(261021121427099003)(261021123027099003)(18002099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4053099003)(8096899003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: yHAma++3Ytq4DjW7DFcbSEbrDhZYC74wSWRwhzX8WhwHe4tnt+qEwiO5FNdI51utcItClD3Uss192m5Tk2CTdBo9V2DIIIzDOKCqPNW5d/OrOtEy5UI5pnJ1zAlM8GXf8DROUhXr/nVRf53Kwq0oJe2muyCKsUkn9jRvx0dD3E1Vv0cpmcCVDlsprTWpeGvsQjAvZZL8S3w5ZYZAN8T5asDWSTa37S4l1AA519jy2tEnS3Pz9rHo3cHDjIsDwFc/jWhkXekgC0fhZkQUUdNcbO+CHfXrBuJydzW3OwGunA2fEqhx4M8vDgVIn9IaidVxNFJhMj/90UQtBk2Xslb5TB6DJE1z6vgKgk+4DoA0qDmna/K5N4LQ+cxGylM11E0SaU/OSwbkzM1su344dVUvXf30WwRLiUUqSYzcWloXgy4Jm0CNSlRF3qzvEMJSNLRneb8a604tZy7fiGce63Loj4PqVBNNJR8lpjhu/8HMCHumDXWBmnkUJo8L35Lv+g8U8g77dzOfcBkK+y0iSc4uP6tymXk7HVBwxQ1FsihS8cLS4Vg2xq+nK0Vd/yEAx2PUOhQOIGswwHum7fRIxPZ6KWLezqOwtbP49GpPSGK5bosls0fn5gWLwEBcOeOjYL0YSbZWkrmg632nLnr+DNQxkMLUPr9Yf5z6HUOTlT3wXTnc4nvsGEtGW4PN1L5iipjiM1Q9TKJvTnrmsRmh5MPn2nXQqG9w+RV86ZXuMI/LU7zPT5B6sGjGDlJqOFu/H1aYxk1Eb6qTaAG4mUTM4zN7pbuIIItdpsGYe6pEd6GuUytq+EnG57o/179hA6hFrBD8AreQWZK9Sf1xbQ+a3kmUkz2cNLnh7ILMGMpcGYre53qkPIVf0KfrLAz6eOWhbOA657hAHUvgAUZoRrFEBRpnHijiW8b1hVZi4UmmlDqFpmk8L7YSgNWhwh3E8BonV7J96CM1mJY42vpiTzNStDYnpn92wtGPKira/C7MIY1rRRHx6lqjYwnxud6um+vMT9v23XOdRsnTTBxrnB+UrO4U4Zma/0GdRF7AxwJhQ4d6jKd9i4ybmIt1a8n+oTth+Lktg7YjCXsxJ+uvGpGC4UYhjy6zB9UrLE9lLSPHdASYh5SroPseFlfG4BvKJZyQ4WMmN0kx9uReBCGUVuiDCbdu/BS5XZ0pkqVXqAhMWGvI5SlVZO/YTUDUANxCNmF6nLWWP9gGp/ZEu1f/DFaUgq58ramq412MCnMeHqfeeQvwd19+ILZkivy2cOVhzRVBfh8xhoAd33yR9fSAUMMiMx9palbAHEF21bT+LTBPcgHZm8T6Fj+XV3CDd+WQzxxmgRhJPlqiHNZsYbrAt2xW6Lj1sIrA0WvMZeeAY/eC9XldwVhVbJxI3EfqAUXEJSeekpbr8ZxzMMwidLI6TtxUSUL9d8Qk7o5JHKkZ0/pvvAfCvZfBq7T39muUXfPE5E0QGeR6VKIvLWcSqcIJEGYoPLZkGdnR8hyaafjeMTM8ZY6n7iHbB373RQhrbZ2fkw2ViJQTakPOeVKQAXUzo7ygJCDHr8j9esnhr7SU2zQjMQ5S1xGpkqxysvoHuzrJsz8L/aME7pF1TTLDYdW5FopsyoXmFykwN1mYZ++IuMTfDzzjp9sd/eJpCw3AOLjttdJe+OMbqIfieZHgdus9Ft384/UsKbyUFcoLTfRQakoSdHqZCxCpgg0OEm66tL0iJDs/zDa9CCMeFi+DRW340UJHMRWC9g==
+X-Exchange-RoutingPolicyChecked: PfbhuwjCAfjcsLWljbYgsk48i4hlIqp4ZyqG68atBW72ZmE/OLSQu+Vpxj2lpftfHspqS5M8BsG7EE2X8wc8rW9KB43tizYUGbrAB6SLM8eQatIGZIYyIMpyt/8brlUIS1h3RSztHVak3DgLeUOf/WuCv2n3p7a11YZO/qw87BEgTYQMcYpVFTnPQVpix8+tS4e2eLdA8ceOAJRQ/cIYIIK8edGcqODtgRhg5DiuAkXzqVcFLKreR3eF1DyanEPC0f0oislFD7066SEKXrjJMX+Ujev7nDM5g9fvi5BIndzWTtsD3FerRk0NEwMqL9ZkRxi4gMlvnxW9d+nFtTr5JA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: gEb7okEhDsIhniJVqJUFXOQhB5m+/s19EGuOHCCt19cNn4QgRtJX1zZeiGa5ZN9OxJfjblMFsTPgyeuqcrbsgXjvt94s8a5B17tbOvsvjSL9W2yBskbdNiNQnbSB9vqB5fniKV0C5yMucMnxPvl+MKnUtUMUSxEGK4n5AjRW8TwVP445dISXu+ZdeZRNymof3tWnkxQocEb72XVw6zpKFiGUYnY1xWw6Q0MLwNJpTUDLjvfi/YmUrqJ7wxuuk8Siq/t+KtnmetRs8c4CKTeoac7/pb59Gc3XFnyN3XnkQwiApY3qkWQWp02eS8YYQDPJxgoz1DrUosjC/0sVmmr4kRKMmhS662kHGAKJSLvbeuPdqtulcXYR3ulAge9Unttio7rmgjv1AtU4+AJOxIiMdRxzgVFIhnXmmryaRh7S87d8Jx8wxN54GLfTkoJbC509loHkI+XeMYCtHfVbtNAfcpCYLQn0312Iq0+dUtjM7DAaL6K/ov9kT2nlFSlgTBjJV6FowwT61Sjp53+wmSqqVV3EH72ydrNaj8dlFKPOL7wMT3IrA+8feXY6TKMxFcAafVKWwLp209ZFwjsY7t5vEC2JF+tYc5dCsAM9fS+k6deSrVaiunyYqTLuqp7AST4n
+X-OriginatorOrg: illinois.gov
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR09MB12495.namprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4898ad31-44dd-4e0d-95f9-08df60419877
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 15:38:15.6621 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 6b22089f-8eba-463c-84f5-3171210f9005
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR09MB142992
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+--- decoded text/plain part ---
+The requested records are exempt in accordance with Section 7(1)(a) of the FOIA incorporating Section 6(d) of the Illinois Gambling Act (“IGA”) through Section 80 of the Video Gaming Act. Section 7(1)(a) of the Act exempts from copying and inspection ‘records Information specifically prohibited from disclosure by federal or State law or rules and regulations implementing federal or State law.’ Pursuant to Section 6(d) of the Illinois Gambling Act as incorporated in Section 80 of the Video Gaming Act, all information, records, interviews, reports, statements, memoranda, or other data supplied to or used by the Board in the course of its review or investigation of an application for a license or a renewal is privileged, strictly confidential and shall be used only for the purpose of evaluating an applicant for a license or a renewal. See C.Capp’s LLC v. Jaffe, 2014 IL App (1st) 132696. Your request seeks materials which fall under Section 6(d) of the IGA and are statutorily confidential. Section 6(d) of the IGA is incorporated into the Video Gaming Act through Section 80 (“The provisions of the Illinois Gambling Act, and all rules promulgated thereunder, shall apply to the Video Gaming Act, except where there is a conflict between the 2 Acts. In the event of a conflict between the 2 Acts, the provisions of the Illinois Gambling Act shall prevail.”) 230 ILCS 40/80. As such, the requested records are exempt from production in accordance with Section 7(1)(a) of the FOIA.
+
+If you consider any part of this response to be a denial of your request, you have the right to have this response reviewed by the Public Access Counselor (PAC) of the Office of the Illinois Attorney General. 5 ILCS 140/9.5(a). You can file a Request for Review with the PAC at:
+
+Public Access Counselor
+Office of the Illinois Attorney General
+500 S. 2nd Street
+Springfield, IL 62706
+Fax: 217-782-1396
+Email: Public.Access@ilag.gov<mailto:Public.Access@ilag.gov>
+
+Please note that you must include a copy of your original FOIA request and this response when filing a Request for Review with the PAC. Additionally, this response does not constitute an exhaustive waiver of all exemptions. The Board reserves the right to assert additional exemptions including, but not limited to, burdensome provisions if this response is reviewed by the PAC.
+
+
+[cid:image001.jpg@01DD91F8.27CE4790]
+Harry Epstein
+Assistant General Counsel, Illinois Gaming Board
+Phone 312-814-4746
+Mobile 312-438-6755
+Email Harry.Epstein@Illinois.Gov<mailto:Harry.Epstein@Illinois.Gov>
+160 N. LaSalle-Ste. 300, Chicago, IL 60601
+
+
+State of Illinois - CONFIDENTIALITY NOTICE: The information contained in this communication is confidential, may be attorney-client privileged or attorney work product, may constitute inside information or internal deliberative staff communication, and is intended only for the use of the addressee. Unauthorized use, disclosure or copying of this communication or any part thereof is strictly prohibited and may be unlawful. If you have received this communication in error, please notify the sender immediately by return e-mail and destroy this communication and all copies thereof, including all attachments. Receipt by an unintended recipient does not waive attorney-client privilege, attorney work product privilege, or any other exemption from disclosure.
+
+From: Atlas Gate Publishing <newsroom@atlasgatepublishing.com>
+Sent: Saturday, December 19, 2026 2:46 PM
+To: IGB.FOIA <IGB.FOIA@illinois.gov>
+Subject: [External] FOIA Request, El Amigo Inc. d/b/a 4 Amigos, licenses 240701339 and 220700766, Part 2 of 2
+
+
+FOIA Officer
+Illinois Gaming Board
+
+Atlas Gate Publishing, an independent news media outlet, requests the following records under the Illinois Freedom of Information Act, 5 ILCS 140, concerning El Amigo Inc., d/b/a 4 Amigos, located at 14758 Old Route 54, New Berlin, Illinois, gaming license 240701339, and predecessor license 220700766, for the period January 1, 2026, through December 19, 2026:
+
+6. Correspondence concerning compliance with Section 1800.322, effective May 1, 2026.
+7. Records of communications involving El Amigo Inc., Cuatro Amigos Inc., Kris Neuman, Stephanie Neuman, Illinois Gaming Investors LLC, Prairie State Gaming and J&J Ventures Gaming LLC concerning this establishment.
+8. Terminal decommissioning, disconnection, transportation and relocation records.
+9. Any notices concerning changes to state or local liquor licensing.
+10. Any pending applications for replacement terminals or changes in establishment ownership.
+
+Please provide all reasonably segregable nonexempt portions of responsive records and identify the statutory basis for any withholding.
+
+Atlas Gate Publishing requests a fee waiver under 5 ILCS 140/6, as these records are sought in the public interest for news reporting. Please deliver the records electronically only, and do not incur any fee without prior written approval.
+
+Atlas Gate Publishing
+newsroom@atlasgatepublishing.com<mailto:newsroom@atlasgatepublishing.com>
+Replies to foia@atlasgatepublishing.com<mailto:foia@atlasgatepublishing.com>
+
+
+--- decoded text/html part ---
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="Generator" content="Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"Book Antiqua";
+	panose-1:2 4 6 2 5 3 5 3 3 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+span.EmailStyle18
+	{mso-style-type:personal-reply;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext="edit" spidmax="1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext="edit">
+<o:idmap v:ext="edit" data="1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang="EN-US" link="blue" vlink="purple" style="word-wrap:break-word">
+<div class="WordSection1">
+<p class="MsoNormal"><a name="_Hlk127459161"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">The requested records
+</span></a><a name="_Hlk142298667"><span style="mso-bookmark:_Hlk127459161"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">are exempt in accordance with Section 7(1)(a) of the FOIA incorporating Section 6(d) of the Illinois Gambling Act (“IGA”)
+ through Section 80 of the Video Gaming Act. Section 7(1)(a) of the Act exempts from copying and inspection ‘records Information specifically prohibited from disclosure by federal or State law or rules and regulations implementing federal or State law.’ Pursuant
+ to Section 6(d) of the Illinois Gambling Act as incorporated in Section 80 of the Video Gaming Act, all information, records, interviews, reports, statements, memoranda, or other data supplied to or used by the Board in the course of its review or investigation
+ of an application for a license or a renewal is privileged, strictly confidential and shall be used only for the purpose of evaluating an applicant for a license or a renewal.
+<i>See C.Capp’s LLC v. Jaffe</i>, 2014 IL App (1st) 132696. Your request seeks materials which fall under Section 6(d) of the IGA and are statutorily confidential. Section 6(d) of the IGA is incorporated into the Video Gaming Act through Section 80 (“The provisions
+ of the Illinois Gambling Act, and all rules promulgated thereunder, shall apply to the Video Gaming Act, except where there is a conflict between the 2 Acts. In the event of a conflict between the 2 Acts, the provisions of the Illinois Gambling Act shall prevail.”)
+ 230 ILCS 40/80. As such, the requested records are exempt from production in accordance with Section 7(1)(a) of the FOIA.</span></span></a><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">If you consider any part of this response to be a denial of your request, you have the right to have this response reviewed by the Public Access Counselor (PAC) of the Office
+ of the Illinois Attorney General. 5 ILCS 140/9.5(a). You can file a Request for Review with the PAC at:<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">Public Access Counselor<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">Office of the Illinois Attorney General<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">500 S. 2nd Street<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">Springfield, IL 62706<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">Fax: 217-782-1396<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">Email:
+<a href="mailto:Public.Access@ilag.gov">Public.Access@ilag.gov</a><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">Please note that you must include a copy of your original FOIA request and this response when filing a Request for Review with the PAC. Additionally, this response does not
+ constitute an exhaustive waiver of all exemptions. The Board reserves the right to assert additional exemptions including, but not limited to, burdensome provisions if this response is reviewed by the PAC.<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<div>
+<table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="408" style="width:305.8pt;border-collapse:collapse">
+<tbody>
+<tr style="height:35.25pt">
+<td width="96" valign="top" style="width:1.0in;padding:0in 5.4pt 0in 5.4pt;height:35.25pt">
+<p class="MsoNormal" style="line-height:105%"><span style="font-size:9.0pt;line-height:105%;font-family:&quot;Calibri&quot;,sans-serif"><img border="0" width="81" height="81" style="width:.8416in;height:.8416in" id="Picture_x0020_4" src="cid:image001.jpg@01DD91F8.27CE4790"><o:p></o:p></span></p>
+</td>
+<td width="312" valign="top" style="width:233.8pt;padding:0in 5.4pt 0in 5.4pt;height:35.25pt">
+<p class="MsoNormal" style="line-height:105%"><b><span style="font-size:10.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif;color:#4472C4">Harry Epstein<o:p></o:p></span></b></p>
+<p class="MsoNormal" style="line-height:105%"><span style="font-size:9.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif">Assistant General Counsel, Illinois Gaming Board<o:p></o:p></span></p>
+<p class="MsoNormal" style="line-height:105%"><b><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif;color:#4472C4">Phone</span></b><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif"> 312-814-4746<o:p></o:p></span></p>
+<p class="MsoNormal" style="line-height:105%"><b><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif;color:#4472C4">Mobile
+</span></b><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif">312-438-6755<o:p></o:p></span></p>
+<p class="MsoNormal" style="line-height:105%"><b><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif;color:#4472C4">Email</span></b><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif">
+<a href="mailto:Harry.Epstein@Illinois.Gov"><span style="color:#0563C1">Harry.Epstein@Illinois.Gov</span></a><o:p></o:p></span></p>
+<p class="MsoNormal" style="line-height:105%"><span style="font-size:8.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif">160 N. LaSalle-Ste. 300, Chicago, IL 60601<o:p></o:p></span></p>
+</td>
+</tr>
+<tr style="height:35.25pt">
+<td width="96" valign="top" style="width:1.0in;padding:0in 5.4pt 0in 5.4pt;height:35.25pt">
+<p class="MsoNormal" style="line-height:105%"><span style="font-size:9.0pt;line-height:105%;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+</td>
+<td width="312" valign="top" style="width:233.8pt;padding:0in 5.4pt 0in 5.4pt;height:35.25pt">
+<p class="MsoNormal" style="line-height:105%"><b><span style="font-size:10.0pt;line-height:105%;font-family:&quot;Book Antiqua&quot;,serif;color:#4472C4"><o:p>&nbsp;</o:p></span></b></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="MsoNormal" style="margin-bottom:12.0pt"><span style="font-size:10.0pt;font-family:&quot;Arial&quot;,sans-serif;color:green">State of Illinois - CONFIDENTIALITY NOTICE: The information contained in this communication is confidential, may be attorney-client privileged
+ or attorney work product, may constitute inside information or internal deliberative staff communication, and is intended only for the use of the addressee. Unauthorized use, disclosure or copying of this communication or any part thereof is strictly prohibited
+ and may be unlawful. If you have received this communication in error, please notify the sender immediately by return e-mail and destroy this communication and all copies thereof, including all attachments. Receipt by an unintended recipient does not waive
+ attorney-client privilege, attorney work product privilege, or any other exemption from disclosure.
+</span><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+</div>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"><o:p>&nbsp;</o:p></span></p>
+<div>
+<div style="border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in 0in 0in">
+<p class="MsoNormal"><b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">From:</span></b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"> Atlas Gate Publishing &lt;newsroom@atlasgatepublishing.com&gt;
+<br>
+<b>Sent:</b> Saturday, December 19, 2026 2:46 PM<br>
+<b>To:</b> IGB.FOIA &lt;IGB.FOIA@illinois.gov&gt;<br>
+<b>Subject:</b> [External] FOIA Request, El Amigo Inc. d/b/a 4 Amigos, licenses 240701339 and 220700766, Part 2 of 2<o:p></o:p></span></p>
+</div>
+</div>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal"><span style="border:solid windowtext 1.0pt;padding:0in"><img border="0" width="1" height="1" style="width:.0083in;height:.0083in" id="Picture_x0020_1" src="cid:~WRD0001.jpg" alt="Image removed by sender."></span><o:p></o:p></p>
+<p class="MsoNormal">FOIA Officer<br>
+Illinois Gaming Board<br>
+<br>
+Atlas Gate Publishing, an independent news media outlet, requests the following records under the Illinois Freedom of Information Act, 5 ILCS 140, concerning El Amigo Inc., d/b/a 4 Amigos, located at 14758 Old Route 54, New Berlin, Illinois, gaming license
+ 240701339, and predecessor license 220700766, for the period January 1, 2026, through December 19, 2026:<br>
+<br>
+6. Correspondence concerning compliance with Section 1800.322, effective May 1, 2026.<br>
+7. Records of communications involving El Amigo Inc., Cuatro Amigos Inc., Kris Neuman, Stephanie Neuman, Illinois Gaming Investors LLC, Prairie State Gaming and J&amp;J Ventures Gaming LLC concerning this establishment.<br>
+8. Terminal decommissioning, disconnection, transportation and relocation records.<br>
+9. Any notices concerning changes to state or local liquor licensing.<br>
+10. Any pending applications for replacement terminals or changes in establishment ownership.<br>
+<br>
+Please provide all reasonably segregable nonexempt portions of responsive records and identify the statutory basis for any withholding.<br>
+<br>
+Atlas Gate Publishing requests a fee waiver under 5 ILCS 140/6, as these records are sought in the public interest for news reporting. Please deliver the records electronically only, and do not incur any fee without prior written approval.<br>
+<br>
+Atlas Gate Publishing<br>
+<a href="mailto:newsroom@atlasgatepublishing.com">newsroom@atlasgatepublishing.com</a><br>
+Replies to <a href="mailto:foia@atlasgatepublishing.com">foia@atlasgatepublishing.com</a><o:p></o:p></p>
+</div>
+</body>
+</html>

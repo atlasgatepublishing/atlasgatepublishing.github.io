@@ -1,0 +1,226 @@
+Delivered-To: atlasgatepublishing@gmail.com
+Received: by 2002:a05:6214:1d2f:b0:907:c0c9:5369 with SMTP id f15csp1796780qvd; Wed, 29 Jul 2026 06:18:22 -0700 (PDT)
+X-Received: by 2002:a05:690c:3344:b0:81d:c233:aea0 with SMTP id 00721157ae682-81f9923f260mr34807237b3.18.1785331102092; Wed, 29 Jul 2026 06:18:22 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1785331102; cv=pass; d=google.com; s=arc-20260327; b=q70gVDg+qGmYdTc3bufzfRURbLjNA4kzqebPIBC1ZENgyJUP8ZDNv14MSeWElmfREx HDGMxggr2SQzfZCjlDgExEIy5HK03sy7wYgxMn6JFxF6Q+K2aNLQMuMqAB6rSO6VMEPB X9AfwfR/TS3UNXncA7NmQOaxuEL8ipqZD2wa2zUaiqfAZnwPc1bSCzW/0JGVKynd6cjo z1zA3k/RzKhNU2uniHH+dIVKkVqwfA+yLjUGa2HABdtcIlITpCTz/Gg3KHTdpum7vKDk 2Z0H8ydXQEYJBSxOIADnh68aSVmxMDOkkFIRQhG2pjbGh+bXRaK7ziy8WxuIiFc6Rmjv l9aw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=mime-version:msip_labels:content-language:accept-language :in-reply-to:references:message-id:date:sender:thread-index :thread-topic:subject:to:from:dkim-signature; bh=TOZ97gJiIjuUvofLjCAnY2ygNOhRHK5nqmBOv7Y+rdo=; fh=dtAGMCz3mIPQUJlSsoJfm4F4rOcXn0CR6caUhZMtXco=; b=mtR+BBwSU6loRs83M0uAykIjKd4ZAmkkSWBqU1M+To0yRZpD9UiggLHy/IQeZT/SpJ J7XQo/SQHRzxae6iaZSs3jzqYrQRLwGW6QdcarojKkCJRN2zaxC3l7ZSsgwX7eK/2F5h zYRnJC6C8cG47kVOgOtwpom2CMTKGz9R+mdW1uRSkK5weQ3Lvx2iJW1dTbp00kDtBJAS ZPMvxpFKooLO2xe27D+6RNbkOI9TfXJ/TLoVBE3/OG1qgHMmtmU8kmIL8+oxIG8MXvzg +O7hIfajpo7zp4eT8hQUi0WD78JetnBZQ5jFVMrBtcAeIKqR1e5/s5TraxPrD6oZf9ts YAxA==; dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com; dkim=pass header.i=@springfield.il.us header.s=selector1 header.b=d9Tu+vzN; arc=pass (i=1 spf=pass spfdomain=springfield.il.us dkim=pass dkdomain=springfield.il.us dmarc=pass fromdomain=springfield.il.us); spf=pass (google.com: domain of dustin.ray@springfield.il.us designates 2a01:111:f403:c110::5 as permitted sender) smtp.mailfrom=Dustin.Ray@springfield.il.us; dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=springfield.il.us
+Return-Path: <Dustin.Ray@springfield.il.us>
+Received: from BN8PR09CU001.outbound.protection.outlook.com (mail-eastus2azlp170120005.outbound.protection.outlook.com. [2a01:111:f403:c110::5]) by mx.google.com with ESMTPS id 00721157ae682-81fa27a416dsi40536417b3.67.2026.07.29.06.18.21 for <atlasgatepublishing@gmail.com> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Wed, 29 Jul 2026 06:18:21 -0700 (PDT)
+Received-SPF: pass (google.com: domain of dustin.ray@springfield.il.us designates 2a01:111:f403:c110::5 as permitted sender) client-ip=2a01:111:f403:c110::5;
+Authentication-Results: mx.google.com; dkim=pass header.i=@springfield.il.us header.s=selector1 header.b=d9Tu+vzN; arc=pass (i=1 spf=pass spfdomain=springfield.il.us dkim=pass dkdomain=springfield.il.us dmarc=pass fromdomain=springfield.il.us); spf=pass (google.com: domain of dustin.ray@springfield.il.us designates 2a01:111:f403:c110::5 as permitted sender) smtp.mailfrom=Dustin.Ray@springfield.il.us; dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=springfield.il.us
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none; b=MQYabFxJRDrYJl3223JWbWo1m/akmfMB/gr9Zv9tMv4g0xYblGlRAJWOV0Y+DCpuKuyffg4O2I1X1lnWojxoGn3cJZSo/jaHXaUYJkIqAAU+X3OJJjG4AosG1EhE0gK9iam4KHrdoPtoT5p6ygRkcLGfx5ISexB4cfimuZtFH0eQ1alRYhSO8Jp72xAeQotf5eyOIWoyeXq0rLkd/Wa1Bh7HOVvHyC4iX/dS0L54Y4RyGlagFKo8bwiMY2PR1DMAbGs/THfjxYhRee0UVgsh1vWXJWEGSPW5+G410lqpStVnJGN7wu94JPOt53AKkgg3ALZHp1Sw0LKj+FpIZfPqSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1; bh=TOZ97gJiIjuUvofLjCAnY2ygNOhRHK5nqmBOv7Y+rdo=; b=qWVM5dMDu6zSEjSLjuV4S8Prg3+Kcsh8fgL/3Ti6QLcuDYaWTt4NpZmgYFMm6BqvUl5/cbnc7u39EJfJux4X62iv6Kg2L6y/LyOKcfsX3UW/0LntruLDf1ZX395Ue6RXBQc3fNoU4bN7FON8pfIDa0ebJIzEJUiD7nJXhzz8BfTarQoCpEeqp/ivhRUM4n2l5KwV7Q3wjyZBabEYjbar6NTD0IC24z8RARzZDCH0y7zoDiRhady3NPExhCBKlZ5+J38dFxq1TAVW9UYCbXkpDu6qzuJ7yMKPWTEB3GW+UZU36whJAunCgw+BYyO4QOBxuBuG8yntQzhdfoMyWhelAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass smtp.mailfrom=springfield.il.us; dmarc=pass action=none header.from=springfield.il.us; dkim=pass header.d=springfield.il.us; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=springfield.il.us; s=selector1; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck; bh=TOZ97gJiIjuUvofLjCAnY2ygNOhRHK5nqmBOv7Y+rdo=; b=d9Tu+vzNK7iYJNM7K4pBvpB48lFeupKC7nqxAcRQ19ZCVOav2MFCR34zZjPlyZGywCtHs3e9yIhDWieaphJP9dqtwZzklGcSW9X+Bsb9jz80t9em99dbTTnpKVuABqG8z6VRBmBnABB0WbHVrLel4wX1DKFdpvzDx4QRlEirSqMRKoBGzdrXiK7HAo3lokrYrUZ0xFyw5wueARdLszXGwKtuqUdD82Jec3wKus71UyWti+IsB7Civ+AoQ3Wq0GSdKwfl/n1QxmRaOc6+jFZqYv60n3SW+G3K6yJqGkkxgwIfWDpjhrOKtOvbH5f0XCuiRr9RfWHU6lnz3U+rHjcxvQ==
+Received: from SA1PR09MB10253.namprd09.prod.outlook.com (2603:10b6:806:28e::7) by SA1PR09MB9485.namprd09.prod.outlook.com (2603:10b6:806:28e::18) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.270.13; Wed, 29 Jul 2026 13:18:17 +0000
+Received: from SA1PR09MB10253.namprd09.prod.outlook.com ([fe80::d11b:81e:eb52:e174]) by SA1PR09MB10253.namprd09.prod.outlook.com ([fe80::d11b:81e:eb52:e174%5]) with mapi id 15.21.0270.012; Wed, 29 Jul 2026 13:18:17 +0000
+From: "clerk, city" <city.clerk@springfield.il.us>
+To: AtlasGatePublishing <atlasgatepublishing@gmail.com>
+Subject: RE: FORMAL STATUTORY DEMAND FOR PUBLIC RECORDS - Geographic Parity Audit: 1929 N 14th St Corridor
+Thread-Topic: FORMAL STATUTORY DEMAND FOR PUBLIC RECORDS - Geographic Parity Audit: 1929 N 14th St Corridor
+Thread-Index: AQHdHtqlEG4+tHlXlkSLziKh1uZOj7aEet1g
+Sender: "Ray, Dustin P." <Dustin.Ray@springfield.il.us>
+Date: Wed, 29 Jul 2026 13:18:17 +0000
+Message-ID: <SA1PR09MB102536C2CE3A89A98C0162D7DDFCA2@SA1PR09MB10253.namprd09.prod.outlook.com>
+References: <CAPTKO_DcPM+mRsQzHEiKAD9_bFWYhkdQjN97KQSZO9m29B6j4w@mail.gmail.com> <CAPTKO_DwUj4yOSFdGKX-6QF4=ZpCFZn3h5CkByCJo90cnVAYAw@mail.gmail.com>
+In-Reply-To: <CAPTKO_DwUj4yOSFdGKX-6QF4=ZpCFZn3h5CkByCJo90cnVAYAw@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_ActionId=3ca33a6c-2676-4fda-988d-bc4ddb38626b;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_ContentBits=0;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_Enabled=true;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_Method=Standard;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_Name=defa4170-0d19-0005-0004-bc88714345d2;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_SetDate=2026-07-29T13:15:12Z;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_SiteId=dcde7b3a-cf8d-48aa-8746-97626c4f0c86;MSIP_Label_defa4170-0d19-0005-0004-bc88714345d2_Tag=10, 3, 0, 1;
+authentication-results: dkim=none (message not signed) header.d=none;dmarc=none action=none header.from=springfield.il.us;
+x-ms-exchange-messagesentrepresentingtype: 2
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA1PR09MB10253:EE_|SA1PR09MB9485:EE_
+x-ms-office365-filtering-correlation-id: 3a69ead7-16b5-4788-73a0-08deed73da9a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|41320700013|366016|23010399003|1800799024|6049299003|4053099003|4013099003|6133799003|22082099003|18002099003|38070700021|8096899003|56012099006|10067099003|4143699003;
+x-microsoft-antispam-message-info: bOoM8OI/VGMM/jmatckZJqKkQEspwZ4nRfu3ejUerJuKRuXCupHm6DHlVY0tfXjbDEpzc3meMqrxSwZxBkPDIoiIpkGaqJoBno8Jh0f/3ct5DMDEyyK0CuuNGbDga6bdwxrxvHR5DSKM4TJTIpA6aKoWVlBzOCdQwEKcbB4o+TxuRejLvc2XRCD7Zco0raOo1isgQa3kDdzaGIP+scPN0lac/AWMDPPygn2mZj6c72frPwUBNGCZx0pFoFuSboxk3UMPBVQ8e65fvsmVVdToB5/n7SkTKFfdpOzmNM7kP1DH7wbYY0Rg+tihGaxHlyaV4IsV9ifYe7hsZWGsfEZe8CjIYfe5mmzy3Ss77q6YYNIm/zKhW6CFCk2SJHl/HFo/vs/P4bT5Zq0AuOZv5XgudlFa6HQzmOuifPG80jWCUVoXzC3p+PmoP4XC7exRDZXMpAd9LyOTQLTa8sLZZpx1CQwnsHJ/FaCrhLxfiAskAb9jgNocvJP7SOHiOLW7RAAezSQUXUfnNQ3cVL5x4ePus9ZlshC25kYkiGOJQYBXkIxzM0VmVLpqhsmyMsuSda5Ct/sJvs6B1WUOCFtvEaq7Ae5sSQnQekPhXp5RNLKxC2f8qL0PQmb6U1zWvJcnAbWXOLs7cdRrgPKU49Dw0T6kArdZ+U7YayF1t7AS1fnTTVkz6U7OzsxQC5UwJLIW2WsgEUs6qZlf0lVWt7PuAGzw1G+kj49G9wWEm1ubz8kwloU=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR09MB10253.namprd09.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(366016)(23010399003)(1800799024)(6049299003)(4053099003)(4013099003)(6133799003)(22082099003)(18002099003)(38070700021)(8096899003)(56012099006)(10067099003)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: /b7eDouzmEwtqei9+a0CnmpwF0WHgohh+QVD+KaDGvQtznbtItTrBCbR1Ne4nRp23xjBRpRWjFID7PEhbK/O6xJoWhthzHa4xvnDcOQhuL+eKvjkMIJ/2jIjGuCcUAZHuN1K/PTbf44MkJviqpC5jHyhOkkdZVXkcodchBrYYlUYMgA6LIgPRDijPipRHFeDlMa0WJq00MhlqZ487+AjvxSnnyXDtZN+aKmEtpYGeL6kBvupVcTvD1Y3eskqXaUWrnzp9hXaUQoiEEEKrfxSoOHAv13ueq0AzxJlYZDZStVhVMxUcz4wqOhUSe/B3nzO5NcUbFILbGS0WP6lT9AhmZhws24dA2qrHC3mbK3uHFXXAjs6l+UFZ7VuyJ3VtU24S9fyD4StVaFbfbmYXdh7bTEJzXq44HreDUW3lPm55jNSzlt5Lx+E0EYhk2oH6vis5nCz9qLo+FepiGGO13is4BsEtU+YJ+YPSeITjdv/qxuJnVpEClqAY2/k/Wk3K6df1DBh4ey/fPEgnJnsibNCm4bEZRUhxPk7IHv5Vpppl47xHvaHR7Jwh0PqR4rDjV47gRttts+6ivMTaiD5bhw5OUc8vHVnEp7NjprHyV2IR30QRaxkkuUS4IVTmdHs4PInDEMtmKXx89+CriCVaOXCRsQVg8gVnqzxi6+xkASoB/v/AwRhqGHyDPevLzKZwIsle1ldsNbrHKwuSCbNbGBXfu+Oip4LJtxensrZko3vyejvHjxGAVWdKgl/zxGZ6CkcO/8cKnGtcwrpM234H+dTd4v/vIsnHA4SWGSckFd5WPcfgHm2mmcfeQKK2Lu41Ov/ER38t88Wz9kP0Wp8qUhL8eFWqga4iwVWyxHsRuMTXyH47zKmW89l9ipJZeCjbd+GEpeASmCgAanHnyyFirkho4qsVBw7aSone6uMLwhw0q1w7N3ccP0rBrkl6JaDquchvC12qBiQLKOEGM/Evl1EOWK0nfs3blDXxlCiVl8Rkk4E5avtt5Mi9bCxvAAFOIS7nyPHrddO9etxRcQbxywmZxGV2Fdmohq3zltAgrgOA5oWnPw5aya6TlnGfYAZHksWBPKsI6F9hp9zXNscf+ZVZBEaXEk3bgAzgINt9oNYpJbLwPYXjyPBn8+PWfwcLAV5X7Ij9e9V4vErbG3/SAk4S2pqkH7fgEurQ1c6F+LIcKFU4hmx/zA3DwgQ/CCCmR4CG55nPYHWkL2RDdNSWAuY4f3025vSw/wLdA3ouC5FaBYw+GZr6B3Gd28Fw3CmxkS2u6eqBbzcu1DOzxYMAr84eR7WteDbaXPvElLo+f2j+x3Wp2NZfY7+txysvEFSzRSv3Ptz0OUIhJ/1vY0ZlysEQl9BXOufCAkFVvMi3PX1palo7s73Wae0nd7JoYCZQh0qK7ll/PgRPf8EwA2Ew0OSuApLGmOYjRzDSysRgMoH1w5VUT1t2ZPfZdO3OuDdGJSxpcArCoar+ZDEQVIHPMVDnJdF4znunN30yFCXqCtJex1FJyuuy7OOA6VS169i8LssZre/WcrNo3h5wu2B4SW/7mDn0hreEgq9huCnnQbhDo4/yOOrz9HL1UCx2Cpkvg4FYmh+Go+PpGJNKBIkRuOex9Cugi7dys1zzLAuzEfltwmC1p2g5KYPMgj1PCeLOdYBu2D+SYTwBSGrbqdf+uzSW7CeSYa9u6RSUfCZlL+8A5zUb93+RJghrdMLBFQPvmdkKMMeuxd5UPm7nlM0YcEuSg==
+X-OriginatorOrg: springfield.il.us
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR09MB10253.namprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a69ead7-16b5-4788-73a0-08deed73da9a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Jul 2026 13:18:17.7716 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: dcde7b3a-cf8d-48aa-8746-97626c4f0c86
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR09MB9485
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+--- decoded text/plain part ---
+Regarding FOIA 47200 , you will not receive anything else on that FOIA it has been completed. For future reference any new requests from you will be labeled as commercial , and there will be a processing fee from here on out. Thanks
+
+[cid:image001.png@01DD1F32.CDE70C40]
+
+Dustin P. Ray
+FOIA Records Clerk
+Office of City Clerk-Charles L. Redpath Sr.
+300 S. 7th Street, Rm. 106
+(217)789-2216 Ext. 5004
+
+From: AtlasGatePublishing <atlasgatepublishing@gmail.com>
+Sent: Tuesday, July 28, 2026 4:47 PM
+To: clerk, city <city.clerk@springfield.il.us>
+Subject: Re: FORMAL STATUTORY DEMAND FOR PUBLIC RECORDS - Geographic Parity Audit: 1929 N 14th St Corridor
+
+
+CAUTION: This email originated from outside your organization. Exercise caution when opening attachments or clicking links, especially from unknown senders.
+I haven't received an update on this one either can you please let me know what you can find out thank you.
+
+On Mon, Jul 20, 2026, 2:04 PM AtlasGatePublishing <atlasgatepublishing@gmail.com<mailto:atlasgatepublishing@gmail.com>> wrote:
+To the FOIA Officer:
+
+NOTICE OF FORMAL DEMAND
+Pursuant to the Illinois Freedom of Information Act (5 ILCS 140/), Atlas Gate Publishing hereby issues this formal statutory demand for the immediate production of public records regarding the equitable application of municipal codes within a defined geographic corridor.
+
+This audit centers upon the nexus address of 1929 N 14th St, Springfield, IL 62702, analyzing enforcement actions (or the lack thereof) within a **0.5-mile radius** of this location. The objective is to verify parity in enforcement actions spanning residential maintenance, recreational vehicle compliance, and commercial nuisance mitigation.
+
+I. SCOPE OF PRODUCTION
+Atlas Gate Publishing demands the production of all records—including but not limited to inspection reports, notices of violation, citations, formal complaints, and resulting adjudication records—from January 1, 2021, to present, for the following categories within the 0.5-mile radius of 1929 N 14th St:
+
+1. Structural and Exterior Maintenance Disparity: All enforcement records regarding exterior property maintenance code violations, explicitly including structural decay, unpermitted exterior modifications, rotting siding, and porch integrity (specifically demanding all existing records pertaining directly to the nexus property of 1929 N 14th St itself, as well as adjacent properties).
+2. Recreational Vehicle Pad Compliance: All enforcement records regarding the parking, placement, or stabilization of mobile homes, campers, and RVs on unapproved surfaces or non-concrete pads.
+3. Commercial Fire Hazard and Nuisance Oversight: All enforcement records, including fire marshal inspections and code citations, issued to commercial or industrial entities operating within the defined radius, specifically concerning the outdoor accumulation, storage, or nuisance conditions created by bulk combustible materials (e.g., wooden pallets).
+
+II. UNDUE BURDEN PREEMPTION
+Should the Office of the City Clerk determine that reviewing the 0.5-mile radius for these three specific categories constitutes an "undue burden" under 5 ILCS 140/3(g), Atlas Gate Publishing preemptively narrows this demand, in the alternative, to require the immediate production of the aforementioned records strictly for:
+*A) 1929 N 14th St, Springfield, IL*
+*B) Any property within the radius possessing an active or closed file regarding an RV/Camper surface violation.*
+*C) Any commercial entity within the radius engaged in the outdoor storage of wooden pallets.*
+
+III. MANDATORY FORMAT, DELIVERY, AND FEE WAIVER
+In strict accordance with 5 ILCS 140/6(a), all records must be produced in native electronic format (searchable PDF or XLSX) and transmitted to **atlasgatepublishing@gmail.com<mailto:atlasgatepublishing@gmail.com>**.
+
+Atlas Gate Publishing asserts its statutory right to a full waiver of all fees pursuant to 5 ILCS 140/6(c). The disclosure of these records is paramount to the public interest, as it facilitates the investigation of potential disparate treatment and ensures equitable enforcement of municipal ordinances across demographics and property classifications. This demand serves governmental accountability and is not for commercial profit.
+
+Respectfully Submitted,
+
+Atlas Gate Publishing
+
+
+
+
+--- decoded text/html part ---
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="Generator" content="Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:Bahnschrift;
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+@font-face
+	{font-family:"Britannic Bold";
+	panose-1:2 11 9 3 6 7 3 2 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+span.EmailStyle19
+	{mso-style-type:personal-reply;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext="edit" spidmax="1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext="edit">
+<o:idmap v:ext="edit" data="1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang="EN-US" link="blue" vlink="purple" style="word-wrap:break-word">
+<div class="WordSection1">
+<p class="MsoNormal">Regarding FOIA 47200 , you will not receive anything else on that FOIA it has been completed. For future reference any new requests from you will be labeled as commercial , and there will be a processing fee from here on out. Thanks<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal"><img width="100" height="100" style="width:1.0416in;height:1.0416in" id="Picture_x0020_1" src="cid:image001.png@01DD1F32.CDE70C40"><o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal"><span style="font-size:18.0pt;font-family:&quot;Britannic Bold&quot;,sans-serif">Dustin P. Ray<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:14.0pt;font-family:&quot;Britannic Bold&quot;,sans-serif">FOIA Records Clerk<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Bahnschrift&quot;,sans-serif">Office of City Clerk-Charles L. Redpath Sr.<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Bahnschrift&quot;,sans-serif">300 S. 7<sup>th</sup> Street, Rm. 106<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;font-family:&quot;Bahnschrift&quot;,sans-serif">(217)789-2216 Ext. 5004<o:p></o:p></span></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<div style="border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in 0in 0in">
+<p class="MsoNormal"><b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">From:</span></b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"> AtlasGatePublishing &lt;atlasgatepublishing@gmail.com&gt;
+<br>
+<b>Sent:</b> Tuesday, July 28, 2026 4:47 PM<br>
+<b>To:</b> clerk, city &lt;city.clerk@springfield.il.us&gt;<br>
+<b>Subject:</b> Re: FORMAL STATUTORY DEMAND FOR PUBLIC RECORDS - Geographic Parity Audit: 1929 N 14th St Corridor<o:p></o:p></span></p>
+</div>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p>CAUTION: This email originated from outside your organization. Exercise caution when opening attachments or clicking links, especially from unknown senders.<o:p></o:p></p>
+<p class="MsoNormal">I haven't received an update on this one either can you please let me know what you can find out thank you.<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">On Mon, Jul 20, 2026, 2:04<span style="font-family:&quot;Arial&quot;,sans-serif"> </span>PM AtlasGatePublishing &lt;<a href="mailto:atlasgatepublishing@gmail.com" target="_blank">atlasgatepublishing@gmail.com</a>&gt; wrote:<o:p></o:p></p>
+<blockquote style="border:none;border-left:solid #CCCCCC 1.0pt;padding:0in 0in 0in 6.0pt;margin-left:4.8pt;margin-right:0in">
+<p class="MsoNormal">To the FOIA Officer:<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">NOTICE OF FORMAL DEMAND<o:p></o:p></p>
+<p class="MsoNormal">Pursuant to the Illinois Freedom of Information Act (5 ILCS 140/), Atlas Gate Publishing hereby issues this formal statutory demand for the immediate production of public records regarding the equitable application of municipal codes within
+ a defined geographic corridor.<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">This audit centers upon the nexus address of 1929 N 14th St, Springfield, IL 62702, analyzing enforcement actions (or the lack thereof) within a **0.5-mile radius** of this location. The objective is to verify parity in enforcement actions
+ spanning residential maintenance, recreational vehicle compliance, and commercial nuisance mitigation.<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">I. SCOPE OF PRODUCTION<o:p></o:p></p>
+<p class="MsoNormal">Atlas Gate Publishing demands the production of all records—including but not limited to inspection reports, notices of violation, citations, formal complaints, and resulting adjudication records—from January 1, 2021, to present, for the
+ following categories within the 0.5-mile radius of 1929 N 14th St:<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">1. Structural and Exterior Maintenance Disparity: All enforcement records regarding exterior property maintenance code violations, explicitly including structural decay, unpermitted exterior modifications, rotting siding, and porch integrity
+ (specifically demanding all existing records pertaining directly to the nexus property of 1929 N 14th St itself, as well as adjacent properties).<o:p></o:p></p>
+<p class="MsoNormal">2. Recreational Vehicle Pad Compliance: All enforcement records regarding the parking, placement, or stabilization of mobile homes, campers, and RVs on unapproved surfaces or non-concrete pads.<o:p></o:p></p>
+<p class="MsoNormal">3. Commercial Fire Hazard and Nuisance Oversight: All enforcement records, including fire marshal inspections and code citations, issued to commercial or industrial entities operating within the defined radius, specifically concerning the
+ outdoor accumulation, storage, or nuisance conditions created by bulk combustible materials (e.g., wooden pallets).<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">II. UNDUE BURDEN PREEMPTION<o:p></o:p></p>
+<p class="MsoNormal">Should the Office of the City Clerk determine that reviewing the 0.5-mile radius for these three specific categories constitutes an &quot;undue burden&quot; under 5 ILCS 140/3(g), Atlas Gate Publishing preemptively narrows this demand, in the alternative,
+ to require the immediate production of the aforementioned records strictly for:<o:p></o:p></p>
+<p class="MsoNormal">*A) 1929 N 14th St, Springfield, IL*<o:p></o:p></p>
+<p class="MsoNormal">*B) Any property within the radius possessing an active or closed file regarding an RV/Camper surface violation.*<o:p></o:p></p>
+<p class="MsoNormal">*C) Any commercial entity within the radius engaged in the outdoor storage of wooden pallets.*<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">III. MANDATORY FORMAT, DELIVERY, AND FEE WAIVER<o:p></o:p></p>
+<p class="MsoNormal">In strict accordance with 5 ILCS 140/6(a), all records must be produced in native electronic format (searchable PDF or XLSX) and transmitted to **<a href="mailto:atlasgatepublishing@gmail.com" target="_blank">atlasgatepublishing@gmail.com</a>**.&nbsp;<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">Atlas Gate Publishing asserts its statutory right to a full waiver of all fees pursuant to 5 ILCS 140/6(c). The disclosure of these records is paramount to the public interest, as it facilitates the investigation of potential disparate
+ treatment and ensures equitable enforcement of municipal ordinances across demographics and property classifications. This demand serves governmental accountability and is not for commercial profit.&nbsp;<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">Respectfully Submitted,<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal">Atlas Gate Publishing<o:p></o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+</blockquote>
+</div>
+</body>
+</html>

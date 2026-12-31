@@ -1,0 +1,459 @@
+Delivered-To: atlasgatepublishing@gmail.com
+Received: by 2002:ad4:4e4e:0:b0:921:7ec6:7e02 with SMTP id eb14csp8937433qvb; Tue, 1 Dec 2026 08:50:18 -0800 (PST)
+X-Received: by 2002:a05:6a21:e10f:b0:3e2:ea7:621 with SMTP id adf61e73a8af0-400aea14dfemr34513419637.42.1796143817697; Tue, 01 Dec 2026 08:50:17 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1796143817; cv=pass; d=google.com; s=arc-20260327; b=Isuf4WZ9MIeVNGf4utqHq8qmv2kOY04FnPPXh+5iJcBsd1Ft+bYhfJRtdjkYvJluap mTGJ0z320NijS2jh/mtNzdB5jkQeymk1/vVU7bwg27nVoFy3uzpKJN+mVka5mFkJFmgo sI7eZX+ZFANyMafSKqtmoefYz6/6gZN13nnVeUJ+scfF34XS102VkLYahXs4jDq8tQTt pEP+dBB/t+mbY2vjKx0uf762KA1/UfU5mZixwqFTLDjhEskr2UQenqoK3U37XVfbsMZm j8HeyhLlOzslA4FtabwerxbucGpMvVExPvB2XsO12hWA+YPPeQjvM1UnZr4eCmGELNH8 OAEQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=mime-version:content-language:accept-language:in-reply-to :references:message-id:date:thread-index:thread-topic:subject:to :from:dkim-signature; bh=09DRIRe6TUerwBWLdvX81khyaWaFMUUrJUz9rxkl2nY=; fh=PI81nu/KfneA3UNbLjiDNBHteBksu39EFhupY8kQbqs=; b=VIzH4rhTpNT6URh+4RJX0Ztn4NhBCUWx4gE7h6LlOxDfMZJUsTi+HBsGGJwpFNw4M1 O5tuG3PLyE7Ds2AmyCTnDydOKLtYZKXeO6X+N3Vyfy9+mhAPG5vuL8WU7HqKhG9JoYVM sYmt5RW/TdJvcoyjRD4cDzhV1na01Mx7LBK/aBRf0j0unEv1EmzOw18D+LMlbyFGNx6c b0GTk6P6ckFrChRh2pSXDkvYE/udp2q87hVoSIELv8snuqcqJiZNJXrNxmhLapsxwWYN GcYMelNbuWRaiNfm3z4SQCugFbiZtYqlh+3EQ3PT+2YLjuZrP57g0QQ1NN2NxJBDYEPg Y4Fw==; dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com; dkim=pass header.i=@christiancountyillinois.onmicrosoft.com header.s=selector1-christiancountyillinois-onmicrosoft-com header.b=FbR+t+Rx; arc=pass (i=1 spf=pass spfdomain=christiancountysheriffil.gov dkim=pass dkdomain=christiancountysheriffil.gov dmarc=pass fromdomain=christiancountysheriffil.gov); spf=pass (google.com: domain of kgriffith@christiancountysheriffil.gov designates 2a01:111:f403:c10d::3 as permitted sender) smtp.mailfrom=kgriffith@christiancountysheriffil.gov; dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=christiancountysheriffil.gov
+Return-Path: <kgriffith@christiancountysheriffil.gov>
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazlp170110003.outbound.protection.outlook.com. [2a01:111:f403:c10d::3]) by mx.google.com with ESMTPS id 41be03b00d2f7-cde6ced1601si60870394a12.12.2026.12.01.08.50.16 for <atlasgatepublishing@gmail.com> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Tue, 01 Dec 2026 08:50:17 -0800 (PST)
+Received-SPF: pass (google.com: domain of kgriffith@christiancountysheriffil.gov designates 2a01:111:f403:c10d::3 as permitted sender) client-ip=2a01:111:f403:c10d::3;
+Authentication-Results: mx.google.com; dkim=pass header.i=@christiancountyillinois.onmicrosoft.com header.s=selector1-christiancountyillinois-onmicrosoft-com header.b=FbR+t+Rx; arc=pass (i=1 spf=pass spfdomain=christiancountysheriffil.gov dkim=pass dkdomain=christiancountysheriffil.gov dmarc=pass fromdomain=christiancountysheriffil.gov); spf=pass (google.com: domain of kgriffith@christiancountysheriffil.gov designates 2a01:111:f403:c10d::3 as permitted sender) smtp.mailfrom=kgriffith@christiancountysheriffil.gov; dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=christiancountysheriffil.gov
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none; b=TmTkfkWYXFdTb+PnvHlhb+oVVJ1iRQfDaas40bkoREdVCP7/2s6ExJSlNWrrXV7U1ZAhdxi4UoVQqmP56DJBPlCaAJlF0L2pzhQbtdWHoBQJFFv+jsaNxaYnpmsYt7Fr4o+Z/VQeoNTpRwWHUJvCfDTPJCVqs4dGpfgmgcw+QWmYNhX4rCB5P52Fe/Cn7k+EnlqRqPatcvUWvcx7zEtRsP19h+JIGEi42as08OhVeKMS0qaEc6uGf8wch8rcralIJmyzXw/9XV5iGK3qMTFGJyPyAF+MGJwNtZglmmQXZJ1e3UOe/ncqPHkk/sw2pWFRinCvEBru5lsSHfZBlqtnUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version; bh=09DRIRe6TUerwBWLdvX81khyaWaFMUUrJUz9rxkl2nY=; b=j7ZQaodSwcyl4vjtpS6v9uMDUN9xL/KDCoJzLkvrF8t8XdKrgFTVIJfsEZKD3ebqe3iYSFI/+rpzQ2ONFHoQoo9ipVAnv6aym/YMpMaFpBGPTO37Hc2EoNEcQhC1CGwu2k85Ag9uP1/SFj6tPIJQcdlsuEp02L9XshwftICq01sqoMr6zaucDuSWQ+4s8GxZLRHgd1a50VnQ+ZFit3t4MMEzI3KbUSX8Jjgh1s8rs2BD7mRHNXSV69yqhdbxhtPK82iBaeRX2Rj1Ce7XLnqKMnqrasquxE6aIl02e627L+QJrOi5UQZue82K13IvuTBxqSU9zK2IiIKJWEWYq5Ekcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass smtp.mailfrom=christiancountysheriffil.gov; dmarc=pass action=none header.from=christiancountysheriffil.gov; dkim=pass header.d=christiancountysheriffil.gov; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=christiancountyillinois.onmicrosoft.com; s=selector1-christiancountyillinois-onmicrosoft-com; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck; bh=09DRIRe6TUerwBWLdvX81khyaWaFMUUrJUz9rxkl2nY=; b=FbR+t+RxIZZpIRrEopgRMNhd876DbQxOBsCKyOhol8L+F5FBGvuw67uEtEY38mtOyEpf7xZXgjIihUzJdUzYs06O5aH7kfXqQQFzPIcNgwmI2yA6oZ9LuId4iI9hToIato+lGQnEwbKg8+d8S+731tJAOWhH2/IyhCXBSbU416U=
+Received: from DM6PR05MB4666.namprd05.prod.outlook.com (2603:10b6:5:13::17) by BL3PR05MB9211.namprd05.prod.outlook.com (2603:10b6:208:3be::6) with Microsoft SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec 2026 16:50:13 +0000
+Received: from DM6PR05MB4666.namprd05.prod.outlook.com ([fe80::60ef:5ce2:ce9f:838]) by DM6PR05MB4666.namprd05.prod.outlook.com ([fe80::60ef:5ce2:ce9f:838%5]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026 16:50:13 +0000
+From: Kim Griffith <kgriffith@christiancountysheriffil.gov>
+To: "atlasgatepublishing@gmail.com" <atlasgatepublishing@gmail.com>
+Subject: RE: FOIA Request, Complete Investigative File, Death of Ivory Brogdon and Arrest and Case of Braxton Williamson, Christian County Case 2026CF174
+Thread-Topic: FOIA Request, Complete Investigative File, Death of Ivory Brogdon and Arrest and Case of Braxton Williamson, Christian County Case 2026CF174
+Thread-Index: AQHdfP8Zy3Hy34MDjEmSu9oS99skdLdA6HGggAeFMtA=
+Date: Tue, 1 Dec 2026 16:50:13 +0000
+Message-ID: <DM6PR05MB466692A445B3D5C560AAF37CC34D2@DM6PR05MB4666.namprd05.prod.outlook.com>
+References: <CAPTKO_AaYvGGG3xEL_b5sBUZ5oQF+cNoL6YX1Fm2RK70wN+Fug@mail.gmail.com> <LV5PR05MB9982975E067001E72145E134C7D3422@LV5PR05MB998297.namprd05.prod.outlook.com>
+In-Reply-To: <LV5PR05MB9982975E067001E72145E134C7D3422@LV5PR05MB998297.namprd05.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed) header.d=none;dmarc=none action=none header.from=christiancountysheriffil.gov;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM6PR05MB4666:EE_|BL3PR05MB9211:EE_
+x-ms-office365-filtering-correlation-id: 2f8aa7a4-bf93-4626-b654-08df4fcb2b9d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|6049299003|23010399003|1800799024|376014|38070700021|10067099003|56012099006|261026140227099003|261021135927099003|261022105027099003|261028144727099003|261026121527099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|5023799004|4143699003|6133799003|4053099003|4013099003|8096899003;
+x-microsoft-antispam-message-info: LWVk1ehh/MBnPVD/8m0IfnkC1ju1IlFgznZ4NOqdRU/rofTChnNQ3suf++spiYkk2K6P6A7W7wPAfiXLRMZtprRG70jyov2k74+K5gi+Rjz02/TxIxIBUzWSSGKv71E9rAEsh5pmcmugMLU/z7XTvtpYkk/Ck4sgaCcg/LukYb+hvFJEamPTFCp95ldz1DKOiFXyDIHTrFclqpK3ywHrzP3BdKfePtT0qsPpfWEwxRcB33BvHkCGhEcK2E1CtmN7p3ReNr1rFzFRHfJ2brBmunR2Dqk+pYsvx5YHRGU29Uyp9nOO5zKbjOP2TaO0RIpvlErY4dCY+svIv2KWg9/kKJs99arIEKGsgiBEwcGTJkERcYolFpBPyNow0Dx2hYPHa62GJj7zRBV35dnarz7AZqFK9/uL/MWfRC9h3fXqfhqh/EW38Imjfn5l1WM+zs2aLbY3xguhVvJViYYyOT06pk5UI7/n8FZsjQN3SVixaqdLPRTt4LVMX1C6KdEXHmtmgeaVADg5/QP/L8mxxTycAezd1VhPbUAfn8mgZT69JEkHK6/hopHC68fb56rm3GN+AviGMOx2+UJclNYetSU7pG4zKGJchFex8GK2leAI2XlAIUxHD0ZJNDwgt46jccYwMMjHH1h8nOxZB5UdrirsVC7M7zewNOr8UJcq73HDnck=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR05MB4666.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(6049299003)(23010399003)(1800799024)(376014)(38070700021)(10067099003)(56012099006)(261026140227099003)(261021135927099003)(261022105027099003)(261028144727099003)(261026121527099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(5023799004)(4143699003)(6133799003)(4053099003)(4013099003)(8096899003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: SQJMzHZ/5YKB7z/lyk4zgF4sk6Mxq/L9iMgAQ9RFCVPVXDj44i9yzbiwcv1OpapRIVebmPUiXWp6CDYG8szuT66vQTgBthRyMCEiLD+jyjh2dAZb1yCnmQda5WY+Vrbge6n06MR2u8sY4IsvOZP5NlLRL9bOjQimDbkNiUq4rLKk+h+z9gMXMI3Rj4WTsLhEubR+lHGqvcwY6a35scQgZ8Z6nWidV+wrPU3gaQ7HdHVUxTxgDpZAfryGrt3lCIUUNrkckJgiaMS7Lx60KCB/8bJddcPy58Y4KHK2jjbqHtxHKbUnti/q/Oz2JiVCfKOI7Lk81BOxrfUa52aVOdDep9hMOlScYFCKQdmycGsL2LogM5j9AiZpoMPoWdfOB/qY5S42J0Zt75Rjo3HVy5bg6YHzwSNgo7GHzl8mtwE8bgukYqyG0q5/XD+ZriyP6hs+knQDlOdr16OFcv3dHlh255jJmn9CXnWllrhltl6ZBWFcV0wqgpBiD8VPKOrbSUpDWUs9XU9c7d4wUTLbp4lkA1EZ+/gnlAHjqjRNy8urKW6STyfCk4leb2yA0k0MIpmBNtXQ2rkAHxDeG/dYz3MReap6J0cTYjcNSwbGCqhaXuIFeCNlNPJ1XKUYkf6mzJ9UHH8roqq4AKoDEHy8Fltx7H98mC+u+8z7Kc6VHXir9IW4lmVsXygROlonSkJhTqi6igpXpLvBRxv0QB9JqXqsB62g4We2h/zHN5WwRUylRS4DCFbZl3mb6s7lp3+iACWVzVCi04ldFICM+uCtVMu656542r0616zlOu8Uds/W/N9oweCm1NcxU/aMQv52/XYXDSYRIzaBx+jozJW6Lj7J7dF9ot4iNBXNSC4bHdcfoSk5ZMpDecMTz1FaJNDK79lyb7mrZyPOEibowRvLxu/b1pDP44zl4g59+1fzthgzaGL+gpr4uXtB31b4ApSgNaUQmoab//Rh5MB0NMUjs7STiuSK5FKg1xWY6rBdN+oNHMkGVGouAA87+L8bI8LVMGo5NqLImpxG0Qb5gqGnRYUcpz3YwJK6CLOgbLaVzrK0U0CFwKUSGIZK1O8r5ngaYTgXGn8dvJKlnAu1CQeDmPt5sjFgMsUKHt53JdZkQ8VYIjQl9yMA8WRdQR0pQgS2DeK0cDuPL8E4uGeDjlx+ZqBCpjN4MCsJ2Uwujk5AdbIeCcfprKk5FZ+V5X9oSza1GpaEZmr3H/+7MFP+qRzKbrBbcMQJ24GaZr1V0hd/TsNzkdD/2W3Y8JmWW4sqKiaOWQuvO45Dq7eMq2SBFnFlWMEH8yZdbKKRR1JHey85lHPRAMKx1uum+K6gXHOV6R33ByQzB2rbQ9aKfmte3k4nZyOInCXwd/aY1L63fadroUA9wWu80ywr6Fo2iTjXHTuURKciMGhqrHo07xaQCP8X8O752vePG9cKbLBR10DRBhH2X5q2uilKvxwZy1AwHXkMa3B09A1K1/Ef96QFc1VwvSgmkMgI369hmhqFIEBS5YPinxdTPM9SVqPSDIYdRJxVCmuRhgJ3eFRVfGolQfzDs0tlTlrRzwraCUtMr9rGD7aNjV/4kvRrJk1QVSSy0Vk5DQOwntnq0dmD0QDArx2UavYeKJbqAwbNiksT5x787ckgah+Tp7tntlyWFBYa1AMjcS+tf2Y0hr0ViUkoJhP1TEuJpwCqEXd3yD8vBoKGaRuPDxQoQqoD1yiE9K9/B7rQlqEb2zKJYJeGgWoczvMl/rytG8tcBd07PtL/bbwUpR2t12C2iRPmABRvBYLm4T+xx3vz
+X-OriginatorOrg: christiancountysheriffil.gov
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR05MB4666.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2f8aa7a4-bf93-4626-b654-08df4fcb2b9d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 16:50:13.8493 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5c8aff8b-7d2f-4074-aa9e-eabeb03ccff5
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: kup0j9loCt/6OXUnyzUkZhlRuXV6nPVjBj3mPHbocmSCxhaDZge+gr71k4Thveft9P8J/9aw7UJZW4sloBhHeYNreCD0m52PZOtgQWH26ao7f6JXqp1qa5njrdInxjWr
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR05MB9211
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+--- decoded text/plain part ---
+Please see the attached.
+
+Thank you,
+
+Kimberly Griffith
+Administrative Coordinator - FOIA Officer
+Christian County Sheriff's Office
+Administration Building
+214 W Market St
+Taylorville, IL 62568
+217/777/4961
+kgriffith@christiancountysheriffil.gov<mailto:kgriffith@christiancountysheriffil.gov>
+
+
+From: Bruce Kettelkamp <bkettelkamp@christiancountysheriffil.gov>
+Sent: Thursday, November 26, 2026 3:58 PM
+To: Kimberly Griffith <kgriffith@christiancountysheriff.com>; Jim Baker <jbaker@christiancountysheriff.com>
+Subject: Fw: FOIA Request, Complete Investigative File, Death of Ivory Brogdon and Arrest and Case of Braxton Williamson, Christian County Case 2026CF174
+
+
+
+Get Outlook for iOS<https://aka.ms/o0ukef>
+________________________________
+From: atlasgatepublishing@gmail.com<mailto:atlasgatepublishing@gmail.com> <atlasgatepublishing@gmail.com<mailto:atlasgatepublishing@gmail.com>>
+Sent: Wednesday, 25 November 2026 11:04:46
+To: bkettelkamp@christiancountysheriff.com<mailto:bkettelkamp@christiancountysheriff.com> <bkettelkamp@christiancountysheriff.com<mailto:bkettelkamp@christiancountysheriff.com>>
+Subject: FOIA Request, Complete Investigative File, Death of Ivory Brogdon and Arrest and Case of Braxton Williamson, Christian County Case 2026CF174
+
+Dear FOIA Officer:
+
+Pursuant to the Illinois Freedom of Information Act, 5 ILCS 140, Atlas
+Gate Publishing, an independent, non-commercial news and journalism
+entity operating on a non-profit basis, requests copies of the
+following public records of the Christian County Sheriff's Office,
+which investigated this matter: the complete investigative file
+concerning the death of Ivory Lee Brogdon, a fifteen month old child
+who was injured on July 31, 2026 at a home in Bulpitt and died on
+August 3, 2026, and concerning the arrest, custody, and prosecution of
+Braxton D. Williamson in Christian County case 2026CF174 in connection
+with that death, which charges were dismissed without prejudice on
+September 1, 2026.
+
+Reports
+
+1. The complete investigative file, including all incident reports,
+supplemental reports, investigative reports, follow up reports, and
+supervisory reviews and approvals, prepared by every deputy,
+detective, or supervisor who responded to, investigated, or supervised
+this investigation, together with all field notes and investigator
+notes.
+
+Video and audio
+
+2. All body worn camera footage, dash camera and in car video and
+audio, interview room video and audio, and jail and booking area video
+and audio recorded by or held by the Sheriff's Office in connection
+with this investigation, including footage of any response to the
+scene, any transport, any interview, and the arrest, booking, custody,
+and release of Braxton Williamson.
+
+Interviews
+
+3. All recordings and any transcripts of interviews conducted in this
+investigation, including the interviews of Braxton Williamson, of the
+child's mother, and of every other witness interviewed by the
+Sheriff's Office.
+
+Dispatch records
+
+4. The 911 recording or recordings, all dispatch audio, and all
+computer aided dispatch (CAD) records concerning the call received at
+about 8:45 p.m. on July 31, 2026 that began this investigation, and
+any later dispatch records concerning Braxton Williamson or this case.
+
+Scene and evidence records
+
+5. All scene photographs and any scene diagrams prepared or held by
+the Sheriff's Office in this investigation.
+6. The complete evidence and property log for this investigation,
+including all evidence intake records, chain of custody records, and
+records of the transfer of any item of evidence to or from any other
+agency or laboratory.
+
+Pathology and autopsy coordination
+
+7. All records of the pathology and autopsy coordination in this case
+held by the Sheriff's Office during August 2026, including all records
+concerning the scheduling of the autopsy, the delay of the autopsy so
+the defense could obtain its own pathology expert, the attendance of
+any defense expert at any examination, and the State's request for
+additional examination by a specialist forensic pathologist.
+
+Child welfare notifications
+
+8. Any notification, referral, or report records held by the Sheriff's
+Office concerning any notification to or referral to the Illinois
+Department of Children and Family Services arising from this
+investigation, and any records received from that Department in
+return, to the extent such records are not exempt.
+
+Communications
+
+9. All communications, including emails, memoranda, and written
+messages, within the Sheriff's Office and between the Sheriff's Office
+and the Christian County State's Attorney's Office, the Sangamon
+County Coroner's Office, the Christian County Coroner's Office, the
+Illinois Department of Children and Family Services, the Illinois
+State Police, the Taylorville Police Department, and any other agency,
+concerning the death of Ivory Brogdon or the case against Braxton
+Williamson, to the extent such communications are not exempt.
+
+Booking and custody records
+
+10. All booking and custody records for Braxton Williamson for the
+period August 4, 2026 through his release on September 1, 2026,
+including the booking record, classification records, and the record
+of his release from custody.
+
+Pretrial release records
+
+11. All records held by the Sheriff's Office concerning the pretrial
+release of Braxton Williamson, including any release conditions
+communicated to the Sheriff's Office, any GPS or electronic monitoring
+records held by the office, any compliance checks, and any record of a
+violation of release conditions.
+
+Post dismissal records
+
+12. All records created on or after September 1, 2026 concerning this
+case, including any record of further or follow up investigation after
+the dismissal, and any record transmitting materials for, requesting,
+receiving, or following up on the specialist pathology review
+described publicly by the State's Attorney's Office, including any
+transmittal to the Sheriff's Office of pathology review results.
+
+Atlas Gate understands that the charges were dismissed without
+prejudice and that the State's Attorney's Office has stated publicly
+that pathology review continues. This request is made with that status
+in view. If any record or portion of a record is withheld, please
+identify the specific exemption claimed under 5 ILCS 140/7 for each
+withheld record or portion, and release all reasonably segregable,
+non-exempt portions, as the Act requires. If any record described
+above does not exist or is not held by the Sheriff's Office, please so
+state as to that item, and, if another agency holds it, please
+identify that agency if known.
+
+Atlas Gate Publishing requests a waiver of all fees under 5 ILCS 140/6
+and 140/6(c). This request is made for newsgathering and public
+dissemination in the public interest; the records will be used to
+inform the public about the operations of a public body, and not for
+any commercial purpose. Please deliver records electronically by
+email; large video files may be delivered by Dropbox or other link to
+atlasgatepublishing@gmail.com<mailto:atlasgatepublishing@gmail.com>, which is Atlas Gate's standing delivery
+method for body camera productions. Please do not incur any fees
+without prior written approval.
+
+Thank you for your attention to this request. We look forward to your
+response within the time provided by the Act.
+
+Atlas Gate Publishing
+
+
+
+
+--- decoded text/html part ---
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+<meta name="Generator" content="Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"Monotype Corsiva";
+	panose-1:3 1 1 1 1 2 1 1 1 1;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+span.EmailStyle19
+	{mso-style-type:personal-reply;
+	font-family:"Aptos",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext="edit" spidmax="1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext="edit">
+<o:idmap v:ext="edit" data="1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang="EN-US" link="blue" vlink="purple" style="word-wrap:break-word">
+<div class="WordSection1">
+<p class="MsoNormal"><span style="font-size:11.0pt">Please see the attached. <o:p>
+</o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt"><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt">Thank you, <o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt"><o:p>&nbsp;</o:p></span></p>
+<div>
+<p class="MsoNormal"><b><span style="font-size:18.0pt;font-family:&quot;Monotype Corsiva&quot;;mso-ligatures:standardcontextual">Kimberly Griffith<o:p></o:p></span></b></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual">Administrative Coordinator &#8211; FOIA Officer</span><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;mso-ligatures:standardcontextual"><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual">Christian County Sheriff&#8217;s Office
+<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual">Administration Building<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual">214 W Market St
+<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual">Taylorville, IL 62568<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual">217/777/4961<o:p></o:p></span></p>
+<p class="MsoNormal"><span style="mso-ligatures:standardcontextual"><a href="mailto:kgriffith@christiancountysheriffil.gov"><span style="color:#0563C1">kgriffith@christiancountysheriffil.gov</span></a><o:p></o:p></span></p>
+<p class="MsoNormal"><span style="font-size:11.0pt;mso-ligatures:standardcontextual"><o:p>&nbsp;</o:p></span></p>
+</div>
+<p class="MsoNormal"><span style="font-size:11.0pt"><o:p>&nbsp;</o:p></span></p>
+<div>
+<div style="border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0in 0in 0in">
+<p class="MsoNormal"><b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">From:</span></b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"> Bruce Kettelkamp &lt;bkettelkamp@christiancountysheriffil.gov&gt;
+<br>
+<b>Sent:</b> Thursday, November 26, 2026 3:58 PM<br>
+<b>To:</b> Kimberly Griffith &lt;kgriffith@christiancountysheriff.com&gt;; Jim Baker &lt;jbaker@christiancountysheriff.com&gt;<br>
+<b>Subject:</b> Fw: FOIA Request, Complete Investigative File, Death of Ivory Brogdon and Arrest and Case of Braxton Williamson, Christian County Case 2026CF174<o:p></o:p></span></p>
+</div>
+</div>
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class="MsoNormal"><span style="color:black"><o:p>&nbsp;</o:p></span></p>
+<div id="ms-outlook-mobile-body-separator-line">
+<p class="MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+<div id="ms-outlook-mobile-signature">
+<p class="MsoNormal"><span style="color:black">Get <a href="https://aka.ms/o0ukef">
+Outlook for iOS</a><o:p></o:p></span></p>
+</div>
+<div class="MsoNormal" align="center" style="text-align:center">
+<hr size="2" width="98%" align="center">
+</div>
+<div id="divRplyFwdMsg">
+<p class="MsoNormal"><b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black">From:</span></b><span style="font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black">
+<a href="mailto:atlasgatepublishing@gmail.com">atlasgatepublishing@gmail.com</a> &lt;<a href="mailto:atlasgatepublishing@gmail.com">atlasgatepublishing@gmail.com</a>&gt;<br>
+<b>Sent:</b> Wednesday, 25 November 2026 11:04:46<br>
+<b>To:</b> <a href="mailto:bkettelkamp@christiancountysheriff.com">bkettelkamp@christiancountysheriff.com</a> &lt;<a href="mailto:bkettelkamp@christiancountysheriff.com">bkettelkamp@christiancountysheriff.com</a>&gt;<br>
+<b>Subject:</b> FOIA Request, Complete Investigative File, Death of Ivory Brogdon and Arrest and Case of Braxton Williamson, Christian County Case 2026CF174</span>
+<o:p></o:p></p>
+<p class="MsoNormal">&nbsp;<o:p></o:p></p>
+</div>
+<p class="MsoNormal" style="margin-bottom:12.0pt"><span style="font-size:11.0pt">Dear FOIA Officer:<br>
+<br>
+Pursuant to the Illinois Freedom of Information Act, 5 ILCS 140, Atlas<br>
+Gate Publishing, an independent, non-commercial news and journalism<br>
+entity operating on a non-profit basis, requests copies of the<br>
+following public records of the Christian County Sheriff's Office,<br>
+which investigated this matter: the complete investigative file<br>
+concerning the death of Ivory Lee Brogdon, a fifteen month old child<br>
+who was injured on July 31, 2026 at a home in Bulpitt and died on<br>
+August 3, 2026, and concerning the arrest, custody, and prosecution of<br>
+Braxton D. Williamson in Christian County case 2026CF174 in connection<br>
+with that death, which charges were dismissed without prejudice on<br>
+September 1, 2026.<br>
+<br>
+Reports<br>
+<br>
+1. The complete investigative file, including all incident reports,<br>
+supplemental reports, investigative reports, follow up reports, and<br>
+supervisory reviews and approvals, prepared by every deputy,<br>
+detective, or supervisor who responded to, investigated, or supervised<br>
+this investigation, together with all field notes and investigator<br>
+notes.<br>
+<br>
+Video and audio<br>
+<br>
+2. All body worn camera footage, dash camera and in car video and<br>
+audio, interview room video and audio, and jail and booking area video<br>
+and audio recorded by or held by the Sheriff's Office in connection<br>
+with this investigation, including footage of any response to the<br>
+scene, any transport, any interview, and the arrest, booking, custody,<br>
+and release of Braxton Williamson.<br>
+<br>
+Interviews<br>
+<br>
+3. All recordings and any transcripts of interviews conducted in this<br>
+investigation, including the interviews of Braxton Williamson, of the<br>
+child's mother, and of every other witness interviewed by the<br>
+Sheriff's Office.<br>
+<br>
+Dispatch records<br>
+<br>
+4. The 911 recording or recordings, all dispatch audio, and all<br>
+computer aided dispatch (CAD) records concerning the call received at<br>
+about 8:45 p.m. on July 31, 2026 that began this investigation, and<br>
+any later dispatch records concerning Braxton Williamson or this case.<br>
+<br>
+Scene and evidence records<br>
+<br>
+5. All scene photographs and any scene diagrams prepared or held by<br>
+the Sheriff's Office in this investigation.<br>
+6. The complete evidence and property log for this investigation,<br>
+including all evidence intake records, chain of custody records, and<br>
+records of the transfer of any item of evidence to or from any other<br>
+agency or laboratory.<br>
+<br>
+Pathology and autopsy coordination<br>
+<br>
+7. All records of the pathology and autopsy coordination in this case<br>
+held by the Sheriff's Office during August 2026, including all records<br>
+concerning the scheduling of the autopsy, the delay of the autopsy so<br>
+the defense could obtain its own pathology expert, the attendance of<br>
+any defense expert at any examination, and the State's request for<br>
+additional examination by a specialist forensic pathologist.<br>
+<br>
+Child welfare notifications<br>
+<br>
+8. Any notification, referral, or report records held by the Sheriff's<br>
+Office concerning any notification to or referral to the Illinois<br>
+Department of Children and Family Services arising from this<br>
+investigation, and any records received from that Department in<br>
+return, to the extent such records are not exempt.<br>
+<br>
+Communications<br>
+<br>
+9. All communications, including emails, memoranda, and written<br>
+messages, within the Sheriff's Office and between the Sheriff's Office<br>
+and the Christian County State's Attorney's Office, the Sangamon<br>
+County Coroner's Office, the Christian County Coroner's Office, the<br>
+Illinois Department of Children and Family Services, the Illinois<br>
+State Police, the Taylorville Police Department, and any other agency,<br>
+concerning the death of Ivory Brogdon or the case against Braxton<br>
+Williamson, to the extent such communications are not exempt.<br>
+<br>
+Booking and custody records<br>
+<br>
+10. All booking and custody records for Braxton Williamson for the<br>
+period August 4, 2026 through his release on September 1, 2026,<br>
+including the booking record, classification records, and the record<br>
+of his release from custody.<br>
+<br>
+Pretrial release records<br>
+<br>
+11. All records held by the Sheriff's Office concerning the pretrial<br>
+release of Braxton Williamson, including any release conditions<br>
+communicated to the Sheriff's Office, any GPS or electronic monitoring<br>
+records held by the office, any compliance checks, and any record of a<br>
+violation of release conditions.<br>
+<br>
+Post dismissal records<br>
+<br>
+12. All records created on or after September 1, 2026 concerning this<br>
+case, including any record of further or follow up investigation after<br>
+the dismissal, and any record transmitting materials for, requesting,<br>
+receiving, or following up on the specialist pathology review<br>
+described publicly by the State's Attorney's Office, including any<br>
+transmittal to the Sheriff's Office of pathology review results.<br>
+<br>
+Atlas Gate understands that the charges were dismissed without<br>
+prejudice and that the State's Attorney's Office has stated publicly<br>
+that pathology review continues. This request is made with that status<br>
+in view. If any record or portion of a record is withheld, please<br>
+identify the specific exemption claimed under 5 ILCS 140/7 for each<br>
+withheld record or portion, and release all reasonably segregable,<br>
+non-exempt portions, as the Act requires. If any record described<br>
+above does not exist or is not held by the Sheriff's Office, please so<br>
+state as to that item, and, if another agency holds it, please<br>
+identify that agency if known.<br>
+<br>
+Atlas Gate Publishing requests a waiver of all fees under 5 ILCS 140/6<br>
+and 140/6(c). This request is made for newsgathering and public<br>
+dissemination in the public interest; the records will be used to<br>
+inform the public about the operations of a public body, and not for<br>
+any commercial purpose. Please deliver records electronically by<br>
+email; large video files may be delivered by Dropbox or other link to<br>
+<a href="mailto:atlasgatepublishing@gmail.com">atlasgatepublishing@gmail.com</a>, which is Atlas Gate's standing delivery<br>
+method for body camera productions. Please do not incur any fees<br>
+without prior written approval.<br>
+<br>
+Thank you for your attention to this request. We look forward to your<br>
+response within the time provided by the Act.<br>
+<br>
+Atlas Gate Publishing<br>
+<br>
+<o:p></o:p></span></p>
+</div>
+</body>
+</html>
+

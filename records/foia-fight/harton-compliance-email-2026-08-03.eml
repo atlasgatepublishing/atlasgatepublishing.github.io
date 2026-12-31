@@ -1,0 +1,130 @@
+Delivered-To: atlasgatepublishing@gmail.com
+Received: by 2002:a0c:ff01:0:b0:907:c0c9:5369 with SMTP id w1csp3877984qvt; Mon, 3 Aug 2026 13:07:03 -0700 (PDT)
+X-Received: by 2002:a05:6102:8095:b0:74c:9177:35bc with SMTP id ada2fe7eead31-75b2156c4e9mr7046346137.2.1785787623564; Mon, 03 Aug 2026 13:07:03 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1785787623; cv=pass; d=google.com; s=arc-20260327; b=ZUKqHMKBEsAdsavGNpqZsFjRC6jLfnXr6kLCfbXl7UsAwEK69XARNdM6bqFZP8Rwiq 1qDhzBmPTDOxo+UtjBWJle9UUHEbioqMnvWp6I7pj2+WiVVOQDkjeun+I8OvMpg73cvM ly4aX3aRRJiUp8EnRKcqyoheKYfCgYINmOpNP6NA4xx2sVkIRJqQlQ40CnErLaGuLKvU qfc6iwgwk7XIqKvyBgsET4AP00g3HhWd+0KIWHqFogHdfWiw7FRqXW/8PrTZ22/TRfQV buLfKPJC7rTtZ3knqyNDHghcofP+mB7cGJzgMimjcsKDPrjGFTONVfOZ1bZRs4ZJHQoD QxNQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:in-reply-to:references:mime-version :dkim-signature; bh=DBqVc2DbJLh3fY06HcycBlrDoudZqvq+c65tsAQGnhY=; fh=dtAGMCz3mIPQUJlSsoJfm4F4rOcXn0CR6caUhZMtXco=; b=Zw41DUgK0AReRI2HwlQXbMMHbmHX61hQkP/pWeyq0bOLyO6zsuzcsu09/HuBAnjasE VnmmrzK4+w9euG/2E5Vs5pGus+OlBeB2nToPl2rjwmdtUmEoUu20MjaKFEi5F5zFx6/o +c4cFxb4YzXqs7ACOtSHaQu8Yf8LDY/U3y0pWX0VOr1q/+rv4NZixvAcLfOi+OFmpM4S PL93gy5GSlO9CJAFjRMgTAXpXfjLyPn5p+fqusQHkpgoIwzawVZgVa8tL4T2MRFLJ0bQ +wuzORoeH6ORrNhncgTAv4hMQpOkgL6nC6JQS4lwCb3A7/P9A2oQKJlm8q+sjUD0wnAv 7VOg==; dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com; dkim=neutral (invalid public key) header.i=@villageofgrandview.gov header.s=google header.b=X8tJ3sjc; arc=pass (i=1); spf=pass (google.com: domain of policechief@villageofgrandview.gov designates 209.85.220.41 as permitted sender) smtp.mailfrom=policechief@villageofgrandview.gov; dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=villageofgrandview.gov; dara=pass header.i=@gmail.com
+Return-Path: <policechief@villageofgrandview.gov>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41]) by mx.google.com with SMTPS id a1e0cc1a2514c-977e618d171sor963165241.1.2026.08.03.13.07.03 for <atlasgatepublishing@gmail.com> (Google Transport Security); Mon, 03 Aug 2026 13:07:03 -0700 (PDT)
+Received-SPF: pass (google.com: domain of policechief@villageofgrandview.gov designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com; dkim=neutral (invalid public key) header.i=@villageofgrandview.gov header.s=google header.b=X8tJ3sjc; arc=pass (i=1); spf=pass (google.com: domain of policechief@villageofgrandview.gov designates 209.85.220.41 as permitted sender) smtp.mailfrom=policechief@villageofgrandview.gov; dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=villageofgrandview.gov; dara=pass header.i=@gmail.com
+ARC-Seal: i=1; a=rsa-sha256; t=1785787623; cv=none; d=google.com; s=arc-20260327; b=r7ERnAh2hpp0ZO45l9j9v6mp3zzA6cOxvONojAYb1/yxDFnsv6xte6s4v7JxhYdCT7 qb95n98ANEsZoKjxtQ3732vspb6S9C/0hBjonqQF7//Tv9MeLyPj6+sHmpF3ae84c59L gHAJJEl/0PkAvCg7PHi1p4sHQdAcwXiShye2ac5SdTOYPWoCUR9bjwCoOu7l4bN5jm/f eJxcs3KwRy0630b8bJwik4cYbFDJxPBVOj/1TorJ6kymmc4U/iK21IxB5ST3wHUnnAo3 yX90WLI0FVPdH0OzacLCOkSVJnv2lEP6ULhT+ULwjTMq/gWvwQgodVbiePc/RLgIWIHZ 2Y1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:subject:message-id:date:from:in-reply-to:references:mime-version :dkim-signature; bh=DBqVc2DbJLh3fY06HcycBlrDoudZqvq+c65tsAQGnhY=; fh=dtAGMCz3mIPQUJlSsoJfm4F4rOcXn0CR6caUhZMtXco=; b=QgI7HSHDlMNId7jgtJLoTNf+ScmQ8gqjy4eDjJy/FTBe9e71MpmaGy+h0Utyq2F03i saF46udIDtQ1IOZihPtBx/1lesxe0mvRV6qb9kTIeuzbZ7eqcpp8rcxTjZ0RaLvtevhf k/BIMb2utaTT/v92cRHoNWuEpQxnPeLhH6Bm7/S5o6838F5XFBrBDS40y/PDH0A4KDcW TPJYCkki+TdEEiG2Vy8TMKn5eF17+Ien9dVRNiy+OEfHljKD66FozxqFfzy9YxVxMETx AoZ0FQlz/dbYGGZ8GN3UNM0mitMexyzbhpXf5ndKjGYkukRYEPf1fh024iZEJm+kWHC+ kljA==; dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=villageofgrandview.gov; s=google; t=1785787623; x=1786392423; dara=google.com; h=content-type:to:subject:message-id:date:from:in-reply-to:references :mime-version:from:to:cc:subject:date:message-id:reply-to :content-type; bh=DBqVc2DbJLh3fY06HcycBlrDoudZqvq+c65tsAQGnhY=; b=X8tJ3sjcBmJvXBNBeXnQvolzvESSG7a78rTKvQNlguZR5EFeYz9pq+KJ+bpLoBQy7j 6XSR9vfvRaUi5ORvU5Y4dPQLeZRvWIJPnf7Zbr6kESEiddIgC2JUy0cY62jSFaZNgBMk 5fk07+l0VfNh4a9mvo6CXorykHoBUKFmoHzkseP+p9dBCFFjBhRPpxMR2guDLB2H4Op0 PaJ61VHiES1Kazn/36Fhx+5UXLHK4570G4aMW6MkPungiulco1NJ3ZYPJa8E14psH4KC trKlyBqcvA7kyC4hkdnj3zYmoBe0Nbj6S5jT7bfU59QCVqFRnWljLQ96esp3Y47lGS8O U75A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1e100.net; s=20251104; t=1785787623; x=1786392423; h=content-type:to:subject:message-id:date:from:in-reply-to:references :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date :message-id:reply-to:content-type; bh=DBqVc2DbJLh3fY06HcycBlrDoudZqvq+c65tsAQGnhY=; b=DrVUnxLLr9znw0uJjSlzNDoPXuY75yGl/jmpHAvWUFSdoIbxR+eAULJ9ng93simwXT OAuz9qM+RgWSoxNUqc1w4y0Z4mTjqYjGqOjCDYoBsCS+RK099FlwxgKUEbJDAlZvgMJl rSKVIyTeiJD/sLMI0OYthhr5ci9zvRH0kT/tSeskZRvaIJBeBTQlFzGTKFrzg8gJbgQH aALXYVGHCGHHcLu/XEZJ8WtmnUBc2SKP5FLhO7ExSYZVQj2hvn6qD6VhXN6iBQx9e8Li 6R4B6zZlhxb7UU1txy17gNM5wwffhhV99+sLFqqU92I9SMcQZfEReBQlTwNk6XWgajmy a3XQ==
+X-Gm-Message-State: AOJu0YxE7TKtW2KRRTbK/s5x8GSeOtSiGqzE7TQaB3CeMi0PDl4oyoG5 h9YV6GMMm6rv/Bx/VZi2vkjN2fbi+yNGJryftKXG0jxgCVGLuZ+AOSYSowp+pfZYZh13YdsE6pk GYftSg78zd7DpdxuerjXH39KjWu4IvoqvRn+Ng7LvFN54j6yPvI7yn2A=
+X-Gm-Gg: AR+sD11vHb5larae+VDQ+UntbotVeNyaicIUcypmnegu9Rf8mc1567hFbTeiHTovQtH /qTECaqMu7fdxNQVahXtWaabS6jJULVXcGVTY2TVOYiZ5KbTkAh/D7p/8JjvN9OW7Xc21vmKVya y7Rzf8EGP2MBCrU+kx77Uv+0ETsJFtDE/hHxQ7rcPVa26FIEARceJC0lB/fEHcyGTbvvXhfsHLc CZOAPXCL971xYcf2+tmRgwBkm9+28yN/QQUgx/T90XoNHspUZQ+vVRy7gjGyjZQIJ/aNxay0yXR 43Ar9bd9SmWqHR9wOWmfoo2TZ7FS43/aSpn5wTvXk9ObHhBtqd/uZ6FFoyvKC0IX2Gy0JddpVk5 gR4xr+c31hENvNeOgx937FQ5Y1KQsMGeQ4FHEVw4R4moNGCbpcG4HyiEtq8Xa1n1Pczxr+SZBVD 3XusUrPC560YKE9xua5/5uhui81f7CSfGhMZ6ek7FZQIyd5JM1iOXHcKF1BnAed2qbBiJsObFib GH4iD2HXKuTSiR7S0JMoR9kKXRKzUGrjyRD1UhETYiU
+X-Received: by 2002:a05:6102:1495:b0:738:9bf0:f80c with SMTP id ada2fe7eead31-75b2345e40bmr8328341137.9.1785787623022; Mon, 03 Aug 2026 13:07:03 -0700 (PDT)
+References: <CAPTKO_DpOqLYJNqHEWOHugcLanwmqn6XnzwCf6__JyYvbnrX2Q@mail.gmail.com> <CAPTKO_C18RBQyfbbWEAAqA54UBZNT+fPAGSdMgz__Nr8WzetmA@mail.gmail.com>
+In-Reply-To: <CAPTKO_C18RBQyfbbWEAAqA54UBZNT+fPAGSdMgz__Nr8WzetmA@mail.gmail.com>
+From: Deanna Harton <policechief@villageofgrandview.gov>
+Date: Mon, 3 Aug 2026 15:06:52 -0500
+X-Gm-Features: AUfX_mwYRpfsAqdqYgpo3jK8vFon149XlejPcN6xd6Bz9t3LZUnfEeIpMpILKzE
+Message-ID: <CANZjspwd_w_vONM_nmfWDuZ37-kAR0XYqe8puW50cJ_m9DpCtA@mail.gmail.com>
+Subject: Re: Freedom of Information Act Request & Fee Waiver Request – Officer Bryce Kennedy Employment, Compensation, Conduct, and Separation Records
+To: AtlasGatePublishing <atlasgatepublishing@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+--- decoded text/plain part ---
+Sir or Ma'am,
+
+I appreciate the cancellation of the FOIA.  Anytime in the future, you wish
+to FOIA the Department concerning any issues or concerns, I will always
+comply in a timely manner.
+
+Be safe and have a great week.
+
+-De
+
+On Mon, Aug 3, 2026 at 3:00 PM AtlasGatePublishing <
+atlasgatepublishing@gmail.com> wrote:
+
+> Dear FOIA Officer,
+> Please accept this message as formal notice that Atlas Gate Publishing is
+> withdrawing and canceling our Freedom of Information Act request submitted
+> yesterday regarding Officer Bryce Kennedy.
+> We found that the officer has probably already been reprimanded and
+> probably won't do it again, and with the Chief of Grandview being who it is
+> now, we feel as if anything does happen the Chief will promptly take care
+> of it.
+> No further action or processing is required on your end. Thank you for
+> your time and assistance.
+> Sincerely,
+> Atlas Gate Publishing
+>
+> On Sun, Aug 2, 2026, 10:38 PM AtlasGatePublishing <
+> atlasgatepublishing@gmail.com> wrote:
+>
+>> Dear FOIA Officer,
+>> Pursuant to the Illinois Freedom of Information Act (5 ILCS 140/1 et
+>> seq.), Atlas Gate Publishing formally requests copies of the public records
+>> listed below.
+>> Furthermore, pursuant to 5 ILCS 140/6(c), we formally request a complete
+>> fee waiver. The principal purpose of this request is to access and publicly
+>> disseminate information regarding matters of public safety, governmental
+>> accountability, and the welfare of the community. This request is made by
+>> publishing operations for public dissemination and is not for personal or
+>> commercial benefit.
+>> Records Requested
+>> Compensation and Financial Records:
+>> Current salary, hourly rate, stipend details, overtime logs, and total
+>> annual financial compensation records for Officer Bryce Kennedy for his
+>> entire tenure with the Village of Grandview.
+>> Background & Pre-Hiring Files:
+>> A complete copy of the background investigation file, screening
+>> documents, and application materials compiled for Officer Bryce Kennedy
+>> prior to his initial hire with the Grandview Police Department.
+>> Any records or communication demonstrating whether the department
+>> requested or received the unredacted complete personnel file of Officer
+>> Bryce Kennedy from his prior employing agency (specifically the Virginia
+>> Police Department, Virginia, IL), pursuant to statutory requirements for
+>> law enforcement background transfers.
+>> Conduct, Disciplinary, and Internal Investigation Records:
+>> All records of internal investigations, citizen complaints,
+>> administrative inquiries, or disciplinary proceedings involving Officer
+>> Bryce Kennedy during his employment with the Grandview Police Department,
+>> including any notices of investigation, findings, or final disciplinary
+>> determinations.
+>> All records, files, investigative summaries, or formal notices received
+>> by the Village of Grandview or the Grandview Police Department from the
+>> Virginia Police Department or any other law enforcement agency concerning
+>> the circumstances of Officer Bryce Kennedy's 2020 separation, resignation,
+>> or administrative leave.
+>> All written reprimands, counseling memos, corrective action plans, or
+>> formal notices of position adjustments issued during his tenure with the
+>> Grandview Police Department.
+>> Mayor, Board-Level Oversight, and Historical Records:
+>> All correspondence, electronic mail, memoranda, text messages, or
+>> briefing notes (including those sent or received via personal devices or
+>> accounts concerning public business) between members of the Village Board,
+>> the Mayor, police leadership, and/or municipal legal counsel concerning
+>> Officer Bryce Kennedy’s prior resignation and the investigative
+>> circumstances surrounding his departure from the Virginia Police Department
+>> in 2020, evaluated prior to or at the time of his appointment.
+>> Minutes, resolutions, or voting records from the Village Board approving
+>> the initial hire or subsequent status adjustments of Officer Bryce Kennedy.
+>> Format and Electronic Delivery Preference
+>> In accordance with 5 ILCS 140/6(c), please provide these records in an
+>> electronic format (such as PDF via email) to preserve native metadata and
+>> eliminate reproduction costs.
+>> If the fee waiver request is denied in whole or in part, please provide
+>> an advance cost estimate and justification before incurring any charges,
+>> and cite the specific statutory basis for any denial or fee assessment as
+>> required by 5 ILCS 140/9.
+>> Thank you for your prompt assistance and cooperation with this matter.
+>> Sincerely,
+>> Atlas Gate Publishing
+>> atlasgatepublishing@gmail.com
+>>
+>
+
+
+
+--- decoded text/html part ---
+<div dir="ltr">Sir or Ma&#39;am,<div><br></div><div>I appreciate the cancellation of the FOIA.  Anytime in the future, you wish to FOIA the Department concerning any issues or concerns, I will always comply in a timely manner.</div><div><br></div><div>Be safe and have a great week.</div><div><br></div><div>-De</div></div><br><div class="gmail_quote gmail_quote_container"><div dir="ltr" class="gmail_attr">On Mon, Aug 3, 2026 at 3:00 PM AtlasGatePublishing &lt;<a href="mailto:atlasgatepublishing@gmail.com">atlasgatepublishing@gmail.com</a>&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="auto">Dear FOIA Officer,<div dir="auto">Please accept this message as formal notice that Atlas Gate Publishing is withdrawing and canceling our Freedom of Information Act request submitted yesterday regarding Officer Bryce Kennedy.</div><div dir="auto">We found that the officer has probably already been reprimanded and probably won&#39;t do it again, and with the Chief of Grandview being who it is now, we feel as if anything does happen the Chief will promptly take care of it.</div><div dir="auto">No further action or processing is required on your end. Thank you for your time and assistance.</div><div dir="auto">Sincerely,</div><div dir="auto">Atlas Gate Publishing</div></div><br><div class="gmail_quote"><div dir="ltr" class="gmail_attr">On Sun, Aug 2, 2026, 10:38 PM AtlasGatePublishing &lt;<a href="mailto:atlasgatepublishing@gmail.com" target="_blank">atlasgatepublishing@gmail.com</a>&gt; wrote:<br></div><blockquote class="gmail_quote" style="margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir="auto">Dear FOIA Officer,<div dir="auto">Pursuant to the Illinois Freedom of Information Act (5 ILCS 140/1 et seq.), Atlas Gate Publishing formally requests copies of the public records listed below.</div><div dir="auto">Furthermore, pursuant to 5 ILCS 140/6(c), we formally request a complete fee waiver. The principal purpose of this request is to access and publicly disseminate information regarding matters of public safety, governmental accountability, and the welfare of the community. This request is made by publishing operations for public dissemination and is not for personal or commercial benefit.</div><div dir="auto">Records Requested</div><div dir="auto">Compensation and Financial Records:</div><div dir="auto">Current salary, hourly rate, stipend details, overtime logs, and total annual financial compensation records for Officer Bryce Kennedy for his entire tenure with the Village of Grandview.</div><div dir="auto">Background &amp; Pre-Hiring Files:</div><div dir="auto">A complete copy of the background investigation file, screening documents, and application materials compiled for Officer Bryce Kennedy prior to his initial hire with the Grandview Police Department.</div><div dir="auto">Any records or communication demonstrating whether the department requested or received the unredacted complete personnel file of Officer Bryce Kennedy from his prior employing agency (specifically the Virginia Police Department, Virginia, IL), pursuant to statutory requirements for law enforcement background transfers.</div><div dir="auto">Conduct, Disciplinary, and Internal Investigation Records:</div><div dir="auto">All records of internal investigations, citizen complaints, administrative inquiries, or disciplinary proceedings involving Officer Bryce Kennedy during his employment with the Grandview Police Department, including any notices of investigation, findings, or final disciplinary determinations.</div><div dir="auto">All records, files, investigative summaries, or formal notices received by the Village of Grandview or the Grandview Police Department from the Virginia Police Department or any other law enforcement agency concerning the circumstances of Officer Bryce Kennedy&#39;s 2020 separation, resignation, or administrative leave.</div><div dir="auto">All written reprimands, counseling memos, corrective action plans, or formal notices of position adjustments issued during his tenure with the Grandview Police Department.</div><div dir="auto">Mayor, Board-Level Oversight, and Historical Records:</div><div dir="auto">All correspondence, electronic mail, memoranda, text messages, or briefing notes (including those sent or received via personal devices or accounts concerning public business) between members of the Village Board, the Mayor, police leadership, and/or municipal legal counsel concerning Officer Bryce Kennedy’s prior resignation and the investigative circumstances surrounding his departure from the Virginia Police Department in 2020, evaluated prior to or at the time of his appointment.</div><div dir="auto">Minutes, resolutions, or voting records from the Village Board approving the initial hire or subsequent status adjustments of Officer Bryce Kennedy.</div><div dir="auto">Format and Electronic Delivery Preference</div><div dir="auto">In accordance with 5 ILCS 140/6(c), please provide these records in an electronic format (such as PDF via email) to preserve native metadata and eliminate reproduction costs.</div><div dir="auto">If the fee waiver request is denied in whole or in part, please provide an advance cost estimate and justification before incurring any charges, and cite the specific statutory basis for any denial or fee assessment as required by 5 ILCS 140/9.</div><div dir="auto">Thank you for your prompt assistance and cooperation with this matter.</div><div dir="auto">Sincerely,</div><div dir="auto">Atlas Gate Publishing</div><div dir="auto"><a href="mailto:atlasgatepublishing@gmail.com" rel="noreferrer" target="_blank">atlasgatepublishing@gmail.com</a></div></div>
+</blockquote></div>
+</blockquote></div>
+

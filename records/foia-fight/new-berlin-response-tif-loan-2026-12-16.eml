@@ -1,0 +1,410 @@
+Delivered-To: atlasgatepublishing@gmail.com
+Received: by 2002:a05:651c:54d:b0:3b0:32e7:778b with SMTP id q13csp4608394ljp; Tue, 15 Dec 2026 21:31:27 -0800 (PST)
+X-Forwarded-Encrypted: i=2; AL+hErGDawdKrIAnD4NYhUCskSZBbZseh1R5yFyDpT4tJax98PcQ+sBTN4mpnVh5FOOlAnCDwrCUgSPITcwUKBzO95poqXNT@gmail.com
+X-Received: by 2002:a05:7300:50d:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38a545dce3dmr2567275eec.8.1797399086948; Tue, 15 Dec 2026 21:31:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797399086; cv=none; d=google.com; s=arc-20260327; b=nC6UqLM2DpMjlwegKv0+Y0Dhpk8wa8dGOYxjLfIkjwYsMV46qTAit7hn0VUYJiJ64T I2W2B2uC2LdazMj+3+1C6dG8y/XWcbKR5+X1an9n4NNM/u8ECLDgx/KBAiX/15MeO4hK SF9fOMoJUXwODw8M07pQ5TzJL4zuu34dQChYqvHiguCIfKZD7p7S4YUbl9LJgD0ufHih TnJVXvkXzu+qSbt3GxNLHBKfuOGjxVWDMT3FV3IXtK823lmztWgaLqQWwAThO6eJE4yn KhVIkNsWjfA34hgrqksZiS3wuzUjA9k9+leT9s24UQAqos+w19IcCFOkyJhkH2htOsFD YNJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=mime-version:msip_labels:content-language:accept-language :in-reply-to:references:message-id:date:thread-index:thread-topic :subject:to:from:dkim-signature; bh=NcqqsaV6pfP9fd+36I7/3j23DpmmKWPyRUnvDZ0eV8g=; fh=Cjqj+bUUeEhCVG9+4BKmpgIX1cldDfE9N9J487t236A=; b=M12RRXx8/L31JcPFq2LRjvxQjshLn4PO/o0SqZqiklZfLw5kV6q9bwXAUrkYl+7eG3 SZ1pljvYs6tnYS0z+xmusFo81ZvklKbHLt/W4YMbDFcbVTY1jPob4qpnzYiO9W5d4NqM JkNPLZBm12Fi99aUr76hdf/WcD71NdrdUH/5YQXT4/nTj4SJfz15RqhAToOy0vvbut2m 13Ae/jluV89VNRRS+FHELqhzev2TR3ipKfeWQEjjbSp9uM23fice8vIZvnpMf2aq+rc6 37Uc7xZ5XLHp2Z0W24iy7gwrugewDT6ztlKL5S4YMUv3Q69QCRoV1B8p9Y2KvVVG3kbF kc+A==; dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; dkim=pass header.i=@newberlin.il.us header.s=default header.b=PoIGkxfu; spf=pass (google.com: domain of srs0=5dpa=kd=newberlin.il.us=village@eforward.registrar-servers.com designates 198.54.122.5 as permitted sender) smtp.mailfrom="SRS0=5DPa=KD=newberlin.il.us=village@eforward.registrar-servers.com"
+Return-Path: <SRS0=5DPa=KD=newberlin.il.us=village@eforward.registrar-servers.com>
+Received: from eforward1a-3.registrar-servers.com (eforward1a-3.registrar-servers.com. [198.54.122.5]) by mx.google.com with ESMTPS id a92af1059eb24-1b7840a4328si9375218c88.20.2026.12.15.21.31.26 for <atlasgatepublishing@gmail.com> (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256); Tue, 15 Dec 2026 21:31:26 -0800 (PST)
+Received-SPF: pass (google.com: domain of srs0=5dpa=kd=newberlin.il.us=village@eforward.registrar-servers.com designates 198.54.122.5 as permitted sender) client-ip=198.54.122.5;
+Authentication-Results: mx.google.com; dkim=pass header.i=@newberlin.il.us header.s=default header.b=PoIGkxfu; spf=pass (google.com: domain of srs0=5dpa=kd=newberlin.il.us=village@eforward.registrar-servers.com designates 198.54.122.5 as permitted sender) smtp.mailfrom="SRS0=5DPa=KD=newberlin.il.us=village@eforward.registrar-servers.com"
+Received: from asp-relay.et.namecheap.tech (unknown [10.51.8.247]) (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange X25519MLKEM768) (No client certificate requested) by eforward.registrar-servers.com (Postfix) with ESMTPS id 4jq2b15wypz2mKmq for <foia@atlasgatepublishing.com>; Wed, 16 Dec 2026 05:31:25 +0000 (UTC)
+Authentication-Results: asp-relay.et.namecheap.tech; dkim=pass header.d=newberlin.il.us header.s=default header.b="P oIGkxf"; dmarc=none; spf=pass (asp-relay.et.namecheap.tech: domain of village@newberlin.il.us designates 216.8.72.115 as permitted sender) smtp.mailfrom=village@newberlin.il.us
+X-Original-To: <foia@atlasgatepublishing.com>
+Received: from mail-19-1.his.io (mail-19-1.his.io [216.8.72.115]) (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits) key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256) (No client certificate requested) by asp-relay.et.namecheap.tech (Postfix) with ESMTPS id 4jq2Zt6l51zyPj for <foia@atlasgatepublishing.com>; Wed, 16 Dec 2026 05:31:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=newberlin.il.us; s=default; h=MIME-Version:Content-Type:In-Reply-To: References:Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc: Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date: Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id: List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post: List-Owner:List-Archive; bh=NcqqsaV6pfP9fd+36I7/3j23DpmmKWPyRUnvDZ0eV8g=; b=P oIGkxfuIBQEWeJ7chMsSZFL6tdSu4aXJv0pHI14KmAY1JYnFKrFmq0DncDtdtG4c/tGzHsCOL15Ud rhAWuBSt4kjDc6LAOLzn45rcCZiet0chH0/08ae+goSYlx3OPuAvWHOnmVyTTxfN7iciCKojHlzUT SM4bIenJ/TqO8zbWJkP9/F+dcX/i8cTyydxb02/hM/a4wkBipSE4iieRRaRar52OMwy5NopLwr5LO 8qUYo4VN/uYHOJFqG2r2omU9cuvGOO5mG43BM+bF9GhR7G8etfhq/B9xBCLsoekTs/3NpmHNbduMB zgQSnRgW6/3+c3WYsYxq4Cr2Dlr1ZdLvg==;
+Received: from [52.96.100.237] (port=38942 helo=DM8SPR01MB31670.namprd03.prod.outlook.com) by mail-19-1.his.io with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384 (Exim 4.100.3) (envelope-from <village@newberlin.il.us>) id 1xdhbi-000000080hP-2ZVU; Tue, 15 Dec 2026 23:31:17 -0600
+From: "village@newberlin.il.us" <village@newberlin.il.us>
+To: Atlas Gate Publishing <newsroom@atlasgatepublishing.com>, "foia@atlasgatepublishing.com" <foia@atlasgatepublishing.com>
+Subject: Re: Freedom of Information Act request, T.I.F., loan, and grant records of the internet venture
+Thread-Topic: Freedom of Information Act request, T.I.F., loan, and grant records of the internet venture
+Thread-Index: AWdFWFlag7CCVvJvRIQsGL6glcrSLOyPiMQu
+X-MS-Exchange-MessageSentRepresentingType: 1
+Date: Wed, 16 Dec 2026 05:31:15 +0000
+Message-ID: <BYAPR03MB46951C10E86769E82D81CB6CFA5E2@BYAPR03MB4695.namprd03.prod.outlook.com>
+References: <CAPTKO_AgzZo7rchPGE1Y-aXU99YqaXcxjQDcspSEYGQ8sDhK7g@mail.gmail.com>
+In-Reply-To: <CAPTKO_AgzZo7rchPGE1Y-aXU99YqaXcxjQDcspSEYGQ8sDhK7g@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-Exchange-Organization-SCL: -1
+X-MS-TNEF-Correlator: 
+X-MS-Exchange-Organization-RecordReviewCfmType: 0
+msip_labels: 
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - mail-19-1.his.io
+X-AntiAbuse: Original Domain - atlasgatepublishing.com
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - newberlin.il.us
+X-Get-Message-Sender-Via: mail-19-1.his.io: authenticated_id: village@newberlin.il.us
+X-Authenticated-Sender: mail-19-1.his.io: village@newberlin.il.us
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+--- decoded text/plain part ---
+December 15, 2026
+Atlas Gate Publishing
+Foia@atlasgatepublishing.com
+
+Dear Atlas Gate Publishing:
+
+Thank you for writing to Village of New Berlin with your request for information pursuant to the Illinois Freedom of Information Act, 5 ILCS 140/1 et seq.
+
+On December 8, 2026, you requested the following documents:
+
+…Under the Illinois Freedom of Information Act (5 ILCS 140), Atlas Gate Publishing requests copies of the following public records of the Village of New Berlin:
+
+
+  1.
+All records of expenditures from the T.I.F. Fund for the internet project, including payee names, warrants, invoices, and receipts, for FY2023 and FY2024. The filed T.I.F. reports record $562,000 spent, all labeled Fiber Optic Equipment, with the vendor section blank, and $262,000 of the $824,000 approved in 2022 is unaccounted for in the filings. No public record names the payee of any T.I.F. Dollar
+  2.
+The T.I.F. designation ordinances and their exhibits, including the ordinances listed in the Village List of Ordinances as 98-08, 98-19, 99-05, 99-06, 99-08, 04-08, 04-17, and 07-12, with every exhibit, parcel list, legal description, and district map attached to any of them; Ordinance 25-08, providing for and approving the Sixth Amendment to the New Berlin TIF District Redevelopment Project Area, Plan and Projects, its full text, its exhibits, and any record of its adoption, including the May 21, 2025 and June 18, 2025 meeting records for that item; any ordinance, application, or board record removing or proposing to remove a parcel from the T.I.F. District in 2025, including the request recorded in the February 19, 2025 minutes and the removal request recorded in the May 21, 2025 minutes; and the Joint Review Board records for the district, including the records of the March 4, 2019 Joint Review Board meeting. The Village publishes only its codified book and its ordinance list; the T.I.F. ordinances are classed as special legislation and are not reproduced in the book, and the boundary section of every filed T.I.F. report from FY2016 through FY2024 is blank. Ordinance 25-08 appears on the agendas for May 21, 2025 and June 18, 2025, and the minutes for both meetings record no adoption, no vote, and no text.
+  3.
+Records of the $198,592 loan from the General Fund to the Sewer Fund recorded in Note 13 of the FY2019 audit, limited to: the executed repayment contract the FY2019 audit states was to be executed on completion of the wastewater project, or any adopting ordinance for it, including any Ordinance 2019-01 interfund transactions paper in executed form; the FY2023 interfund ledger or journal entries in the Village's possession that cleared the $198,592 balance between April 30, 2022 and April 30, 2023; and any record stating in words that the loan was repaid, forgiven, or written off, if such a record exists. The balance appears in neither the FY2023 nor the FY2024 audit, and no audit note, minute, or other public record states how it was cleared
+  4.
+ Records showing the project level expenditure of the Village's second ARPA SLFRF tranche of $90,700.41, including the Village's SLFRF project and expenditure report detail and its grant file for that tranche. The Village's total NEU allocation was $181,400.83. The first tranche of $90,700.42 is booked in the FY2022 audit's Water Fund and the second tranche of $90,700.41 is booked in the FY2023 audit's Internet Fund. Project level expenditure detail for the second tranche appears in no public record.
+  5.
+Subscriber or customer counts, billing summaries, and the Internet Fund's internal financial statements for February 2025 through the present. The last subscriber count in any public record is January 2025, and no FY2025 or FY2026 statement of any kind has been filed…
+
+This request was submitted after the normal hours of operation for the Village, so the request was not received by the Village until the following day, December 8, 2026.
+
+Under the Freedom of Information Act, a public body may extend the time to respond to a FOIA request by up to 5 business days for a limited number of reasons. 5 ILCS 140/3(e). We are extending the time to respond to your request by 5 business days for the following reason(s):
+
+
+  *
+Responding to the request requires that we collect a substantial number of specified records.
+  *
+The request is couched in categorical terms and requires that we conduct an extensive search for the records responsive to it.
+  *
+In order to determine whether the requested records are exempt under Section 7 of FOIA or must be redacted in part before they are disclosed, we must have the documents reviewed by legal counsel for the Village
+  *
+We cannot comply with the request for records within the 5-business-day time limit without unduly burdening or interfering with our operations.
+
+The Village has only one full-time and one part-time administrative employees who are able to search for, compile, and respond to requests. You submitted 6 total requests on the same date, and the Village office is unable to respond to all of those requests and their component parts within the initial 5 business days required pursuant to FOIA. The Village will respond to items 1-4 of your request by December 22, 2026.
+
+With respect to item #5 of this request, the Village estimates that this request for all “Subscriber or customer counts, billing summaries, and the Internet Fund's internal financial statements for February 2025 through the present” will likely exceed 40 documents, many of which will be numerous pages that will need to be located, compiled, reviewed, and, if appropriate, redacted. This would require at least a week’s worth of uninterrupted work without the Village’s administrative employees completing any other functions, including but not limited to the other pending FOIA requests. Consequently, the Village has determined that item #5 of this request is unduly burdensome, and invites you reduce the scope or date range of this request to more manageable proportions. If it is not reduced to manageable proportions by December 22, 2026, the Village will consider the request denied as unduly burdensome for the reasons stated herein.
+
+If you believe you can provide additional information that will assist the Village in locating and producing any other public record you seek, please contact the Village with that information as soon as possible.
+
+
+Sincerely,
+
+Debbie Lakamp
+FOIA Officer, Village of New Berlin
+_____________________________________________
+(217) 488-6312  | newberlin.il.us<http://newberlin.il.us>
+301 E. Illinois, PO Box 357, New Berlin, IL 62670
+village@newberlin.il.us
+
+
+________________________________
+From: Atlas Gate Publishing <newsroom@atlasgatepublishing.com>
+Sent: Tuesday, December 8, 2026 8:00 AM
+To: village@newberlin.il.us <village@newberlin.il.us>
+Subject: Freedom of Information Act request, T.I.F., loan, and grant records of the internet venture
+
+Dear Village Clerk:
+
+Atlas Gate Publishing is a news media organization, and these records
+are requested for the purpose of gathering and disseminating news to
+the public. Atlas Gate Publishing publishes its reporting to the
+public free of charge. Under the Illinois Freedom of Information Act
+(5 ILCS 140), Atlas Gate Publishing requests copies of the following
+public records of the Village of New Berlin:
+
+1. All records of expenditures from the T.I.F. Fund for the internet
+project, including payee names, warrants, invoices, and receipts, for
+FY2023 and FY2024. The filed T.I.F. reports record $562,000 spent, all
+labeled Fiber Optic Equipment, with the vendor section blank, and
+$262,000 of the $824,000 approved in 2022 is unaccounted for in the
+filings. No public record names the payee of any T.I.F. dollar.
+
+2. The T.I.F. designation ordinances and their exhibits, including the
+ordinances listed in the Village List of Ordinances as 98-08, 98-19,
+99-05, 99-06, 99-08, 04-08, 04-17, and 07-12, with every exhibit,
+parcel list, legal description, and district map attached to any of
+them; Ordinance 25-08, providing for and approving the Sixth Amendment
+to the New Berlin TIF District Redevelopment Project Area, Plan and
+Projects, its full text, its exhibits, and any record of its adoption,
+including the May 21, 2025 and June 18, 2025 meeting records for that
+item; any ordinance, application, or board record removing or
+proposing to remove a parcel from the T.I.F. District in 2025,
+including the request recorded in the February 19, 2025 minutes and
+the removal request recorded in the May 21, 2025 minutes; and the
+Joint Review Board records for the district, including the records of
+the March 4, 2019 Joint Review Board meeting. The Village publishes
+only its codified book and its ordinance list; the T.I.F. ordinances
+are classed as special legislation and are not reproduced in the book,
+and the boundary section of every filed T.I.F. report from FY2016
+through FY2024 is blank. Ordinance 25-08 appears on the agendas for
+May 21, 2025 and June 18, 2025, and the minutes for both meetings
+record no adoption, no vote, and no text.
+
+3. Records of the $198,592 loan from the General Fund to the Sewer
+Fund recorded in Note 13 of the FY2019 audit, limited to: the executed
+repayment contract the FY2019 audit states was to be executed on
+completion of the wastewater project, or any adopting ordinance for
+it, including any Ordinance 2019-01 interfund transactions paper in
+executed form; the FY2023 interfund ledger or journal entries in the
+Village's possession that cleared the $198,592 balance between April
+30, 2022 and April 30, 2023; and any record stating in words that the
+loan was repaid, forgiven, or written off, if such a record exists.
+The balance appears in neither the FY2023 nor the FY2024 audit, and no
+audit note, minute, or other public record states how it was cleared.
+
+4. Records showing the project level expenditure of the Village's
+second ARPA SLFRF tranche of $90,700.41, including the Village's SLFRF
+project and expenditure report detail and its grant file for that
+tranche. The Village's total NEU allocation was $181,400.83. The first
+tranche of $90,700.42 is booked in the FY2022 audit's Water Fund and
+the second tranche of $90,700.41 is booked in the FY2023 audit's
+Internet Fund. Project level expenditure detail for the second tranche
+appears in no public record.
+
+5. Subscriber or customer counts, billing summaries, and the Internet
+Fund's internal financial statements for February 2025 through the
+present. The last subscriber count in any public record is January
+2025, and no FY2025 or FY2026 statement of any kind has been filed.
+
+We request a waiver of fees under Section 6(a) of the Act on the basis
+stated above. If the Village assesses any fee, please provide an
+itemized statement of the fee and the basis for it before processing,
+and please notify us if the anticipated fee exceeds $25 so we may
+narrow the request. We prefer electronic copies by email where the
+records exist electronically. Please reply to
+foia@atlasgatepublishing.com.
+
+Please contact us at that address with any question about the scope of
+this request. Thank you for your attention to it.
+
+Atlas Gate Publishing
+
+
+
+--- decoded text/html part ---
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=Windows-1252">
+<style type="text/css" style="display:none;"> P {margin-top:0;margin-bottom:0;} </style>
+</head>
+<body dir="ltr">
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+December 15, 2026</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Atlas Gate Publishing</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Foia@atlasgatepublishing.com&nbsp;</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Dear Atlas Gate Publishing:&nbsp;</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Thank you for writing to Village of New Berlin with your request for information pursuant to the Illinois Freedom of Information Act, 5 ILCS 140/1 et seq.</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+On December 8, 2026, you requested the following documents:</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+…Under the Illinois Freedom of Information Act (5 ILCS 140), Atlas Gate Publishing requests copies of the following public records of the Village of New Berlin:</div>
+<div style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<ol start="1" data-editing-info="{&quot;applyListStyleFromLevel&quot;:false,&quot;orderedStyleType&quot;:1}" style="margin-top: 0px; margin-bottom: 0px; list-style-type: decimal;">
+<li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div role="presentation">All records of expenditures from the T.I.F. Fund for the internet project, including payee names, warrants, invoices, and receipts, for FY2023 and FY2024. The filed T.I.F. reports record $562,000 spent, all labeled Fiber Optic Equipment,
+ with the vendor section blank, and $262,000 of the $824,000 approved in 2022 is unaccounted for in the filings. No public record names the payee of any T.I.F. Dollar</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div role="presentation">The T.I.F. designation ordinances and their exhibits, including the ordinances listed in the Village List of Ordinances as 98-08, 98-19, 99-05, 99-06, 99-08, 04-08, 04-17, and 07-12, with every exhibit, parcel list, legal description,
+ and district map attached to any of them; Ordinance 25-08, providing for and approving the Sixth Amendment to the New Berlin TIF District Redevelopment Project Area, Plan and Projects, its full text, its exhibits, and any record of its adoption, including
+ the May 21, 2025 and June 18, 2025 meeting records for that item; any ordinance, application, or board record removing or proposing to remove a parcel from the T.I.F. District in 2025, including the request recorded in the February 19, 2025 minutes and the
+ removal request recorded in the May 21, 2025 minutes; and the Joint Review Board records for the district, including the records of the March 4, 2019 Joint Review Board meeting. The Village publishes only its codified book and its ordinance list; the T.I.F.
+ ordinances are classed as special legislation and are not reproduced in the book, and the boundary section of every filed T.I.F. report from FY2016 through FY2024 is blank. Ordinance 25-08 appears on the agendas for May 21, 2025 and June 18, 2025, and the
+ minutes for both meetings record no adoption, no vote, and no text.</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div class="elementToProof" role="presentation">Records of the $198,592 loan from the General Fund to the Sewer Fund recorded in Note 13 of the FY2019 audit, limited to: the executed repayment contract the FY2019 audit states was to be executed on completion
+ of the wastewater project, or any adopting ordinance for it, including any Ordinance 2019-01 interfund transactions paper in executed form; the FY2023 interfund ledger or journal entries in the Village's possession that cleared the $198,592 balance between
+ April 30, 2022 and April 30, 2023; and any record stating in words that the loan was repaid, forgiven, or written off, if such a record exists. The balance appears in neither the FY2023 nor the FY2024 audit, and no audit note, minute, or other public record
+ states how it was cleared</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div class="elementToProof" role="presentation">&nbsp;Records showing the project level expenditure of the Village's second ARPA SLFRF tranche of $90,700.41, including the Village's SLFRF project and expenditure report detail and its grant file for that tranche.
+ The Village's total NEU allocation was $181,400.83. The first tranche of $90,700.42 is booked in the FY2022 audit's Water Fund and the second tranche of $90,700.41 is booked in the FY2023 audit's Internet Fund. Project level expenditure detail for the second
+ tranche appears in no public record.</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div role="presentation">Subscriber or customer counts, billing summaries, and the Internet Fund's internal financial statements for February 2025 through the present. The last subscriber count in any public record is January 2025, and no FY2025 or FY2026 statement
+ of any kind has been filed…</div>
+</li></ol>
+<div style="margin-top: 0px; margin-bottom: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style="margin-top: 0px; margin-bottom: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+This request was submitted after the normal hours of operation for the Village, so the request was not received by the Village until the following day, December 8, 2026.</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Under the Freedom of Information Act, a public body may extend the time to respond to a FOIA request by up to 5 business days for a limited number of reasons. 5 ILCS 140/3(e). We are extending the time to respond to your request by 5 business days for the following
+ reason(s):</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<ul data-editing-info="{&quot;applyListStyleFromLevel&quot;:true}" style="margin-top: 0px; margin-bottom: 0px; list-style-type: disc;">
+<li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div class="elementToProof" role="presentation">Responding to the request requires that we collect a substantial number of specified records.</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div role="presentation">The request is couched in categorical terms and requires that we conduct an extensive search for the records responsive to it.</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div role="presentation">In order to determine whether the requested records are exempt under Section 7 of FOIA or must be redacted in part before they are disclosed, we must have the documents reviewed by legal counsel for the Village</div>
+</li><li style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin-top: 0px; margin-bottom: 0px;">
+<div role="presentation">We cannot comply with the request for records within the 5-business-day time limit without unduly burdening or interfering with our operations.</div>
+</li></ul>
+<div style="margin-top: 0px; margin-bottom: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style="margin-top: 0px; margin-bottom: 0px; font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+The Village has only one full-time and one part-time administrative employees who are able to search for, compile, and respond to requests. You submitted 6 total requests on the same date, and the Village office is unable to respond to all of those requests
+ and their component parts within the initial 5 business days required pursuant to FOIA. The Village will respond to items 1-4 of your request by December 22, 2026.</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+With respect to item #5 of this request, the Village estimates that this request for all “Subscriber or customer counts, billing summaries, and the Internet Fund's internal financial statements for February 2025 through the present” will likely exceed 40 documents,
+ many of which will be numerous pages that will need to be located, compiled, reviewed, and, if appropriate, redacted. This would require at least a week’s worth of uninterrupted work without the Village’s administrative employees completing any other functions,
+ including but not limited to the other pending FOIA requests. Consequently, the Village has determined that item #5 of this request is unduly burdensome, and invites you reduce the scope or date range of this request to more manageable proportions. If it is
+ not reduced to manageable proportions by December 22, 2026, the Village will consider the request denied as unduly burdensome for the reasons stated herein.</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+If you believe you can provide additional information that will assist the Village in locating and producing any other public record you seek, please contact the Village with that information as soon as possible.</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+Sincerely,</div>
+<div id="Signature" class="elementToProof" data-signature-name="Deputy Clerk">
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Quicksand; font-size: 12pt; color: rgb(0, 0, 0);">
+<b>Debbie Lakamp</b></div>
+<div class="elementToProof" style="font-family: Quicksand; font-size: 12pt; color: rgb(0, 0, 0);">
+FOIA Officer, Village of New Berlin</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(23, 78, 134);">
+_____________________________________________</div>
+<div class="elementToProof" style="color: rgb(102, 102, 102);"><span style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt;">(217) 488-6312
+</span><span class="spanWithBackgroundColor" style="font-family: Arial; font-size: 16pt; background-color: rgb(255, 255, 255);">&nbsp;|</span><span style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt;">&nbsp;<a href="http://newberlin.il.us" id="OWAf38c1f6e-ff4b-447d-c817-10a7a5de9352" class="OWAAutoLink" title="newberlin.il.us" style="color: rgb(102, 102, 102);">newberlin.il.us</a></span></div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(102, 102, 102);">
+301 E. Illinois, PO Box 357, New Berlin, IL 62670</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(102, 102, 102);">
+village@newberlin.il.us</div>
+<div class="elementToProof" style="font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class="elementToProof" style="font-family: Arial; font-size: 11px; color: rgb(25, 28, 43);">
+<span class="spanWithBackgroundColor" style="background-color: rgb(255, 255, 255);">&nbsp;</span></div>
+</div>
+<div id="appendonsend"></div>
+<hr style="display:inline-block;width:98%" tabindex="-1">
+<div id="divRplyFwdMsg" dir="ltr"><font face="Calibri, sans-serif" style="font-size:11pt" color="#000000"><b>From:</b> Atlas Gate Publishing &lt;newsroom@atlasgatepublishing.com&gt;<br>
+<b>Sent:</b> Tuesday, December 8, 2026 8:00 AM<br>
+<b>To:</b> village@newberlin.il.us &lt;village@newberlin.il.us&gt;<br>
+<b>Subject:</b> Freedom of Information Act request, T.I.F., loan, and grant records of the internet venture</font>
+<div>&nbsp;</div>
+</div>
+<div class="BodyFragment"><font size="2"><span style="font-size:11pt;">
+<div class="PlainText">Dear Village Clerk:<br>
+<br>
+Atlas Gate Publishing is a news media organization, and these records<br>
+are requested for the purpose of gathering and disseminating news to<br>
+the public. Atlas Gate Publishing publishes its reporting to the<br>
+public free of charge. Under the Illinois Freedom of Information Act<br>
+(5 ILCS 140), Atlas Gate Publishing requests copies of the following<br>
+public records of the Village of New Berlin:<br>
+<br>
+1. All records of expenditures from the T.I.F. Fund for the internet<br>
+project, including payee names, warrants, invoices, and receipts, for<br>
+FY2023 and FY2024. The filed T.I.F. reports record $562,000 spent, all<br>
+labeled Fiber Optic Equipment, with the vendor section blank, and<br>
+$262,000 of the $824,000 approved in 2022 is unaccounted for in the<br>
+filings. No public record names the payee of any T.I.F. dollar.<br>
+<br>
+2. The T.I.F. designation ordinances and their exhibits, including the<br>
+ordinances listed in the Village List of Ordinances as 98-08, 98-19,<br>
+99-05, 99-06, 99-08, 04-08, 04-17, and 07-12, with every exhibit,<br>
+parcel list, legal description, and district map attached to any of<br>
+them; Ordinance 25-08, providing for and approving the Sixth Amendment<br>
+to the New Berlin TIF District Redevelopment Project Area, Plan and<br>
+Projects, its full text, its exhibits, and any record of its adoption,<br>
+including the May 21, 2025 and June 18, 2025 meeting records for that<br>
+item; any ordinance, application, or board record removing or<br>
+proposing to remove a parcel from the T.I.F. District in 2025,<br>
+including the request recorded in the February 19, 2025 minutes and<br>
+the removal request recorded in the May 21, 2025 minutes; and the<br>
+Joint Review Board records for the district, including the records of<br>
+the March 4, 2019 Joint Review Board meeting. The Village publishes<br>
+only its codified book and its ordinance list; the T.I.F. ordinances<br>
+are classed as special legislation and are not reproduced in the book,<br>
+and the boundary section of every filed T.I.F. report from FY2016<br>
+through FY2024 is blank. Ordinance 25-08 appears on the agendas for<br>
+May 21, 2025 and June 18, 2025, and the minutes for both meetings<br>
+record no adoption, no vote, and no text.<br>
+<br>
+3. Records of the $198,592 loan from the General Fund to the Sewer<br>
+Fund recorded in Note 13 of the FY2019 audit, limited to: the executed<br>
+repayment contract the FY2019 audit states was to be executed on<br>
+completion of the wastewater project, or any adopting ordinance for<br>
+it, including any Ordinance 2019-01 interfund transactions paper in<br>
+executed form; the FY2023 interfund ledger or journal entries in the<br>
+Village's possession that cleared the $198,592 balance between April<br>
+30, 2022 and April 30, 2023; and any record stating in words that the<br>
+loan was repaid, forgiven, or written off, if such a record exists.<br>
+The balance appears in neither the FY2023 nor the FY2024 audit, and no<br>
+audit note, minute, or other public record states how it was cleared.<br>
+<br>
+4. Records showing the project level expenditure of the Village's<br>
+second ARPA SLFRF tranche of $90,700.41, including the Village's SLFRF<br>
+project and expenditure report detail and its grant file for that<br>
+tranche. The Village's total NEU allocation was $181,400.83. The first<br>
+tranche of $90,700.42 is booked in the FY2022 audit's Water Fund and<br>
+the second tranche of $90,700.41 is booked in the FY2023 audit's<br>
+Internet Fund. Project level expenditure detail for the second tranche<br>
+appears in no public record.<br>
+<br>
+5. Subscriber or customer counts, billing summaries, and the Internet<br>
+Fund's internal financial statements for February 2025 through the<br>
+present. The last subscriber count in any public record is January<br>
+2025, and no FY2025 or FY2026 statement of any kind has been filed.<br>
+<br>
+We request a waiver of fees under Section 6(a) of the Act on the basis<br>
+stated above. If the Village assesses any fee, please provide an<br>
+itemized statement of the fee and the basis for it before processing,<br>
+and please notify us if the anticipated fee exceeds $25 so we may<br>
+narrow the request. We prefer electronic copies by email where the<br>
+records exist electronically. Please reply to<br>
+foia@atlasgatepublishing.com.<br>
+<br>
+Please contact us at that address with any question about the scope of<br>
+this request. Thank you for your attention to it.<br>
+<br>
+Atlas Gate Publishing<br>
+</div>
+</span></font></div>
+</body>
+</html>
+
